@@ -1,0 +1,128 @@
+<nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
+@if (secret()) {
+  <div class="secret mb">{{ 'shared secret: {secret}' | t: { secret: secret() } }}</div>
+}
+@if (view(); as v) {
+  <div class="card stack small mb">
+    <div>
+      <span class="muted">{{ 'RADIUS server:' | t }}</span>
+      <code>{{
+        '{host}:{authenticationPort}/udp' | t: { host: v.host, authenticationPort: v.authenticationPort }
+      }}</code>
+      · {{ v.supportedMethods.join(' · ') }}
+    </div>
+    <div class="muted">
+      {{
+        'Application roles are returned as Filter-Id attributes (map them to VPN group policies or VLANs). Accounting is not offered.'
+          | t
+      }}
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{{ 'Client' | t }}</th>
+          <th>{{ 'Source address' | t }}</th>
+          <th>{{ 'MFA' | t }}</th>
+          <th>{{ 'Message-Authenticator' | t }}</th>
+          <th>{{ 'Status' | t }}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (c of v.clients; track c.id) {
+          <tr>
+            <td>
+              <strong>{{ c.name }}</strong>
+            </td>
+            <td class="mono">{{ c.address }}</td>
+            <td>{{ c.mfaMode === 'Challenge' ? ('Access-Challenge' | t) : ('Code appended to password' | t) }}</td>
+            <td>
+              @if (c.requireMessageAuthenticator) {
+                <span class="badge ok">{{ 'required' | t }}</span>
+              } @else {
+                <span class="badge warn">{{ 'optional' | t }}</span>
+              }
+            </td>
+            <td>
+              @if (c.enabled) {
+                <span class="badge ok">{{ 'enabled' | t }}</span>
+              } @else {
+                <span class="badge bad">{{ 'disabled' | t }}</span>
+              }
+            </td>
+            <td>
+              @if (store.isAdmin()) {
+                <span class="row">
+                  <button class="btn sm" (click)="edit(c)">{{ 'Edit' | t }}</button>
+                  <button class="btn sm" (click)="rotate(c.id)">{{ 'New secret' | t }}</button>
+                  <button class="btn sm danger" (click)="remove(c.id)">{{ 'Delete' | t }}</button>
+                </span>
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="empty">{{ 'No NAS clients yet.' | t }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
+@if (store.isAdmin()) {
+  <form class="card stack mt" (ngSubmit)="save()">
+    <h2>{{ '{editId} NAS client' | t: { editId: editId() ? ('Edit' | t) : ('Add' | t) } }}</h2>
+    <div class="grid-2">
+      <label class="field">
+        <span>{{ 'Name' | t }}</span>
+        <input type="text" name="n" [(ngModel)]="form.name" required />
+      </label>
+      <label class="field">
+        <span>{{ 'Source IP or CIDR' | t }}</span>
+        <input
+          type="text"
+          name="a"
+          [(ngModel)]="form.address"
+          [placeholder]="'10.20.0.5 or 10.20.0.0/24' | t"
+          required
+        />
+      </label>
+      <label class="field">
+        <span>{{
+          'Shared secret {editId}'
+            | t: { editId: editId() ? ('(leave empty to keep)' | t) : ('(empty = generate)' | t) }
+        }}</span>
+        <input type="password" name="s" [(ngModel)]="form.sharedSecret" autocomplete="new-password" />
+      </label>
+      <label class="field">
+        <span>{{ 'Second factor' | t }}</span>
+        <select name="m" [(ngModel)]="form.mfaMode">
+          <option value="Challenge">{{ 'Access-Challenge (prompt for code)' | t }}</option>
+          <option value="AppendedCode">{{ 'Code appended to the password' | t }}</option>
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <label class="check small">
+        <input type="checkbox" name="ma" [(ngModel)]="form.requireMessageAuthenticator" />
+        <span>{{ 'Require Message-Authenticator (BlastRADIUS protection)' | t }}</span>
+      </label>
+      <label class="check small">
+        <input type="checkbox" name="fi" [(ngModel)]="form.sendRolesAsFilterId" />
+        <span>{{ 'Send roles as Filter-Id' | t }}</span>
+      </label>
+      <label class="check small">
+        <input type="checkbox" name="en" [(ngModel)]="form.enabled" />
+        <span>{{ 'Enabled' | t }}</span>
+      </label>
+    </div>
+    <div class="row">
+      <button class="btn primary" type="submit" [disabled]="!form.name || !form.address">{{ 'Save' | t }}</button>
+      @if (editId()) {
+        <button class="btn" type="button" (click)="reset()">{{ 'Cancel' | t }}</button>
+      }
+    </div>
+  </form>
+}

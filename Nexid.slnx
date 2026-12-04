@@ -1,0 +1,203 @@
+<Solution>
+  <Folder Name="/SideCar/Authentication/">
+    <Project Path="src/SideCar/Authentication/Nexid.Auth.Application/Nexid.Auth.Application.csproj" />
+    <Project Path="src/SideCar/Authentication/Nexid.Auth.Infrastructure/Nexid.Auth.Infrastructure.csproj" />
+    <Project Path="src/SideCar/Authentication/Nexid.Auth.SharedKernel/Nexid.Auth.SharedKernel.csproj" />
+    <Project Path="src/SideCar/Authentication/Nexid.Auth.Web/Nexid.Auth.Web.csproj" />
+  </Folder>
+  <Folder Name="/SideCar/Authorization/">
+    <Project Path="src/SideCar/Authorization/Nexid.Authz.Application/Nexid.Authz.Application.csproj" />
+    <Project Path="src/SideCar/Authorization/Nexid.Authz.Expressions/Nexid.Authz.Expressions.csproj" />
+    <Project Path="src/SideCar/Authorization/Nexid.Authz.Infrastructure/Nexid.Authz.Infrastructure.csproj" />
+    <Project Path="src/SideCar/Authorization/Nexid.Authz.SharedKernel/Nexid.Authz.SharedKernel.csproj" />
+    <Project Path="src/SideCar/Authorization/Nexid.Authz.Web/Nexid.Authz.Web.csproj" />
+  </Folder>
+  <Folder Name="/SideCar/Common/">
+    <Project Path="src/SideCar/Common/Nexid.Common.Application/Nexid.Common.Application.csproj" />
+    <Project Path="src/SideCar/Common/Nexid.Common.Caching/Nexid.Common.Caching.csproj" />
+    <Project Path="src/SideCar/Common/Nexid.Common.Infrastructure/Nexid.Common.Infrastructure.csproj" />
+    <Project Path="src/SideCar/Common/Nexid.Common.SharedKernel/Nexid.Common.SharedKernel.csproj" />
+    <Project Path="src/SideCar/Common/Nexid.Common.Web/Nexid.Common.Web.csproj" />
+  </Folder>
+  <Folder Name="/Aspire/">
+    <Project Path="src/Aspire/Nexid.AppHost/Nexid.AppHost.csproj" />
+  </Folder>
+  <Folder Name="/Gateway/">
+    <Project Path="src/Gateway/Nexid.Gateway/Nexid.Gateway.csproj" />
+  </Folder>
+  <Folder Name="/Authentication/Auth.Federation/">
+    <Project Path="src/Services/Auth.Federation/Nexid.Auth.Federation.Api/Nexid.Auth.Federation.Api.csproj" />
+    <Project Path="src/Services/Auth.Federation/Nexid.Auth.Federation.Application/Nexid.Auth.Federation.Application.csproj" />
+    <Project Path="src/Services/Auth.Federation/Nexid.Auth.Federation.Domain/Nexid.Auth.Federation.Domain.csproj" />
+    <Project Path="src/Services/Auth.Federation/Nexid.Auth.Federation.Infrastructure/Nexid.Auth.Federation.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Authentication/Auth.Kerberos/">
+    <Project Path="src/Services/Auth.Kerberos/Nexid.Auth.Kerberos.Api/Nexid.Auth.Kerberos.Api.csproj" />
+    <Project Path="src/Services/Auth.Kerberos/Nexid.Auth.Kerberos.Application/Nexid.Auth.Kerberos.Application.csproj" />
+    <Project Path="src/Services/Auth.Kerberos/Nexid.Auth.Kerberos.Domain/Nexid.Auth.Kerberos.Domain.csproj" />
+    <Project Path="src/Services/Auth.Kerberos/Nexid.Auth.Kerberos.Infrastructure/Nexid.Auth.Kerberos.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Authentication/Auth.Ldap/">
+    <Project Path="src/Services/Auth.Ldap/Nexid.Auth.Ldap.Api/Nexid.Auth.Ldap.Api.csproj" />
+    <Project Path="src/Services/Auth.Ldap/Nexid.Auth.Ldap.Application/Nexid.Auth.Ldap.Application.csproj" />
+    <Project Path="src/Services/Auth.Ldap/Nexid.Auth.Ldap.Domain/Nexid.Auth.Ldap.Domain.csproj" />
+    <Project Path="src/Services/Auth.Ldap/Nexid.Auth.Ldap.Infrastructure/Nexid.Auth.Ldap.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Authentication/Auth.Passkey/">
+    <Project Path="src/Services/Auth.Passkey/Nexid.Auth.Passkey.Api/Nexid.Auth.Passkey.Api.csproj" />
+    <Project Path="src/Services/Auth.Passkey/Nexid.Auth.Passkey.Application/Nexid.Auth.Passkey.Application.csproj" />
+    <Project Path="src/Services/Auth.Passkey/Nexid.Auth.Passkey.Domain/Nexid.Auth.Passkey.Domain.csproj" />
+    <Project Path="src/Services/Auth.Passkey/Nexid.Auth.Passkey.Infrastructure/Nexid.Auth.Passkey.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Authentication/Auth.Password/">
+    <Project Path="src/Services/Auth.Password/Nexid.Auth.Password.Api/Nexid.Auth.Password.Api.csproj" />
+    <Project Path="src/Services/Auth.Password/Nexid.Auth.Password.Application/Nexid.Auth.Password.Application.csproj" />
+    <Project Path="src/Services/Auth.Password/Nexid.Auth.Password.Domain/Nexid.Auth.Password.Domain.csproj" />
+    <Project Path="src/Services/Auth.Password/Nexid.Auth.Password.Infrastructure/Nexid.Auth.Password.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Authentication/Auth.Totp/">
+    <Project Path="src/Services/Auth.Totp/Nexid.Auth.Totp.Api/Nexid.Auth.Totp.Api.csproj" />
+    <Project Path="src/Services/Auth.Totp/Nexid.Auth.Totp.Application/Nexid.Auth.Totp.Application.csproj" />
+    <Project Path="src/Services/Auth.Totp/Nexid.Auth.Totp.Domain/Nexid.Auth.Totp.Domain.csproj" />
+    <Project Path="src/Services/Auth.Totp/Nexid.Auth.Totp.Infrastructure/Nexid.Auth.Totp.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Authentication/Session/">
+    <Project Path="src/Services/Session/Nexid.Session.Api/Nexid.Session.Api.csproj" />
+    <Project Path="src/Services/Session/Nexid.Session.Application/Nexid.Session.Application.csproj" />
+    <Project Path="src/Services/Session/Nexid.Session.Domain/Nexid.Session.Domain.csproj" />
+    <Project Path="src/Services/Session/Nexid.Session.Infrastructure/Nexid.Session.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Platform/AppRegistry/">
+    <Project Path="src/Services/AppRegistry/Nexid.AppRegistry.Api/Nexid.AppRegistry.Api.csproj" />
+    <Project Path="src/Services/AppRegistry/Nexid.AppRegistry.Application/Nexid.AppRegistry.Application.csproj" />
+    <Project Path="src/Services/AppRegistry/Nexid.AppRegistry.Domain/Nexid.AppRegistry.Domain.csproj" />
+    <Project Path="src/Services/AppRegistry/Nexid.AppRegistry.Infrastructure/Nexid.AppRegistry.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Platform/Audit/">
+    <Project Path="src/Services/Audit/Nexid.Audit.Api/Nexid.Audit.Api.csproj" />
+    <Project Path="src/Services/Audit/Nexid.Audit.Application/Nexid.Audit.Application.csproj" />
+    <Project Path="src/Services/Audit/Nexid.Audit.Domain/Nexid.Audit.Domain.csproj" />
+    <Project Path="src/Services/Audit/Nexid.Audit.Infrastructure/Nexid.Audit.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Platform/Directory/">
+    <Project Path="src/Services/Directory/Nexid.Directory.Api/Nexid.Directory.Api.csproj" />
+    <Project Path="src/Services/Directory/Nexid.Directory.Application/Nexid.Directory.Application.csproj" />
+    <Project Path="src/Services/Directory/Nexid.Directory.Domain/Nexid.Directory.Domain.csproj" />
+    <Project Path="src/Services/Directory/Nexid.Directory.Infrastructure/Nexid.Directory.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Platform/Governance/">
+    <Project Path="src/Services/Governance/Nexid.Governance.Api/Nexid.Governance.Api.csproj" />
+    <Project Path="src/Services/Governance/Nexid.Governance.Application/Nexid.Governance.Application.csproj" />
+    <Project Path="src/Services/Governance/Nexid.Governance.Domain/Nexid.Governance.Domain.csproj" />
+    <Project Path="src/Services/Governance/Nexid.Governance.Infrastructure/Nexid.Governance.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Platform/Privacy/">
+    <Project Path="src/Services/Privacy/Nexid.Privacy.Api/Nexid.Privacy.Api.csproj" />
+    <Project Path="src/Services/Privacy/Nexid.Privacy.Application/Nexid.Privacy.Application.csproj" />
+    <Project Path="src/Services/Privacy/Nexid.Privacy.Domain/Nexid.Privacy.Domain.csproj" />
+    <Project Path="src/Services/Privacy/Nexid.Privacy.Infrastructure/Nexid.Privacy.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Platform/Tenant/">
+    <Project Path="src/Services/Tenant/Nexid.Tenant.Api/Nexid.Tenant.Api.csproj" />
+    <Project Path="src/Services/Tenant/Nexid.Tenant.Application/Nexid.Tenant.Application.csproj" />
+    <Project Path="src/Services/Tenant/Nexid.Tenant.Domain/Nexid.Tenant.Domain.csproj" />
+    <Project Path="src/Services/Tenant/Nexid.Tenant.Infrastructure/Nexid.Tenant.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Protocols/LdapServer/">
+    <Project Path="src/Services/Protocol.LdapServer/Nexid.Protocol.LdapServer.Api/Nexid.Protocol.LdapServer.Api.csproj" />
+    <Project Path="src/Services/Protocol.LdapServer/Nexid.Protocol.LdapServer.Application/Nexid.Protocol.LdapServer.Application.csproj" />
+    <Project Path="src/Services/Protocol.LdapServer/Nexid.Protocol.LdapServer.Domain/Nexid.Protocol.LdapServer.Domain.csproj" />
+    <Project Path="src/Services/Protocol.LdapServer/Nexid.Protocol.LdapServer.Infrastructure/Nexid.Protocol.LdapServer.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Protocols/OAuth/">
+    <Project Path="src/Services/Protocol.OAuth/Nexid.Protocol.OAuth.Api/Nexid.Protocol.OAuth.Api.csproj" />
+    <Project Path="src/Services/Protocol.OAuth/Nexid.Protocol.OAuth.Application/Nexid.Protocol.OAuth.Application.csproj" />
+    <Project Path="src/Services/Protocol.OAuth/Nexid.Protocol.OAuth.Domain/Nexid.Protocol.OAuth.Domain.csproj" />
+    <Project Path="src/Services/Protocol.OAuth/Nexid.Protocol.OAuth.Infrastructure/Nexid.Protocol.OAuth.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Protocols/Oidc/">
+    <Project Path="src/Services/Protocol.Oidc/Nexid.Protocol.Oidc.Api/Nexid.Protocol.Oidc.Api.csproj" />
+    <Project Path="src/Services/Protocol.Oidc/Nexid.Protocol.Oidc.Application/Nexid.Protocol.Oidc.Application.csproj" />
+    <Project Path="src/Services/Protocol.Oidc/Nexid.Protocol.Oidc.Domain/Nexid.Protocol.Oidc.Domain.csproj" />
+    <Project Path="src/Services/Protocol.Oidc/Nexid.Protocol.Oidc.Infrastructure/Nexid.Protocol.Oidc.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Protocols/Radius/">
+    <Project Path="src/Services/Protocol.Radius/Nexid.Protocol.Radius.Api/Nexid.Protocol.Radius.Api.csproj" />
+    <Project Path="src/Services/Protocol.Radius/Nexid.Protocol.Radius.Application/Nexid.Protocol.Radius.Application.csproj" />
+    <Project Path="src/Services/Protocol.Radius/Nexid.Protocol.Radius.Domain/Nexid.Protocol.Radius.Domain.csproj" />
+    <Project Path="src/Services/Protocol.Radius/Nexid.Protocol.Radius.Infrastructure/Nexid.Protocol.Radius.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Protocols/Saml/">
+    <Project Path="src/Services/Protocol.Saml/Nexid.Protocol.Saml.Api/Nexid.Protocol.Saml.Api.csproj" />
+    <Project Path="src/Services/Protocol.Saml/Nexid.Protocol.Saml.Application/Nexid.Protocol.Saml.Application.csproj" />
+    <Project Path="src/Services/Protocol.Saml/Nexid.Protocol.Saml.Domain/Nexid.Protocol.Saml.Domain.csproj" />
+    <Project Path="src/Services/Protocol.Saml/Nexid.Protocol.Saml.Infrastructure/Nexid.Protocol.Saml.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Protocols/Scim/">
+    <Project Path="src/Services/Protocol.Scim/Nexid.Protocol.Scim.Api/Nexid.Protocol.Scim.Api.csproj" />
+    <Project Path="src/Services/Protocol.Scim/Nexid.Protocol.Scim.Application/Nexid.Protocol.Scim.Application.csproj" />
+    <Project Path="src/Services/Protocol.Scim/Nexid.Protocol.Scim.Domain/Nexid.Protocol.Scim.Domain.csproj" />
+    <Project Path="src/Services/Protocol.Scim/Nexid.Protocol.Scim.Infrastructure/Nexid.Protocol.Scim.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Protocols/Shared/">
+    <Project Path="src/Services/Protocol.Shared/Nexid.Protocols.OpenIddict/Nexid.Protocols.OpenIddict.csproj" />
+    <Project Path="src/Services/Protocol.Shared/Nexid.Protocols.Saml.Core/Nexid.Protocols.Saml.Core.csproj" />
+  </Folder>
+  <Folder Name="/Protocols/WsFederation/">
+    <Project Path="src/Services/Protocol.WsFederation/Nexid.Protocol.WsFederation.Api/Nexid.Protocol.WsFederation.Api.csproj" />
+    <Project Path="src/Services/Protocol.WsFederation/Nexid.Protocol.WsFederation.Application/Nexid.Protocol.WsFederation.Application.csproj" />
+    <Project Path="src/Services/Protocol.WsFederation/Nexid.Protocol.WsFederation.Domain/Nexid.Protocol.WsFederation.Domain.csproj" />
+    <Project Path="src/Services/Protocol.WsFederation/Nexid.Protocol.WsFederation.Infrastructure/Nexid.Protocol.WsFederation.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Authorization/Authz.Abac/">
+    <Project Path="src/Services/Authz.Abac/Nexid.Authz.Abac.Api/Nexid.Authz.Abac.Api.csproj" />
+    <Project Path="src/Services/Authz.Abac/Nexid.Authz.Abac.Application/Nexid.Authz.Abac.Application.csproj" />
+    <Project Path="src/Services/Authz.Abac/Nexid.Authz.Abac.Domain/Nexid.Authz.Abac.Domain.csproj" />
+    <Project Path="src/Services/Authz.Abac/Nexid.Authz.Abac.Infrastructure/Nexid.Authz.Abac.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Authorization/Authz.Decision/">
+    <Project Path="src/Services/Authz.Decision/Nexid.Authz.Decision.Api/Nexid.Authz.Decision.Api.csproj" />
+    <Project Path="src/Services/Authz.Decision/Nexid.Authz.Decision.Application/Nexid.Authz.Decision.Application.csproj" />
+    <Project Path="src/Services/Authz.Decision/Nexid.Authz.Decision.Domain/Nexid.Authz.Decision.Domain.csproj" />
+    <Project Path="src/Services/Authz.Decision/Nexid.Authz.Decision.Infrastructure/Nexid.Authz.Decision.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Authorization/Authz.Groups/">
+    <Project Path="src/Services/Authz.Groups/Nexid.Authz.Groups.Api/Nexid.Authz.Groups.Api.csproj" />
+    <Project Path="src/Services/Authz.Groups/Nexid.Authz.Groups.Application/Nexid.Authz.Groups.Application.csproj" />
+    <Project Path="src/Services/Authz.Groups/Nexid.Authz.Groups.Domain/Nexid.Authz.Groups.Domain.csproj" />
+    <Project Path="src/Services/Authz.Groups/Nexid.Authz.Groups.Infrastructure/Nexid.Authz.Groups.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Authorization/Authz.Rbac/">
+    <Project Path="src/Services/Authz.Rbac/Nexid.Authz.Rbac.Api/Nexid.Authz.Rbac.Api.csproj" />
+    <Project Path="src/Services/Authz.Rbac/Nexid.Authz.Rbac.Application/Nexid.Authz.Rbac.Application.csproj" />
+    <Project Path="src/Services/Authz.Rbac/Nexid.Authz.Rbac.Domain/Nexid.Authz.Rbac.Domain.csproj" />
+    <Project Path="src/Services/Authz.Rbac/Nexid.Authz.Rbac.Infrastructure/Nexid.Authz.Rbac.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Authorization/Authz.Rebac/">
+    <Project Path="src/Services/Authz.Rebac/Nexid.Authz.Rebac.Api/Nexid.Authz.Rebac.Api.csproj" />
+    <Project Path="src/Services/Authz.Rebac/Nexid.Authz.Rebac.Application/Nexid.Authz.Rebac.Application.csproj" />
+    <Project Path="src/Services/Authz.Rebac/Nexid.Authz.Rebac.Domain/Nexid.Authz.Rebac.Domain.csproj" />
+    <Project Path="src/Services/Authz.Rebac/Nexid.Authz.Rebac.Infrastructure/Nexid.Authz.Rebac.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Authorization/Sdk/">
+    <Project Path="src/Sdk/Nexid.Authz.Client/Nexid.Authz.Client.csproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="tests/Nexid.Authz.Tests/Nexid.Authz.Tests.csproj" />
+    <Project Path="tests/Nexid.Tests/Nexid.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Examples/">
+    <Project Path="examples/dotnet/Nexid.Examples.AuthzConsole/Nexid.Examples.AuthzConsole.csproj" />
+    <Project Path="examples/dotnet/Nexid.Examples.BlazorWebApp/Nexid.Examples.BlazorWebApp.csproj" />
+    <Project Path="examples/dotnet/Nexid.Examples.DeviceCli/Nexid.Examples.DeviceCli.csproj" />
+    <Project Path="examples/dotnet/Nexid.Examples.LdapClient/Nexid.Examples.LdapClient.csproj" />
+    <Project Path="examples/dotnet/Nexid.Examples.OidcWebApp/Nexid.Examples.OidcWebApp.csproj" />
+    <Project Path="examples/dotnet/Nexid.Examples.OrdersApi/Nexid.Examples.OrdersApi.csproj" />
+    <Project Path="examples/dotnet/Nexid.Examples.RadiusClient/Nexid.Examples.RadiusClient.csproj" />
+    <Project Path="examples/dotnet/Nexid.Examples.SamlSp/Nexid.Examples.SamlSp.csproj" />
+    <Project Path="examples/dotnet/Nexid.Examples.ScimClient/Nexid.Examples.ScimClient.csproj" />
+    <Project Path="examples/dotnet/Nexid.Examples.Shared/Nexid.Examples.Shared.csproj" />
+    <Project Path="examples/dotnet/Nexid.Examples.Worker/Nexid.Examples.Worker.csproj" />
+    <Project Path="examples/dotnet/Nexid.Examples.WsFedRp/Nexid.Examples.WsFedRp.csproj" />
+  </Folder>
+</Solution>

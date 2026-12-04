@@ -1,0 +1,93 @@
+<div class="page-header">
+  <div>
+    <h1>{{ 'Windows sign-in (Kerberos)' | t }}</h1>
+    <p>
+      {{
+        'Domain-joined browsers sign in silently with their Windows ticket (SPNEGO). Users must already exist — sync them from LDAP / AD.'
+          | t
+      }}
+    </p>
+  </div>
+</div>
+<div class="alert info mb">
+  {{ 'The Kerberos service needs a keytab for' | t }} <code>HTTP/{{ host }}&#64;REALM</code>
+  {{ '(setspn / ktpass on the domain controller) and browsers must trust' | t }} <code>{{ origin }}</code>
+  {{ 'for Negotiate (Intranet zone / AuthServerAllowlist).' | t }}
+</div>
+<nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
+
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>{{ 'Realm' | t }}</th>
+        <th>{{ 'Account matching' | t }}</th>
+        <th>{{ 'Status' | t }}</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (r of realms(); track r.id) {
+        <tr>
+          <td class="mono">{{ r.realm }}</td>
+          <td class="small">{{ label(r) }}</td>
+          <td>
+            @if (r.enabled) {
+              <span class="badge ok">{{ 'enabled' | t }}</span>
+            } @else {
+              <span class="badge bad">{{ 'disabled' | t }}</span>
+            }
+          </td>
+          <td>
+            @if (store.isAdmin()) {
+              <span class="row">
+                <button class="btn sm" (click)="edit(r)">{{ 'Edit' | t }}</button>
+                <button class="btn sm danger" (click)="remove(r.id)">{{ 'Delete' | t }}</button>
+              </span>
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="4" class="empty">{{ 'No realms. Windows sign-in is hidden on the login page.' | t }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+@if (store.isAdmin()) {
+  <form class="card stack mt" (ngSubmit)="save()">
+    <h2>{{ '{editId} realm' | t: { editId: editId() ? ('Edit' | t) : ('Add' | t) } }}</h2>
+    <div class="grid-2">
+      <label class="field">
+        <span>{{ 'Realm' | t }}</span>
+        <input type="text" name="r" [(ngModel)]="form.realm" [placeholder]="'CORP.EXAMPLE.COM' | t" required />
+      </label>
+      <label class="field">
+        <span>{{ 'Match users by' | t }}</span>
+        <select name="m" [(ngModel)]="form.userMapping">
+          <option value="PrincipalAsEmail">alice&#64;CORP.EXAMPLE.COM = e-mail / UPN</option>
+          <option value="NameAsUserName">{{ 'alice = Nexid user name (sAMAccountName)' | t }}</option>
+          <option value="NameWithEmailDomain">{{ 'alice + e-mail domain' | t }}</option>
+        </select>
+      </label>
+      @if (form.userMapping === 'NameWithEmailDomain') {
+        <label class="field">
+          <span>{{ 'E-mail domain' | t }}</span>
+          <input type="text" name="d" [(ngModel)]="form.emailDomain" [placeholder]="'example.com' | t" />
+        </label>
+      }
+    </div>
+    <label class="check small">
+      <input type="checkbox" name="e" [(ngModel)]="form.enabled" />
+      <span>{{ 'Enabled' | t }}</span>
+    </label>
+    <div class="row">
+      <button class="btn primary" type="submit" [disabled]="!form.realm">{{ 'Save' | t }}</button>
+      @if (editId()) {
+        <button class="btn" type="button" (click)="reset()">{{ 'Cancel' | t }}</button>
+      }
+    </div>
+  </form>
+}

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="..\Nexid.AppRegistry.Infrastructure\Nexid.AppRegistry.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\SideCar\Authentication\Nexid.Auth.Web\Nexid.Auth.Web.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Nexid.Tests" />
+  </ItemGroup>
+</Project>

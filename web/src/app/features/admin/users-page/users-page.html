@@ -1,0 +1,124 @@
+<div class="page-header">
+  <div>
+    <h1>{{ 'Users' | t }}</h1>
+    <p>{{ '{total} identities' | t: { total: page()?.total ?? 0 } }}</p>
+  </div>
+  @if (store.isAdmin()) {
+    <button class="btn primary" (click)="creating.set(!creating())">
+      {{ creating() ? ('Close' | t) : ('Add user' | t) }}
+    </button>
+  }
+</div>
+
+@if (creating()) {
+  <form class="card stack mb" (ngSubmit)="create()">
+    <h2>{{ 'New user' | t }}</h2>
+    <div class="grid">
+      <label class="field">
+        <span>{{ 'E-mail' | t }}</span>
+        <input type="email" name="email" [(ngModel)]="form.email" required />
+      </label>
+      <label class="field">
+        <span>{{ 'Display name' | t }}</span>
+        <input type="text" name="dn" [(ngModel)]="form.displayName" />
+      </label>
+      <label class="field">
+        <span>{{ 'Department' | t }}</span>
+        <input type="text" name="dep" [(ngModel)]="form.department" />
+      </label>
+      <label class="field">
+        <span>{{ 'Job title' | t }}</span>
+        <input type="text" name="jt" [(ngModel)]="form.jobTitle" />
+      </label>
+      <label class="field">
+        <span>{{ 'Portal role' | t }}</span>
+        <select name="role" [(ngModel)]="form.adminRole">
+          <option value="None">{{ 'None' | t }}</option>
+          <option value="Auditor">{{ 'Auditor (read-only)' | t }}</option>
+          <option value="TenantAdmin">{{ 'Tenant administrator' | t }}</option>
+        </select>
+      </label>
+    </div>
+    <label class="check small">
+      <input type="checkbox" name="invite" [(ngModel)]="form.sendInvitation" />
+      <span>{{ 'E-mail an invitation to set a password' | t }}</span>
+    </label>
+    <nx-alert [message]="error()" />
+    <div>
+      <button class="btn primary" type="submit" [disabled]="!form.email">{{ 'Create user' | t }}</button>
+    </div>
+  </form>
+}
+
+<div class="row mb-sm">
+  <input
+    class="search-input"
+    type="search"
+    [placeholder]="'Search name, e-mail, department…' | t"
+    [(ngModel)]="search"
+    (keyup.enter)="load(1)"
+  />
+  <select class="status-select" [(ngModel)]="status" (ngModelChange)="load(1)">
+    <option [ngValue]="null">{{ 'All statuses' | t }}</option>
+    <option value="Active">{{ 'Active' | t }}</option>
+    <option value="Suspended">{{ 'Suspended' | t }}</option>
+    <option value="Deprovisioned">{{ 'Deprovisioned' | t }}</option>
+  </select>
+  <button class="btn" (click)="load(1)">{{ 'Search' | t }}</button>
+</div>
+
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>{{ 'User' | t }}</th>
+        <th>{{ 'Department' | t }}</th>
+        <th>{{ 'Status' | t }}</th>
+        <th>{{ 'Source' | t }}</th>
+        <th>{{ 'MFA' | t }}</th>
+        <th>{{ 'Role' | t }}</th>
+        <th>{{ 'Last sign-in' | t }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (u of page()?.items ?? []; track u.id) {
+        <tr class="clickable" (click)="open(u.id)">
+          <td>
+            <strong>{{ u.displayName ?? u.userName }}</strong>
+            <div class="small muted">{{ u.email ?? u.userName }}</div>
+          </td>
+          <td>{{ u.department }}</td>
+          <td>
+            <nx-status [value]="u.status" />
+            @if (u.locked) {
+              <span class="badge bad">{{ 'locked' | t }}</span>
+            }
+          </td>
+          <td>{{ u.source | words }}</td>
+          <td>
+            <nx-status [value]="u.mfa" [trueLabel]="'Enrolled' | t" [falseLabel]="'None' | t" />
+          </td>
+          <td>
+            @if (u.adminRole !== 'None') {
+              <nx-status [value]="u.adminRole" />
+            }
+          </td>
+          <td>{{ u.lastLoginAt | ago }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="7" class="empty">{{ 'No users match.' | t }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+@if (page(); as p) {
+  <div class="pager">
+    <span class="small">{{ 'Page {page} of {pages}' | t: { page: p.page, pages: pages() } }}</span>
+    <div class="row">
+      <button class="btn sm" [disabled]="p.page <= 1" (click)="load(p.page - 1)">{{ 'Previous' | t }}</button>
+      <button class="btn sm" [disabled]="p.page >= pages()" (click)="load(p.page + 1)">{{ 'Next' | t }}</button>
+    </div>
+  </div>
+}

@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Shared by both platforms (identity Nexid.Auth.*, authorization Nexid.Authz.*): wire names, the domain exceptions
+       mapped to problem responses and the tenant-owned marker. No dependencies. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="Nexid.Tests" />
+    <InternalsVisibleTo Include="Nexid.Authz.Tests" />
+  </ItemGroup>
+</Project>

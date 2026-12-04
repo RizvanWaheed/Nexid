@@ -1,0 +1,62 @@
+.preview {
+  border-radius: 12px;
+  padding: 2rem;
+  display: grid;
+  place-items: center;
+  min-height: 420px;
+}
+
+.pcard {
+  width: 100%;
+  max-width: 320px;
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 20px 40px -20px rgb(0 0 0 / 0.5);
+}
+
+.langs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.35rem 1rem;
+}
+
+.pmark {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+.pinput {
+  height: 34px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  margin: 0.6rem 0;
+  background: #fff;
+}
+
+.pbtn {
+  height: 38px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  margin-top: 0.6rem;
+  &.outline {
+    border: 1px solid #cbd5e1;
+  }
+}
+
+.hibp-min-breach-count-field {
+  max-width: 280px;
+}
+
+.privacy-policy-version-field {
+  max-width: 280px;
+}
+
+.default-locale-field {
+  max-width: 320px;
+}

@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\SideCar\Authorization\Nexid.Authz.SharedKernel\Nexid.Authz.SharedKernel.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Nexid.Authz.Tests" />
+  </ItemGroup>
+</Project>

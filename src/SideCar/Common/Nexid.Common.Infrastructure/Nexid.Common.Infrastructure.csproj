@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Shared persistence of both platforms: tenant-scoped DbContext base, four database engines, portable model,
+       leases, start-up initializer. Each platform plugs in through DatabasePlatformPersistence. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Nexid.Common.Application\Nexid.Common.Application.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+    <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
+    <PackageReference Include="Oracle.EntityFrameworkCore" />
+    <PackageReference Include="MySql.EntityFrameworkCore" />
+  </ItemGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Nexid.Tests" />
+    <InternalsVisibleTo Include="Nexid.Authz.Tests" />
+  </ItemGroup>
+</Project>

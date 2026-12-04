@@ -1,0 +1,14 @@
+{
+  "confirm.subject": "Bevestig je {tenant}-account",
+  "confirm.intro": "Bevestig je e-mailadres om je {tenant}-account te activeren.",
+  "confirm.action": "E-mail bevestigen",
+  "confirm.note": "Deze link verloopt over 24 uur. Heb je geen account aangemaakt? Negeer dan dit bericht.",
+  "reset.subject": "Stel je {tenant}-wachtwoord opnieuw in",
+  "reset.intro": "Er is gevraagd om het wachtwoord van je {tenant}-account opnieuw in te stellen.",
+  "reset.action": "Kies een nieuw wachtwoord",
+  "reset.note": "De link verloopt over 1 uur. Heb je dit niet aangevraagd? Negeer dan deze e-mail.",
+  "invite.subject": "Je bent uitgenodigd voor {tenant}",
+  "invite.intro": "Een beheerder heeft een account voor je aangemaakt bij {tenant}.",
+  "invite.action": "Stel je wachtwoord in",
+  "footer": "Verzonden door {product}"
+}

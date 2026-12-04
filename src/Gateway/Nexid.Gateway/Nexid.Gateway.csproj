@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="..\..\SideCar\Authentication\Nexid.Auth.Infrastructure\Nexid.Auth.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\SideCar\Authentication\Nexid.Auth.Web\Nexid.Auth.Web.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Yarp.ReverseProxy" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Nexid.Tests" />
+  </ItemGroup>
+</Project>

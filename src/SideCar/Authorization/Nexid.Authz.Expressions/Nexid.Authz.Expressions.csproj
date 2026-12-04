@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The Nexid Authz expression language (NAEL): conditions of ABAC rules and dynamic-group rules. Dependency-free. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="Nexid.Authz.Tests" />
+  </ItemGroup>
+</Project>

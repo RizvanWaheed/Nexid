@@ -1,0 +1,61 @@
+<div class="page-header">
+  <div>
+    <h1>{{ 'Groups' | t }}</h1>
+    <p>{{ 'Groups drive app roles, MFA policy and access reviews. Directory groups sync from LDAP / AD.' | t }}</p>
+  </div>
+</div>
+@if (store.isAdmin()) {
+  <form class="card row mb" (ngSubmit)="create()">
+    <input
+      class="name-input"
+      type="text"
+      name="name"
+      [(ngModel)]="name"
+      [placeholder]="'New group name' | t"
+      required
+    />
+    <input type="text" name="desc" [(ngModel)]="description" [placeholder]="'Description' | t" class="grow" />
+    <label class="check small">
+      <input type="checkbox" name="req" [(ngModel)]="requestable" />
+      <span>{{ 'Requestable' | t }}</span>
+    </label>
+    <button class="btn primary" type="submit" [disabled]="!name">{{ 'Create group' | t }}</button>
+  </form>
+}
+<nx-alert [message]="error()" />
+<div class="row mb-sm">
+  <input class="search-input" type="search" [placeholder]="'Filter…' | t" [(ngModel)]="search" (keyup.enter)="load()" />
+</div>
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>{{ 'Name' | t }}</th>
+        <th>{{ 'Source' | t }}</th>
+        <th>{{ 'Members' | t }}</th>
+        <th>{{ 'Self-service' | t }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (g of groups(); track g.id) {
+        <tr class="clickable" (click)="open(g.id)">
+          <td>
+            <strong>{{ g.name }}</strong>
+            <div class="small muted">{{ g.description }}</div>
+          </td>
+          <td>{{ g.source | words }}</td>
+          <td>{{ g.members }}</td>
+          <td>
+            @if (g.requestable) {
+              <span class="badge info">{{ 'requestable' | t }}</span>
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="4" class="empty">{{ 'No groups yet.' | t }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

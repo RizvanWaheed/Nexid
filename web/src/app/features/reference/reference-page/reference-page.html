@@ -1,0 +1,74 @@
+<div class="wrap">
+  <header class="row between">
+    <div>
+      <h1>{{ 'Reference App' | t }}</h1>
+      <p class="muted">{{ 'Sample OIDC client · authorization code + PKCE (S256)' | t }}</p>
+    </div>
+    @if (tokens()) {
+      <div class="row">
+        <button class="btn" (click)="refresh()">{{ 'Refresh tokens' | t }}</button>
+        <button class="btn" (click)="logout()">{{ 'Sign out' | t }}</button>
+      </div>
+    }
+  </header>
+  <nx-alert [message]="error()" />
+
+  @if (!config()) {
+    <form class="card row" (ngSubmit)="loadConfig(tenantInput)">
+      <input
+        class="tenant-input-input"
+        type="text"
+        name="t"
+        [(ngModel)]="tenantInput"
+        [placeholder]="'Organisation identifier' | t"
+      />
+      <button class="btn primary" type="submit">{{ 'Load configuration' | t }}</button>
+    </form>
+  } @else if (!tokens()) {
+    <div class="card stack">
+      <h2>{{ 'Not signed in' | t }}</h2>
+      <dl class="facts small">
+        <dt>{{ 'Authority' | t }}</dt>
+        <dd class="mono">{{ config()!.authority }}</dd>
+        <dt>{{ 'Client ID' | t }}</dt>
+        <dd class="mono">{{ config()!.clientId }}</dd>
+        <dt>{{ 'Redirect URI' | t }}</dt>
+        <dd class="mono">{{ config()!.redirectUri }}</dd>
+        <dt>{{ 'Scopes' | t }}</dt>
+        <dd class="mono">{{ config()!.scopes }}</dd>
+      </dl>
+      <div class="row">
+        <button class="btn primary" (click)="login()">
+          {{ 'Sign in with {tenant}' | t: { tenant: config()!.tenant } }}
+        </button>
+        <button class="btn" (click)="login('mfa')">{{ 'Sign in requiring MFA (acr_values=mfa)' | t }}</button>
+        <button class="btn" (click)="login(undefined, 'login')">
+          {{ 'Force re-authentication (prompt=login)' | t }}
+        </button>
+      </div>
+    </div>
+  } @else {
+    <div class="grid-2">
+      <section class="card stack-sm">
+        <h2>{{ 'ID token claims' | t }}</h2>
+        <pre class="json">{{ idClaims() }}</pre>
+      </section>
+      <section class="card stack-sm">
+        <h2>{{ 'UserInfo response' | t }}</h2>
+        <pre class="json">{{ userInfo() }}</pre>
+      </section>
+      <section class="card stack-sm">
+        <h2>{{ 'Access token claims' | t }}</h2>
+        <pre class="json">{{ accessClaims() }}</pre>
+      </section>
+      <section class="card stack-sm">
+        <h2>{{ 'Token response' | t }}</h2>
+        <pre class="json">{{ tokenSummary() }}</pre>
+        <p class="small muted">
+          {{ 'Access tokens are JWTs signed with keys from' | t }} <code>{{ endpoints.jwks }}</code
+          >{{ '; APIs can validate them offline.' | t }}
+        </p>
+      </section>
+    </div>
+  }
+</div>

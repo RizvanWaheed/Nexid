@@ -1,0 +1,218 @@
+@if (user(); as u) {
+  <div class="page-header">
+    <div>
+      <a routerLink="/admin/users" class="small">{{ '← Users' | t }}</a>
+      <h1>{{ u.displayName ?? u.userName }}</h1>
+      <p class="row">
+        <nx-status [value]="u.status" /> <span>{{ u.email }}</span>
+        <span class="muted">{{ '· {words} identity' | t: { words: (u.source | words) } }}</span>
+      </p>
+    </div>
+    @if (store.isAdmin() && !u.pseudonymized) {
+      <div class="row">
+        @if (u.status === 'Active') {
+          <button class="btn" (click)="lifecycle('suspend')">{{ 'Suspend' | t }}</button>
+        } @else {
+          <button class="btn" (click)="lifecycle('reactivate')">{{ 'Reactivate' | t }}</button>
+        }
+        @if (u.status !== 'Deprovisioned') {
+          <button class="btn danger" (click)="lifecycle('deprovision')">{{ 'Deprovision' | t }}</button>
+        }
+      </div>
+    }
+  </div>
+  <nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
+
+  <div class="grid-2">
+    <form class="card stack" (ngSubmit)="save()">
+      <h2>{{ 'Profile' | t }}</h2>
+      <div class="grid-2">
+        <label class="field">
+          <span>{{ 'Display name' | t }}</span>
+          <input type="text" name="dn" [(ngModel)]="form.displayName" [disabled]="u.source === 'Ldap'" />
+        </label>
+        <label class="field">
+          <span>{{ 'Phone' | t }}</span>
+          <input type="text" name="ph" [(ngModel)]="form.phoneNumber" />
+        </label>
+        <label class="field">
+          <span>{{ 'Given name' | t }}</span>
+          <input type="text" name="gn" [(ngModel)]="form.givenName" [disabled]="u.source === 'Ldap'" />
+        </label>
+        <label class="field">
+          <span>{{ 'Family name' | t }}</span>
+          <input type="text" name="fn" [(ngModel)]="form.familyName" [disabled]="u.source === 'Ldap'" />
+        </label>
+        <label class="field">
+          <span>{{ 'Department' | t }}</span>
+          <input type="text" name="dep" [(ngModel)]="form.department" [disabled]="u.source === 'Ldap'" />
+        </label>
+        <label class="field">
+          <span>{{ 'Job title' | t }}</span>
+          <input type="text" name="jt" [(ngModel)]="form.jobTitle" [disabled]="u.source === 'Ldap'" />
+        </label>
+        <label class="field">
+          <span>{{ 'Portal role' | t }}</span>
+          <select name="role" [(ngModel)]="form.adminRole">
+            <option value="None">{{ 'None' | t }}</option>
+            <option value="Auditor">{{ 'Auditor' | t }}</option>
+            <option value="TenantAdmin">{{ 'Tenant administrator' | t }}</option>
+          </select>
+        </label>
+      </div>
+      <label class="check small">
+        <input type="checkbox" name="ec" [(ngModel)]="form.emailConfirmed" [disabled]="u.source === 'Ldap'" />
+        <span>{{ 'E-mail verified' | t }}</span>
+      </label>
+      @if (store.isAdmin()) {
+        <div>
+          <button class="btn primary" type="submit">{{ 'Save' | t }}</button>
+        </div>
+      }
+    </form>
+
+    <div class="card stack-sm">
+      <h2>{{ 'Security' | t }}</h2>
+      <dl class="facts">
+        <dt>{{ 'Password' | t }}</dt>
+        <dd>{{ u.hasPassword ? 'Set' : u.source === 'Ldap' ? 'Directory' : ('None' | t) }}</dd>
+        <dt>{{ 'Authenticator app' | t }}</dt>
+        <dd>
+          <nx-status [value]="u.totpEnabled" [trueLabel]="'Enrolled' | t" [falseLabel]="'No' | t" />
+        </dd>
+        <dt>{{ 'Passkeys' | t }}</dt>
+        <dd>{{ u.passkeys.length }}</dd>
+        <dt>{{ 'Linked logins' | t }}</dt>
+        <dd>
+          {{ u.externalLogins.length ? '' : ('None' | t) }}
+          @for (l of u.externalLogins; track l.loginProvider) {
+            <span class="badge">{{ l.providerDisplayName }}</span>
+          }
+        </dd>
+        <dt>{{ 'Lockout' | t }}</dt>
+        <dd>
+          @if (u.lockoutEnd && isFuture(u.lockoutEnd)) {
+            <span class="badge bad">{{ 'until {date}' | t: { date: (u.lockoutEnd | nxDate: 'short') } }}</span>
+          } @else {
+            {{ 'No' | t }}
+          }
+          {{ '· {accessFailedCount} failed' | t: { accessFailedCount: u.accessFailedCount } }}
+        </dd>
+        <dt>{{ 'Last sign-in' | t }}</dt>
+        <dd>{{ u.lastLoginAt | ago }}</dd>
+        <dt>{{ 'Created' | t }}</dt>
+        <dd>{{ u.createdAt | nxDate: 'medium' }}</dd>
+        @if (u.externalId) {
+          <dt>{{ 'External ID' | t }}</dt>
+          <dd class="mono break">{{ u.externalId }}</dd>
+        }
+        @if (u.termsAcceptedAt) {
+          <dt>{{ 'Terms accepted' | t }}</dt>
+          <dd>{{ u.termsAcceptedAt | nxDate: 'medium' }}</dd>
+        }
+      </dl>
+      @if (store.isAdmin()) {
+        <div class="row">
+          <button class="btn sm" (click)="act('password/unlock', 'Account unlocked.')">{{ 'Unlock' | t }}</button>
+          <button class="btn sm" (click)="act('reset-mfa', 'MFA reset; the user must enrol again.', true)">
+            {{ 'Reset MFA' | t }}
+          </button>
+          <button class="btn sm" (click)="act('revoke-sessions', 'All sessions and tokens revoked.', true)">
+            {{ 'Revoke sessions' | t }}
+          </button>
+          @if (u.source !== 'Ldap') {
+            <button class="btn sm" (click)="act('password/reset-email', 'Password reset e-mail sent.')">
+              {{ 'Send reset e-mail' | t }}
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="grid-2 mt">
+    <section class="card stack">
+      <h2>{{ 'Access' | t }}</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>{{ 'Entitlement' | t }}</th>
+              <th>{{ 'Via' | t }}</th>
+              <th>{{ 'Expires' | t }}</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (e of entitlements(); track $index) {
+              <tr>
+                <td>
+                  @if (e.applicationName) {
+                    <span class="muted">{{ e.applicationName }} /</span>
+                  }
+                  {{ e.name }}
+                </td>
+                <td>{{ e.viaGroup ? 'group' : (e.source | words) }}</td>
+                <td>{{ e.expiresAt ? (e.expiresAt | nxDate: ('mediumDate' | t)) : '—' }}</td>
+                <td class="right">
+                  @if (store.isAdmin() && e.roleAssignmentId && !e.viaGroup) {
+                    <button class="btn sm danger" (click)="removeRole(e.roleAssignmentId)">{{ 'Remove' | t }}</button>
+                  }
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="4" class="empty">{{ 'No entitlements.' | t }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      @if (store.isAdmin()) {
+        <div class="row">
+          <select class="app-id-select" [(ngModel)]="assign.appId" (ngModelChange)="loadRoles($event)">
+            <option [ngValue]="null">{{ 'Application…' | t }}</option>
+            @for (a of apps(); track a.id) {
+              <option [ngValue]="a.id">{{ a.displayName }}</option>
+            }
+          </select>
+          <select class="role-id-select" [(ngModel)]="assign.roleId">
+            <option [ngValue]="null">{{ 'Role…' | t }}</option>
+            @for (r of roles(); track r.id) {
+              <option [ngValue]="r.id">{{ r.name }}</option>
+            }
+          </select>
+          <input class="expires-input" type="date" [(ngModel)]="assign.expires" [title]="'Expires (optional)' | t" />
+          <button class="btn" [disabled]="!assign.roleId" (click)="assignRole()">{{ 'Assign' | t }}</button>
+        </div>
+      }
+    </section>
+
+    <section class="card stack">
+      <h2>{{ 'Active sessions' | t }}</h2>
+      @for (s of sessions(); track s.id) {
+        <div class="row between small">
+          <span
+            >{{ s.deviceLabel }} · <span class="mono">{{ s.ipAddress }}</span> · {{ s.lastSeenAt | ago }}
+            @if (s.authMethods.includes('mfa')) {
+              <span class="badge ok">{{ 'MFA' | t }}</span>
+            }
+          </span>
+          @if (store.isAdmin()) {
+            <button class="btn sm danger" (click)="revokeSession(s.id)">{{ 'Revoke' | t }}</button>
+          }
+        </div>
+      } @empty {
+        <p class="muted small">{{ 'No active sessions.' | t }}</p>
+      }
+      <h3>{{ 'Groups' | t }}</h3>
+      <div class="row">
+        @for (g of u.groups; track g.groupId) {
+          <a class="badge info" [routerLink]="['/admin/groups', g.groupId]">{{ g.name }}</a>
+        } @empty {
+          <span class="muted small">{{ 'None' | t }}</span>
+        }
+      </div>
+    </section>
+  </div>
+}

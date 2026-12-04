@@ -1,0 +1,14 @@
+{
+  "confirm.subject": "{tenant} アカウントを確認してください",
+  "confirm.intro": "{tenant} アカウントを有効にするには、メールアドレスを確認してください。",
+  "confirm.action": "メールアドレスを確認",
+  "confirm.note": "このリンクの有効期限は 24 時間です。アカウントを作成していない場合は、このメッセージを無視してください。",
+  "reset.subject": "{tenant} のパスワードをリセット",
+  "reset.intro": "{tenant} アカウントのパスワードのリセットがリクエストされました。",
+  "reset.action": "新しいパスワードを選択",
+  "reset.note": "リンクの有効期限は 1 時間です。心当たりがない場合は、このメールを無視してください。",
+  "invite.subject": "{tenant} に招待されました",
+  "invite.intro": "管理者が {tenant} にあなたのアカウントを作成しました。",
+  "invite.action": "パスワードを設定",
+  "footer": "送信元: {product}"
+}

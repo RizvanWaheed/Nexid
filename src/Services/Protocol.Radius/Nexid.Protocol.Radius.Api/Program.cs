@@ -1,0 +1,40 @@
+using Nexid.Auth;
+using Nexid.Auth.Clients;
+using Nexid.Common.Cqrs;
+using Nexid.Auth.Hosting;
+using Nexid.Auth.Messaging;
+using Nexid.Auth.Messaging.Events;
+using Nexid.Auth.Persistence;
+using Nexid.Protocol.Radius.Api.Endpoints;
+using Nexid.Protocol.Radius.Application.Abstractions;
+using Nexid.Protocol.Radius.Application.Contracts;
+using Nexid.Protocol.Radius.Application.EventHandlers;
+using Nexid.Protocol.Radius.Application.Services;
+using Nexid.Protocol.Radius.Infrastructure.Hosting;
+using Nexid.Protocol.Radius.Infrastructure.Persistence;
+using Nexid.Common.Hosting;
+using Nexid.Common.Persistence;
+
+var builder = WebApplication.CreateBuilder(args);
+builder.AddNexidServiceDefaults(ServiceNames.Radius);
+builder.Services.AddCqrs(typeof(Program).Assembly);
+
+var services = builder.Services;
+var radius = builder.Configuration.GetSection(RadiusServerOptionsHosting.Section).Get<RadiusServerOptionsHosting>() ?? new RadiusServerOptionsHosting();
+services.Configure<RadiusServerOptionsHosting>(builder.Configuration.GetSection(RadiusServerOptionsHosting.Section));
+services.AddSingleton(new RadiusServerSettingsContracts(radius.PublicHost, radius.PublicPort));
+services.AddServiceDatabase<RadiusDbContextPersistence>(builder.Configuration, RadiusDbContextPersistence.SchemaName);
+services.AddScoped<IRadiusDbContextAbstractions>(sp => sp.GetRequiredService<RadiusDbContextPersistence>());
+services.AddMemoryCache();
+services.AddSingleton<RadiusClientRegistryServices>();
+services.AddScoped<RadiusAuthenticatorServices>();
+services.AddScoped<RadiusClientAdminService>();
+services.AddHostedService<RadiusListenerHosting>();
+services.AddEventHandler<TenantCacheInvalidationHandlerClients, TenantChangedEvents>();
+services.AddEventHandler<ApplicationDeletedHandlerEventHandlers, ApplicationDeletedEvents>();
+
+var app = builder.Build();
+await app.Services.InitializeDatabaseAsync<RadiusDbContextPersistence>();
+app.UseNexidServiceDefaults();
+app.MapEndpoints(typeof(Program).Assembly);
+await app.RunAsync();

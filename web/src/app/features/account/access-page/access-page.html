@@ -1,0 +1,175 @@
+<div class="stack">
+  <nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
+
+  @if (approvals().length) {
+    <section class="card stack">
+      <h2>{{ 'Waiting for your approval' | t }}</h2>
+      @for (a of approvals(); track a.id) {
+        <div class="item">
+          <div class="grow">
+            <strong>{{ a.beneficiary }}</strong> {{ 'requests' | t }} <strong>{{ a.target }}</strong>
+            @if (a.durationDays) {
+              <span class="muted">{{ 'for {durationDays} days' | t: { durationDays: a.durationDays } }}</span>
+            }
+            <div class="small muted">“{{ a.justification }}” · {{ a.createdAt | ago }}</div>
+          </div>
+          <button class="btn sm primary" (click)="decide(a.id, true)">{{ 'Approve' | t }}</button>
+          <button class="btn sm danger" (click)="decide(a.id, false)">{{ 'Reject' | t }}</button>
+        </div>
+      }
+    </section>
+  }
+
+  @if (reviews().length) {
+    <section class="card stack">
+      <h2>{{ 'Access reviews assigned to you' | t }}</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>{{ 'Campaign' | t }}</th>
+              <th>{{ 'User' | t }}</th>
+              <th>{{ 'Access' | t }}</th>
+              <th>{{ 'Last sign-in' | t }}</th>
+              <th>{{ 'Decision' | t }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of reviews(); track r.id) {
+              <tr>
+                <td>
+                  {{ r.campaign }}
+                  <div class="small muted">{{ 'due {date}' | t: { date: (r.dueAt | nxDate: 'mediumDate') } }}</div>
+                </td>
+                <td>
+                  {{ r.user.displayName ?? r.user.userName }}
+                  <div class="small muted">{{ r.user.department }}</div>
+                </td>
+                <td>{{ r.entitlementLabel }}</td>
+                <td>{{ r.user.lastLoginAt | ago }}</td>
+                <td class="nowrap">
+                  <button class="btn sm" [class.primary]="r.decision === 'Keep'" (click)="review(r.id, 'Keep')">
+                    {{ 'Keep' | t }}
+                  </button>
+                  <button class="btn sm" [class.danger]="r.decision === 'Revoke'" (click)="review(r.id, 'Revoke')">
+                    {{ 'Revoke' | t }}
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+
+  <section class="card stack">
+    <h2>{{ 'My access' | t }}</h2>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>{{ 'Access' | t }}</th>
+            <th>{{ 'Type' | t }}</th>
+            <th>{{ 'Granted' | t }}</th>
+            <th>{{ 'Expires' | t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (e of entitlements(); track $index) {
+            <tr>
+              <td>
+                @if (e.applicationName) {
+                  <span class="muted">{{ e.applicationName }} /</span>
+                }
+                {{ e.name }}
+                @if (e.viaGroup) {
+                  <span class="badge">{{ 'via group' | t }}</span>
+                }
+              </td>
+              <td>{{ e.kind === 'group' ? 'Group' : ('App role' | t) }}</td>
+              <td>{{ e.grantedAt | nxDate: ('mediumDate' | t) }}</td>
+              <td>{{ e.expiresAt ? (e.expiresAt | nxDate: ('mediumDate' | t)) : ('Never' | t) }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" class="empty">{{ 'No access assigned yet.' | t }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <form class="card stack" (ngSubmit)="request()">
+    <h2>{{ 'Request access' | t }}</h2>
+    <div class="grid-2">
+      <label class="field">
+        <span>{{ 'What do you need?' | t }}</span>
+        <select name="item" [(ngModel)]="selected" required>
+          <option [ngValue]="null" disabled>{{ 'Select…' | t }}</option>
+          @for (i of catalog(); track i.id) {
+            <option [ngValue]="i">{{ i.application ? i.application + ' / ' : ('Group: ' | t) }}{{ i.name }}</option>
+          }
+        </select>
+        @if (selected?.description) {
+          <small>{{ selected?.description }}</small>
+        }
+      </label>
+      <label class="field">
+        <span>{{ 'Duration (days, optional)' | t }}</span>
+        <input type="number" name="days" [(ngModel)]="days" min="1" [attr.max]="selected?.maxDurationDays" />
+        @if (selected?.maxDurationDays) {
+          <small>{{ 'Maximum {maxDurationDays} days' | t: { maxDurationDays: selected?.maxDurationDays } }}</small>
+        }
+      </label>
+    </div>
+    <label class="field">
+      <span>{{ 'Business justification' | t }}</span>
+      <textarea name="why" [(ngModel)]="justification" required minlength="10"></textarea>
+    </label>
+    <div>
+      <button class="btn primary" type="submit" [disabled]="!selected || justification.length < 10">
+        {{ 'Submit request' | t }}
+      </button>
+    </div>
+  </form>
+
+  <section class="card stack">
+    <h2>{{ 'My requests' | t }}</h2>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>{{ 'Access' | t }}</th>
+            <th>{{ 'Status' | t }}</th>
+            <th>{{ 'Submitted' | t }}</th>
+            <th>{{ 'Decision' | t }}</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of requests(); track r.id) {
+            <tr>
+              <td>{{ r.target }}</td>
+              <td>
+                <nx-status [value]="r.status" />
+              </td>
+              <td>{{ r.createdAt | nxDate: 'medium' }}</td>
+              <td class="small">{{ r.decisionComment }}</td>
+              <td class="right">
+                @if (r.status === 'Pending') {
+                  <button class="btn sm" (click)="cancel(r.id)">{{ 'Cancel' | t }}</button>
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="empty">{{ 'No requests.' | t }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

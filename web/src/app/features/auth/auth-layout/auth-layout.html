@@ -1,0 +1,33 @@
+<div class="auth-shell">
+  <main class="auth-card" [attr.aria-busy]="loading()">
+    <header class="brand">
+      @if (ctx()?.branding?.logoUrl; as logo) {
+        <img [src]="logo" alt="" class="logo" />
+      } @else {
+        <div class="mark" aria-hidden="true">{{ initial() }}</div>
+      }
+      <div>
+        <div class="org">{{ ctx()?.branding?.displayName ?? ctx()?.tenant?.name ?? 'Nexid' }}</div>
+        @if (ctx()?.application; as app) {
+          <div class="app">
+            {{ 'to continue to' | t }} <strong>{{ app.displayName }}</strong>
+          </div>
+        }
+      </div>
+    </header>
+    <ng-content />
+  </main>
+  <footer class="legal">
+    @if (ctx()?.branding?.privacyPolicyUrl; as url) {
+      <a [href]="url" target="_blank" rel="noopener">{{ 'Privacy' | t }}</a>
+    }
+    @if (ctx()?.branding?.termsUrl; as url) {
+      <a [href]="url" target="_blank" rel="noopener">{{ 'Terms' | t }}</a>
+    }
+    @if (ctx()?.branding?.supportEmail; as mail) {
+      <a [href]="'mailto:' + mail">{{ 'Help' | t }}</a>
+    }
+    <span>{{ 'Secured by Nexid' | t }}</span>
+    <nx-language-picker compact />
+  </footer>
+</div>

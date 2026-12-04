@@ -1,0 +1,14 @@
+{
+  "confirm.subject": "Erősítse meg {tenant}-fiókját",
+  "confirm.intro": "Erősítse meg e-mail-címét a(z) {tenant}-fiók aktiválásához.",
+  "confirm.action": "E-mail megerősítése",
+  "confirm.note": "A link 24 óra múlva lejár. Ha nem Ön hozott létre fiókot, hagyja figyelmen kívül ezt az üzenetet.",
+  "reset.subject": "Állítsa vissza {tenant}-jelszavát",
+  "reset.intro": "Jelszó-visszaállítást kértek a(z) {tenant}-fiókjához.",
+  "reset.action": "Új jelszó választása",
+  "reset.note": "A link 1 óra múlva lejár. Ha nem Ön kérte, hagyja figyelmen kívül ezt az e-mailt.",
+  "invite.subject": "Meghívást kapott: {tenant}",
+  "invite.intro": "Egy rendszergazda fiókot hozott létre Önnek itt: {tenant}.",
+  "invite.action": "Jelszó beállítása",
+  "footer": "Küldő: {product}"
+}

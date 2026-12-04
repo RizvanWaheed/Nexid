@@ -1,0 +1,21 @@
+.qr {
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+}
+
+.key {
+  display: inline-block;
+  padding: 0.4rem 0.6rem;
+  background: var(--gray-100);
+  border-radius: 6px;
+  letter-spacing: 0.05em;
+}
+
+.enroll-layout {
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.code-input {
+  max-width: 160px;
+}

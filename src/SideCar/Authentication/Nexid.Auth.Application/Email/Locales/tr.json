@@ -1,0 +1,14 @@
+{
+  "confirm.subject": "{tenant} hesabınızı onaylayın",
+  "confirm.intro": "{tenant} hesabınızı etkinleştirmek için e-posta adresinizi onaylayın.",
+  "confirm.action": "E-postayı onayla",
+  "confirm.note": "Bu bağlantının süresi 24 saat içinde dolar. Hesap oluşturmadıysanız bu iletiyi yok sayın.",
+  "reset.subject": "{tenant} parolanızı sıfırlayın",
+  "reset.intro": "{tenant} hesabınız için parola sıfırlama istendi.",
+  "reset.action": "Yeni bir parola seçin",
+  "reset.note": "Bağlantının süresi 1 saat içinde dolar. Bunu siz istemediyseniz bu e-postayı yok sayın.",
+  "invite.subject": "{tenant} kuruluşuna davet edildiniz",
+  "invite.intro": "Bir yönetici sizin için {tenant} içinde bir hesap oluşturdu.",
+  "invite.action": "Parolanızı belirleyin",
+  "footer": "Gönderen: {product}"
+}

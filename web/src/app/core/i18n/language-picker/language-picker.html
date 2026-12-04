@@ -1,0 +1,22 @@
+@if (options().length > 1) {
+  <label class="lang" [class.compact]="compact()">
+    <span class="sr-only">{{ 'Language' | t }}</span>
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="10" />
+      <path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20" />
+    </svg>
+    <select [value]="current()" (change)="choose($any($event.target).value)" [attr.aria-label]="'Language' | t">
+      @for (l of options(); track l.code) {
+        <option [value]="l.code" [attr.lang]="l.code">{{ l.native }}</option>
+      }
+    </select>
+  </label>
+}

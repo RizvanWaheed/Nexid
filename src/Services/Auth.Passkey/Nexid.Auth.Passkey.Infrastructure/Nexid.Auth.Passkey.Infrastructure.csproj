@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Nexid.Auth.Passkey.Application\Nexid.Auth.Passkey.Application.csproj" />
+    <ProjectReference Include="..\..\..\SideCar\Authentication\Nexid.Auth.Infrastructure\Nexid.Auth.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Fido2.AspNet" />
+  </ItemGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Nexid.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,166 @@
+<div class="page-header">
+  <div>
+    <h1>{{ 'SAML federation' | t }}</h1>
+    <p>
+      {{ 'Let users sign in with an enterprise SAML 2.0 identity provider (ADFS, Entra ID, Okta, Shibboleth…).' | t }}
+    </p>
+  </div>
+  @if (store.isAdmin()) {
+    <button class="btn primary" (click)="startNew()">{{ 'Add identity provider' | t }}</button>
+  }
+</div>
+<nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
+
+<div class="grid-2 align-start mb">
+  <nx-idp-endpoints [endpoints]="endpoints()" role="sp" [title]="'Register Nexid at your identity provider' | t" />
+  <div class="card stack small">
+    <h2>{{ 'Signing key' | t }}</h2>
+    <p class="muted">
+      {{
+        'One key signs SAML assertions, AuthnRequests and metadata for this organisation. It rotates automatically 30 days before expiry; the previous key stays in metadata until it expires.'
+          | t
+      }}
+    </p>
+    @if (store.isAdmin()) {
+      <div>
+        <button class="btn" (click)="rotateKey()">{{ 'Rotate now' | t }}</button>
+      </div>
+    }
+  </div>
+</div>
+
+@if (editing()) {
+  <form class="card stack mb" (ngSubmit)="save()">
+    <h2>{{ '{editId} identity provider' | t: { editId: editId() ? ('Edit' | t) : ('New' | t) } }}</h2>
+    <div class="row">
+      <input type="url" name="mu" [(ngModel)]="metadataUrl" [placeholder]="examples.samlIdpMetadataUrl" class="grow" />
+      <button class="btn" type="button" (click)="importMetadata()" [disabled]="!metadataUrl && !metadataXml">
+        {{ 'Import metadata' | t }}
+      </button>
+    </div>
+    <details>
+      <summary class="small">{{ '…or paste metadata XML' | t }}</summary>
+      <textarea name="mx" [(ngModel)]="metadataXml" rows="5"></textarea>
+    </details>
+    <div class="grid-2">
+      <label class="field">
+        <span>{{ 'Button label' | t }}</span>
+        <input type="text" name="dn" [(ngModel)]="form.displayName" required />
+      </label>
+      <label class="field">
+        <span>{{ 'IdP entity ID' | t }}</span>
+        <input type="text" name="e" [(ngModel)]="form.entityId" required />
+      </label>
+      <label class="field">
+        <span>{{ 'Single sign-on URL' | t }}</span>
+        <input type="url" name="sso" [(ngModel)]="form.singleSignOnUrl" required />
+      </label>
+      <label class="field">
+        <span>{{ 'Binding' | t }}</span>
+        <select name="b" [(ngModel)]="form.singleSignOnBinding">
+          <option value="Redirect">{{ 'HTTP-Redirect' | t }}</option>
+          <option value="Post">{{ 'HTTP-POST' | t }}</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>{{ 'Requested NameID' | t }}</span>
+        <select name="nf" [(ngModel)]="form.requestedNameIdFormat">
+          <option value="Unspecified">{{ 'Any' | t }}</option>
+          <option value="EmailAddress">{{ 'E-mail' | t }}</option>
+          <option value="Persistent">{{ 'Persistent' | t }}</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>{{ 'Clock skew (seconds)' | t }}</span>
+        <input type="number" name="cs" min="0" max="600" [(ngModel)]="form.clockSkewSeconds" />
+      </label>
+    </div>
+    <label class="field">
+      <span>{{ 'IdP signing certificates (PEM)' | t }}</span>
+      <textarea name="c" [(ngModel)]="certs" rows="4"></textarea>
+    </label>
+    <div class="stack-sm">
+      <label class="check small">
+        <input type="checkbox" name="sa" [(ngModel)]="form.signAuthnRequests" />
+        <span>{{ 'Sign AuthnRequests' | t }}</span>
+      </label>
+      <label class="check small">
+        <input type="checkbox" name="ra" [(ngModel)]="form.requireSignedAssertions" />
+        <span>{{ 'Require signed assertions' | t }}</span>
+      </label>
+      <label class="check small">
+        <input type="checkbox" name="ap" [(ngModel)]="form.autoProvision" />
+        <span>{{ 'Create accounts on first sign-in (JIT)' | t }}</span>
+      </label>
+      <label class="check small">
+        <input type="checkbox" name="al" [(ngModel)]="form.autoLinkByEmail" />
+        <span>{{ "Link to an existing account with the same e-mail (trust the IdP's e-mail)" | t }}</span>
+      </label>
+      <label class="check small">
+        <input type="checkbox" name="sl" [(ngModel)]="form.showOnLoginPage" />
+        <span>{{ 'Show on the login page' | t }}</span>
+      </label>
+      <label class="check small">
+        <input type="checkbox" name="en" [(ngModel)]="form.enabled" />
+        <span>{{ 'Enabled' | t }}</span>
+      </label>
+    </div>
+    <div class="row">
+      <button class="btn primary" type="submit">{{ 'Save' | t }}</button>
+      <button class="btn" type="button" (click)="editing.set(false)">{{ 'Cancel' | t }}</button>
+    </div>
+  </form>
+}
+
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>{{ 'Identity provider' | t }}</th>
+        <th>{{ 'Entity ID' | t }}</th>
+        <th>{{ 'Certificate expires' | t }}</th>
+        <th>{{ 'Provisioning' | t }}</th>
+        <th>{{ 'Status' | t }}</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (p of idps(); track p.id) {
+        <tr>
+          <td>
+            <strong>{{ p.settings.displayName }}</strong>
+          </td>
+          <td class="mono small">{{ p.settings.entityId }}</td>
+          <td>
+            @for (c of p.certificates; track c.thumbprint) {
+              <div class="small">{{ c.notAfter | nxDate: ('mediumDate' | t) }}</div>
+            }
+          </td>
+          <td class="small">
+            {{ p.settings.autoProvision ? 'JIT' : ('existing accounts' | t)
+            }}{{ p.settings.autoLinkByEmail ? (' · e-mail link' | t) : '' }}
+          </td>
+          <td>
+            @if (p.settings.enabled) {
+              <span class="badge ok">{{ 'enabled' | t }}</span>
+            } @else {
+              <span class="badge bad">{{ 'disabled' | t }}</span>
+            }
+          </td>
+          <td>
+            @if (store.isAdmin()) {
+              <span class="row">
+                <button class="btn sm" (click)="edit(p)">{{ 'Edit' | t }}</button>
+                <button class="btn sm danger" (click)="remove(p.id)">{{ 'Delete' | t }}</button>
+              </span>
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6" class="empty">{{ 'No SAML identity providers.' | t }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

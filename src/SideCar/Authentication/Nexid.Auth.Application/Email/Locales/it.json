@@ -1,0 +1,14 @@
+{
+  "confirm.subject": "Conferma il tuo account {tenant}",
+  "confirm.intro": "Conferma il tuo indirizzo e-mail per attivare il tuo account {tenant}.",
+  "confirm.action": "Conferma e-mail",
+  "confirm.note": "Questo link scade tra 24 ore. Se non hai creato un account, ignora questo messaggio.",
+  "reset.subject": "Reimposta la password di {tenant}",
+  "reset.intro": "È stata richiesta la reimpostazione della password del tuo account {tenant}.",
+  "reset.action": "Scegli una nuova password",
+  "reset.note": "Il link scade tra 1 ora. Se non hai effettuato questa richiesta, ignora questa e-mail.",
+  "invite.subject": "Sei stato invitato in {tenant}",
+  "invite.intro": "Un amministratore ha creato un account per te in {tenant}.",
+  "invite.action": "Imposta la tua password",
+  "footer": "Inviato da {product}"
+}

@@ -1,0 +1,119 @@
+@if (group(); as g) {
+  <div class="page-header">
+    <div>
+      <a routerLink="/admin/groups" class="small">{{ '← Groups' | t }}</a>
+      <h1>{{ g.name }}</h1>
+      <p>
+        {{ '{words} group' | t: { words: (g.source | words) } }}
+        @if (g.externalId) {
+          · <code>{{ g.externalId }}</code>
+        }
+      </p>
+    </div>
+    @if (store.isAdmin()) {
+      <button class="btn danger" (click)="remove()">{{ 'Delete group' | t }}</button>
+    }
+  </div>
+  <nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
+  <div class="grid-2">
+    <form class="card stack" (ngSubmit)="save()">
+      <h2>{{ 'Settings' | t }}</h2>
+      <label class="field">
+        <span>{{ 'Name' | t }}</span>
+        <input type="text" name="n" [(ngModel)]="form.name" [disabled]="g.source !== 'Local'" />
+      </label>
+      <label class="field">
+        <span>{{ 'Description' | t }}</span>
+        <input type="text" name="d" [(ngModel)]="form.description" />
+      </label>
+      <label class="check">
+        <input type="checkbox" name="r" [(ngModel)]="form.requestable" />
+        <span>{{ 'Users may request membership' | t }}</span>
+      </label>
+      <div class="field">
+        <span>{{ 'Owner (approves requests)' | t }}</span>
+        <nx-user-picker [placeholder]="'Search owner…' | t" (picked)="form.ownerUserId = $event.id" />
+        @if (form.ownerUserId) {
+          <small
+            >{{ 'Owner set ·' | t }}
+            <a href="" (click)="$event.preventDefault(); form.ownerUserId = null">{{ 'clear' | t }}</a>
+          </small>
+        }
+      </div>
+      @if (store.isAdmin()) {
+        <div>
+          <button class="btn primary" type="submit">{{ 'Save' | t }}</button>
+        </div>
+      }
+    </form>
+    <section class="card stack">
+      <h2>{{ 'Application roles granted to members' | t }}</h2>
+      @for (r of g.roles; track r.id) {
+        <div class="row between">
+          <span
+            >{{ r.application }} / <strong>{{ r.role }}</strong>
+          </span>
+          @if (store.isAdmin()) {
+            <button class="btn sm danger" (click)="unassign(r.id)">{{ 'Remove' | t }}</button>
+          }
+        </div>
+      } @empty {
+        <p class="muted small">{{ "No roles. Assign roles from an application's page." | t }}</p>
+      }
+    </section>
+  </div>
+  <section class="card stack mt">
+    <div class="row between">
+      <h2>{{ 'Members ({membersCount})' | t: { membersCount: g.members.length } }}</h2>
+      @if (store.isAdmin() && g.source === 'Local') {
+        <div class="row">
+          <nx-user-picker [placeholder]="'Add member…' | t" (picked)="add($event)" />
+          <input
+            class="expires-input"
+            type="date"
+            [(ngModel)]="expires"
+            [title]="'Membership expires (optional)' | t"
+          />
+        </div>
+      }
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>{{ 'User' | t }}</th>
+            <th>{{ 'Status' | t }}</th>
+            <th>{{ 'Source' | t }}</th>
+            <th>{{ 'Added' | t }}</th>
+            <th>{{ 'Expires' | t }}</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (m of g.members; track m.userId) {
+            <tr>
+              <td>
+                <a [routerLink]="['/admin/users', m.userId]">{{ m.displayName ?? m.userName }}</a>
+              </td>
+              <td>
+                <nx-status [value]="m.status" />
+              </td>
+              <td>{{ m.source | words }}</td>
+              <td>{{ m.addedAt | nxDate: ('mediumDate' | t) }}</td>
+              <td>{{ m.expiresAt ? (m.expiresAt | nxDate: ('mediumDate' | t)) : '—' }}</td>
+              <td class="right">
+                @if (store.isAdmin() && m.source !== 'Directory') {
+                  <button class="btn sm danger" (click)="removeMember(m.userId)">{{ 'Remove' | t }}</button>
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="empty">{{ 'No members.' | t }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+}

@@ -1,0 +1,77 @@
+<nx-auth-layout [loading]="busy()">
+  @if (result(); as r) {
+    <div class="stack">
+      <h1>{{ 'Your environment is ready' | t }}</h1>
+      <p>
+        {{ 'Organisation' | t }} <strong>{{ r.tenant.name }}</strong> (<code>{{ r.tenant.slug }}</code
+        >{{ ') was created on the Free plan.' | t }}
+      </p>
+      <ol class="small steps">
+        <li>{{ 'Confirm your e-mail using the link we sent.' | t }}</li>
+        <li>{{ 'Sign in to the portal to customise login branding and register OIDC apps.' | t }}</li>
+        <li>
+          {{ 'Try the pre-registered Reference App (' | t }}<code>{{ r.referenceClientId }}</code
+          >).
+        </li>
+      </ol>
+      <a class="btn primary block" [href]="r.loginUrl">{{ 'Open the admin portal' | t }}</a>
+      <a class="btn block" routerLink="/reference" [queryParams]="{ tenant: r.tenant.slug }">{{
+        'Try the Reference App' | t
+      }}</a>
+    </div>
+  } @else {
+    <form class="stack" (ngSubmit)="submit()">
+      <div>
+        <h1>{{ 'Create your organisation' | t }}</h1>
+        <p class="muted small">{{ 'Free forever for up to 5 active identities. No credit card required.' | t }}</p>
+      </div>
+      <label class="field">
+        <span>{{ 'Organisation name' | t }}</span>
+        <input type="text" name="org" [(ngModel)]="org" (ngModelChange)="suggestSlug($event)" required autofocus />
+      </label>
+      <label class="field">
+        <span>{{ 'Organisation identifier' | t }}</span>
+        <input type="text" name="slug" [(ngModel)]="slug" (ngModelChange)="checkSlug()" pattern="[a-z0-9-]+" required />
+        <small [class.bad]="slugError()">{{
+          slugError() ??
+            (slug ? ('Your users sign in at /login?tenant=' | t) + slug : ('Lowercase letters, digits and hyphens' | t))
+        }}</small>
+      </label>
+      <label class="field">
+        <span>{{ 'Your name' | t }}</span>
+        <input type="text" name="name" [(ngModel)]="name" autocomplete="name" />
+      </label>
+      <label class="field">
+        <span>{{ 'Work e-mail' | t }}</span>
+        <input type="email" name="email" [(ngModel)]="email" autocomplete="email" required />
+      </label>
+      <label class="field">
+        <span>{{ 'Password' | t }}</span>
+        <input
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          autocomplete="new-password"
+          minlength="12"
+          required
+        />
+        <small>{{ 'At least 12 characters; breached passwords are rejected.' | t }}</small>
+      </label>
+      <label class="check small">
+        <input type="checkbox" name="terms" [(ngModel)]="accept" />
+        <span>{{ 'I accept the terms of service and data processing agreement.' | t }}</span>
+      </label>
+      <nx-alert [message]="error()" />
+      <button
+        class="btn primary block"
+        type="submit"
+        [disabled]="busy() || !accept || !!slugError() || !org || !email || !password"
+      >
+        {{ 'Create organisation' | t }}
+      </button>
+      <p class="small muted">
+        {{ 'Already have one?' | t }} <a routerLink="/login">{{ 'Sign in' | t }}</a>
+      </p>
+    </form>
+  }
+</nx-auth-layout>

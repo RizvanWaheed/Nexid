@@ -1,0 +1,24 @@
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.45rem 1rem;
+  margin: 0;
+  dt {
+    color: var(--gray-500);
+  }
+  dd {
+    margin: 0;
+  }
+}
+
+.app-id-select {
+  max-width: 200px;
+}
+
+.role-id-select {
+  max-width: 180px;
+}
+
+.expires-input {
+  max-width: 160px;
+}

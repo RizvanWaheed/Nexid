@@ -1,0 +1,14 @@
+{
+  "confirm.subject": "Confirm your {tenant} account",
+  "confirm.intro": "Confirm your e-mail address to activate your {tenant} account.",
+  "confirm.action": "Confirm e-mail",
+  "confirm.note": "This link expires in 24 hours. If you did not create an account, ignore this message.",
+  "reset.subject": "Reset your {tenant} password",
+  "reset.intro": "A password reset was requested for your {tenant} account.",
+  "reset.action": "Choose a new password",
+  "reset.note": "The link expires in 1 hour. If you did not request this, ignore this e-mail.",
+  "invite.subject": "You have been invited to {tenant}",
+  "invite.intro": "An administrator created an account for you in {tenant}.",
+  "invite.action": "Set your password",
+  "footer": "Sent by {product}"
+}

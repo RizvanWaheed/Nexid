@@ -1,0 +1,68 @@
+<div class="page-header">
+  <div>
+    <h1>{{ 'Access requests' | t }}</h1>
+    <p>
+      {{
+        'Self-service requests for application roles and groups. Approved access can be time-bound and expires automatically.'
+          | t
+      }}
+    </p>
+  </div>
+  <select class="status-select" [(ngModel)]="status" (ngModelChange)="load()">
+    <option value="Pending">{{ 'Pending' | t }}</option>
+    <option value="Approved">{{ 'Approved' | t }}</option>
+    <option value="Rejected">{{ 'Rejected' | t }}</option>
+    <option [ngValue]="null">{{ 'All' | t }}</option>
+  </select>
+</div>
+<nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>{{ 'Requester' | t }}</th>
+        <th>{{ 'Access' | t }}</th>
+        <th>{{ 'Justification' | t }}</th>
+        <th>{{ 'Duration' | t }}</th>
+        <th>{{ 'Submitted' | t }}</th>
+        <th>{{ 'Status' | t }}</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (r of rows(); track r.id) {
+        <tr>
+          <td>
+            {{ r.beneficiary.displayName ?? r.beneficiary.userName }}
+            <div class="small muted">{{ r.beneficiary.department }}</div>
+          </td>
+          <td>
+            {{ r.target }}
+            @if (r.privileged) {
+              <span class="badge bad">{{ 'privileged' | t }}</span>
+            }
+          </td>
+          <td class="small">{{ r.justification }}</td>
+          <td>{{ r.durationDays ? r.durationDays + (' days' | t) : ('Permanent' | t) }}</td>
+          <td>{{ r.createdAt | ago }}</td>
+          <td>
+            <nx-status [value]="r.status" />
+            @if (r.decisionComment) {
+              <div class="small muted">{{ r.decisionComment }}</div>
+            }
+          </td>
+          <td class="right nowrap">
+            @if (r.status === 'Pending' && store.isAdmin()) {
+              <button class="btn sm primary" (click)="decide(r, true)">{{ 'Approve' | t }}</button>
+              <button class="btn sm danger" (click)="decide(r, false)">{{ 'Reject' | t }}</button>
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="7" class="empty">{{ 'Nothing here.' | t }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

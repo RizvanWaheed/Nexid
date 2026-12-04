@@ -1,0 +1,13 @@
+<nx-auth-layout [ctx]="ctxService.context()" [loading]="!error()">
+  <div class="stack">
+    @if (error(); as e) {
+      <h1>{{ 'Sign-in failed' | t }}</h1>
+      <nx-alert [message]="e" />
+      <a class="btn block" routerLink="/login" [queryParams]="{ tenant: tenant(), returnUrl: returnUrl() }">{{
+        'Back to sign in' | t
+      }}</a>
+    } @else {
+      <h1>{{ 'Signing you in…' | t }}</h1>
+    }
+  </div>
+</nx-auth-layout>

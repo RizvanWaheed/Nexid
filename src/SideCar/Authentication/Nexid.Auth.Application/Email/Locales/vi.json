@@ -1,0 +1,14 @@
+{
+  "confirm.subject": "Xác nhận tài khoản {tenant} của bạn",
+  "confirm.intro": "Xác nhận địa chỉ email để kích hoạt tài khoản {tenant} của bạn.",
+  "confirm.action": "Xác nhận email",
+  "confirm.note": "Liên kết này hết hạn sau 24 giờ. Nếu bạn không tạo tài khoản, hãy bỏ qua thư này.",
+  "reset.subject": "Đặt lại mật khẩu {tenant} của bạn",
+  "reset.intro": "Có yêu cầu đặt lại mật khẩu cho tài khoản {tenant} của bạn.",
+  "reset.action": "Chọn mật khẩu mới",
+  "reset.note": "Liên kết hết hạn sau 1 giờ. Nếu bạn không yêu cầu, hãy bỏ qua email này.",
+  "invite.subject": "Bạn được mời tham gia {tenant}",
+  "invite.intro": "Một quản trị viên đã tạo tài khoản cho bạn trong {tenant}.",
+  "invite.action": "Đặt mật khẩu của bạn",
+  "footer": "Được gửi bởi {product}"
+}

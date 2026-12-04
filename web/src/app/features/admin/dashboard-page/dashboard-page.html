@@ -1,0 +1,127 @@
+<div class="page-header">
+  <div>
+    <h1>{{ 'Dashboard' | t }}</h1>
+    <p>{{ 'Identity posture for this organisation.' | t }}</p>
+  </div>
+</div>
+@if (summary(); as s) {
+  <div class="grid">
+    <a class="card stat" routerLink="/admin/users">
+      <div class="label">{{ 'Active identities' | t }}</div>
+      <div class="value">{{ s.activeUsers | number }}</div>
+      @if (license(); as l) {
+        <div class="hint">
+          {{
+            l.maxActiveIdentities
+              ? ('of ' | t) + (l.maxActiveIdentities | number) + (' on ' | t) + l.plan
+              : ('Unlimited on ' | t) + l.plan
+          }}
+        </div>
+        @if (l.maxActiveIdentities) {
+          <div class="meter">
+            <span [style.width.%]="usage(l)"> </span>
+          </div>
+        }
+      }
+    </a>
+    <a class="card stat" routerLink="/admin/reports">
+      <div class="label">{{ 'MFA coverage' | t }}</div>
+      <div class="value" [class.warn]="s.mfaCoveragePercent < 80">{{ s.mfaCoveragePercent }}%</div>
+      <div class="hint">
+        {{
+          '{mfaEnrolledActiveUsers} enrolled · {passkeyUsers} with passkeys'
+            | t: { mfaEnrolledActiveUsers: s.mfaEnrolledActiveUsers, passkeyUsers: s.passkeyUsers }
+        }}
+      </div>
+    </a>
+    <a class="card stat" routerLink="/admin/sessions">
+      <div class="label">{{ 'Active sessions' | t }}</div>
+      <div class="value">{{ s.activeSessions | number }}</div>
+    </a>
+    <a class="card stat" routerLink="/admin/audit">
+      <div class="label">{{ 'Failed sign-ins (24h)' | t }}</div>
+      <div class="value" [class.warn]="s.failedLogins24h > 20">{{ s.failedLogins24h }}</div>
+    </a>
+    <a class="card stat" routerLink="/admin/apps">
+      <div class="label">{{ 'Applications' | t }}</div>
+      <div class="value">{{ s.applications }}</div>
+      <div class="hint">{{ '{appsRequiringMfa} enforce MFA' | t: { appsRequiringMfa: s.appsRequiringMfa } }}</div>
+    </a>
+    <a class="card stat" routerLink="/admin/access-requests">
+      <div class="label">{{ 'Pending requests' | t }}</div>
+      <div class="value">{{ s.pendingAccessRequests }}</div>
+      <div class="hint">
+        {{ '{openReviewCampaigns} open reviews' | t: { openReviewCampaigns: s.openReviewCampaigns } }}
+      </div>
+    </a>
+    <a class="card stat" routerLink="/admin/privacy">
+      <div class="label">{{ 'Open DSARs' | t }}</div>
+      <div class="value">{{ s.openDataSubjectRequests }}</div>
+      <div class="hint" [class.bad]="s.overdueDataSubjectRequests > 0">
+        {{ '{overdueDataSubjectRequests} overdue' | t: { overdueDataSubjectRequests: s.overdueDataSubjectRequests } }}
+      </div>
+    </a>
+    <a class="card stat" routerLink="/admin/reports">
+      <div class="label">{{ 'Privileged users' | t }}</div>
+      <div class="value">{{ s.privilegedUsers }}</div>
+      <div class="hint">{{ s.inactiveUsers90Days }} inactive &gt; 90 days</div>
+    </a>
+  </div>
+  @if (s.failedWebhookDeliveries > 0) {
+    <div class="alert warn mt">
+      {{
+        '{failedWebhookDeliveries} SIEM deliveries failed permanently.'
+          | t: { failedWebhookDeliveries: s.failedWebhookDeliveries }
+      }}
+      <a routerLink="/admin/siem">{{ 'Review webhooks' | t }}</a
+      >.
+    </div>
+  }
+}
+<div class="grid-2 mt-lg">
+  <div class="card stack-sm">
+    <h2>{{ 'Get started' | t }}</h2>
+    <ol class="small steps">
+      <li>
+        <a routerLink="/admin/settings">{{ 'Customise login branding' | t }}</a> {{ 'and password policy.' | t }}
+      </li>
+      <li>
+        <a routerLink="/admin/apps">{{ 'Register an OIDC application' | t }}</a>
+        {{ '— or try the pre-registered Reference App.' | t }}
+      </li>
+      <li>
+        {{ 'Connect' | t }} <a routerLink="/admin/identity-providers">{{ 'social login' | t }}</a> {{ 'or' | t }}
+        <a routerLink="/admin/ldap">{{ 'Active Directory' | t }}</a
+        >.
+      </li>
+      <li>
+        {{ 'Enforce' | t }} <a routerLink="/admin/apps">{{ 'per-app MFA' | t }}</a>
+        {{ 'and stream audit events to your' | t }} <a routerLink="/admin/siem">{{ 'SIEM' | t }}</a
+        >.
+      </li>
+    </ol>
+  </div>
+  <div class="card stack-sm">
+    <h2>{{ 'Integration endpoints' | t }}</h2>
+    <div class="small">
+      <span class="muted">{{ 'Discovery' | t }}</span>
+      <br />
+      <code>{{ endpoints.discovery }}</code>
+    </div>
+    <div class="small">
+      <span class="muted">{{ 'Authorize' | t }}</span>
+      <br />
+      <code>{{ endpoints.authorize }}</code>
+    </div>
+    <div class="small">
+      <span class="muted">{{ 'Token' | t }}</span>
+      <br />
+      <code>{{ endpoints.token }}</code>
+    </div>
+    <div class="small">
+      <span class="muted">{{ 'JWKS' | t }}</span>
+      <br />
+      <code>{{ endpoints.jwks }}</code>
+    </div>
+  </div>
+</div>

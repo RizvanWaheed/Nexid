@@ -1,0 +1,139 @@
+<nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
+@if (secret()) {
+  <div class="secret mb">{{ 'client_secret: {secret}' | t: { secret: secret() } }}</div>
+}
+@if (loaded()) {
+  @if (settings(); as s) {
+    <form class="card stack" (ngSubmit)="save()">
+      <div class="row between">
+        <h2>{{ machine() ? ('OAuth 2.0 client' | t) : ('OpenID Connect client' | t) }}</h2>
+        @if (s.clientType === 'confidential' && store.isAdmin()) {
+          <button class="btn" type="button" (click)="rotate()">{{ 'Rotate secret' | t }}</button>
+        }
+      </div>
+      <div class="grid-2">
+        <label class="field">
+          <span>{{ 'Client ID' | t }}</span>
+          <input type="text" [value]="s.clientId" readonly />
+        </label>
+        <label class="field">
+          <span>{{ 'Type' | t }}</span>
+          <input type="text" [value]="(s.kind | words) + ' · ' + s.clientType" readonly />
+        </label>
+      </div>
+      @if (!machine()) {
+        <label class="field">
+          <span>{{ 'Redirect URIs' | t }}</span>
+          <textarea name="r" [(ngModel)]="form.redirects"></textarea>
+        </label>
+        <label class="field">
+          <span>{{ 'Post-logout redirect URIs' | t }}</span>
+          <textarea name="p" [(ngModel)]="form.postLogout"></textarea>
+        </label>
+        <div class="row">
+          <label class="check small">
+            <input type="checkbox" name="rt" [(ngModel)]="form.allowRefreshTokens" />
+            <span>{{ 'Allow refresh tokens' | t }}</span>
+          </label>
+          <label class="check small">
+            <input type="checkbox" name="df" [(ngModel)]="form.allowDeviceFlow" />
+            <span>{{ 'Allow device flow' | t }}</span>
+          </label>
+        </div>
+      }
+      <fieldset class="stack-sm">
+        <legend class="small muted">{{ 'Authorization APIs (audience nexid-authz)' | t }}</legend>
+        <div class="row">
+          <label class="check small">
+            <input type="checkbox" name="azc" [(ngModel)]="form.authz['authz.check']" [disabled]="!store.isAdmin()" />
+            <span>{{ 'authz.check — ask for access decisions' | t }}</span>
+          </label>
+          <label class="check small">
+            <input type="checkbox" name="azr" [(ngModel)]="form.authz['authz.read']" [disabled]="!store.isAdmin()" />
+            <span>{{ 'authz.read — read roles, groups, policies, relationships' | t }}</span>
+          </label>
+          <label class="check small">
+            <input type="checkbox" name="aza" [(ngModel)]="form.authz['authz.admin']" [disabled]="!store.isAdmin()" />
+            <span>{{ 'authz.admin — manage them' | t }}</span>
+          </label>
+          <label class="check small">
+            <input
+              type="checkbox"
+              name="aze"
+              [(ngModel)]="form.authz['authz.entitlements']"
+              [disabled]="!store.isAdmin()"
+            />
+            <span>{{
+              'authz.entitlements — roles, groups, permissions in the token (per the access profile of the organisation)'
+                | t
+            }}</span>
+          </label>
+        </div>
+      </fieldset>
+      <div class="small stack-sm">
+        <div>
+          <span class="muted">{{ 'Discovery:' | t }}</span>
+          <code>{{ endpoints.discovery }}</code>
+        </div>
+        <div>
+          <span class="muted">{{ 'Token endpoint:' | t }}</span>
+          <code>{{ endpoints.token }}</code>
+        </div>
+        @if (machine()) {
+          <div>
+            <span class="muted">{{ 'Grant:' | t }}</span> {{ 'client_credentials ·' | t }}
+            <span class="muted">{{ 'Introspection:' | t }}</span>
+            <code>{{ endpoints.introspect }}</code>
+          </div>
+        } @else {
+          <div>
+            <span class="muted">{{ 'Scopes:' | t }}</span>
+            <code>{{ 'openid profile email roles groups tenant offline_access' | t }}</code>
+            {{ '· PKCE (S256) required' | t }}
+          </div>
+          @if (form.allowDeviceFlow) {
+            <div>
+              <span class="muted">{{ 'Device authorization:' | t }}</span>
+              <code>{{ endpoints.deviceAuthorization }}</code> {{ '→ users confirm at' | t }}
+              <code>{{ endpoints.deviceVerification }}</code>
+            </div>
+          }
+        }
+      </div>
+      @if (store.isAdmin()) {
+        <div>
+          <button class="btn primary" type="submit">{{ 'Save' | t }}</button>
+        </div>
+      }
+    </form>
+  } @else {
+    <form class="card stack" (ngSubmit)="register()">
+      <h2>
+        {{ 'Register the {machine} client' | t: { machine: machine() ? ('OAuth 2.0' | t) : ('OpenID Connect' | t) } }}
+      </h2>
+      @if (!machine()) {
+        <label class="field">
+          <span>{{ 'Client type' | t }}</span>
+          <select name="k" [(ngModel)]="kind">
+            <option value="Web">{{ 'Web (confidential)' | t }}</option>
+            <option value="SinglePage">{{ 'Single-page (public)' | t }}</option>
+            <option value="Native">{{ 'Native (public)' | t }}</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>{{ 'Redirect URIs' | t }}</span>
+          <textarea name="r" [(ngModel)]="form.redirects"></textarea>
+        </label>
+        <label class="field">
+          <span>{{ 'Post-logout redirect URIs' | t }}</span>
+          <textarea name="p" [(ngModel)]="form.postLogout"></textarea>
+        </label>
+      }
+      @if (store.isAdmin()) {
+        <div>
+          <button class="btn primary" type="submit">{{ 'Register client' | t }}</button>
+        </div>
+      }
+    </form>
+  }
+}

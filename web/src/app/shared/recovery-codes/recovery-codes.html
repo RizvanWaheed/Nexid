@@ -1,0 +1,15 @@
+<div class="stack-sm">
+  <p class="small">
+    <strong>{{ 'Save these recovery codes.' | t }}</strong>
+    {{ 'Each can be used once if you lose your authenticator. They will not be shown again.' | t }}
+  </p>
+  <div class="codes">
+    @for (c of codes(); track c) {
+      <code>{{ c }}</code>
+    }
+  </div>
+  <div class="row">
+    <button class="btn sm" type="button" (click)="copy()">{{ copied() ? 'Copied' : 'Copy' }}</button>
+    <button class="btn sm" type="button" (click)="save()">{{ 'Download' | t }}</button>
+  </div>
+</div>

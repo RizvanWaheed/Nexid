@@ -1,0 +1,105 @@
+<div class="page-header">
+  <div>
+    <h1>{{ 'Audit log' | t }}</h1>
+    <p>
+      {{
+        'Append-only and tamper-evident: each event is SHA-256 chained to the previous one. Updates and deletes are blocked in the database.'
+          | t
+      }}
+    </p>
+  </div>
+  <div class="row">
+    <button class="btn" (click)="verify()" [disabled]="busy()">{{ 'Verify integrity' | t }}</button>
+    <button class="btn" (click)="exportCsv()">{{ 'Export CSV' | t }}</button>
+  </div>
+</div>
+@if (verification(); as v) {
+  <div class="alert mb" [class.success]="v.valid" [class.error]="!v.valid">
+    @if (v.valid) {
+      {{ 'Chain verified: {eventsChecked} events, no tampering detected.' | t: { eventsChecked: v.eventsChecked } }}
+    } @else {
+      {{
+        'Integrity failure at sequence {firstInvalidSequence}: {reason}'
+          | t: { firstInvalidSequence: v.firstInvalidSequence, reason: v.reason }
+      }}
+    }
+  </div>
+}
+<nx-alert [message]="error()" />
+<form class="row mb-sm" (ngSubmit)="load(1)">
+  <select class="type-select" name="t" [(ngModel)]="f.type">
+    <option value="">{{ 'All event types' | t }}</option>
+    @for (p of prefixes; track p) {
+      <option [value]="p">{{ p }}*</option>
+    }
+    @for (t of types(); track t) {
+      <option [value]="t">{{ t }}</option>
+    }
+  </select>
+  <select class="outcome-select" name="o" [(ngModel)]="f.outcome">
+    <option value="">{{ 'Any outcome' | t }}</option>
+    <option value="Success">{{ 'Success' | t }}</option>
+    <option value="Failure">{{ 'Failure' | t }}</option>
+  </select>
+  <input class="actor-input" type="text" name="a" [(ngModel)]="f.actor" [placeholder]="'Actor id' | t" />
+  <input class="target-input" type="text" name="g" [(ngModel)]="f.target" [placeholder]="'Target id' | t" />
+  <input class="search-input" type="search" name="s" [(ngModel)]="f.search" [placeholder]="'Search data / IP' | t" />
+  <input class="from-input" type="date" name="from" [(ngModel)]="f.from" />
+  <input class="to-input" type="date" name="to" [(ngModel)]="f.to" />
+  <button class="btn primary" type="submit">{{ 'Filter' | t }}</button>
+</form>
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>{{ 'Time' | t }}</th>
+        <th>{{ 'Event' | t }}</th>
+        <th>{{ 'Outcome' | t }}</th>
+        <th>{{ 'Actor' | t }}</th>
+        <th>{{ 'Target' | t }}</th>
+        <th>{{ 'IP' | t }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (e of page()?.items ?? []; track e.sequence) {
+        <tr class="clickable" (click)="expanded.set(expanded() === e.sequence ? null : e.sequence)">
+          <td class="mono small">{{ e.sequence }}</td>
+          <td class="nowrap">{{ e.timestamp | nxDate: ('yyyy-MM-dd HH:mm:ss' | t) }}</td>
+          <td class="mono small">{{ e.eventType }}</td>
+          <td>
+            <nx-status [value]="e.outcome" />
+          </td>
+          <td class="small">{{ e.actorDisplay ?? e.actorId ?? e.actorType }}</td>
+          <td class="small">
+            {{ e.targetType }} <span class="mono muted">{{ e.targetId?.slice(0, 8) }}</span>
+          </td>
+          <td class="mono small">{{ e.ipAddress }}</td>
+        </tr>
+        @if (expanded() === e.sequence) {
+          <tr>
+            <td colspan="7">
+              <pre class="json">{{ pretty(e.data) }}</pre>
+              <div class="small muted mono break">{{ 'hash {hash}' | t: { hash: e.hash } }}</div>
+            </td>
+          </tr>
+        }
+      } @empty {
+        <tr>
+          <td colspan="7" class="empty">{{ 'No events match.' | t }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+@if (page(); as p) {
+  <div class="pager">
+    <span class="small">{{ '{total} events · page {page}' | t: { total: p.total, page: p.page } }}</span>
+    <div class="row">
+      <button class="btn sm" [disabled]="p.page <= 1" (click)="load(p.page - 1)">{{ 'Newer' | t }}</button>
+      <button class="btn sm" [disabled]="p.page * p.pageSize >= p.total" (click)="load(p.page + 1)">
+        {{ 'Older' | t }}
+      </button>
+    </div>
+  </div>
+}

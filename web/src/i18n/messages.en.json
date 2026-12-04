@@ -1,0 +1,3415 @@
+{
+  " · e-mail link": [
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  " · until ": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  " (StartTLS)": [
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.html"
+  ],
+  " days": [
+    "features/admin/access-requests-page/access-requests-page.html"
+  ],
+  " on ": [
+    "features/admin/dashboard-page/dashboard-page.html"
+  ],
+  "-----BEGIN CERTIFICATE-----": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "-----BEGIN PRIVATE KEY-----": [
+    "features/admin/providers-page/providers-page.html"
+  ],
+  "— or try the pre-registered Reference App.": [
+    "features/admin/dashboard-page/dashboard-page.html"
+  ],
+  "; APIs can validate them offline.": [
+    "features/reference/reference-page/reference-page.html"
+  ],
+  ". Passwords found in known breaches are rejected.": [
+    "features/auth/register-page/register-page.ts"
+  ],
+  "…or paste metadata XML": [
+    "features/admin/protocols/saml-settings/saml-settings.html",
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "· {accessFailedCount} failed": [
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "· {words} identity": [
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "· child of": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "· created {date}": [
+    "features/admin/app-detail-page/app-detail-page.html",
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "· identity": [
+    "features/admin/privacy-page/privacy-page.html"
+  ],
+  "· LDAP": [
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.html"
+  ],
+  "· LDAPS": [
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.html"
+  ],
+  "· PKCE (S256) required": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "\"Keep me signed in\" (days)": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "(active)": [
+    "features/admin/protocols/idp-endpoints-card/idp-endpoints-card.html"
+  ],
+  "(any)": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "(empty = generate)": [
+    "features/admin/protocols/radius-settings/radius-settings.html"
+  ],
+  "(leave empty to keep)": [
+    "features/admin/protocols/radius-settings/radius-settings.html"
+  ],
+  "(previous)": [
+    "features/admin/protocols/idp-endpoints-card/idp-endpoints-card.html"
+  ],
+  "(setspn / ktpass on the domain controller) and browsers must trust": [
+    "features/admin/kerberos-page/kerberos-page.html"
+  ],
+  ") was created on the Free plan.": [
+    "features/onboarding/signup-page/signup-page.html"
+  ],
+  "{appsRequiringMfa} enforce MFA": [
+    "features/admin/dashboard-page/dashboard-page.html"
+  ],
+  "{daysLeft} days left": [
+    "features/admin/privacy-page/privacy-page.html"
+  ],
+  "{decided}/{total} decided · {revoked} revoke": [
+    "features/admin/reviews-page/reviews-page.html"
+  ],
+  "{editId} connector": [
+    "features/admin/ldap-page/ldap-page.html"
+  ],
+  "{editId} identity provider": [
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "{editId} NAS client": [
+    "features/admin/protocols/radius-settings/radius-settings.html"
+  ],
+  "{editId} provider": [
+    "features/admin/providers-page/providers-page.html"
+  ],
+  "{editId} realm": [
+    "features/admin/kerberos-page/kerberos-page.html"
+  ],
+  "{failed} failed": [
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "{failedWebhookDeliveries} SIEM deliveries failed permanently.": [
+    "features/admin/dashboard-page/dashboard-page.html"
+  ],
+  "{filteredCount} active sessions · auto-refreshes every 15 s": [
+    "features/admin/sessions-page/sessions-page.html"
+  ],
+  "{format} · {join} · last delivered {ago}": [
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "{host}:{authenticationPort}/udp": [
+    "features/admin/protocols/radius-settings/radius-settings.html"
+  ],
+  "{isActiveDirectory} · ldaps://{host}:{port} · {baseDn} · {users} users": [
+    "features/admin/ldap-page/ldap-page.html"
+  ],
+  "{mfaEnrolledActiveUsers} enrolled · {passkeyUsers} with passkeys": [
+    "features/admin/dashboard-page/dashboard-page.html"
+  ],
+  "{name} (this tenant)": [
+    "features/admin/admin-shell/admin-shell.html"
+  ],
+  "{openReviewCampaigns} open reviews": [
+    "features/admin/dashboard-page/dashboard-page.html"
+  ],
+  "{overdueDataSubjectRequests} overdue": [
+    "features/admin/dashboard-page/dashboard-page.html"
+  ],
+  "{pending} pending": [
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "{plan} plan": [
+    "features/admin/admin-shell/admin-shell.html"
+  ],
+  "{recoveryCodesLeft} recovery codes left": [
+    "features/account/security-page/security-page.html"
+  ],
+  "{revoked} session(s) signed out.": [
+    "features/account/sessions-page/sessions-page.ts"
+  ],
+  "{singleSignOnUrl}/init/{appId}": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "{total} events · page {page}": [
+    "features/admin/audit-page/audit-page.html"
+  ],
+  "{total} identities": [
+    "features/admin/users-page/users-page.html"
+  ],
+  "{type} request · {subjectEmail}": [
+    "features/admin/privacy-page/privacy-page.html"
+  ],
+  "{words} group": [
+    "features/admin/group-detail-page/group-detail-page.html"
+  ],
+  "← Applications": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "← Groups": [
+    "features/admin/group-detail-page/group-detail-page.html"
+  ],
+  "← Users": [
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "→ users confirm at": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "10.20.0.5 or 10.20.0.0/24": [
+    "features/admin/protocols/radius-settings/radius-settings.html"
+  ],
+  "1FA": [
+    "features/admin/sessions-page/sessions-page.html"
+  ],
+  "6-digit code": [
+    "shared/totp-enroll/totp-enroll.html"
+  ],
+  "a lowercase letter": [
+    "features/auth/register-page/register-page.ts"
+  ],
+  "A machine-readable JSON copy of your profile, sign-in activity, devices, access and requests (portability).": [
+    "features/account/privacy-page/privacy-page.html"
+  ],
+  "Absolute lifetime (hours)": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Accent": [
+    "features/admin/settings-page/settings-page.ts"
+  ],
+  "Access": [
+    "features/account/access-page/access-page.html",
+    "features/account/account-shell/account-shell.html",
+    "features/admin/access-requests-page/access-requests-page.html",
+    "features/admin/admin-shell/admin-shell.ts",
+    "features/admin/apps-page/apps-page.html",
+    "features/admin/privacy-page/privacy-page.html",
+    "features/admin/reviews-page/reviews-page.html",
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Access control": [
+    "features/admin/settings-page/settings-page.ts"
+  ],
+  "Access requests": [
+    "features/admin/access-requests-page/access-requests-page.html",
+    "features/admin/admin-shell/admin-shell.ts"
+  ],
+  "Access reviews": [
+    "features/admin/admin-shell/admin-shell.ts",
+    "features/admin/reviews-page/reviews-page.html"
+  ],
+  "Access reviews assigned to you": [
+    "features/account/access-page/access-page.html"
+  ],
+  "Access token": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Access token claims": [
+    "features/reference/reference-page/reference-page.html"
+  ],
+  "Access tokens are JWTs signed with keys from": [
+    "features/reference/reference-page/reference-page.html"
+  ],
+  "Access-Challenge": [
+    "features/admin/protocols/radius-settings/radius-settings.html"
+  ],
+  "Access-Challenge (prompt for code)": [
+    "features/admin/protocols/radius-settings/radius-settings.html"
+  ],
+  "Access-control models": [
+    "features/admin/authorization-settings/authorization-settings.html"
+  ],
+  "Account": [
+    "features/account/account-shell/account-shell.html",
+    "features/account/profile-page/profile-page.html"
+  ],
+  "Account matching": [
+    "features/admin/kerberos-page/kerberos-page.html"
+  ],
+  "Account source": [
+    "features/account/profile-page/profile-page.html"
+  ],
+  "Account unlinked.": [
+    "features/account/security-page/security-page.ts"
+  ],
+  "acr_values=mfa": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Active": [
+    "features/admin/users-page/users-page.html"
+  ],
+  "Active Directory": [
+    "features/admin/dashboard-page/dashboard-page.html",
+    "features/admin/ldap-page/ldap-page.html"
+  ],
+  "Active identities": [
+    "features/admin/dashboard-page/dashboard-page.html"
+  ],
+  "Active identities:": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Active sessions": [
+    "features/admin/dashboard-page/dashboard-page.html",
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Active users": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Actor": [
+    "features/admin/audit-page/audit-page.html"
+  ],
+  "Actor id": [
+    "features/admin/audit-page/audit-page.html"
+  ],
+  "Add": [
+    "features/admin/kerberos-page/kerberos-page.html",
+    "features/admin/protocols/radius-settings/radius-settings.html"
+  ],
+  "Add claim": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Add connector": [
+    "features/admin/ldap-page/ldap-page.html"
+  ],
+  "Add destination": [
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "Add Google, GitHub, Microsoft, Apple or any OIDC identity provider — no code required.": [
+    "features/admin/providers-page/providers-page.html"
+  ],
+  "Add identity provider": [
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "Add member…": [
+    "features/admin/group-detail-page/group-detail-page.html"
+  ],
+  "Add new users to group": [
+    "features/admin/providers-page/providers-page.html"
+  ],
+  "Add passkey": [
+    "features/account/security-page/security-page.html"
+  ],
+  "Add provider": [
+    "features/admin/providers-page/providers-page.html"
+  ],
+  "Add role": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Add user": [
+    "features/admin/users-page/users-page.html"
+  ],
+  "Added": [
+    "features/account/security-page/security-page.html",
+    "features/admin/group-detail-page/group-detail-page.html"
+  ],
+  "Admin portal": [
+    "features/account/account-shell/account-shell.html"
+  ],
+  "Administrator e-mail": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "alice + e-mail domain": [
+    "features/admin/kerberos-page/kerberos-page.html"
+  ],
+  "alice = Nexid user name (sAMAccountName)": [
+    "features/admin/kerberos-page/kerberos-page.html"
+  ],
+  "All": [
+    "features/admin/access-requests-page/access-requests-page.html",
+    "features/admin/privacy-page/privacy-page.html"
+  ],
+  "All event types": [
+    "features/admin/audit-page/audit-page.html"
+  ],
+  "all events": [
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "All statuses": [
+    "features/admin/users-page/users-page.html"
+  ],
+  "Allow": [
+    "features/device/device-page/device-page.html"
+  ],
+  "Allow device flow": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "Allow device flow (RFC 8628)": [
+    "features/admin/apps-page/apps-page.html"
+  ],
+  "Allow IdP-initiated sign-in (launch from the portal)": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "Allow refresh tokens": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "Allow refresh tokens (offline_access)": [
+    "features/admin/apps-page/apps-page.html"
+  ],
+  "Allow self-registration (CIAM)": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Allowed login methods": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Already have one?": [
+    "features/onboarding/signup-page/signup-page.html"
+  ],
+  "Already registered?": [
+    "features/auth/register-page/register-page.html"
+  ],
+  "Also in the ID token": [
+    "features/admin/authorization-settings/authorization-settings.html"
+  ],
+  "An account with this e-mail exists. Sign in with your password, then link the provider from your security settings.": [
+    "features/auth/login-page/login-page.ts"
+  ],
+  "An application": [
+    "features/device/device-page/device-page.html"
+  ],
+  "an uppercase letter": [
+    "features/auth/register-page/register-page.ts"
+  ],
+  "and": [
+    "features/auth/register-page/register-page.html"
+  ],
+  "and password policy.": [
+    "features/admin/dashboard-page/dashboard-page.html"
+  ],
+  "and stream audit events to your": [
+    "features/admin/dashboard-page/dashboard-page.html"
+  ],
+  "Any": [
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "Any OpenID Connect provider (Okta, Keycloak, ADFS, Ping, Auth0…). Requires the Pro plan or higher.": [
+    "features/admin/providers-page/providers-page.ts"
+  ],
+  "Any outcome": [
+    "features/admin/audit-page/audit-page.html"
+  ],
+  "App role": [
+    "features/account/access-page/access-page.html"
+  ],
+  "App roles": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Append-only and tamper-evident: each event is SHA-256 chained to the previous one. Updates and deletes are blocked in the database.": [
+    "features/admin/audit-page/audit-page.html"
+  ],
+  "Apple": [
+    "features/admin/providers-page/providers-page.html"
+  ],
+  "Apple Developer → Identifiers → Services ID (client id) and a Sign in with Apple key (.p8).": [
+    "features/admin/providers-page/providers-page.ts"
+  ],
+  "Application": [
+    "features/admin/apps-page/apps-page.html",
+    "features/admin/reports-page/reports-page.html"
+  ],
+  "Application enabled": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Application roles are returned as Filter-Id attributes (map them to VPN group policies or VLANs). Accounting is not offered.": [
+    "features/admin/protocols/radius-settings/radius-settings.html"
+  ],
+  "Application roles granted to members": [
+    "features/admin/group-detail-page/group-detail-page.html"
+  ],
+  "Application saved.": [
+    "features/admin/app-detail-page/app-detail-page.ts"
+  ],
+  "Application…": [
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Applications": [
+    "features/admin/admin-shell/admin-shell.ts",
+    "features/admin/apps-page/apps-page.html",
+    "features/admin/dashboard-page/dashboard-page.html",
+    "features/admin/reviews-page/reviews-page.html"
+  ],
+  "Approve": [
+    "features/account/access-page/access-page.html",
+    "features/admin/access-requests-page/access-requests-page.html"
+  ],
+  "Approved": [
+    "features/admin/access-requests-page/access-requests-page.html"
+  ],
+  "Approved and provisioned.": [
+    "features/admin/access-requests-page/access-requests-page.ts"
+  ],
+  "Are you sure?": [
+    "features/admin/user-detail-page/user-detail-page.ts"
+  ],
+  "Assertion consumer service (POST):": [
+    "features/admin/protocols/idp-endpoints-card/idp-endpoints-card.html"
+  ],
+  "Assertion consumer service URLs (HTTP-POST, one per line; first is default)": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "Assertion lifetime (minutes)": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "Assign": [
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Assign to group": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Assign to individual users from the user's page.": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "assigned only": [
+    "features/admin/apps-page/apps-page.html"
+  ],
+  "Assignments": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "At least {minLength} characters": [
+    "features/auth/register-page/register-page.ts"
+  ],
+  "At least {minLength} characters. Breached passwords are rejected.": [
+    "features/auth/reset-password-page/reset-password-page.html"
+  ],
+  "At least 12 characters; breached passwords are rejected.": [
+    "features/onboarding/signup-page/signup-page.html"
+  ],
+  "Attempts": [
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "Attribute mapping": [
+    "features/admin/ldap-page/ldap-page.html"
+  ],
+  "Attribute names": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "Attribute-based (ABAC)": [
+    "features/admin/authorization-settings/authorization-settings.ts"
+  ],
+  "Attributes": [
+    "features/admin/authorization-settings/authorization-settings.ts"
+  ],
+  "Attributes to deliver (comma-separated, e.g. department, clearance)": [
+    "features/admin/authorization-settings/authorization-settings.html"
+  ],
+  "Audit log": [
+    "features/admin/admin-shell/admin-shell.ts",
+    "features/admin/audit-page/audit-page.html"
+  ],
+  "Audit logs": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Auditor": [
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Auditor (read-only)": [
+    "features/admin/users-page/users-page.html"
+  ],
+  "Auditor access: read-only.": [
+    "features/admin/admin-shell/admin-shell.html"
+  ],
+  "Auth": [
+    "features/admin/sessions-page/sessions-page.html"
+  ],
+  "Authentication: bearer token (one per client). Supported: Users and Groups (GET with filter/paging, POST, PUT, PATCH, DELETE), ServiceProviderConfig, ResourceTypes, Schemas. DELETE deprovisions the user (sign-in disabled everywhere, entitlements removed).": [
+    "features/admin/scim-page/scim-page.html"
+  ],
+  "Authenticator app": [
+    "features/account/security-page/security-page.html",
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Authenticator app removed.": [
+    "features/account/security-page/security-page.ts"
+  ],
+  "Authenticator code": [
+    "features/auth/mfa-page/mfa-page.html"
+  ],
+  "Authority": [
+    "features/reference/reference-page/reference-page.html"
+  ],
+  "Authorization APIs (audience nexid-authz)": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "Authorize": [
+    "features/admin/dashboard-page/dashboard-page.html"
+  ],
+  "authz_roles, authz_groups, authz_permissions, authz_attributes in the access token; no call needed, refreshed with the token": [
+    "features/admin/authorization-settings/authorization-settings.ts"
+  ],
+  "authz.admin — manage them": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "authz.check — ask for access decisions": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "authz.entitlements — roles, groups, permissions in the token (per the access profile of the organisation)": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "authz.read — read roles, groups, policies, relationships": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "Back to sign in": [
+    "features/auth/complete-page/complete-page.html",
+    "features/auth/forgot-password-page/forgot-password-page.html",
+    "features/auth/register-page/register-page.html"
+  ],
+  "Background": [
+    "features/admin/settings-page/settings-page.ts"
+  ],
+  "Base DN": [
+    "features/admin/ldap-page/ldap-page.html"
+  ],
+  "Base DN:": [
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.html"
+  ],
+  "Bearer token (shown once): {token}": [
+    "features/admin/scim-page/scim-page.html"
+  ],
+  "Bind DN / UPN": [
+    "features/admin/ldap-page/ldap-page.html"
+  ],
+  "bind DN: {dn}": [
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.html"
+  ],
+  "Bind password": [
+    "features/admin/ldap-page/ldap-page.html"
+  ],
+  "Binding": [
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "Block compromised passwords (Have I Been Pwned, k-anonymity — passwords never leave the server)": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Branding": [
+    "features/admin/settings-page/settings-page.html",
+    "features/admin/settings-page/settings-page.ts"
+  ],
+  "Browser default": [
+    "features/account/profile-page/profile-page.html"
+  ],
+  "Business justification": [
+    "features/account/access-page/access-page.html"
+  ],
+  "Button label": [
+    "features/admin/providers-page/providers-page.html",
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "Cache lifetime (seconds; match the access-token lifetime)": [
+    "features/admin/authorization-settings/authorization-settings.html"
+  ],
+  "Campaign": [
+    "features/account/access-page/access-page.html",
+    "features/admin/reviews-page/reviews-page.html"
+  ],
+  "Campaign closed and decisions applied.": [
+    "features/admin/reviews-page/reviews-page.ts"
+  ],
+  "Campaign launched. The reviewer sees it under Account → Access.": [
+    "features/admin/reviews-page/reviews-page.ts"
+  ],
+  "Can't scan? Enter this key:": [
+    "shared/totp-enroll/totp-enroll.html"
+  ],
+  "Cancel": [
+    "features/account/access-page/access-page.html",
+    "features/admin/kerberos-page/kerberos-page.html",
+    "features/admin/ldap-page/ldap-page.html",
+    "features/admin/protocols/radius-settings/radius-settings.html",
+    "features/admin/providers-page/providers-page.html",
+    "features/admin/saml-idps-page/saml-idps-page.html",
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "Card": [
+    "features/admin/settings-page/settings-page.ts"
+  ],
+  "CEF (ArcSight Common Event Format)": [
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "Certificate expires": [
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "Chain verified: {eventsChecked} events, no tampering detected.": [
+    "features/admin/audit-page/audit-page.html"
+  ],
+  "Change password": [
+    "features/account/security-page/security-page.html"
+  ],
+  "Changing your password signs out your other sessions.": [
+    "features/account/security-page/security-page.html"
+  ],
+  "Channel": [
+    "features/admin/privacy-page/privacy-page.html"
+  ],
+  "Check your inbox": [
+    "features/auth/register-page/register-page.html"
+  ],
+  "Child tenant created and administrator invited. Sign in again to see it in the tenant switcher.": [
+    "features/admin/settings-page/settings-page.ts"
+  ],
+  "Child tenants": [
+    "features/admin/settings-page/settings-page.ts"
+  ],
+  "Child tenants:": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Choose a new password": [
+    "features/auth/reset-password-page/reset-password-page.html"
+  ],
+  "Claim": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Claim mappings saved.": [
+    "features/admin/app-detail-page/app-detail-page.ts"
+  ],
+  "Claim names (email, given_name…)": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "claim.": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Claims": [
+    "features/admin/app-detail-page/app-detail-page.ts"
+  ],
+  "clear": [
+    "features/admin/app-detail-page/app-detail-page.html",
+    "features/admin/group-detail-page/group-detail-page.html"
+  ],
+  "Client": [
+    "features/admin/protocols/radius-settings/radius-settings.html",
+    "features/admin/scim-page/scim-page.html"
+  ],
+  "Client created. Copy the token now — it is not shown again.": [
+    "features/admin/scim-page/scim-page.ts"
+  ],
+  "Client credentials for {clientId}": [
+    "features/admin/apps-page/apps-page.html"
+  ],
+  "Client deleted.": [
+    "features/admin/scim-page/scim-page.ts"
+  ],
+  "Client disabled.": [
+    "features/admin/scim-page/scim-page.ts"
+  ],
+  "Client enabled.": [
+    "features/admin/scim-page/scim-page.ts"
+  ],
+  "Client ID": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html",
+    "features/admin/providers-page/providers-page.html",
+    "features/reference/reference-page/reference-page.html"
+  ],
+  "Client registered. Copy the secret now — it is not shown again.": [
+    "features/admin/protocols/oidc-settings/oidc-settings.ts"
+  ],
+  "Client secret": [
+    "features/admin/providers-page/providers-page.html"
+  ],
+  "Client settings saved.": [
+    "features/admin/protocols/oidc-settings/oidc-settings.ts"
+  ],
+  "Client type": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "client_credentials ·": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "client_id: {clientId}": [
+    "features/admin/apps-page/apps-page.html"
+  ],
+  "client_secret: {clientSecret}": [
+    "features/admin/apps-page/apps-page.html"
+  ],
+  "client_secret: {secret}": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "Clock skew (seconds)": [
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "Close": [
+    "features/admin/apps-page/apps-page.html",
+    "features/admin/privacy-page/privacy-page.html",
+    "features/admin/reviews-page/reviews-page.html",
+    "features/admin/users-page/users-page.html"
+  ],
+  "Close \"{name}\" and revoke access marked for removal (including undecided items)?": [
+    "features/admin/reviews-page/reviews-page.ts"
+  ],
+  "Close \"{name}\" and revoke access marked for removal?": [
+    "features/admin/reviews-page/reviews-page.ts"
+  ],
+  "Close & apply": [
+    "features/admin/reviews-page/reviews-page.html"
+  ],
+  "Code appended to password": [
+    "features/admin/protocols/radius-settings/radius-settings.html"
+  ],
+  "Code appended to the password": [
+    "features/admin/protocols/radius-settings/radius-settings.html"
+  ],
+  "Code shown on your device": [
+    "features/device/device-page/device-page.html"
+  ],
+  "Comment (optional)": [
+    "features/admin/access-requests-page/access-requests-page.ts"
+  ],
+  "Company SSO": [
+    "features/admin/providers-page/providers-page.ts"
+  ],
+  "Completed": [
+    "features/admin/privacy-page/privacy-page.html"
+  ],
+  "Compliance": [
+    "features/admin/admin-shell/admin-shell.ts"
+  ],
+  "Compliance reports": [
+    "features/admin/admin-shell/admin-shell.ts",
+    "features/admin/reports-page/reports-page.html"
+  ],
+  "Confirm and access the data you hold about me": [
+    "features/account/privacy-page/privacy-page.html"
+  ],
+  "Confirm password": [
+    "features/auth/reset-password-page/reset-password-page.html"
+  ],
+  "Confirm your e-mail using the link we sent.": [
+    "features/onboarding/signup-page/signup-page.html"
+  ],
+  "Confirming…": [
+    "features/auth/confirm-email-page/confirm-email-page.html"
+  ],
+  "Connect": [
+    "features/admin/dashboard-page/dashboard-page.html"
+  ],
+  "Connect a device": [
+    "features/device/device-page/device-page.html"
+  ],
+  "Connect Entra ID, Okta, Workday or any SCIM 2.0 client to manage the directory automatically (joiner / mover / leaver).": [
+    "features/admin/scim-page/scim-page.html"
+  ],
+  "Connection": [
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.html"
+  ],
+  "Connector deleted.": [
+    "features/admin/ldap-page/ldap-page.ts"
+  ],
+  "Connector saved.": [
+    "features/admin/ldap-page/ldap-page.ts"
+  ],
+  "Continue": [
+    "features/auth/login-page/login-page.html",
+    "features/device/device-page/device-page.html"
+  ],
+  "Continue to configuration": [
+    "features/admin/apps-page/apps-page.html"
+  ],
+  "Continue to sign in": [
+    "features/auth/confirm-email-page/confirm-email-page.html"
+  ],
+  "Copy the client secret now — it is stored hashed and cannot be shown again.": [
+    "features/admin/apps-page/apps-page.html"
+  ],
+  "CORP.EXAMPLE.COM": [
+    "features/admin/kerberos-page/kerberos-page.html"
+  ],
+  "Correct inaccurate or incomplete data": [
+    "features/account/privacy-page/privacy-page.html"
+  ],
+  "Create": [
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.html",
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Create account": [
+    "features/auth/register-page/register-page.html"
+  ],
+  "Create accounts on first sign-in": [
+    "features/admin/providers-page/providers-page.html"
+  ],
+  "Create accounts on first sign-in (JIT)": [
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "Create an organisation": [
+    "features/auth/login-page/login-page.html"
+  ],
+  "Create group": [
+    "features/admin/groups-page/groups-page.html"
+  ],
+  "Create one": [
+    "features/auth/login-page/login-page.html"
+  ],
+  "Create organisation": [
+    "features/onboarding/signup-page/signup-page.html"
+  ],
+  "Create token": [
+    "features/admin/scim-page/scim-page.html"
+  ],
+  "Create user": [
+    "features/admin/users-page/users-page.html"
+  ],
+  "Create your account": [
+    "features/auth/register-page/register-page.html"
+  ],
+  "Create your organisation": [
+    "features/onboarding/signup-page/signup-page.html"
+  ],
+  "Created": [
+    "features/admin/reports-page/reports-page.html",
+    "features/admin/settings-page/settings-page.html",
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Current password": [
+    "features/account/security-page/security-page.html"
+  ],
+  "Customise login branding": [
+    "features/admin/dashboard-page/dashboard-page.html"
+  ],
+  "Dashboard": [
+    "features/admin/admin-shell/admin-shell.ts",
+    "features/admin/dashboard-page/dashboard-page.html"
+  ],
+  "Data-subject requests": [
+    "features/admin/privacy-page/privacy-page.html"
+  ],
+  "days": [
+    "features/admin/reports-page/reports-page.html"
+  ],
+  "DC=corp,DC=local": [
+    "features/admin/ldap-page/ldap-page.html"
+  ],
+  "dc01.corp.local": [
+    "features/admin/ldap-page/ldap-page.html"
+  ],
+  "Decision": [
+    "features/account/access-page/access-page.html",
+    "features/admin/reviews-page/reviews-page.html"
+  ],
+  "Decision recorded.": [
+    "features/account/access-page/access-page.ts",
+    "features/admin/reviews-page/reviews-page.ts"
+  ],
+  "default": [
+    "features/admin/providers-page/providers-page.html"
+  ],
+  "Default language": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Default RelayState": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "Delete": [
+    "features/admin/app-detail-page/app-detail-page.html",
+    "features/admin/kerberos-page/kerberos-page.html",
+    "features/admin/ldap-page/ldap-page.html",
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.html",
+    "features/admin/protocols/radius-settings/radius-settings.html",
+    "features/admin/providers-page/providers-page.html",
+    "features/admin/saml-idps-page/saml-idps-page.html",
+    "features/admin/scim-page/scim-page.html",
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "Delete {displayName}? {linkedUsers} linked login(s) will be removed.": [
+    "features/admin/providers-page/providers-page.ts"
+  ],
+  "Delete connector {name}?": [
+    "features/admin/ldap-page/ldap-page.ts"
+  ],
+  "Delete group": [
+    "features/admin/group-detail-page/group-detail-page.html"
+  ],
+  "Delete my personal data": [
+    "features/account/privacy-page/privacy-page.html"
+  ],
+  "Delete this application? Its protocol registration, tokens and sessions stop working.": [
+    "features/admin/app-detail-page/app-detail-page.ts"
+  ],
+  "Delete this client? Its token stops working immediately.": [
+    "features/admin/scim-page/scim-page.ts"
+  ],
+  "Delete this group? Role grants through it are removed.": [
+    "features/admin/group-detail-page/group-detail-page.ts"
+  ],
+  "Delete this identity provider? Linked accounts can no longer sign in with it.": [
+    "features/admin/saml-idps-page/saml-idps-page.ts"
+  ],
+  "Delete this NAS client?": [
+    "features/admin/protocols/radius-settings/radius-settings.ts"
+  ],
+  "Delete this realm?": [
+    "features/admin/kerberos-page/kerberos-page.ts"
+  ],
+  "Delete this role and all its assignments?": [
+    "features/admin/app-detail-page/app-detail-page.ts"
+  ],
+  "Delete this service account? Applications using it can no longer bind.": [
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.ts"
+  ],
+  "Delivered content": [
+    "features/admin/authorization-settings/authorization-settings.html"
+  ],
+  "Deliveries": [
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "Deny": [
+    "features/device/device-page/device-page.html"
+  ],
+  "department": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Department": [
+    "features/account/profile-page/profile-page.html",
+    "features/admin/user-detail-page/user-detail-page.html",
+    "features/admin/users-page/users-page.html"
+  ],
+  "Deprovision": [
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Deprovision users removed from the directory": [
+    "features/admin/ldap-page/ldap-page.html"
+  ],
+  "Deprovisioned": [
+    "features/admin/users-page/users-page.html"
+  ],
+  "Describe how the request was fulfilled": [
+    "features/admin/privacy-page/privacy-page.ts"
+  ],
+  "Description": [
+    "features/admin/app-detail-page/app-detail-page.html",
+    "features/admin/group-detail-page/group-detail-page.html",
+    "features/admin/groups-page/groups-page.html"
+  ],
+  "Destination deleted.": [
+    "features/admin/webhooks-page/webhooks-page.ts"
+  ],
+  "Destination saved.": [
+    "features/admin/webhooks-page/webhooks-page.ts"
+  ],
+  "Details": [
+    "features/account/privacy-page/privacy-page.html",
+    "features/admin/privacy-page/privacy-page.html"
+  ],
+  "Device": [
+    "features/account/sessions-page/sessions-page.html",
+    "features/admin/sessions-page/sessions-page.html"
+  ],
+  "Device authorization:": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "Device connected. You can return to your device.": [
+    "features/device/device-page/device-page.html"
+  ],
+  "device-bound": [
+    "features/account/security-page/security-page.html"
+  ],
+  "Devices & sessions": [
+    "features/account/account-shell/account-shell.html"
+  ],
+  "Digit": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Directory": [
+    "features/admin/admin-shell/admin-shell.ts"
+  ],
+  "Directory view": [
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.html"
+  ],
+  "disabled": [
+    "features/admin/apps-page/apps-page.html",
+    "features/admin/kerberos-page/kerberos-page.html",
+    "features/admin/ldap-page/ldap-page.html",
+    "features/admin/protocols/radius-settings/radius-settings.html",
+    "features/admin/providers-page/providers-page.html",
+    "features/admin/saml-idps-page/saml-idps-page.html",
+    "features/admin/scim-page/scim-page.html",
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "Discovery": [
+    "features/admin/dashboard-page/dashboard-page.html"
+  ],
+  "Discovery:": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "Display name": [
+    "features/account/profile-page/profile-page.html",
+    "features/admin/settings-page/settings-page.html",
+    "features/admin/user-detail-page/user-detail-page.html",
+    "features/admin/users-page/users-page.html"
+  ],
+  "Domain-joined browsers sign in silently with their Windows ticket (SPNEGO). Users must already exist — sync them from LDAP / AD.": [
+    "features/admin/kerberos-page/kerberos-page.html"
+  ],
+  "Download": [
+    "shared/recovery-codes/recovery-codes.html"
+  ],
+  "Download export (JSON)": [
+    "features/admin/privacy-page/privacy-page.html"
+  ],
+  "Download JSON": [
+    "features/account/privacy-page/privacy-page.html"
+  ],
+  "Download your data": [
+    "features/account/privacy-page/privacy-page.html"
+  ],
+  "Due": [
+    "features/account/privacy-page/privacy-page.html",
+    "features/admin/privacy-page/privacy-page.html",
+    "features/admin/reviews-page/reviews-page.html"
+  ],
+  "due {date}": [
+    "features/account/access-page/access-page.html"
+  ],
+  "Due date": [
+    "features/admin/reviews-page/reviews-page.html"
+  ],
+  "Duration": [
+    "features/admin/access-requests-page/access-requests-page.html"
+  ],
+  "Duration (days, optional)": [
+    "features/account/access-page/access-page.html"
+  ],
+  "E-mail": [
+    "features/account/profile-page/profile-page.html",
+    "features/admin/protocols/wsfed-settings/wsfed-settings.html",
+    "features/admin/saml-idps-page/saml-idps-page.html",
+    "features/admin/users-page/users-page.html",
+    "features/auth/forgot-password-page/forgot-password-page.html",
+    "features/auth/login-page/login-page.html",
+    "features/auth/register-page/register-page.html"
+  ],
+  "E-mail address": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "E-mail an invitation to set a password": [
+    "features/admin/users-page/users-page.html"
+  ],
+  "E-mail confirmation": [
+    "features/auth/confirm-email-page/confirm-email-page.html"
+  ],
+  "E-mail domain": [
+    "features/admin/kerberos-page/kerberos-page.html"
+  ],
+  "E-mail verified": [
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "e.g. acme": [
+    "features/auth/login-page/login-page.html"
+  ],
+  "Each can be used once if you lose your authenticator. They will not be shown again.": [
+    "shared/recovery-codes/recovery-codes.html"
+  ],
+  "Each model is a separate authorization service. Disabled models are never asked for decisions and their APIs refuse requests.": [
+    "features/admin/authorization-settings/authorization-settings.html"
+  ],
+  "Edit": [
+    "features/admin/kerberos-page/kerberos-page.html",
+    "features/admin/ldap-page/ldap-page.html",
+    "features/admin/protocols/radius-settings/radius-settings.html",
+    "features/admin/providers-page/providers-page.html",
+    "features/admin/saml-idps-page/saml-idps-page.html",
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "email": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "enabled": [
+    "features/admin/apps-page/apps-page.html",
+    "features/admin/kerberos-page/kerberos-page.html",
+    "features/admin/protocols/radius-settings/radius-settings.html",
+    "features/admin/providers-page/providers-page.html",
+    "features/admin/saml-idps-page/saml-idps-page.html",
+    "features/admin/scim-page/scim-page.html"
+  ],
+  "Enabled": [
+    "features/account/security-page/security-page.html",
+    "features/admin/kerberos-page/kerberos-page.html",
+    "features/admin/ldap-page/ldap-page.html",
+    "features/admin/protocols/radius-settings/radius-settings.html",
+    "features/admin/providers-page/providers-page.html",
+    "features/admin/saml-idps-page/saml-idps-page.html",
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "Encrypt the assertion (AES-256 / RSA-OAEP)": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "Enforce": [
+    "features/admin/dashboard-page/dashboard-page.html"
+  ],
+  "Enrolled": [
+    "features/admin/reports-page/reports-page.html",
+    "features/admin/user-detail-page/user-detail-page.html",
+    "features/admin/users-page/users-page.html"
+  ],
+  "Enter these at the service provider": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "Enter your organisation's identifier.": [
+    "features/auth/login-page/login-page.html"
+  ],
+  "Enterprise federation (OIDC/SAML)": [
+    "features/admin/app-detail-page/app-detail-page.ts"
+  ],
+  "Enterprise OIDC": [
+    "features/admin/providers-page/providers-page.html"
+  ],
+  "Entitlement": [
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Entitlements": [
+    "features/admin/reports-page/reports-page.html"
+  ],
+  "Entitlements after authentication": [
+    "features/admin/authorization-settings/authorization-settings.html"
+  ],
+  "Entity ID": [
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "Entity ID (issuer of AuthnRequests)": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "Entra ID → App registrations. Tenant: \"common\", \"organizations\", \"consumers\" or your directory ID.": [
+    "features/admin/providers-page/providers-page.ts"
+  ],
+  "Entra ID provisioning": [
+    "features/admin/scim-page/scim-page.html"
+  ],
+  "Entra tenant": [
+    "features/admin/providers-page/providers-page.html"
+  ],
+  "Erase personal data": [
+    "features/admin/privacy-page/privacy-page.html"
+  ],
+  "Erasure": [
+    "features/admin/privacy-page/privacy-page.html"
+  ],
+  "Erasure dispatched to every service. The request closes automatically once the Directory confirms (refresh in a few seconds).": [
+    "features/admin/privacy-page/privacy-page.ts"
+  ],
+  "erasure in progress — completes when every service confirms": [
+    "features/admin/privacy-page/privacy-page.html"
+  ],
+  "Erasure removes your account and sign-in methods. Security audit records are retained where the law requires (LGPD art. 16).": [
+    "features/account/privacy-page/privacy-page.html"
+  ],
+  "Event": [
+    "features/admin/audit-page/audit-page.html",
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "Event filter (comma-separated prefixes, empty = all)": [
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "Every application uses one protocol — OIDC, OAuth 2.0, SAML 2.0, WS-Federation, LDAP or RADIUS — and shares the same sign-in policy, MFA and roles.": [
+    "features/admin/apps-page/apps-page.html"
+  ],
+  "Every token of the organisation (otherwise only clients requesting the scope authz.entitlements)": [
+    "features/admin/authorization-settings/authorization-settings.html"
+  ],
+  "everyone": [
+    "features/admin/apps-page/apps-page.html"
+  ],
+  "Evidence for audits (ISO 27001, SOC 2, LGPD). Every export is recorded in the audit log.": [
+    "features/admin/reports-page/reports-page.html"
+  ],
+  "example.com": [
+    "features/admin/kerberos-page/kerberos-page.html"
+  ],
+  "example.com, example.com.br": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "existing accounts": [
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "Expires": [
+    "features/account/access-page/access-page.html",
+    "features/admin/group-detail-page/group-detail-page.html",
+    "features/admin/reports-page/reports-page.html",
+    "features/admin/scim-page/scim-page.html",
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Expires (optional)": [
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Expires in days (optional)": [
+    "features/admin/scim-page/scim-page.html"
+  ],
+  "Export CSV": [
+    "features/admin/audit-page/audit-page.html",
+    "features/admin/reports-page/reports-page.html"
+  ],
+  "Export generated and request completed.": [
+    "features/admin/privacy-page/privacy-page.ts"
+  ],
+  "External ID": [
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "failed": [
+    "features/admin/ldap-page/ldap-page.html"
+  ],
+  "Failed sign-ins (24h)": [
+    "features/admin/dashboard-page/dashboard-page.html"
+  ],
+  "Failure": [
+    "features/admin/audit-page/audit-page.html"
+  ],
+  "Family name": [
+    "features/account/profile-page/profile-page.html",
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Favicon URL (HTTPS)": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Federation": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Federation metadata:": [
+    "features/admin/protocols/wsfed-settings/wsfed-settings.html"
+  ],
+  "Filter": [
+    "features/admin/audit-page/audit-page.html"
+  ],
+  "Filter by user, IP or device…": [
+    "features/admin/sessions-page/sessions-page.html"
+  ],
+  "Filter…": [
+    "features/admin/groups-page/groups-page.html"
+  ],
+  "for {durationDays} days": [
+    "features/account/access-page/access-page.html"
+  ],
+  "for Negotiate (Intranet zone / AuthServerAllowlist).": [
+    "features/admin/kerberos-page/kerberos-page.html"
+  ],
+  "Force re-authentication (prompt=login)": [
+    "features/reference/reference-page/reference-page.html"
+  ],
+  "Forgot?": [
+    "features/auth/login-page/login-page.html"
+  ],
+  "Format": [
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "Free forever for up to 5 active identities. No credit card required.": [
+    "features/onboarding/signup-page/signup-page.html"
+  ],
+  "Full name": [
+    "features/auth/register-page/register-page.html"
+  ],
+  "Generate a new shared secret? The NAS must be updated at the same time.": [
+    "features/admin/protocols/radius-settings/radius-settings.ts"
+  ],
+  "Generate export & complete": [
+    "features/admin/privacy-page/privacy-page.html"
+  ],
+  "Generate new recovery codes? Existing codes stop working.": [
+    "features/account/security-page/security-page.ts"
+  ],
+  "Get started": [
+    "features/admin/dashboard-page/dashboard-page.html"
+  ],
+  "GitHub": [
+    "features/admin/providers-page/providers-page.html"
+  ],
+  "GitHub → Settings → Developer settings → OAuth Apps. E-mail is read from the verified primary address.": [
+    "features/admin/providers-page/providers-page.ts"
+  ],
+  "Given name": [
+    "features/account/profile-page/profile-page.html",
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Google": [
+    "features/admin/providers-page/providers-page.html"
+  ],
+  "Google Cloud Console → APIs & Services → Credentials → OAuth client ID (Web application).": [
+    "features/admin/providers-page/providers-page.ts"
+  ],
+  "Governance": [
+    "features/admin/admin-shell/admin-shell.ts"
+  ],
+  "Grant:": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "Granted": [
+    "features/account/access-page/access-page.html",
+    "features/admin/reports-page/reports-page.html"
+  ],
+  "Granted via": [
+    "features/admin/reports-page/reports-page.html"
+  ],
+  "Group filter:": [
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.html"
+  ],
+  "Group names": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Group-based": [
+    "features/admin/authorization-settings/authorization-settings.ts"
+  ],
+  "Group: ": [
+    "features/account/access-page/access-page.html"
+  ],
+  "Group…": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Groups": [
+    "features/admin/admin-shell/admin-shell.ts",
+    "features/admin/authorization-settings/authorization-settings.ts",
+    "features/admin/groups-page/groups-page.html",
+    "features/admin/reviews-page/reviews-page.html",
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Groups drive app roles, MFA policy and access reviews. Directory groups sync from LDAP / AD.": [
+    "features/admin/groups-page/groups-page.html"
+  ],
+  "Groups:": [
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.html"
+  ],
+  "hash {hash}": [
+    "features/admin/audit-page/audit-page.html"
+  ],
+  "Help": [
+    "features/auth/auth-layout/auth-layout.html"
+  ],
+  "Host": [
+    "features/admin/ldap-page/ldap-page.html"
+  ],
+  "HTTP": [
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "HTTP-POST": [
+    "features/admin/protocols/saml-settings/saml-settings.html",
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "HTTP-Redirect": [
+    "features/admin/protocols/saml-settings/saml-settings.html",
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "HTTPS endpoint": [
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "I accept the": [
+    "features/auth/register-page/register-page.html"
+  ],
+  "I accept the terms of service and data processing agreement.": [
+    "features/onboarding/signup-page/signup-page.html"
+  ],
+  "I saved my codes — continue": [
+    "features/auth/mfa-page/mfa-page.html"
+  ],
+  "ID token": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "ID token claims": [
+    "features/reference/reference-page/reference-page.html"
+  ],
+  "Identifier": [
+    "features/admin/apps-page/apps-page.html",
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Identity posture for this organisation.": [
+    "features/admin/dashboard-page/dashboard-page.html"
+  ],
+  "Identity provider": [
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "Identity provider deleted.": [
+    "features/admin/saml-idps-page/saml-idps-page.ts"
+  ],
+  "Identity provider saved.": [
+    "features/admin/saml-idps-page/saml-idps-page.ts"
+  ],
+  "Idle timeout (minutes)": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "IdP entity ID": [
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "IdP signing certificates (PEM)": [
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "IdP-initiated launch URL:": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "If an account exists for that address, a reset link is on its way.": [
+    "features/auth/forgot-password-page/forgot-password-page.html"
+  ],
+  "If the address can be registered, we sent a confirmation link to {email}. Follow it to activate your account.": [
+    "features/auth/register-page/register-page.html"
+  ],
+  "Import metadata": [
+    "features/admin/protocols/saml-settings/saml-settings.html",
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "In progress": [
+    "features/admin/privacy-page/privacy-page.html"
+  ],
+  "In Redis (cache)": [
+    "features/admin/authorization-settings/authorization-settings.ts"
+  ],
+  "In the token (claims)": [
+    "features/admin/authorization-settings/authorization-settings.ts"
+  ],
+  "Inactive users": [
+    "features/admin/reports-page/reports-page.html"
+  ],
+  "Integration endpoints": [
+    "features/admin/dashboard-page/dashboard-page.html"
+  ],
+  "Integrity failure at sequence {firstInvalidSequence}: {reason}": [
+    "features/admin/audit-page/audit-page.html"
+  ],
+  "Introspection:": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "IP": [
+    "features/admin/audit-page/audit-page.html",
+    "features/admin/sessions-page/sessions-page.html"
+  ],
+  "IP address": [
+    "features/account/sessions-page/sessions-page.html"
+  ],
+  "is asking to access your account.": [
+    "features/device/device-page/device-page.html"
+  ],
+  "Issuer URL": [
+    "features/admin/providers-page/providers-page.html"
+  ],
+  "Job title": [
+    "features/admin/user-detail-page/user-detail-page.html",
+    "features/admin/users-page/users-page.html"
+  ],
+  "JSON": [
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "Justification": [
+    "features/admin/access-requests-page/access-requests-page.html"
+  ],
+  "JWKS": [
+    "features/admin/dashboard-page/dashboard-page.html"
+  ],
+  "Keep": [
+    "features/account/access-page/access-page.html",
+    "features/admin/reviews-page/reviews-page.html"
+  ],
+  "Keep me signed in on this device": [
+    "features/auth/login-page/login-page.html"
+  ],
+  "Key ID": [
+    "features/admin/providers-page/providers-page.html"
+  ],
+  "Language": [
+    "core/i18n/language-picker/language-picker.html",
+    "features/account/profile-page/profile-page.html"
+  ],
+  "Languages": [
+    "features/admin/settings-page/settings-page.ts"
+  ],
+  "Languages offered on the sign-in pages, the account console, the admin console and e-mails. Users pick one with the language selector or in their profile; otherwise the browser language is used when offered, then the default.": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Largest entitlement claims (bytes); larger ones go to the cache": [
+    "features/admin/authorization-settings/authorization-settings.html"
+  ],
+  "Last active": [
+    "features/account/sessions-page/sessions-page.html",
+    "features/admin/sessions-page/sessions-page.html"
+  ],
+  "Last sign-in": [
+    "features/account/access-page/access-page.html",
+    "features/admin/reports-page/reports-page.html",
+    "features/admin/reviews-page/reviews-page.html",
+    "features/admin/user-detail-page/user-detail-page.html",
+    "features/admin/users-page/users-page.html"
+  ],
+  "Last sync: {ago}": [
+    "features/admin/ldap-page/ldap-page.html"
+  ],
+  "Last used": [
+    "features/account/security-page/security-page.html",
+    "features/admin/scim-page/scim-page.html"
+  ],
+  "last used {date}": [
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.html"
+  ],
+  "Launch campaign": [
+    "features/admin/reviews-page/reviews-page.html"
+  ],
+  "LDAP / Active Directory": [
+    "features/admin/admin-shell/admin-shell.ts",
+    "features/admin/ldap-page/ldap-page.html"
+  ],
+  "LDAP application": [
+    "features/admin/apps-page/apps-page.ts"
+  ],
+  "LDAP connectors": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "LDAP settings saved.": [
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.ts"
+  ],
+  "Leave blank to keep": [
+    "features/admin/ldap-page/ldap-page.html",
+    "features/admin/providers-page/providers-page.html"
+  ],
+  "Leave blank to keep the stored key": [
+    "features/admin/providers-page/providers-page.html"
+  ],
+  "Legacy apps that bind and search over LDAP/LDAPS (read-only virtual directory).": [
+    "features/admin/apps-page/apps-page.ts"
+  ],
+  "Legal basis for refusing the request (LGPD art. 18 §4)": [
+    "features/admin/privacy-page/privacy-page.ts"
+  ],
+  "Let users sign in with an enterprise SAML 2.0 identity provider (ADFS, Entra ID, Okta, Shibboleth…).": [
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "LGPD art. 18 rights: confirmation, access, rectification, portability and erasure. Responses are due within 15 days.": [
+    "features/admin/privacy-page/privacy-page.html"
+  ],
+  "Link {displayName}": [
+    "features/account/security-page/security-page.html"
+  ],
+  "Link to an existing account with the same e-mail (trust the IdP's e-mail)": [
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "Link to existing accounts by verified e-mail": [
+    "features/admin/providers-page/providers-page.html"
+  ],
+  "Linked accounts": [
+    "features/account/security-page/security-page.html"
+  ],
+  "Linked logins": [
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Linked users": [
+    "features/admin/providers-page/providers-page.html"
+  ],
+  "Load configuration": [
+    "features/reference/reference-page/reference-page.html"
+  ],
+  "Loading…": [
+    "features/admin/authorization-settings/authorization-settings.html"
+  ],
+  "Lock after failed attempts": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "locked": [
+    "features/admin/users-page/users-page.html"
+  ],
+  "Lockout": [
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Lockout duration (minutes)": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Login attribute": [
+    "features/admin/ldap-page/ldap-page.html"
+  ],
+  "Login subtitle": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Login title": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Logo URL (HTTPS)": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Logo URL (shown on the login page)": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Logout binding": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "Lowercase": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Lowercase letters, digits and hyphens": [
+    "features/onboarding/signup-page/signup-page.html"
+  ],
+  "Make a privacy request": [
+    "features/account/privacy-page/privacy-page.html"
+  ],
+  "Managing": [
+    "features/admin/admin-shell/admin-shell.html"
+  ],
+  "Mark completed…": [
+    "features/admin/privacy-page/privacy-page.html"
+  ],
+  "Match users by": [
+    "features/admin/kerberos-page/kerberos-page.html"
+  ],
+  "Max concurrent sessions per user": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Max days": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Maximum {maxDurationDays} days": [
+    "features/account/access-page/access-page.html"
+  ],
+  "mediumDate": [
+    "features/account/access-page/access-page.html",
+    "features/account/privacy-page/privacy-page.html",
+    "features/account/profile-page/profile-page.html",
+    "features/account/security-page/security-page.html",
+    "features/admin/app-detail-page/app-detail-page.html",
+    "features/admin/group-detail-page/group-detail-page.html",
+    "features/admin/privacy-page/privacy-page.html",
+    "features/admin/reports-page/reports-page.html",
+    "features/admin/reviews-page/reviews-page.html",
+    "features/admin/saml-idps-page/saml-idps-page.html",
+    "features/admin/scim-page/scim-page.html",
+    "features/admin/settings-page/settings-page.html",
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Member removed.": [
+    "features/admin/group-detail-page/group-detail-page.ts"
+  ],
+  "Member since": [
+    "features/account/profile-page/profile-page.html"
+  ],
+  "Members": [
+    "features/admin/groups-page/groups-page.html"
+  ],
+  "Members ({membersCount})": [
+    "features/admin/group-detail-page/group-detail-page.html"
+  ],
+  "Membership expires (optional)": [
+    "features/admin/group-detail-page/group-detail-page.html"
+  ],
+  "Message-Authenticator": [
+    "features/admin/protocols/radius-settings/radius-settings.html"
+  ],
+  "Metadata imported — review and save.": [
+    "features/admin/protocols/saml-settings/saml-settings.ts",
+    "features/admin/saml-idps-page/saml-idps-page.ts"
+  ],
+  "Metadata URL / entity ID:": [
+    "features/admin/protocols/idp-endpoints-card/idp-endpoints-card.html"
+  ],
+  "Method": [
+    "features/account/sessions-page/sessions-page.html"
+  ],
+  "MFA": [
+    "features/account/sessions-page/sessions-page.html",
+    "features/admin/apps-page/apps-page.html",
+    "features/admin/protocols/radius-settings/radius-settings.html",
+    "features/admin/reports-page/reports-page.html",
+    "features/admin/sessions-page/sessions-page.html",
+    "features/admin/user-detail-page/user-detail-page.html",
+    "features/admin/users-page/users-page.html"
+  ],
+  "MFA coverage": [
+    "features/admin/dashboard-page/dashboard-page.html"
+  ],
+  "Microsoft": [
+    "features/admin/providers-page/providers-page.html"
+  ],
+  "Minimum length": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Multi-factor authentication": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "My access": [
+    "features/account/access-page/access-page.html"
+  ],
+  "My account": [
+    "features/admin/admin-shell/admin-shell.html"
+  ],
+  "My requests": [
+    "features/account/access-page/access-page.html"
+  ],
+  "Name": [
+    "features/account/security-page/security-page.html",
+    "features/admin/app-detail-page/app-detail-page.html",
+    "features/admin/apps-page/apps-page.html",
+    "features/admin/group-detail-page/group-detail-page.html",
+    "features/admin/groups-page/groups-page.html",
+    "features/admin/ldap-page/ldap-page.html",
+    "features/admin/protocols/radius-settings/radius-settings.html",
+    "features/admin/reviews-page/reviews-page.html",
+    "features/admin/settings-page/settings-page.html",
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "name = user name": [
+    "features/admin/kerberos-page/kerberos-page.ts"
+  ],
+  "Name identifier": [
+    "features/admin/protocols/wsfed-settings/wsfed-settings.html"
+  ],
+  "Name this passkey (e.g. \"MacBook Touch ID\")": [
+    "features/account/security-page/security-page.ts"
+  ],
+  "NameID claim": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "NameID format": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "NAS client deleted.": [
+    "features/admin/protocols/radius-settings/radius-settings.ts"
+  ],
+  "NAS client saved.": [
+    "features/admin/protocols/radius-settings/radius-settings.ts"
+  ],
+  "Native (public)": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "never": [
+    "shared/ago.pipe.ts"
+  ],
+  "Never": [
+    "features/account/access-page/access-page.html"
+  ],
+  "New": [
+    "features/admin/ldap-page/ldap-page.html",
+    "features/admin/providers-page/providers-page.html",
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "New campaign": [
+    "features/admin/reviews-page/reviews-page.html"
+  ],
+  "New child tenant": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "New group name": [
+    "features/admin/groups-page/groups-page.html"
+  ],
+  "New here?": [
+    "features/auth/login-page/login-page.html"
+  ],
+  "New name": [
+    "features/account/security-page/security-page.ts"
+  ],
+  "New password": [
+    "features/account/security-page/security-page.html",
+    "features/auth/reset-password-page/reset-password-page.html"
+  ],
+  "New recovery codes": [
+    "features/account/security-page/security-page.html"
+  ],
+  "New secret": [
+    "features/admin/protocols/radius-settings/radius-settings.html"
+  ],
+  "New user": [
+    "features/admin/users-page/users-page.html"
+  ],
+  "Newer": [
+    "features/admin/audit-page/audit-page.html"
+  ],
+  "Nexid identity provider": [
+    "features/admin/protocols/idp-endpoints-card/idp-endpoints-card.ts"
+  ],
+  "Next": [
+    "features/admin/users-page/users-page.html"
+  ],
+  "NIST SP 800-63B recommends ≥ 8; 12+ is a good default.": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "No": [
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "No access assigned yet.": [
+    "features/account/access-page/access-page.html"
+  ],
+  "No account is linked to that identity. Ask your administrator for access.": [
+    "features/auth/login-page/login-page.ts"
+  ],
+  "No account?": [
+    "features/auth/login-page/login-page.html"
+  ],
+  "No active sessions.": [
+    "features/admin/sessions-page/sessions-page.html",
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "No applications.": [
+    "features/admin/apps-page/apps-page.html"
+  ],
+  "No campaigns yet.": [
+    "features/admin/reviews-page/reviews-page.html"
+  ],
+  "No child tenants. Use them for subsidiaries, business units or B2B customers with isolated data.": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "No credential was created.": [
+    "core/create-credential.ts"
+  ],
+  "No credential was selected.": [
+    "core/get-assertion.ts"
+  ],
+  "No deliveries yet.": [
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "No directory connectors. Available on the Pro and Enterprise plans.": [
+    "features/admin/ldap-page/ldap-page.html"
+  ],
+  "No entitlements.": [
+    "features/admin/reports-page/reports-page.html",
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "No events match.": [
+    "features/admin/audit-page/audit-page.html"
+  ],
+  "No external accounts linked.": [
+    "features/account/security-page/security-page.html"
+  ],
+  "No external providers configured.": [
+    "features/admin/providers-page/providers-page.html"
+  ],
+  "No groups yet.": [
+    "features/admin/groups-page/groups-page.html"
+  ],
+  "No members.": [
+    "features/admin/group-detail-page/group-detail-page.html"
+  ],
+  "No NAS clients yet.": [
+    "features/admin/protocols/radius-settings/radius-settings.html"
+  ],
+  "No passkeys yet.": [
+    "features/account/security-page/security-page.html"
+  ],
+  "No privacy requests.": [
+    "features/account/privacy-page/privacy-page.html"
+  ],
+  "No provisioning clients.": [
+    "features/admin/scim-page/scim-page.html"
+  ],
+  "No realms. Windows sign-in is hidden on the login page.": [
+    "features/admin/kerberos-page/kerberos-page.html"
+  ],
+  "No requests.": [
+    "features/account/access-page/access-page.html",
+    "features/admin/privacy-page/privacy-page.html"
+  ],
+  "No roles defined. Roles are emitted in the": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "No roles. Assign roles from an application's page.": [
+    "features/admin/group-detail-page/group-detail-page.html"
+  ],
+  "No SAML identity providers.": [
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "No service accounts. Applications bind with one to search for users.": [
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.html"
+  ],
+  "No SIEM destinations configured.": [
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "No sign-in for": [
+    "features/admin/reports-page/reports-page.html"
+  ],
+  "No users in this report.": [
+    "features/admin/reports-page/reports-page.html"
+  ],
+  "No users match.": [
+    "features/admin/users-page/users-page.html"
+  ],
+  "Nobody is assigned.": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "None": [
+    "features/admin/providers-page/providers-page.html",
+    "features/admin/reports-page/reports-page.html",
+    "features/admin/user-detail-page/user-detail-page.html",
+    "features/admin/users-page/users-page.html"
+  ],
+  "Not {name}?": [
+    "core/i18n/t.pipe.ts",
+    "features/auth/login-page/login-page.html"
+  ],
+  "not configured": [
+    "features/admin/apps-page/apps-page.html"
+  ],
+  "Not signed in": [
+    "features/reference/reference-page/reference-page.html"
+  ],
+  "Nothing here.": [
+    "features/admin/access-requests-page/access-requests-page.html"
+  ],
+  "Nothing in the token; applications call /access/v1/evaluation or /v1/decision/entitlements": [
+    "features/admin/authorization-settings/authorization-settings.ts"
+  ],
+  "OAuth 2.0": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "OAuth 2.0 client": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "OAuth 2.0 client credentials for services and APIs.": [
+    "features/admin/apps-page/apps-page.ts"
+  ],
+  "of ": [
+    "features/admin/dashboard-page/dashboard-page.html"
+  ],
+  "Offer every available language": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "OID URIs (urn:oid:…)": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "ok": [
+    "features/admin/ldap-page/ldap-page.html"
+  ],
+  "Older": [
+    "features/admin/audit-page/audit-page.html"
+  ],
+  "One key signs SAML assertions, AuthnRequests and metadata for this organisation. It rotates automatically 30 days before expiry; the previous key stays in metadata until it expires.": [
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "Only continue if this code is shown on the device you are signing in to.": [
+    "features/device/device-page/device-page.html"
+  ],
+  "Only Kerberos is supported for Windows sign-in (not NTLM).": [
+    "features/auth/login-page/login-page.ts"
+  ],
+  "Only users assigned an application role may sign in": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Only users assigned to the application are visible when \"Only assigned users\" is on in the sign-in policy.": [
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.html"
+  ],
+  "Only with scope": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Open DSARs": [
+    "features/admin/dashboard-page/dashboard-page.html"
+  ],
+  "Open login page": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Open the admin portal": [
+    "features/onboarding/signup-page/signup-page.html"
+  ],
+  "OpenID Connect": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "OpenID Connect client": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "OpenID Connect, confidential server-side app (authorization code + PKCE).": [
+    "features/admin/apps-page/apps-page.ts"
+  ],
+  "OpenID Connect, public browser app (PKCE).": [
+    "features/admin/apps-page/apps-page.ts"
+  ],
+  "OpenID Connect, public client; device flow for TVs and CLIs.": [
+    "features/admin/apps-page/apps-page.ts"
+  ],
+  "openid profile email roles groups tenant offline_access": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "OpenLDAP / FreeIPA / 389-DS": [
+    "features/admin/ldap-page/ldap-page.html"
+  ],
+  "optional": [
+    "features/admin/protocols/radius-settings/radius-settings.html"
+  ],
+  "Optional": [
+    "features/admin/apps-page/apps-page.html"
+  ],
+  "Optional — users choose": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Optional: describe what you need": [
+    "features/account/privacy-page/privacy-page.html"
+  ],
+  "or": [
+    "features/admin/dashboard-page/dashboard-page.html",
+    "features/auth/mfa-page/mfa-page.html"
+  ],
+  "or continue with": [
+    "features/auth/login-page/login-page.html"
+  ],
+  "Organisation": [
+    "features/account/profile-page/profile-page.html",
+    "features/admin/admin-shell/admin-shell.ts",
+    "features/admin/settings-page/settings-page.html",
+    "features/admin/settings-page/settings-page.ts",
+    "features/auth/login-page/login-page.html",
+    "features/onboarding/signup-page/signup-page.html"
+  ],
+  "Organisation (o=) — the application's subtree": [
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.html"
+  ],
+  "Organisation identifier": [
+    "features/onboarding/signup-page/signup-page.html",
+    "features/reference/reference-page/reference-page.html"
+  ],
+  "Organisation name": [
+    "features/onboarding/signup-page/signup-page.html"
+  ],
+  "Organisation not found.": [
+    "features/auth/login-page/login-page.ts"
+  ],
+  "Organisation, login branding and security policies.": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Other options": [
+    "features/auth/mfa-page/mfa-page.html"
+  ],
+  "Outcome": [
+    "features/account/privacy-page/privacy-page.html",
+    "features/admin/audit-page/audit-page.html"
+  ],
+  "overdue": [
+    "features/admin/privacy-page/privacy-page.html"
+  ],
+  "Overview": [
+    "features/admin/admin-shell/admin-shell.ts"
+  ],
+  "Owner (approves requests)": [
+    "features/admin/group-detail-page/group-detail-page.html"
+  ],
+  "Owner (approves role requests)": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Owner assigned ·": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Owner set ·": [
+    "features/admin/group-detail-page/group-detail-page.html"
+  ],
+  "Owners, editors, viewers, folders and teams (Zanzibar)": [
+    "features/admin/authorization-settings/authorization-settings.ts"
+  ],
+  "Page {page} of {pages}": [
+    "features/admin/users-page/users-page.html"
+  ],
+  "Pass-through authentication, just-in-time provisioning and scheduled sync for on-premises and hybrid directories.": [
+    "features/admin/ldap-page/ldap-page.html"
+  ],
+  "Passive endpoint / issuer:": [
+    "features/admin/protocols/wsfed-settings/wsfed-settings.html"
+  ],
+  "Passkey": [
+    "features/admin/app-detail-page/app-detail-page.ts"
+  ],
+  "Passkey added.": [
+    "features/account/security-page/security-page.ts"
+  ],
+  "Passkey removed.": [
+    "features/account/security-page/security-page.ts"
+  ],
+  "Passkeys": [
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Passkeys & security keys": [
+    "features/account/security-page/security-page.html"
+  ],
+  "Password": [
+    "features/account/security-page/security-page.html",
+    "features/admin/app-detail-page/app-detail-page.ts",
+    "features/admin/user-detail-page/user-detail-page.html",
+    "features/auth/login-page/login-page.html",
+    "features/auth/register-page/register-page.html",
+    "features/onboarding/signup-page/signup-page.html"
+  ],
+  "Password policy": [
+    "features/admin/settings-page/settings-page.ts"
+  ],
+  "Password rotated.": [
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.ts"
+  ],
+  "Password updated. Other sessions were signed out.": [
+    "features/account/security-page/security-page.ts"
+  ],
+  "password: {secret}": [
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.html"
+  ],
+  "Passwordless sign-in with Touch ID, Face ID, Windows Hello or a hardware key (FIDO2).": [
+    "features/account/security-page/security-page.html"
+  ],
+  "Pending": [
+    "features/admin/access-requests-page/access-requests-page.html"
+  ],
+  "Pending requests": [
+    "features/admin/dashboard-page/dashboard-page.html"
+  ],
+  "per-app MFA": [
+    "features/admin/dashboard-page/dashboard-page.html"
+  ],
+  "Periodic certification of who has access to applications and groups.": [
+    "features/admin/reviews-page/reviews-page.html"
+  ],
+  "Permanent": [
+    "features/admin/access-requests-page/access-requests-page.html"
+  ],
+  "Permanently erase this person’s personal data? Sessions, credentials and entitlements are removed; the audit trail is retained pseudonymised.": [
+    "features/admin/privacy-page/privacy-page.ts"
+  ],
+  "Permissions": [
+    "features/admin/authorization-settings/authorization-settings.ts"
+  ],
+  "Persistent": [
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "Persistent (opaque user id)": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "Phone": [
+    "features/account/profile-page/profile-page.html",
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Plan: {plan}": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Policies over user, resource and context attributes": [
+    "features/admin/authorization-settings/authorization-settings.ts"
+  ],
+  "Port (LDAPS)": [
+    "features/admin/ldap-page/ldap-page.html"
+  ],
+  "Port my data to another provider": [
+    "features/account/privacy-page/privacy-page.html"
+  ],
+  "Portability": [
+    "features/admin/privacy-page/privacy-page.html"
+  ],
+  "Portal role": [
+    "features/admin/user-detail-page/user-detail-page.html",
+    "features/admin/users-page/users-page.html"
+  ],
+  "Post-logout redirect URIs": [
+    "features/admin/apps-page/apps-page.html",
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "Preparing…": [
+    "shared/totp-enroll/totp-enroll.html"
+  ],
+  "Previous": [
+    "features/admin/users-page/users-page.html"
+  ],
+  "Primary": [
+    "features/admin/settings-page/settings-page.ts"
+  ],
+  "Privacy": [
+    "features/auth/auth-layout/auth-layout.html"
+  ],
+  "Privacy & data": [
+    "features/account/account-shell/account-shell.html"
+  ],
+  "privacy policy": [
+    "features/auth/register-page/register-page.html"
+  ],
+  "Privacy policy URL": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Privacy policy version (recorded with consent)": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Private key (.p8 contents)": [
+    "features/admin/providers-page/providers-page.html"
+  ],
+  "privileged": [
+    "features/admin/access-requests-page/access-requests-page.html",
+    "features/admin/app-detail-page/app-detail-page.html",
+    "features/admin/reports-page/reports-page.html"
+  ],
+  "Privileged": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Privileged users": [
+    "features/admin/dashboard-page/dashboard-page.html",
+    "features/admin/reports-page/reports-page.html"
+  ],
+  "Processing started.": [
+    "features/admin/privacy-page/privacy-page.ts"
+  ],
+  "Profile": [
+    "features/account/account-shell/account-shell.html",
+    "features/account/profile-page/profile-page.html",
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Profile saved.": [
+    "features/account/profile-page/profile-page.ts"
+  ],
+  "Progress": [
+    "features/admin/reviews-page/reviews-page.html"
+  ],
+  "Protocol": [
+    "features/admin/app-detail-page/app-detail-page.ts",
+    "features/admin/apps-page/apps-page.html"
+  ],
+  "protocol not configured": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Provider": [
+    "features/admin/providers-page/providers-page.html"
+  ],
+  "Provider saved. It now appears on the login page.": [
+    "features/admin/providers-page/providers-page.ts"
+  ],
+  "Provision users at first sign-in": [
+    "features/admin/ldap-page/ldap-page.html"
+  ],
+  "Provisioning": [
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "Q4 finance access review": [
+    "features/admin/reviews-page/reviews-page.html"
+  ],
+  "QR code for your authenticator app": [
+    "shared/totp-enroll/totp-enroll.html"
+  ],
+  "RADIUS server:": [
+    "features/admin/protocols/radius-settings/radius-settings.html"
+  ],
+  "Reactivate": [
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Realm": [
+    "features/admin/kerberos-page/kerberos-page.html"
+  ],
+  "Realm (wtrealm / audience)": [
+    "features/admin/protocols/wsfed-settings/wsfed-settings.html"
+  ],
+  "Realm deleted.": [
+    "features/admin/kerberos-page/kerberos-page.ts"
+  ],
+  "Realm saved.": [
+    "features/admin/kerberos-page/kerberos-page.ts"
+  ],
+  "Reason for deprovisioning (leaver). All access will be removed.": [
+    "features/admin/user-detail-page/user-detail-page.ts"
+  ],
+  "Reason for rejection": [
+    "features/admin/access-requests-page/access-requests-page.ts"
+  ],
+  "Reason for rejection (optional)": [
+    "features/account/access-page/access-page.ts"
+  ],
+  "Reason for suspension": [
+    "features/admin/user-detail-page/user-detail-page.ts"
+  ],
+  "Received": [
+    "features/account/privacy-page/privacy-page.html",
+    "features/admin/privacy-page/privacy-page.html"
+  ],
+  "Received {date} via {channel} · due {date2}": [
+    "features/admin/privacy-page/privacy-page.html"
+  ],
+  "Recovery code": [
+    "features/auth/mfa-page/mfa-page.html"
+  ],
+  "Rectification": [
+    "features/admin/privacy-page/privacy-page.html"
+  ],
+  "Redirect URI": [
+    "features/reference/reference-page/reference-page.html"
+  ],
+  "Redirect URIs": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "Redirect URIs (one per line)": [
+    "features/admin/apps-page/apps-page.html"
+  ],
+  "reference": [
+    "features/admin/apps-page/apps-page.html"
+  ],
+  "Reference App": [
+    "features/reference/reference-page/reference-page.html"
+  ],
+  "Refresh tokens": [
+    "features/reference/reference-page/reference-page.html"
+  ],
+  "Register": [
+    "features/admin/apps-page/apps-page.html",
+    "features/admin/privacy-page/privacy-page.html"
+  ],
+  "Register a request received by e-mail or letter:": [
+    "features/admin/privacy-page/privacy-page.html"
+  ],
+  "Register an OIDC application": [
+    "features/admin/dashboard-page/dashboard-page.html"
+  ],
+  "Register application": [
+    "features/admin/apps-page/apps-page.html"
+  ],
+  "Register client": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "Register Nexid at your identity provider": [
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "Register the {machine} client": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "Register this redirect URI with each provider:": [
+    "features/admin/providers-page/providers-page.html"
+  ],
+  "Registration": [
+    "features/admin/settings-page/settings-page.ts"
+  ],
+  "Reject": [
+    "features/account/access-page/access-page.html",
+    "features/admin/access-requests-page/access-requests-page.html"
+  ],
+  "Reject when seen in at least N breaches": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Reject…": [
+    "features/admin/privacy-page/privacy-page.html"
+  ],
+  "Rejected": [
+    "features/admin/access-requests-page/access-requests-page.html",
+    "features/admin/privacy-page/privacy-page.html"
+  ],
+  "Relationship-based (ReBAC)": [
+    "features/admin/authorization-settings/authorization-settings.ts"
+  ],
+  "Released attributes (uid, cn, objectClass and entryUUID are always present)": [
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.html"
+  ],
+  "Relying party": [
+    "features/admin/protocols/wsfed-settings/wsfed-settings.html"
+  ],
+  "Remove": [
+    "features/account/security-page/security-page.html",
+    "features/admin/group-detail-page/group-detail-page.html",
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Remove this passkey? You will no longer be able to sign in with it.": [
+    "features/account/security-page/security-page.ts"
+  ],
+  "Remove your authenticator app?": [
+    "features/account/security-page/security-page.ts"
+  ],
+  "Rename": [
+    "features/account/security-page/security-page.html"
+  ],
+  "Reply URLs (wreply, one per line)": [
+    "features/admin/protocols/wsfed-settings/wsfed-settings.html"
+  ],
+  "Request access": [
+    "features/account/access-page/access-page.html"
+  ],
+  "Request cancelled.": [
+    "features/account/access-page/access-page.ts"
+  ],
+  "Request completed.": [
+    "features/admin/privacy-page/privacy-page.ts"
+  ],
+  "Request failed ({status}).": [
+    "core/problem-message.ts"
+  ],
+  "Request permanent deletion of your personal data?": [
+    "features/account/privacy-page/privacy-page.ts"
+  ],
+  "Request received. We will respond within 15 days.": [
+    "features/account/privacy-page/privacy-page.ts"
+  ],
+  "Request registered and linked to the identity.": [
+    "features/admin/privacy-page/privacy-page.ts"
+  ],
+  "Request registered. No identity matched that e-mail.": [
+    "features/admin/privacy-page/privacy-page.ts"
+  ],
+  "Request rejected.": [
+    "features/admin/privacy-page/privacy-page.ts"
+  ],
+  "Request submitted. You will be notified when it is decided.": [
+    "features/account/access-page/access-page.ts"
+  ],
+  "Request type": [
+    "features/account/privacy-page/privacy-page.html"
+  ],
+  "requestable": [
+    "features/admin/groups-page/groups-page.html"
+  ],
+  "Requestable": [
+    "features/admin/app-detail-page/app-detail-page.html",
+    "features/admin/groups-page/groups-page.html"
+  ],
+  "requestable{maxDurationDays}": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Requested access:": [
+    "features/device/device-page/device-page.html"
+  ],
+  "Requested NameID": [
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "Requester": [
+    "features/admin/access-requests-page/access-requests-page.html"
+  ],
+  "requests": [
+    "features/account/access-page/access-page.html"
+  ],
+  "Requests are answered within 15 days, as required by LGPD art. 19.": [
+    "features/account/privacy-page/privacy-page.html"
+  ],
+  "Require e-mail confirmation before first sign-in": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Require Message-Authenticator (BlastRADIUS protection)": [
+    "features/admin/protocols/radius-settings/radius-settings.html"
+  ],
+  "Require signed assertions": [
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "Require signed AuthnRequests": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "required": [
+    "features/admin/protocols/radius-settings/radius-settings.html"
+  ],
+  "Required for everyone": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Required for members of selected groups": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Reset MFA": [
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Reset your password": [
+    "features/auth/forgot-password-page/forgot-password-page.html"
+  ],
+  "Restrict to e-mail domains (comma-separated, empty = any)": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Retry": [
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "Review webhooks": [
+    "features/admin/dashboard-page/dashboard-page.html"
+  ],
+  "Reviewer": [
+    "features/admin/reviews-page/reviews-page.html"
+  ],
+  "Revoke": [
+    "features/account/access-page/access-page.html",
+    "features/account/sessions-page/sessions-page.html",
+    "features/admin/reviews-page/reviews-page.html",
+    "features/admin/sessions-page/sessions-page.html",
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Revoke {size} session(s)?": [
+    "features/admin/sessions-page/sessions-page.ts"
+  ],
+  "Revoke access that has not been certified when the campaign closes": [
+    "features/admin/reviews-page/reviews-page.html"
+  ],
+  "Revoke any session you don't recognise. Revocation applies immediately, including connected apps.": [
+    "features/account/sessions-page/sessions-page.html"
+  ],
+  "Revoke selected ({size})": [
+    "features/admin/sessions-page/sessions-page.html"
+  ],
+  "Revoke sessions": [
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "role": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Role": [
+    "features/admin/reports-page/reports-page.html",
+    "features/admin/users-page/users-page.html"
+  ],
+  "Role assigned to group.": [
+    "features/admin/app-detail-page/app-detail-page.ts"
+  ],
+  "Role assigned.": [
+    "features/admin/user-detail-page/user-detail-page.ts"
+  ],
+  "Role created.": [
+    "features/admin/app-detail-page/app-detail-page.ts"
+  ],
+  "Role deleted.": [
+    "features/admin/app-detail-page/app-detail-page.ts"
+  ],
+  "Role name": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Role removed.": [
+    "features/admin/group-detail-page/group-detail-page.ts",
+    "features/admin/user-detail-page/user-detail-page.ts"
+  ],
+  "Role-based (RBAC)": [
+    "features/admin/authorization-settings/authorization-settings.ts"
+  ],
+  "Role…": [
+    "features/admin/app-detail-page/app-detail-page.html",
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Roles": [
+    "features/admin/app-detail-page/app-detail-page.html",
+    "features/admin/app-detail-page/app-detail-page.ts",
+    "features/admin/authorization-settings/authorization-settings.ts"
+  ],
+  "Roles with inheritance, scoped and time-bound assignments, separation of duty": [
+    "features/admin/authorization-settings/authorization-settings.ts"
+  ],
+  "Rotate": [
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.html"
+  ],
+  "Rotate now": [
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "Rotate secret": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html",
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "Rotate the client secret? The current secret stops working immediately.": [
+    "features/admin/protocols/oidc-settings/oidc-settings.ts"
+  ],
+  "Rotate the SAML signing key? Partners that pin the certificate (no metadata refresh) must be updated.": [
+    "features/admin/saml-idps-page/saml-idps-page.ts"
+  ],
+  "Rotate the signing secret? Update your SIEM collector immediately.": [
+    "features/admin/webhooks-page/webhooks-page.ts"
+  ],
+  "Salesforce, ServiceNow, Workday, AWS, Atlassian and most enterprise SaaS.": [
+    "features/admin/apps-page/apps-page.ts"
+  ],
+  "SAML 1.1 (SharePoint, WIF)": [
+    "features/admin/protocols/wsfed-settings/wsfed-settings.html"
+  ],
+  "SAML 2.0": [
+    "features/admin/protocols/wsfed-settings/wsfed-settings.html"
+  ],
+  "SAML 2.0 service provider": [
+    "features/admin/apps-page/apps-page.ts"
+  ],
+  "SAML federation": [
+    "features/admin/admin-shell/admin-shell.ts",
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "SAML settings saved.": [
+    "features/admin/protocols/saml-settings/saml-settings.ts"
+  ],
+  "Sample OIDC client · authorization code + PKCE (S256)": [
+    "features/reference/reference-page/reference-page.html"
+  ],
+  "Save": [
+    "features/admin/authorization-settings/authorization-settings.html",
+    "features/admin/group-detail-page/group-detail-page.html",
+    "features/admin/kerberos-page/kerberos-page.html",
+    "features/admin/ldap-page/ldap-page.html",
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.html",
+    "features/admin/protocols/oidc-settings/oidc-settings.html",
+    "features/admin/protocols/radius-settings/radius-settings.html",
+    "features/admin/protocols/wsfed-settings/wsfed-settings.html",
+    "features/admin/providers-page/providers-page.html",
+    "features/admin/saml-idps-page/saml-idps-page.html",
+    "features/admin/settings-page/settings-page.html",
+    "features/admin/user-detail-page/user-detail-page.html",
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "Save branding": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Save changes": [
+    "features/account/profile-page/profile-page.html"
+  ],
+  "Save claims": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Save name": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Save policy": [
+    "features/admin/app-detail-page/app-detail-page.html",
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Save SAML settings": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "Save these recovery codes.": [
+    "shared/recovery-codes/recovery-codes.html"
+  ],
+  "Saved.": [
+    "features/admin/authorization-settings/authorization-settings.ts",
+    "features/admin/settings-page/settings-page.ts"
+  ],
+  "Scan with Google Authenticator, Microsoft Authenticator, 1Password, Authy or any TOTP app.": [
+    "shared/totp-enroll/totp-enroll.html"
+  ],
+  "SCIM provisioning": [
+    "features/admin/admin-shell/admin-shell.ts",
+    "features/admin/scim-page/scim-page.html"
+  ],
+  "Scope": [
+    "features/admin/reviews-page/reviews-page.html"
+  ],
+  "Scopes": [
+    "features/reference/reference-page/reference-page.html"
+  ],
+  "Scopes (optional)": [
+    "features/admin/providers-page/providers-page.html"
+  ],
+  "Scopes:": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "Search": [
+    "features/admin/users-page/users-page.html"
+  ],
+  "Search data / IP": [
+    "features/admin/audit-page/audit-page.html"
+  ],
+  "Search name, e-mail, department…": [
+    "features/admin/users-page/users-page.html"
+  ],
+  "Search owner…": [
+    "features/admin/app-detail-page/app-detail-page.html",
+    "features/admin/group-detail-page/group-detail-page.html"
+  ],
+  "Search reviewer…": [
+    "features/admin/reviews-page/reviews-page.html"
+  ],
+  "Search users…": [
+    "features/admin/user-picker/user-picker.ts"
+  ],
+  "Second factor": [
+    "features/admin/protocols/radius-settings/radius-settings.html"
+  ],
+  "Secret rotated.": [
+    "features/admin/webhooks-page/webhooks-page.ts"
+  ],
+  "Secret rotated. Copy it now — it will not be shown again.": [
+    "features/admin/protocols/oidc-settings/oidc-settings.ts",
+    "features/admin/protocols/radius-settings/radius-settings.ts"
+  ],
+  "Secured by Nexid": [
+    "features/auth/auth-layout/auth-layout.html"
+  ],
+  "Security": [
+    "features/account/account-shell/account-shell.html",
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Select…": [
+    "features/account/access-page/access-page.html",
+    "features/admin/reviews-page/reviews-page.html"
+  ],
+  "Self-registration is disabled for this organisation. Contact your administrator.": [
+    "features/auth/register-page/register-page.html"
+  ],
+  "Self-service": [
+    "features/admin/groups-page/groups-page.html"
+  ],
+  "Self-service requests for application roles and groups. Approved access can be time-bound and expires automatically.": [
+    "features/admin/access-requests-page/access-requests-page.html"
+  ],
+  "Send reset e-mail": [
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Send reset link": [
+    "features/auth/forgot-password-page/forgot-password-page.html"
+  ],
+  "Send roles as Filter-Id": [
+    "features/admin/protocols/radius-settings/radius-settings.html"
+  ],
+  "Send test": [
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "Separate API after authentication": [
+    "features/admin/authorization-settings/authorization-settings.ts"
+  ],
+  "Server:": [
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.html"
+  ],
+  "Service account created. Copy the password now — it is not shown again.": [
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.ts"
+  ],
+  "Service account deleted.": [
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.ts"
+  ],
+  "Service accounts": [
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.html"
+  ],
+  "Service provider": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "Services ID": [
+    "features/admin/providers-page/providers-page.html"
+  ],
+  "Session revoked.": [
+    "features/admin/user-detail-page/user-detail-page.ts"
+  ],
+  "Sessions": [
+    "features/admin/admin-shell/admin-shell.ts",
+    "features/admin/sessions-page/sessions-page.html",
+    "features/admin/settings-page/settings-page.ts"
+  ],
+  "Set a password": [
+    "features/account/security-page/security-page.html"
+  ],
+  "Set password": [
+    "features/auth/reset-password-page/reset-password-page.html"
+  ],
+  "Set up": [
+    "features/account/security-page/security-page.html"
+  ],
+  "Settings": [
+    "features/admin/group-detail-page/group-detail-page.html",
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Settings & branding": [
+    "features/admin/admin-shell/admin-shell.ts"
+  ],
+  "Shared secret {editId}": [
+    "features/admin/protocols/radius-settings/radius-settings.html"
+  ],
+  "shared secret: {secret}": [
+    "features/admin/protocols/radius-settings/radius-settings.html"
+  ],
+  "SharePoint, legacy .NET (WIF/OWIN) and ADFS-era applications.": [
+    "features/admin/apps-page/apps-page.ts"
+  ],
+  "Show on the login page": [
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "SIEM": [
+    "features/admin/dashboard-page/dashboard-page.html"
+  ],
+  "SIEM webhooks": [
+    "features/admin/admin-shell/admin-shell.ts",
+    "features/admin/settings-page/settings-page.html",
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "Sign AuthnRequests": [
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "Sign in": [
+    "core/i18n/t.pipe.ts",
+    "features/admin/settings-page/settings-page.html",
+    "features/auth/login-page/login-page.html",
+    "features/auth/register-page/register-page.html",
+    "features/auth/reset-password-page/reset-password-page.html",
+    "features/onboarding/signup-page/signup-page.html"
+  ],
+  "Sign in · {name}": [
+    "features/auth/auth-context.service.ts"
+  ],
+  "Sign in requiring MFA (acr_values=mfa)": [
+    "features/reference/reference-page/reference-page.html"
+  ],
+  "Sign in to the portal to customise login branding and register OIDC apps.": [
+    "features/onboarding/signup-page/signup-page.html"
+  ],
+  "Sign in with {tenant}": [
+    "features/reference/reference-page/reference-page.html"
+  ],
+  "Sign in with a passkey": [
+    "features/admin/settings-page/settings-page.html",
+    "features/auth/login-page/login-page.html"
+  ],
+  "Sign in with Windows (Kerberos)": [
+    "features/auth/login-page/login-page.html"
+  ],
+  "Sign out": [
+    "features/account/account-shell/account-shell.html",
+    "features/admin/admin-shell/admin-shell.html",
+    "features/reference/reference-page/reference-page.html"
+  ],
+  "Sign out every other device?": [
+    "features/account/sessions-page/sessions-page.ts"
+  ],
+  "Sign out every user in this organisation (except you)? Enter a reason to confirm.": [
+    "features/admin/sessions-page/sessions-page.ts"
+  ],
+  "Sign out everyone": [
+    "features/admin/sessions-page/sessions-page.html"
+  ],
+  "Sign out other sessions": [
+    "features/account/sessions-page/sessions-page.html"
+  ],
+  "Sign the assertion": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "Sign the response": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "Sign-in failed": [
+    "features/auth/complete-page/complete-page.html"
+  ],
+  "Sign-in policy": [
+    "features/admin/app-detail-page/app-detail-page.ts"
+  ],
+  "Sign-in policy saved.": [
+    "features/admin/app-detail-page/app-detail-page.ts"
+  ],
+  "Sign-in was cancelled at the identity provider.": [
+    "features/auth/login-page/login-page.ts"
+  ],
+  "Signed in": [
+    "features/account/sessions-page/sessions-page.html"
+  ],
+  "Signed-in users may search the whole subtree (otherwise only their own entry and groups)": [
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.html"
+  ],
+  "Signing certificate {active} · SHA-256 {slice}… · expires {date}": [
+    "features/admin/protocols/idp-endpoints-card/idp-endpoints-card.html"
+  ],
+  "Signing certificate thumbprints (SHA-256):": [
+    "features/admin/protocols/wsfed-settings/wsfed-settings.html"
+  ],
+  "Signing key": [
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "Signing key rotated.": [
+    "features/admin/saml-idps-page/saml-idps-page.ts"
+  ],
+  "Signing secret (shown once)": [
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "Signing you in…": [
+    "features/auth/complete-page/complete-page.html"
+  ],
+  "single factor": [
+    "features/account/sessions-page/sessions-page.html"
+  ],
+  "Single logout URL": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "Single logout:": [
+    "features/admin/protocols/idp-endpoints-card/idp-endpoints-card.html"
+  ],
+  "Single sign-on (Redirect & POST):": [
+    "features/admin/protocols/idp-endpoints-card/idp-endpoints-card.html"
+  ],
+  "Single sign-on URL": [
+    "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "Single-page (public)": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "Single-page app": [
+    "features/admin/apps-page/apps-page.ts"
+  ],
+  "Social & OIDC federation": [
+    "features/admin/admin-shell/admin-shell.ts"
+  ],
+  "social login": [
+    "features/admin/dashboard-page/dashboard-page.html"
+  ],
+  "Social login": [
+    "features/admin/app-detail-page/app-detail-page.ts"
+  ],
+  "Social login & federation": [
+    "features/admin/providers-page/providers-page.html"
+  ],
+  "Something went wrong.": [
+    "core/problem-message.ts"
+  ],
+  "Source": [
+    "features/admin/app-detail-page/app-detail-page.html",
+    "features/admin/group-detail-page/group-detail-page.html",
+    "features/admin/groups-page/groups-page.html",
+    "features/admin/reports-page/reports-page.html",
+    "features/admin/users-page/users-page.html"
+  ],
+  "Source address": [
+    "features/admin/protocols/radius-settings/radius-settings.html"
+  ],
+  "Source IP or CIDR": [
+    "features/admin/protocols/radius-settings/radius-settings.html"
+  ],
+  "SP encryption certificate (PEM)": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "SP metadata URL / entity ID:": [
+    "features/admin/protocols/idp-endpoints-card/idp-endpoints-card.html"
+  ],
+  "SP signing certificates (PEM; one block each)": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "SSO (OIDC/OAuth2)": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Standard claims (sub, name, email, roles, groups, tenant, sid, amr, auth_time) are released by scope for OIDC/OAuth; SAML and WS-Federation receive every claim marked \"ID token\" as an attribute, the LDAP server exposes the attributes chosen on the Protocol tab. Add custom claims below.": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Start processing": [
+    "features/admin/privacy-page/privacy-page.html"
+  ],
+  "Started": [
+    "features/admin/sessions-page/sessions-page.html"
+  ],
+  "Static and rule-based groups, nesting, allow/deny grants": [
+    "features/admin/authorization-settings/authorization-settings.ts"
+  ],
+  "Static value": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Status": [
+    "features/account/access-page/access-page.html",
+    "features/account/privacy-page/privacy-page.html",
+    "features/admin/access-requests-page/access-requests-page.html",
+    "features/admin/apps-page/apps-page.html",
+    "features/admin/group-detail-page/group-detail-page.html",
+    "features/admin/kerberos-page/kerberos-page.html",
+    "features/admin/privacy-page/privacy-page.html",
+    "features/admin/protocols/radius-settings/radius-settings.html",
+    "features/admin/providers-page/providers-page.html",
+    "features/admin/reports-page/reports-page.html",
+    "features/admin/reviews-page/reviews-page.html",
+    "features/admin/saml-idps-page/saml-idps-page.html",
+    "features/admin/scim-page/scim-page.html",
+    "features/admin/users-page/users-page.html",
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "Stream audit events to your SIEM in real time. Available on the Enterprise plan.": [
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "Sub-tenants": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Subject": [
+    "features/admin/privacy-page/privacy-page.html"
+  ],
+  "Subject e-mail": [
+    "features/admin/privacy-page/privacy-page.html"
+  ],
+  "Submit request": [
+    "features/account/access-page/access-page.html",
+    "features/account/privacy-page/privacy-page.html"
+  ],
+  "Submitted": [
+    "features/account/access-page/access-page.html",
+    "features/admin/access-requests-page/access-requests-page.html"
+  ],
+  "Success": [
+    "features/admin/audit-page/audit-page.html"
+  ],
+  "Support e-mail": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Suspend": [
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Suspended": [
+    "features/admin/users-page/users-page.html"
+  ],
+  "svc-app": [
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.html"
+  ],
+  "svc-nexid@corp.local": [
+    "features/admin/ldap-page/ldap-page.html"
+  ],
+  "Symbol": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Sync complete: {seen} seen, {created} created, {updated} updated, {disabled} disabled, {deprovisioned} deprovisioned, {skipped} skipped.": [
+    "features/admin/ldap-page/ldap-page.ts"
+  ],
+  "Sync every (minutes, 0 = manual)": [
+    "features/admin/ldap-page/ldap-page.html"
+  ],
+  "Sync group memberships": [
+    "features/admin/ldap-page/ldap-page.html"
+  ],
+  "Sync now": [
+    "features/admin/ldap-page/ldap-page.html"
+  ],
+  "synced passkey": [
+    "features/account/security-page/security-page.html"
+  ],
+  "Target": [
+    "features/admin/audit-page/audit-page.html"
+  ],
+  "Target id": [
+    "features/admin/audit-page/audit-page.html"
+  ],
+  "Team ID": [
+    "features/admin/providers-page/providers-page.html"
+  ],
+  "Tenant administrator": [
+    "features/admin/user-detail-page/user-detail-page.html",
+    "features/admin/users-page/users-page.html"
+  ],
+  "Tenant URL:": [
+    "features/admin/scim-page/scim-page.html"
+  ],
+  "terms": [
+    "features/auth/register-page/register-page.html"
+  ],
+  "Terms": [
+    "features/auth/auth-layout/auth-layout.html"
+  ],
+  "Terms accepted": [
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Terms URL": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Test connection": [
+    "features/admin/ldap-page/ldap-page.html"
+  ],
+  "Test event queued; it will be delivered within a few seconds.": [
+    "features/admin/webhooks-page/webhooks-page.ts"
+  ],
+  "Text": [
+    "features/admin/settings-page/settings-page.ts"
+  ],
+  "That code is invalid or has expired.": [
+    "features/device/device-page/device-page.html"
+  ],
+  "That identity provider is no longer available.": [
+    "features/auth/login-page/login-page.ts"
+  ],
+  "The {protocol} settings (endpoints, certificates, attributes) are configured on the next page.": [
+    "features/admin/apps-page/apps-page.html"
+  ],
+  "The administrator receives an invitation. You can also manage the child from the tenant switcher in the sidebar.": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "The authenticator was enabled but the sign-in could not be completed. Please sign in again.": [
+    "features/auth/mfa-page/mfa-page.ts"
+  ],
+  "The external account was linked.": [
+    "features/account/security-page/security-page.html"
+  ],
+  "The identity provider did not send an e-mail address.": [
+    "features/auth/login-page/login-page.ts"
+  ],
+  "The identity provider response could not be verified.": [
+    "features/auth/login-page/login-page.ts"
+  ],
+  "The Kerberos service needs a keytab for": [
+    "features/admin/kerberos-page/kerberos-page.html"
+  ],
+  "The passkey was added but the sign-in could not be completed. Please sign in again.": [
+    "features/auth/mfa-page/mfa-page.ts"
+  ],
+  "The request was denied{reason}.": [
+    "features/device/device-page/device-page.html"
+  ],
+  "The security-key prompt was cancelled or timed out.": [
+    "core/problem-message.ts"
+  ],
+  "The server could not be reached.": [
+    "core/problem-message.ts"
+  ],
+  "The sign-in response was incomplete. Please try again.": [
+    "features/auth/complete-page/complete-page.ts"
+  ],
+  "This account is not active.": [
+    "features/auth/login-page/login-page.ts"
+  ],
+  "This application requires multi-factor authentication. Set up a second factor to continue.": [
+    "features/auth/mfa-page/mfa-page.html"
+  ],
+  "this device": [
+    "features/account/sessions-page/sessions-page.html"
+  ],
+  "This organisation has reached its identity limit.": [
+    "features/auth/login-page/login-page.ts"
+  ],
+  "This organisation is not available.": [
+    "features/auth/login-page/login-page.ts"
+  ],
+  "This sign-in": [
+    "features/account/profile-page/profile-page.html"
+  ],
+  "Time": [
+    "features/admin/audit-page/audit-page.html"
+  ],
+  "Time-based one-time codes (TOTP, RFC 6238).": [
+    "features/account/security-page/security-page.html"
+  ],
+  "Title": [
+    "features/account/profile-page/profile-page.html"
+  ],
+  "TLS is required before binding.": [
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.html"
+  ],
+  "to continue to": [
+    "features/auth/auth-layout/auth-layout.html"
+  ],
+  "Token": [
+    "features/admin/dashboard-page/dashboard-page.html",
+    "features/admin/scim-page/scim-page.html"
+  ],
+  "Token endpoint:": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "Token lifetime (minutes)": [
+    "features/admin/protocols/wsfed-settings/wsfed-settings.html"
+  ],
+  "Token response": [
+    "features/reference/reference-page/reference-page.html"
+  ],
+  "Token type": [
+    "features/admin/protocols/wsfed-settings/wsfed-settings.html"
+  ],
+  "Too many attempts. Please wait a minute and try again.": [
+    "core/problem-message.ts"
+  ],
+  "Transient": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "Try the pre-registered Reference App (": [
+    "features/onboarding/signup-page/signup-page.html"
+  ],
+  "Try the Reference App": [
+    "features/onboarding/signup-page/signup-page.html"
+  ],
+  "Type": [
+    "features/account/access-page/access-page.html",
+    "features/account/privacy-page/privacy-page.html",
+    "features/account/security-page/security-page.html",
+    "features/admin/privacy-page/privacy-page.html",
+    "features/admin/protocols/oidc-settings/oidc-settings.html",
+    "features/admin/providers-page/providers-page.html"
+  ],
+  "Unlimited on ": [
+    "features/admin/dashboard-page/dashboard-page.html"
+  ],
+  "Unlink": [
+    "features/account/security-page/security-page.html"
+  ],
+  "Unlink this account?": [
+    "features/account/security-page/security-page.ts"
+  ],
+  "unlinked": [
+    "features/admin/privacy-page/privacy-page.html"
+  ],
+  "Unlock": [
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Unspecified (claim below)": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "until {date}": [
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "unverified": [
+    "features/account/profile-page/profile-page.html"
+  ],
+  "Update password": [
+    "features/account/security-page/security-page.html"
+  ],
+  "Uppercase": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "urn:sharepoint:portal": [
+    "features/admin/protocols/wsfed-settings/wsfed-settings.html"
+  ],
+  "Use a passkey or security key": [
+    "features/auth/mfa-page/mfa-page.html"
+  ],
+  "Use a recovery code": [
+    "features/auth/mfa-page/mfa-page.ts"
+  ],
+  "Use an authenticator app": [
+    "features/auth/mfa-page/mfa-page.html"
+  ],
+  "Use authenticator app": [
+    "features/auth/mfa-page/mfa-page.ts"
+  ],
+  "Use recovery code": [
+    "features/auth/mfa-page/mfa-page.html"
+  ],
+  "Use security key / passkey": [
+    "features/auth/mfa-page/mfa-page.ts"
+  ],
+  "Use your security key or passkey": [
+    "features/auth/mfa-page/mfa-page.html"
+  ],
+  "User": [
+    "features/account/access-page/access-page.html",
+    "features/admin/group-detail-page/group-detail-page.html",
+    "features/admin/reports-page/reports-page.html",
+    "features/admin/reviews-page/reviews-page.html",
+    "features/admin/sessions-page/sessions-page.html",
+    "features/admin/users-page/users-page.html"
+  ],
+  "User attribute": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "User DN:": [
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.html"
+  ],
+  "User filter": [
+    "features/admin/ldap-page/ldap-page.html"
+  ],
+  "User filter:": [
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.html"
+  ],
+  "user id": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "User id": [
+    "features/admin/protocols/wsfed-settings/wsfed-settings.html"
+  ],
+  "user name": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "User name": [
+    "features/account/profile-page/profile-page.html",
+    "features/admin/protocols/wsfed-settings/wsfed-settings.html"
+  ],
+  "User name or e-mail": [
+    "features/auth/login-page/login-page.html"
+  ],
+  "User reactivated.": [
+    "features/admin/user-detail-page/user-detail-page.ts"
+  ],
+  "user.login, admin., privacy.": [
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "UserInfo response": [
+    "features/reference/reference-page/reference-page.html"
+  ],
+  "Users": [
+    "features/admin/admin-shell/admin-shell.ts",
+    "features/admin/users-page/users-page.html"
+  ],
+  "Users may request membership": [
+    "features/admin/group-detail-page/group-detail-page.html"
+  ],
+  "Users without a second factor are guided through enrolment on their next sign-in. Clients can also request MFA with": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Users without MFA": [
+    "features/admin/reports-page/reports-page.html"
+  ],
+  "Users:": [
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.html"
+  ],
+  "Value / attribute": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "verified": [
+    "features/account/profile-page/profile-page.html"
+  ],
+  "Verify": [
+    "features/admin/webhooks-page/webhooks-page.html",
+    "features/auth/mfa-page/mfa-page.html"
+  ],
+  "Verify & enable": [
+    "shared/totp-enroll/totp-enroll.html"
+  ],
+  "Verify integrity": [
+    "features/admin/audit-page/audit-page.html"
+  ],
+  "Verify it's you": [
+    "features/auth/mfa-page/mfa-page.html"
+  ],
+  "Via": [
+    "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "via group": [
+    "features/account/access-page/access-page.html"
+  ],
+  "vpn": [
+    "features/admin/protocols/ldap-app-settings/ldap-app-settings.html"
+  ],
+  "VPN concentrators, firewalls, 802.1X controllers — PAP with TOTP.": [
+    "features/admin/apps-page/apps-page.ts"
+  ],
+  "Waiting for your approval": [
+    "features/account/access-page/access-page.html"
+  ],
+  "Web (confidential)": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "Web application": [
+    "features/admin/apps-page/apps-page.ts"
+  ],
+  "WebAuthn & TOTP": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "What do you need?": [
+    "features/account/access-page/access-page.html"
+  ],
+  "When": [
+    "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "When the limit is reached, the oldest session is signed out. Refresh tokens stop working when their session ends.": [
+    "features/admin/settings-page/settings-page.html"
+  ],
+  "Where you're signed in": [
+    "features/account/sessions-page/sessions-page.html"
+  ],
+  "Windows sign-in (Kerberos)": [
+    "features/admin/admin-shell/admin-shell.ts",
+    "features/admin/kerberos-page/kerberos-page.html"
+  ],
+  "Windows sign-in is not available on this device or network. Sign in another way.": [
+    "features/auth/login-page/login-page.ts"
+  ],
+  "Without MFA only": [
+    "features/admin/sessions-page/sessions-page.html"
+  ],
+  "Work e-mail": [
+    "features/onboarding/signup-page/signup-page.html"
+  ],
+  "Written at sign-in; the token carries only authz_ctx; applications read Redis or the entitlements API": [
+    "features/admin/authorization-settings/authorization-settings.ts"
+  ],
+  "WS-* claim URIs (ADFS style)": [
+    "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "WS-Federation relying party": [
+    "features/admin/apps-page/apps-page.ts"
+  ],
+  "WS-Federation settings saved.": [
+    "features/admin/protocols/wsfed-settings/wsfed-settings.ts"
+  ],
+  "XXXX-XXXX": [
+    "features/device/device-page/device-page.html"
+  ],
+  "you": [
+    "features/admin/sessions-page/sessions-page.html"
+  ],
+  "You are administering a child tenant. Changes apply to that organisation.": [
+    "features/admin/admin-shell/admin-shell.html"
+  ],
+  "You have been signed out.": [
+    "features/auth/login-page/login-page.html"
+  ],
+  "Your e-mail address is confirmed.": [
+    "features/auth/confirm-email-page/confirm-email-page.ts"
+  ],
+  "Your environment is ready": [
+    "features/onboarding/signup-page/signup-page.html"
+  ],
+  "Your name": [
+    "features/onboarding/signup-page/signup-page.html"
+  ],
+  "Your password is managed by your organisation's directory (LDAP / Active Directory).": [
+    "features/account/security-page/security-page.html"
+  ],
+  "Your password was changed and other sessions were signed out.": [
+    "features/auth/reset-password-page/reset-password-page.html"
+  ],
+  "Your profile is managed by your organisation's directory.": [
+    "features/account/profile-page/profile-page.html"
+  ],
+  "Your requests": [
+    "features/account/privacy-page/privacy-page.html"
+  ],
+  "Your sign-in attempt expired. Please try again.": [
+    "features/auth/login-page/login-page.ts"
+  ],
+  "Your users sign in at /login?tenant=": [
+    "features/onboarding/signup-page/signup-page.html"
+  ],
+  "Your verification step expired. Please sign in again.": [
+    "features/auth/login-page/login-page.ts"
+  ],
+  "Your Windows domain is not connected to this organisation.": [
+    "features/auth/login-page/login-page.ts"
+  ],
+  "yyyy-MM-dd HH:mm:ss": [
+    "features/admin/audit-page/audit-page.html"
+  ]
+}

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Nexid.Authz.SharedKernel\Nexid.Authz.SharedKernel.csproj" />
+    <ProjectReference Include="..\..\Common\Nexid.Common.Application\Nexid.Common.Application.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Persistence ports (DbSet) are part of the Application layer, as in the Nexid identity repository. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+    <PackageReference Include="Microsoft.Extensions.Http" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Nexid.Authz.Tests" />
+  </ItemGroup>
+</Project>

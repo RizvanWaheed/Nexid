@@ -1,0 +1,189 @@
+# Docker Swarm production stack:  docker stack deploy -c deploy/docker-stack.yml nexid
+# Prerequisites (once):
+#   openssl rand -base64 48 | docker secret create nexid_internal_key -
+#   docker secret create nexid_oidc_signing scripts/out/signing.pfx      # scripts/generate-signing-cert.sh (OIDC + OAuth 2.0 token keys)
+#   docker secret create nexid_ldaps_cert <pfx>                          # LDAPS / StartTLS certificate for the LDAP server
+#   docker secret create nexid_krb5_keytab <keytab>; docker secret create nexid_krb5_conf <krb5.conf>   # Kerberos SPNEGO
+#   openssl rand -base64 48 | docker secret create nexid_authz_internal_key -   # service tokens between the authorization services
+#   docker secret create nexid_db_password <file>          # use [A-Za-z0-9] characters (substituted into the connection string)
+# Images are built and pushed from the Dockerfile (see its header) as ${REGISTRY}/nexid-<service>:${TAG}.
+# Published (mode=host so client addresses are preserved): gateway 8080/tcp (NGINX + Keepalived in front, deploy/nginx.conf),
+# LDAP server 389/636 tcp and RADIUS 1812/udp (NAS clients are identified by source address: routing-mesh SNAT would break that).
+# All other services are reachable only on the encrypted overlay network.
+x-service: &service
+  networks: [ backend ]
+  secrets: [ nexid_internal_key, nexid_db_password ]
+  environment: &env
+    ASPNETCORE_ENVIRONMENT: Production
+    NEXID_INTERNAL_KEY_FILE: /run/secrets/nexid_internal_key
+    NEXID_DB_PASSWORD_FILE: /run/secrets/nexid_db_password
+    # Database engine: PostgreSql (default), SqlServer, Oracle or MySql; __FROM_FILE__ is replaced with the nexid_db_password secret.
+    # SQL Server Always On:  DB_PROVIDER=SqlServer
+    #   DB_CONNECTION="Server=tcp:<listener>,1433;Database=nexid;User Id=nexid;Password=__FROM_FILE__;MultiSubnetFailover=True;Encrypt=True"
+    #   DB_READ_CONNECTION="<same>;ApplicationIntent=ReadOnly"   (query handlers then read from a readable secondary)
+    Database__Provider: "${DB_PROVIDER:-PostgreSql}"
+    Database__EnableRetryOnFailure: "${DB_RETRY:-true}"
+    ConnectionStrings__Nexid: "${DB_CONNECTION:-Host=${PG_HOST};Database=nexid;Username=nexid;Password=__FROM_FILE__}"
+    ConnectionStrings__NexidRead: "${DB_READ_CONNECTION:-}"
+    Cache__Kind: Redis
+    Cache__Endpoints__0: "redis:6379"
+    Nexid__PublicOrigin: "${PUBLIC_ORIGIN}"
+    Nexid__BaseDomain: "${BASE_DOMAIN}"
+    Nexid__Smtp__Host: "${SMTP_HOST}"
+  # Secrets are read at start-up by scripts/swarm-entrypoint.sh (exports Nexid__Internal__SigningKey and the DB password).
+  entrypoint: ["/bin/sh", "/app/swarm-entrypoint.sh"]
+  deploy: &deploy
+    replicas: 2
+    update_config: { parallelism: 1, order: start-first, failure_action: rollback }
+    restart_policy: { condition: any, delay: 5s }
+
+# Authorization services: same database (schemas authz_*), Nexid as token issuer (audience nexid-authz). Discovery and
+# JWKS are fetched from the gateway on the overlay network; tokens are validated against the public issuer.
+x-authz: &authz
+  networks: [ backend ]
+  secrets: [ nexid_authz_internal_key, nexid_db_password ]
+  environment:
+    ASPNETCORE_ENVIRONMENT: Production
+    AUTHZ_INTERNAL_KEY_FILE: /run/secrets/nexid_authz_internal_key
+    NEXID_DB_PASSWORD_FILE: /run/secrets/nexid_db_password
+    Database__Provider: "${DB_PROVIDER:-PostgreSql}"
+    Database__EnableRetryOnFailure: "${DB_RETRY:-true}"
+    ConnectionStrings__Authz: "${DB_CONNECTION:-Host=${PG_HOST};Database=nexid;Username=nexid;Password=__FROM_FILE__}"
+    ConnectionStrings__AuthzRead: "${DB_READ_CONNECTION:-}"
+    Cache__Kind: Redis
+    Cache__Endpoints__0: "redis:6379"
+    Authz__Authentication__Authority: "${PUBLIC_ORIGIN}"
+    Authz__Authentication__BackchannelAddress: "http://gateway:8080"
+  entrypoint: ["/bin/sh", "/app/swarm-entrypoint.sh"]
+  deploy: *deploy
+
+services:
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    networks: [ backend ]
+    deploy: { replicas: 1 }
+
+  gateway:
+    <<: *service
+    image: ${REGISTRY}/nexid-gateway:${TAG}
+    ports:
+      - { target: 8080, published: 8080, protocol: tcp, mode: host }
+    deploy:
+      mode: global   # one gateway per node, matching the NGINX upstream list
+      update_config: { parallelism: 1, order: stop-first, failure_action: rollback }
+      restart_policy: { condition: any, delay: 5s }
+
+  session:      { <<: *service, image: "${REGISTRY}/nexid-session:${TAG}" }
+  password:     { <<: *service, image: "${REGISTRY}/nexid-password:${TAG}" }
+  totp:         { <<: *service, image: "${REGISTRY}/nexid-totp:${TAG}" }
+  federation:   { <<: *service, image: "${REGISTRY}/nexid-federation:${TAG}" }
+  ldap:         { <<: *service, image: "${REGISTRY}/nexid-ldap:${TAG}" }
+  appregistry:  { <<: *service, image: "${REGISTRY}/nexid-appregistry:${TAG}" }
+  saml:         { <<: *service, image: "${REGISTRY}/nexid-saml:${TAG}" }
+  wsfed:        { <<: *service, image: "${REGISTRY}/nexid-wsfed:${TAG}" }
+  scim:         { <<: *service, image: "${REGISTRY}/nexid-scim:${TAG}" }
+  directory:    { <<: *service, image: "${REGISTRY}/nexid-directory:${TAG}" }
+  governance:   { <<: *service, image: "${REGISTRY}/nexid-governance:${TAG}" }
+  audit:        { <<: *service, image: "${REGISTRY}/nexid-audit:${TAG}" }
+  privacy:      { <<: *service, image: "${REGISTRY}/nexid-privacy:${TAG}" }
+
+  passkey:
+    <<: *service
+    image: ${REGISTRY}/nexid-passkey:${TAG}
+    environment:
+      <<: *env
+      Nexid__WebAuthn__RelyingPartyId: "${BASE_DOMAIN}"
+      Nexid__WebAuthn__Origins__0: "${PUBLIC_ORIGIN}"
+
+  # OIDC and OAuth 2.0 issue tokens with the same certificates over the same store (schema oauth, created by the OAuth service).
+  oauth:
+    <<: *service
+    image: ${REGISTRY}/nexid-oauth:${TAG}
+    # Also holds the authorization services' key: the token endpoint asks them for entitlement claims (authz_*).
+    secrets: [ nexid_internal_key, nexid_db_password, nexid_oidc_signing, nexid_authz_internal_key ]
+    environment:
+      <<: *env
+      AUTHZ_INTERNAL_KEY_FILE: /run/secrets/nexid_authz_internal_key
+      Nexid__Signing__SigningCertificatePath: /run/secrets/nexid_oidc_signing
+      Nexid__Signing__SigningCertificatePassword: "${OIDC_CERT_PASSWORD}"
+
+  oidc:
+    <<: *service
+    image: ${REGISTRY}/nexid-oidc:${TAG}
+    secrets: [ nexid_internal_key, nexid_db_password, nexid_oidc_signing ]
+    environment:
+      <<: *env
+      Nexid__Signing__SigningCertificatePath: /run/secrets/nexid_oidc_signing
+      Nexid__Signing__SigningCertificatePassword: "${OIDC_CERT_PASSWORD}"
+
+  kerberos:
+    <<: *service
+    image: ${REGISTRY}/nexid-kerberos:${TAG}   # built with --target kerberos
+    secrets:
+      - nexid_internal_key
+      - nexid_db_password
+      - { source: nexid_krb5_keytab, target: http.keytab, mode: 0400 }
+      - { source: nexid_krb5_conf, target: krb5.conf }
+    environment:
+      <<: *env
+      KRB5_KTNAME: /run/secrets/http.keytab
+      KRB5_CONFIG: /run/secrets/krb5.conf
+
+  ldapserver:
+    <<: *service
+    image: ${REGISTRY}/nexid-ldapserver:${TAG}
+    secrets: [ nexid_internal_key, nexid_db_password, nexid_ldaps_cert ]
+    ports:
+      - { target: 3389, published: 389, protocol: tcp, mode: host }
+      - { target: 3636, published: 636, protocol: tcp, mode: host }
+    environment:
+      <<: *env
+      Nexid__LdapServer__CertificatePath: /run/secrets/nexid_ldaps_cert
+      Nexid__LdapServer__CertificatePassword: "${LDAPS_CERT_PASSWORD}"
+      Nexid__LdapServer__PublicHost: "${LDAP_PUBLIC_HOST}"
+    deploy:
+      mode: global
+      update_config: { parallelism: 1, order: stop-first, failure_action: rollback }
+
+  radius:
+    <<: *service
+    image: ${REGISTRY}/nexid-radius:${TAG}
+    ports:
+      - { target: 1812, published: 1812, protocol: udp, mode: host }
+    environment:
+      <<: *env
+      Nexid__Radius__PublicHost: "${RADIUS_PUBLIC_HOST}"
+    deploy:
+      mode: global
+      update_config: { parallelism: 1, order: stop-first, failure_action: rollback }
+
+  tenant:
+    <<: *service
+    image: ${REGISTRY}/nexid-tenant:${TAG}
+    # The console edits the organisation's access profile through the tenant service.
+    secrets: [ nexid_internal_key, nexid_db_password, nexid_authz_internal_key ]
+    environment:
+      <<: *env
+      AUTHZ_INTERNAL_KEY_FILE: /run/secrets/nexid_authz_internal_key
+      Nexid__AllowPublicSignup: "${ALLOW_PUBLIC_SIGNUP:-false}"
+
+  authz-decision: { <<: *authz, image: "${REGISTRY}/nexid-authz-decision:${TAG}" }
+  authz-rbac:     { <<: *authz, image: "${REGISTRY}/nexid-authz-rbac:${TAG}" }
+  authz-groups:   { <<: *authz, image: "${REGISTRY}/nexid-authz-groups:${TAG}" }
+  authz-abac:     { <<: *authz, image: "${REGISTRY}/nexid-authz-abac:${TAG}" }
+  authz-rebac:    { <<: *authz, image: "${REGISTRY}/nexid-authz-rebac:${TAG}" }
+
+networks:
+  backend:
+    driver: overlay
+    driver_opts: { encrypted: "true" }
+
+secrets:
+  nexid_internal_key: { external: true }
+  nexid_db_password: { external: true }
+  nexid_authz_internal_key: { external: true }
+  nexid_oidc_signing: { external: true }
+  nexid_ldaps_cert: { external: true }
+  nexid_krb5_keytab: { external: true }
+  nexid_krb5_conf: { external: true }

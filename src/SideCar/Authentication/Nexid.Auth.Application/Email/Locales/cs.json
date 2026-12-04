@@ -1,0 +1,14 @@
+{
+  "confirm.subject": "Potvrďte svůj účet {tenant}",
+  "confirm.intro": "Potvrďte svou e-mailovou adresu a aktivujte účet {tenant}.",
+  "confirm.action": "Potvrdit e-mail",
+  "confirm.note": "Platnost odkazu vyprší za 24 hodin. Pokud jste účet nevytvořili, tuto zprávu ignorujte.",
+  "reset.subject": "Obnovte své heslo k {tenant}",
+  "reset.intro": "Bylo požádáno o obnovení hesla k vašemu účtu {tenant}.",
+  "reset.action": "Zvolit nové heslo",
+  "reset.note": "Platnost odkazu vyprší za 1 hodinu. Pokud jste o to nežádali, tento e-mail ignorujte.",
+  "invite.subject": "Byli jste pozváni do {tenant}",
+  "invite.intro": "Správce pro vás vytvořil účet v {tenant}.",
+  "invite.action": "Nastavit heslo",
+  "footer": "Odesláno službou {product}"
+}

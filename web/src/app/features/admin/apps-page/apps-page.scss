@@ -1,0 +1,22 @@
+.types {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.5rem;
+}
+
+.type {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  cursor: pointer;
+  input {
+    display: none;
+  }
+  &.selected {
+    border-color: var(--primary, #4f46e5);
+    box-shadow: 0 0 0 1px var(--primary, #4f46e5);
+  }
+}

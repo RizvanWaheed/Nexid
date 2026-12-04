@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Domain primitives shared by every authorization service's Domain layer; builds on Nexid.Common.SharedKernel. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\Common\Nexid.Common.SharedKernel\Nexid.Common.SharedKernel.csproj" />
+  </ItemGroup>
+</Project>

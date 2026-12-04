@@ -1,0 +1,163 @@
+<div class="page-header">
+  <div>
+    <h1>{{ 'Social login & federation' | t }}</h1>
+    <p>{{ 'Add Google, GitHub, Microsoft, Apple or any OIDC identity provider — no code required.' | t }}</p>
+  </div>
+  @if (store.isAdmin()) {
+    <button class="btn primary" (click)="startNew()">{{ 'Add provider' | t }}</button>
+  }
+</div>
+<div class="alert info mb">
+  {{ 'Register this redirect URI with each provider:' | t }} <code>{{ callback() }}</code>
+</div>
+<nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
+
+@if (editing()) {
+  <form class="card stack my" (ngSubmit)="save()">
+    <h2>{{ '{editId} provider' | t: { editId: editId() ? ('Edit' | t) : ('New' | t) } }}</h2>
+    <div class="grid-2">
+      <label class="field">
+        <span>{{ 'Type' | t }}</span>
+        <select
+          name="k"
+          [(ngModel)]="form.kind"
+          (ngModelChange)="form.displayName = labelFor($event)"
+          [disabled]="!!editId()"
+        >
+          <option value="Google">{{ 'Google' | t }}</option>
+          <option value="GitHub">{{ 'GitHub' | t }}</option>
+          <option value="Microsoft">{{ 'Microsoft' | t }}</option>
+          <option value="Apple">{{ 'Apple' | t }}</option>
+          <option value="Oidc">{{ 'Enterprise OIDC' | t }}</option>
+        </select>
+        <small>{{ help[form.kind] | t }}</small>
+      </label>
+      <label class="field">
+        <span>{{ 'Button label' | t }}</span>
+        <input type="text" name="dn" [(ngModel)]="form.displayName" required />
+      </label>
+      <label class="field">
+        <span>{{ form.kind === 'Apple' ? ('Services ID' | t) : ('Client ID' | t) }}</span>
+        <input type="text" name="ci" [(ngModel)]="form.clientId" required />
+      </label>
+      @if (form.kind !== 'Apple') {
+        <label class="field">
+          <span>{{ 'Client secret' | t }}</span>
+          <input
+            type="password"
+            name="cs"
+            [(ngModel)]="form.clientSecret"
+            [placeholder]="editId() ? ('Leave blank to keep' | t) : ''"
+            autocomplete="off"
+          />
+        </label>
+      }
+      @if (form.kind === 'Microsoft' || form.kind === 'Oidc') {
+        <label class="field">
+          <span>{{ form.kind === 'Oidc' ? ('Issuer URL' | t) : ('Entra tenant' | t) }}</span>
+          <input
+            type="text"
+            name="au"
+            [(ngModel)]="form.authority"
+            [placeholder]="form.kind === 'Oidc' ? examples.oidcIssuerUrl : 'common'"
+          />
+        </label>
+      }
+      @if (form.kind === 'Apple') {
+        <label class="field">
+          <span>{{ 'Team ID' | t }}</span>
+          <input type="text" name="ti" [(ngModel)]="form.appleTeamId" />
+        </label>
+        <label class="field">
+          <span>{{ 'Key ID' | t }}</span>
+          <input type="text" name="ki" [(ngModel)]="form.appleKeyId" />
+        </label>
+      }
+      <label class="field">
+        <span>{{ 'Scopes (optional)' | t }}</span>
+        <input type="text" name="sc" [(ngModel)]="form.scopes" [placeholder]="'default' | t" />
+      </label>
+      <label class="field">
+        <span>{{ 'Add new users to group' | t }}</span>
+        <select name="g" [(ngModel)]="form.defaultGroupId">
+          <option [ngValue]="null">{{ 'None' | t }}</option>
+          @for (g of groups(); track g.id) {
+            <option [ngValue]="g.id">{{ g.name }}</option>
+          }
+        </select>
+      </label>
+    </div>
+    @if (form.kind === 'Apple') {
+      <label class="field">
+        <span>{{ 'Private key (.p8 contents)' | t }}</span>
+        <textarea
+          name="pk"
+          [(ngModel)]="form.applePrivateKey"
+          [placeholder]="editId() ? ('Leave blank to keep the stored key' | t) : ('-----BEGIN PRIVATE KEY-----' | t)"
+        ></textarea>
+      </label>
+    }
+    <div class="row">
+      <label class="check">
+        <input type="checkbox" name="en" [(ngModel)]="form.enabled" />
+        <span>{{ 'Enabled' | t }}</span>
+      </label>
+      <label class="check">
+        <input type="checkbox" name="ap" [(ngModel)]="form.autoProvision" />
+        <span>{{ 'Create accounts on first sign-in' | t }}</span>
+      </label>
+      <label class="check">
+        <input type="checkbox" name="al" [(ngModel)]="form.autoLinkByVerifiedEmail" />
+        <span>{{ 'Link to existing accounts by verified e-mail' | t }}</span>
+      </label>
+    </div>
+    <div class="row">
+      <button class="btn primary" type="submit">{{ 'Save' | t }}</button>
+      <button class="btn" type="button" (click)="editing.set(false)">{{ 'Cancel' | t }}</button>
+    </div>
+  </form>
+}
+
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>{{ 'Provider' | t }}</th>
+        <th>{{ 'Type' | t }}</th>
+        <th>{{ 'Client ID' | t }}</th>
+        <th>{{ 'Linked users' | t }}</th>
+        <th>{{ 'Status' | t }}</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (p of providers(); track p.id) {
+        <tr>
+          <td>
+            <strong>{{ p.displayName }}</strong>
+          </td>
+          <td>{{ p.kind === 'Oidc' ? ('Enterprise OIDC' | t) : p.kind }}</td>
+          <td class="mono small">{{ p.clientId }}</td>
+          <td>{{ p.linkedUsers }}</td>
+          <td>
+            @if (p.enabled) {
+              <span class="badge ok">{{ 'enabled' | t }}</span>
+            } @else {
+              <span class="badge">{{ 'disabled' | t }}</span>
+            }
+          </td>
+          <td class="right nowrap">
+            @if (store.isAdmin()) {
+              <button class="btn sm" (click)="edit(p)">{{ 'Edit' | t }}</button>
+              <button class="btn sm danger" (click)="remove(p)">{{ 'Delete' | t }}</button>
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6" class="empty">{{ 'No external providers configured.' | t }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

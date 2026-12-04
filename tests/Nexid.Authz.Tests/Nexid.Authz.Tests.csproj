@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!-- xUnit.net v3: the test project is a self-hosted executable run by Microsoft.Testing.Platform (global.json). -->
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+  <!-- Inner layers (domain rules, engines, decision combining) and the SDK; service Api projects are checked as source. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Services\Authz.Rbac\Nexid.Authz.Rbac.Infrastructure\Nexid.Authz.Rbac.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Services\Authz.Groups\Nexid.Authz.Groups.Infrastructure\Nexid.Authz.Groups.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Services\Authz.Abac\Nexid.Authz.Abac.Infrastructure\Nexid.Authz.Abac.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Services\Authz.Rebac\Nexid.Authz.Rebac.Infrastructure\Nexid.Authz.Rebac.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Services\Authz.Decision\Nexid.Authz.Decision.Infrastructure\Nexid.Authz.Decision.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Sdk\Nexid.Authz.Client\Nexid.Authz.Client.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

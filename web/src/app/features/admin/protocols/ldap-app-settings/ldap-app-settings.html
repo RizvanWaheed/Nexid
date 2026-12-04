@@ -1,0 +1,103 @@
+<nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
+@if (secret(); as s) {
+  <div class="secret mb">
+    {{ 'bind DN: {dn}' | t: { dn: s.dn } }}<br />{{ 'password: {secret}' | t: { secret: s.secret } }}
+  </div>
+}
+<div class="grid-2 align-start">
+  <form class="card stack" (ngSubmit)="save()">
+    <h2>{{ 'Directory view' | t }}</h2>
+    <label class="field">
+      <span>{{ "Organisation (o=) — the application's subtree" | t }}</span>
+      <input type="text" name="o" [(ngModel)]="org" pattern="[a-z0-9-]+" [placeholder]="'vpn' | t" required />
+    </label>
+    <div class="field">
+      <span>{{ 'Released attributes (uid, cn, objectClass and entryUUID are always present)' | t }}</span>
+      <div class="chips">
+        @for (a of attributes; track a) {
+          <label class="check small">
+            <input type="checkbox" [checked]="released.includes(a)" (change)="toggle(a)" />
+            <span>{{ a }}</span>
+          </label>
+        }
+      </div>
+    </div>
+    <label class="check small">
+      <input type="checkbox" name="ucs" [(ngModel)]="usersCanSearch" />
+      <span>{{ 'Signed-in users may search the whole subtree (otherwise only their own entry and groups)' | t }}</span>
+    </label>
+    <p class="small muted">
+      {{
+        'Only users assigned to the application are visible when "Only assigned users" is on in the sign-in policy.' | t
+      }}
+    </p>
+    @if (store.isAdmin()) {
+      <div>
+        <button class="btn primary" type="submit" [disabled]="!org">{{ 'Save' | t }}</button>
+      </div>
+    }
+  </form>
+  @if (view(); as v) {
+    <div class="stack">
+      <div class="card stack small">
+        <h2>{{ 'Connection' | t }}</h2>
+        <div>
+          <span class="muted">{{ 'Server:' | t }}</span> <code>{{ v.connection.host }}</code>
+          @if (v.connection.ldapsPort) {
+            {{ '· LDAPS' | t }} <code>{{ v.connection.ldapsPort }}</code>
+          }
+          @if (v.connection.ldapPort) {
+            {{ '· LDAP' | t }} <code>{{ v.connection.ldapPort }}</code
+            >{{ v.connection.startTls ? (' (StartTLS)' | t) : '' }}
+          }
+        </div>
+        @if (v.connection.tlsRequiredForBind) {
+          <div class="muted">{{ 'TLS is required before binding.' | t }}</div>
+        }
+        <div>
+          <span class="muted">{{ 'Base DN:' | t }}</span> <code>{{ v.connection.baseDn }}</code>
+        </div>
+        <div>
+          <span class="muted">{{ 'Users:' | t }}</span> <code>{{ v.connection.usersDn }}</code> ·
+          <span class="muted">{{ 'Groups:' | t }}</span> <code>{{ v.connection.groupsDn }}</code>
+        </div>
+        <div>
+          <span class="muted">{{ 'User DN:' | t }}</span> <code>{{ v.connection.userDnTemplate }}</code>
+        </div>
+        <div>
+          <span class="muted">{{ 'User filter:' | t }}</span> <code>{{ v.connection.userFilter }}</code> ·
+          <span class="muted">{{ 'Group filter:' | t }}</span> <code>{{ v.connection.groupFilter }}</code>
+        </div>
+        <div class="muted">{{ v.connection.mfaHint }}</div>
+      </div>
+      <div class="card stack">
+        <h2>{{ 'Service accounts' | t }}</h2>
+        @for (a of v.serviceAccounts; track a.id) {
+          <div class="row between small">
+            <span>
+              <code>{{ a.bindDn }}</code>
+              <br />
+              <span class="muted">{{
+                'last used {date}' | t: { date: a.lastUsedAt ? (a.lastUsedAt | nxDate: 'short') : 'never' }
+              }}</span>
+            </span>
+            @if (store.isAdmin()) {
+              <span class="row">
+                <button class="btn sm" (click)="rotate(a.id)">{{ 'Rotate' | t }}</button>
+                <button class="btn sm danger" (click)="removeAccount(a.id)">{{ 'Delete' | t }}</button>
+              </span>
+            }
+          </div>
+        } @empty {
+          <p class="small muted">{{ 'No service accounts. Applications bind with one to search for users.' | t }}</p>
+        }
+        @if (store.isAdmin()) {
+          <div class="row">
+            <input class="account-name-input" type="text" [(ngModel)]="accountName" [placeholder]="'svc-app' | t" />
+            <button class="btn" [disabled]="!accountName" (click)="addAccount()">{{ 'Create' | t }}</button>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

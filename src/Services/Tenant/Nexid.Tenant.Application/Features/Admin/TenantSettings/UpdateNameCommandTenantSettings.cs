@@ -1,0 +1,8 @@
+using System.Text.RegularExpressions;
+using Nexid.Common.Cqrs;
+using Nexid.Tenant.Application.Contracts;
+
+namespace Nexid.Tenant.Application.Features.Admin.TenantSettings;
+
+/// <summary>PUT <c>/api/admin/tenant/name</c>: Rename tenant.</summary>
+public sealed record UpdateNameCommandTenantSettings(TenantNameInputContracts Input) : ICommandCqrs<OutcomeCqrs>;

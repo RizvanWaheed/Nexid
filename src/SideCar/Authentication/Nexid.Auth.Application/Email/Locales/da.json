@@ -1,0 +1,14 @@
+{
+  "confirm.subject": "Bekræft din {tenant}-konto",
+  "confirm.intro": "Bekræft din e-mailadresse for at aktivere din {tenant}-konto.",
+  "confirm.action": "Bekræft e-mail",
+  "confirm.note": "Linket udløber om 24 timer. Hvis du ikke har oprettet en konto, kan du ignorere denne besked.",
+  "reset.subject": "Nulstil din adgangskode til {tenant}",
+  "reset.intro": "Der er anmodet om nulstilling af adgangskoden til din {tenant}-konto.",
+  "reset.action": "Vælg en ny adgangskode",
+  "reset.note": "Linket udløber om 1 time. Hvis du ikke har anmodet om dette, kan du ignorere denne e-mail.",
+  "invite.subject": "Du er inviteret til {tenant}",
+  "invite.intro": "En administrator har oprettet en konto til dig i {tenant}.",
+  "invite.action": "Angiv din adgangskode",
+  "footer": "Sendt af {product}"
+}

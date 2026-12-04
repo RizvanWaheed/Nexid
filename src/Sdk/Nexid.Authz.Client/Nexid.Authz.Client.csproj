@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Client SDK and ASP.NET Core policy enforcement point. No dependency on the server projects (Nexid.Common.Caching is a
+       standalone package with no server dependencies). -->
+  <PropertyGroup>
+    <PackageId>Nexid.Authz.Client</PackageId>
+    <Description>AuthZEN client and ASP.NET Core enforcement (RequireAccess) for Nexid Authorization.</Description>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.Extensions.Http.Resilience" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Shared cache client (Redis OSS, Valkey, Memcached; managed or self-hosted), also packed as a NuGet package. -->
+    <ProjectReference Include="..\..\SideCar\Common\Nexid.Common.Caching\Nexid.Common.Caching.csproj" />
+  </ItemGroup>
+</Project>

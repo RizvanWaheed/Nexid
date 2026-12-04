@@ -1,0 +1,138 @@
+<div class="page-header">
+  <div>
+    <h1>{{ 'SIEM webhooks' | t }}</h1>
+    <p>{{ 'Stream audit events to your SIEM in real time. Available on the Enterprise plan.' | t }}</p>
+  </div>
+  @if (store.isAdmin()) {
+    <button class="btn primary" (click)="startNew()">{{ 'Add destination' | t }}</button>
+  }
+</div>
+<nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
+@if (secret()) {
+  <div class="card stack-sm mb">
+    <h3>{{ 'Signing secret (shown once)' | t }}</h3>
+    <div class="secret">{{ secret() }}</div>
+    <p class="small muted">
+      {{ 'Verify' | t }} <code>X-Nexid-Signature: t=&lt;unix&gt;,v1=&lt;hex&gt;</code> where v1 = HMAC-SHA256(secret,
+      "&lt;t&gt;.&lt;raw body&gt;"). Reject timestamps older than 5 minutes.
+    </p>
+  </div>
+}
+@if (editing()) {
+  <form class="card stack mb" (ngSubmit)="save()">
+    <div class="grid-2">
+      <label class="field">
+        <span>{{ 'Name' | t }}</span>
+        <input type="text" name="n" [(ngModel)]="form.name" required />
+      </label>
+      <label class="field">
+        <span>{{ 'Format' | t }}</span>
+        <select name="f" [(ngModel)]="form.format">
+          <option value="Json">{{ 'JSON' | t }}</option>
+          <option value="Cef">{{ 'CEF (ArcSight Common Event Format)' | t }}</option>
+        </select>
+      </label>
+    </div>
+    <label class="field">
+      <span>{{ 'HTTPS endpoint' | t }}</span>
+      <input type="url" name="u" [(ngModel)]="form.url" [placeholder]="examples.siemCollectorUrl" required />
+    </label>
+    <label class="field">
+      <span>{{ 'Event filter (comma-separated prefixes, empty = all)' | t }}</span>
+      <input type="text" name="e" [(ngModel)]="prefixes" [placeholder]="'user.login, admin., privacy.' | t" />
+    </label>
+    <label class="check">
+      <input type="checkbox" name="en" [(ngModel)]="form.enabled" />
+      <span>{{ 'Enabled' | t }}</span>
+    </label>
+    <div class="row">
+      <button class="btn primary" type="submit">{{ 'Save' | t }}</button>
+      <button class="btn" type="button" (click)="editing.set(false)">{{ 'Cancel' | t }}</button>
+    </div>
+  </form>
+}
+<div class="stack">
+  @for (h of hooks(); track h.id) {
+    <div class="card stack-sm">
+      <div class="row between">
+        <div>
+          <h2>
+            {{ h.name }}
+            @if (!h.enabled) {
+              <span class="badge">{{ 'disabled' | t }}</span>
+            }
+          </h2>
+          <div class="small muted mono">{{ h.url }}</div>
+          <div class="small">
+            {{
+              '{format} · {join} · last delivered {ago}'
+                | t
+                  : {
+                      format: h.format,
+                      join: h.eventPrefixes.length ? h.eventPrefixes.join(', ') : ('all events' | t),
+                      ago: (h.lastDelivered | ago),
+                    }
+            }}
+            @if (h.pending) {
+              · <span class="badge warn">{{ '{pending} pending' | t: { pending: h.pending } }}</span>
+            }
+            @if (h.failed) {
+              · <span class="badge bad">{{ '{failed} failed' | t: { failed: h.failed } }}</span>
+            }
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn sm" (click)="showDeliveries(h)">{{ 'Deliveries' | t }}</button>
+          @if (store.isAdmin()) {
+            <button class="btn sm" (click)="test(h)">{{ 'Send test' | t }}</button>
+            <button class="btn sm" (click)="edit(h)">{{ 'Edit' | t }}</button>
+            <button class="btn sm" (click)="rotate(h)">{{ 'Rotate secret' | t }}</button>
+            <button class="btn sm danger" (click)="remove(h)">{{ 'Delete' | t }}</button>
+          }
+        </div>
+      </div>
+      @if (openId() === h.id) {
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>{{ 'Event' | t }}</th>
+                <th>{{ 'Status' | t }}</th>
+                <th>{{ 'Attempts' | t }}</th>
+                <th>{{ 'HTTP' | t }}</th>
+                <th>{{ 'When' | t }}</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (d of deliveries(); track d.id) {
+                <tr>
+                  <td class="mono small">#{{ d.sequence }} {{ d.eventType }}</td>
+                  <td>
+                    <nx-status [value]="d.status" />
+                  </td>
+                  <td>{{ d.attempts }}</td>
+                  <td>
+                    {{ d.lastStatusCode ?? '—' }} <span class="small muted">{{ d.lastError }}</span>
+                  </td>
+                  <td>{{ d.deliveredAt ?? d.nextAttemptAt | nxDate: 'short' }}</td>
+                  <td class="right">
+                    @if (d.status === 'Failed' && store.isAdmin()) {
+                      <button class="btn sm" (click)="retry(h, d.id)">{{ 'Retry' | t }}</button>
+                    }
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="6" class="empty">{{ 'No deliveries yet.' | t }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+  } @empty {
+    <div class="card empty">{{ 'No SIEM destinations configured.' | t }}</div>
+  }
+</div>

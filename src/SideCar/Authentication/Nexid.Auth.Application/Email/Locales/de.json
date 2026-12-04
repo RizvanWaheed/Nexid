@@ -1,0 +1,14 @@
+{
+  "confirm.subject": "Bestätigen Sie Ihr {tenant}-Konto",
+  "confirm.intro": "Bestätigen Sie Ihre E-Mail-Adresse, um Ihr {tenant}-Konto zu aktivieren.",
+  "confirm.action": "E-Mail bestätigen",
+  "confirm.note": "Dieser Link ist 24 Stunden gültig. Wenn Sie kein Konto erstellt haben, ignorieren Sie diese Nachricht.",
+  "reset.subject": "Setzen Sie Ihr {tenant}-Passwort zurück",
+  "reset.intro": "Für Ihr {tenant}-Konto wurde das Zurücksetzen des Passworts angefordert.",
+  "reset.action": "Neues Passwort wählen",
+  "reset.note": "Der Link ist 1 Stunde gültig. Wenn Sie dies nicht angefordert haben, ignorieren Sie diese E-Mail.",
+  "invite.subject": "Sie wurden zu {tenant} eingeladen",
+  "invite.intro": "Ein Administrator hat für Sie ein Konto bei {tenant} erstellt.",
+  "invite.action": "Passwort festlegen",
+  "footer": "Gesendet von {product}"
+}

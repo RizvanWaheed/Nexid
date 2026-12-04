@@ -1,0 +1,89 @@
+<nx-auth-layout [ctx]="ctxService.context()" [loading]="busy()">
+  <div class="stack">
+    <div>
+      <h1>{{ "Verify it's you" | t }}</h1>
+      @if (status(); as s) {
+        <p class="muted">
+          {{ s.displayName }}
+          @if (s.email) {
+            · {{ s.email }}
+          }
+        </p>
+      }
+    </div>
+    <nx-alert [message]="error()" />
+
+    @if (enrolled(); as e) {
+      <nx-recovery-codes [codes]="e.recoveryCodes" />
+      <button class="btn primary block" (click)="finishEnrolment(e)" [disabled]="busy()">
+        {{ 'I saved my codes — continue' | t }}
+      </button>
+    } @else if (status(); as s) {
+      @if (s.methods.length === 0) {
+        <nx-alert
+          kind="info"
+          [message]="'This application requires multi-factor authentication. Set up a second factor to continue.' | t"
+        />
+        @if (passkeysSupported) {
+          <button class="btn primary block" (click)="enrollPasskey()" [disabled]="busy()">
+            {{ 'Use a passkey or security key' | t }}
+          </button>
+          <div class="divider">
+            <span>{{ 'or' | t }}</span>
+          </div>
+        }
+        @if (!enrollTotp()) {
+          <button class="btn block" (click)="enrollTotp.set(true)">{{ 'Use an authenticator app' | t }}</button>
+        } @else {
+          <nx-totp-enroll [pendingToken]="pendingToken()" (enrolled)="enrolled.set($event)" />
+        }
+      } @else {
+        @if (method() === 'totp') {
+          <form class="stack" (ngSubmit)="totp()">
+            <label class="field">
+              <span>{{ 'Authenticator code' | t }}</span>
+              <input
+                type="text"
+                name="code"
+                [(ngModel)]="code"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                maxlength="7"
+                autofocus
+                required
+              />
+            </label>
+            <button class="btn primary block" type="submit" [disabled]="busy() || code.length < 6">
+              {{ 'Verify' | t }}
+            </button>
+          </form>
+        } @else if (method() === 'recovery') {
+          <form class="stack" (ngSubmit)="recovery()">
+            <label class="field">
+              <span>{{ 'Recovery code' | t }}</span>
+              <input type="text" name="rc" [(ngModel)]="code" autocomplete="off" required />
+            </label>
+            <button class="btn primary block" type="submit" [disabled]="busy() || !code">
+              {{ 'Use recovery code' | t }}
+            </button>
+          </form>
+        } @else if (method() === 'webauthn') {
+          <button class="btn primary block" (click)="securityKey()" [disabled]="busy()">
+            {{ 'Use your security key or passkey' | t }}
+          </button>
+        }
+
+        @if (choices().length > 1) {
+          <div class="stack-sm small">
+            <span class="muted">{{ 'Other options' | t }}</span>
+            @for (m of choices(); track m) {
+              @if (m !== method()) {
+                <a href="" (click)="$event.preventDefault(); choose(m)">{{ labels[m] | t }}</a>
+              }
+            }
+          </div>
+        }
+      }
+    }
+  </div>
+</nx-auth-layout>

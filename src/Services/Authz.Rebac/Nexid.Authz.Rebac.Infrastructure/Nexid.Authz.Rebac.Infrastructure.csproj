@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Nexid.Authz.Rebac.Application\Nexid.Authz.Rebac.Application.csproj" />
+    <ProjectReference Include="..\..\..\SideCar\Authorization\Nexid.Authz.Infrastructure\Nexid.Authz.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Nexid.Authz.Tests" />
+  </ItemGroup>
+</Project>

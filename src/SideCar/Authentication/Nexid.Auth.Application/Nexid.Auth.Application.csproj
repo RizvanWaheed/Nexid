@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Nexid.Auth.SharedKernel\Nexid.Auth.SharedKernel.csproj" />
+    <ProjectReference Include="..\..\Common\Nexid.Common.Application\Nexid.Common.Application.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Caching.Abstractions" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- E-mail catalogs: resource names Nexid.Auth.Email.Locales.<code>.json (hyphens kept, e.g. pt-BR). -->
+    <EmbeddedResource Include="Email/Locales/*.json" LogicalName="Nexid.Auth.Email.Locales.%(Filename).json" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Nexid.Tests" />
+  </ItemGroup>
+</Project>

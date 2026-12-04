@@ -1,0 +1,14 @@
+{
+  "confirm.subject": "Confirmă-ți contul {tenant}",
+  "confirm.intro": "Confirmă adresa de e-mail pentru a-ți activa contul {tenant}.",
+  "confirm.action": "Confirmă e-mailul",
+  "confirm.note": "Acest link expiră în 24 de ore. Dacă nu ai creat un cont, ignoră acest mesaj.",
+  "reset.subject": "Resetează-ți parola {tenant}",
+  "reset.intro": "S-a solicitat resetarea parolei pentru contul tău {tenant}.",
+  "reset.action": "Alege o parolă nouă",
+  "reset.note": "Linkul expiră într-o oră. Dacă nu ai solicitat acest lucru, ignoră acest e-mail.",
+  "invite.subject": "Ai fost invitat în {tenant}",
+  "invite.intro": "Un administrator ți-a creat un cont în {tenant}.",
+  "invite.action": "Setează-ți parola",
+  "footer": "Trimis de {product}"
+}

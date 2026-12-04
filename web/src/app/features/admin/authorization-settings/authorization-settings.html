@@ -1,0 +1,110 @@
+<nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
+@if (profile(); as f) {
+  <form class="card stack" (ngSubmit)="save()">
+    <h2>{{ 'Access-control models' | t }}</h2>
+    <p class="muted small">
+      {{
+        'Each model is a separate authorization service. Disabled models are never asked for decisions and their APIs refuse requests.'
+          | t
+      }}
+    </p>
+    <div class="models">
+      @for (m of models; track m.key) {
+        <label class="check">
+          <input
+            type="checkbox"
+            [name]="'m-' + m.key"
+            [checked]="f.enabledModels.includes(m.key)"
+            (change)="toggle(f.enabledModels, m.key, $any($event.target).checked)"
+            [disabled]="!canEdit()"
+          />
+          <span>
+            <strong>{{ m.label | t }}</strong>
+            <br />
+            <span class="muted small">{{ m.hint | t }}</span>
+          </span>
+        </label>
+      }
+    </div>
+
+    <h2>{{ 'Entitlements after authentication' | t }}</h2>
+    <div class="stack-sm">
+      @for (d of deliveries; track d.key) {
+        <label class="check">
+          <input type="radio" name="delivery" [value]="d.key" [(ngModel)]="f.delivery" [disabled]="!canEdit()" />
+          <span>
+            <strong>{{ d.label | t }}</strong>
+            <br />
+            <span class="muted small">{{ d.hint | t }}</span>
+          </span>
+        </label>
+      }
+    </div>
+
+    @if (f.delivery !== 'api') {
+      <fieldset class="stack-sm">
+        <legend class="small muted">{{ 'Delivered content' | t }}</legend>
+        <div class="row">
+          @for (c of contents; track c.key) {
+            <label class="check small">
+              <input
+                type="checkbox"
+                [name]="'c-' + c.key"
+                [checked]="f.content.includes(c.key)"
+                (change)="toggle(f.content, c.key, $any($event.target).checked)"
+                [disabled]="!canEdit()"
+              />
+              <span>{{ c.label | t }}</span>
+            </label>
+          }
+        </div>
+        @if (f.content.includes('attributes')) {
+          <label class="field">
+            <span>{{ 'Attributes to deliver (comma-separated, e.g. department, clearance)' | t }}</span>
+            <input type="text" name="attrs" [(ngModel)]="attributes" [disabled]="!canEdit()" />
+          </label>
+        }
+        <label class="check small">
+          <input type="checkbox" name="all" [(ngModel)]="f.allTokens" [disabled]="!canEdit()" />
+          <span>{{
+            'Every token of the organisation (otherwise only clients requesting the scope authz.entitlements)' | t
+          }}</span>
+        </label>
+        <label class="check small">
+          <input type="checkbox" name="idt" [(ngModel)]="f.includeInIdToken" [disabled]="!canEdit()" />
+          <span>{{ 'Also in the ID token' | t }}</span>
+        </label>
+        <div class="grid">
+          @if (f.delivery === 'token') {
+            <label class="field">
+              <span>{{ 'Largest entitlement claims (bytes); larger ones go to the cache' | t }}</span>
+              <input
+                type="number"
+                name="mtb"
+                min="256"
+                max="16384"
+                [(ngModel)]="f.maxTokenBytes"
+                [disabled]="!canEdit()"
+              />
+            </label>
+          }
+          <label class="field">
+            <span>{{ 'Cache lifetime (seconds; match the access-token lifetime)' | t }}</span>
+            <input type="number" name="cs" min="60" max="86400" [(ngModel)]="f.cacheSeconds" [disabled]="!canEdit()" />
+          </label>
+        </div>
+      </fieldset>
+    }
+
+    @for (w of f.warnings; track w) {
+      <div class="small muted">⚠ {{ w }}</div>
+    }
+    @if (canEdit()) {
+      <div>
+        <button class="btn primary" type="submit">{{ 'Save' | t }}</button>
+      </div>
+    }
+  </form>
+} @else if (!message()) {
+  <div class="card muted small">{{ 'Loading…' | t }}</div>
+}

@@ -1,0 +1,14 @@
+{
+  "confirm.subject": "Confirme sua conta {tenant}",
+  "confirm.intro": "Confirme seu endereço de e-mail para ativar sua conta {tenant}.",
+  "confirm.action": "Confirmar e-mail",
+  "confirm.note": "Este link expira em 24 horas. Se você não criou uma conta, ignore esta mensagem.",
+  "reset.subject": "Redefina sua senha {tenant}",
+  "reset.intro": "Foi solicitada a redefinição de senha da sua conta {tenant}.",
+  "reset.action": "Escolher uma nova senha",
+  "reset.note": "O link expira em 1 hora. Se você não fez essa solicitação, ignore este e-mail.",
+  "invite.subject": "Você foi convidado para {tenant}",
+  "invite.intro": "Um administrador criou uma conta para você em {tenant}.",
+  "invite.action": "Definir sua senha",
+  "footer": "Enviado por {product}"
+}

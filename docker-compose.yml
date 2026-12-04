@@ -1,0 +1,272 @@
+# Local evaluation stack: database + Redis + gateway + 20 identity microservices + 5 authorization microservices on http://localhost:8080
+# (LDAP server on localhost:389, RADIUS on localhost:1812/udp).
+# Database engine (default PostgreSQL, from .env). Pick another one with its preset:
+#   docker compose up                                         # PostgreSQL 17
+#   docker compose --env-file deploy/db/sqlserver.env up      # SQL Server 2022
+#   docker compose --env-file deploy/db/oracle.env up         # Oracle Database 23ai Free
+#   docker compose --env-file deploy/db/mysql.env up          # MySQL 8.4 LTS
+# Every service runs in Development with the built-in internal signing key; production uses deploy/docker-stack.yml.
+x-build: &build
+  context: .
+  target: service
+
+x-service: &service
+  restart: unless-stopped
+  depends_on:
+    # Only the engine enabled by COMPOSE_PROFILES runs; the others are skipped (Compose 2.20+).
+    postgres: { condition: service_healthy, required: false }
+    sqlserver: { condition: service_healthy, required: false }
+    oracle: { condition: service_healthy, required: false }
+    mysql: { condition: service_healthy, required: false }
+    redis: { condition: service_started }
+  environment: &env
+    ASPNETCORE_ENVIRONMENT: Development
+    Database__Provider: "${NEXID_DB_PROVIDER:-PostgreSql}"
+    Database__CreateDatabaseIfMissing: "${NEXID_DB_CREATE:-false}"
+    ConnectionStrings__Nexid: "${NEXID_DB_CONNECTION:-Host=postgres;Database=nexid;Username=nexid;Password=nexid-local-only}"
+    Cache__Kind: Redis
+    Cache__Endpoints__0: "redis:6379"
+    Nexid__PublicOrigin: "http://localhost:8080"
+    Nexid__Internal__SigningKey: "${NEXID_INTERNAL_KEY:-}"
+    # Bridge to the authorization services (token entitlements, access profile in the console); same key as theirs.
+    Nexid__Authorization__SigningKey: "${AUTHZ_INTERNAL_KEY:-}"
+    # Nexid__Smtp__Host: "smtp.example.com"
+
+x-authz: &authz
+  restart: unless-stopped
+  depends_on:
+    postgres: { condition: service_healthy, required: false }
+    sqlserver: { condition: service_healthy, required: false }
+    oracle: { condition: service_healthy, required: false }
+    mysql: { condition: service_healthy, required: false }
+    redis: { condition: service_started }
+  environment:
+    ASPNETCORE_ENVIRONMENT: Development
+    Database__Provider: "${NEXID_DB_PROVIDER:-PostgreSql}"
+    Database__CreateDatabaseIfMissing: "${NEXID_DB_CREATE:-false}"
+    Database__StartupConnectAttempts: "120"
+    ConnectionStrings__Authz: "${NEXID_DB_CONNECTION:-Host=postgres;Database=nexid;Username=nexid;Password=nexid-local-only}"
+    Cache__Kind: Redis
+    Cache__Endpoints__0: "redis:6379"
+    Authz__Authentication__Authority: "http://localhost:8080"
+    Authz__Authentication__BackchannelAddress: "http://gateway:8080"
+    Authz__Authentication__RequireHttpsMetadata: "false"
+    Authz__Authentication__DevelopmentMode: "${AUTHZ_DEV_AUTH:-false}"
+    Authz__Internal__SigningKey: "${AUTHZ_INTERNAL_KEY:-}"
+    # Blank the localhost pins of appsettings.Development.json: peers resolve as http://authz-{model}:8080.
+    Services__decision: ""
+    Services__rbac: ""
+    Services__groups: ""
+    Services__abac: ""
+    Services__rebac: ""
+
+services:
+  postgres:
+    profiles: [ postgres ]
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: nexid
+      POSTGRES_USER: nexid
+      POSTGRES_PASSWORD: nexid-local-only
+    volumes: [ "pgdata:/var/lib/postgresql/data" ]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nexid -d nexid"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  sqlserver:
+    profiles: [ sqlserver ]
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: "Nexid-local-0nly!"
+    volumes: [ "mssqldata:/var/opt/mssql" ]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'Nexid-local-0nly!' -C -Q 'SELECT 1' -b -o /dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  oracle:
+    profiles: [ oracle ]
+    image: gvenzl/oracle-free:23-slim
+    environment:
+      ORACLE_PASSWORD: "nexid-local-only"
+      APP_USER: nexid
+      APP_USER_PASSWORD: "nexid-local-only"
+    volumes: [ "oradata:/opt/oracle/oradata" ]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 60
+
+  mysql:
+    profiles: [ mysql ]
+    image: mysql:8.4
+    # Triggers (audit append-only) need log_bin_trust_function_creators with binary logging on.
+    command: [ "--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci", "--log-bin-trust-function-creators=1" ]
+    environment:
+      MYSQL_DATABASE: nexid
+      MYSQL_USER: nexid
+      MYSQL_PASSWORD: "nexid-local-only"
+      MYSQL_ROOT_PASSWORD: "nexid-local-root"
+    volumes: [ "mysqldata:/var/lib/mysql" ]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-unexid", "-pnexid-local-only"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+
+  gateway:
+    <<: *service
+    build: { <<: *build, target: gateway, args: { PROJECT: src/Gateway/Nexid.Gateway/Nexid.Gateway.csproj, APP_DLL: Nexid.Gateway.dll } }
+    ports: [ "8080:8080" ]
+
+  session:
+    <<: *service
+    build: { <<: *build, args: { PROJECT: src/Services/Session/Nexid.Session.Api/Nexid.Session.Api.csproj, APP_DLL: Nexid.Session.Api.dll } }
+
+  password:
+    <<: *service
+    build: { <<: *build, args: { PROJECT: src/Services/Auth.Password/Nexid.Auth.Password.Api/Nexid.Auth.Password.Api.csproj, APP_DLL: Nexid.Auth.Password.Api.dll } }
+
+  totp:
+    <<: *service
+    build: { <<: *build, args: { PROJECT: src/Services/Auth.Totp/Nexid.Auth.Totp.Api/Nexid.Auth.Totp.Api.csproj, APP_DLL: Nexid.Auth.Totp.Api.dll } }
+
+  passkey:
+    <<: *service
+    build: { <<: *build, args: { PROJECT: src/Services/Auth.Passkey/Nexid.Auth.Passkey.Api/Nexid.Auth.Passkey.Api.csproj, APP_DLL: Nexid.Auth.Passkey.Api.dll } }
+    environment:
+      <<: *env
+      Nexid__WebAuthn__RelyingPartyId: "localhost"
+      Nexid__WebAuthn__Origins__0: "http://localhost:8080"
+      Nexid__WebAuthn__Origins__1: "http://localhost:4200"
+
+  federation:
+    <<: *service
+    build: { <<: *build, args: { PROJECT: src/Services/Auth.Federation/Nexid.Auth.Federation.Api/Nexid.Auth.Federation.Api.csproj, APP_DLL: Nexid.Auth.Federation.Api.dll } }
+
+  ldap:
+    <<: *service
+    build: { <<: *build, args: { PROJECT: src/Services/Auth.Ldap/Nexid.Auth.Ldap.Api/Nexid.Auth.Ldap.Api.csproj, APP_DLL: Nexid.Auth.Ldap.Api.dll } }
+
+  kerberos:
+    <<: *service
+    build: { <<: *build, target: kerberos, args: { PROJECT: src/Services/Auth.Kerberos/Nexid.Auth.Kerberos.Api/Nexid.Auth.Kerberos.Api.csproj, APP_DLL: Nexid.Auth.Kerberos.Api.dll } }
+    # SPNEGO needs a keytab with HTTP/<host>@REALM and a krb5.conf, e.g.:
+    # volumes: [ "./secrets/http.keytab:/etc/krb5/http.keytab:ro", "./secrets/krb5.conf:/etc/krb5.conf:ro" ]
+    environment:
+      <<: *env
+      KRB5_KTNAME: /etc/krb5/http.keytab
+
+  appregistry:
+    <<: *service
+    build: { <<: *build, args: { PROJECT: src/Services/AppRegistry/Nexid.AppRegistry.Api/Nexid.AppRegistry.Api.csproj, APP_DLL: Nexid.AppRegistry.Api.dll } }
+
+  oauth:
+    <<: *service
+    build: { <<: *build, args: { PROJECT: src/Services/Protocol.OAuth/Nexid.Protocol.OAuth.Api/Nexid.Protocol.OAuth.Api.csproj, APP_DLL: Nexid.Protocol.OAuth.Api.dll } }
+
+  oidc:
+    <<: *service
+    build: { <<: *build, args: { PROJECT: src/Services/Protocol.Oidc/Nexid.Protocol.Oidc.Api/Nexid.Protocol.Oidc.Api.csproj, APP_DLL: Nexid.Protocol.Oidc.Api.dll } }
+    depends_on:
+      postgres: { condition: service_healthy, required: false }
+      sqlserver: { condition: service_healthy, required: false }
+      oracle: { condition: service_healthy, required: false }
+      mysql: { condition: service_healthy, required: false }
+      redis: { condition: service_started }
+      oauth: { condition: service_started }   # OAuth creates the shared token store
+
+  saml:
+    <<: *service
+    build: { <<: *build, args: { PROJECT: src/Services/Protocol.Saml/Nexid.Protocol.Saml.Api/Nexid.Protocol.Saml.Api.csproj, APP_DLL: Nexid.Protocol.Saml.Api.dll } }
+
+  wsfed:
+    <<: *service
+    build: { <<: *build, args: { PROJECT: src/Services/Protocol.WsFederation/Nexid.Protocol.WsFederation.Api/Nexid.Protocol.WsFederation.Api.csproj, APP_DLL: Nexid.Protocol.WsFederation.Api.dll } }
+
+  ldapserver:
+    <<: *service
+    build: { <<: *build, args: { PROJECT: src/Services/Protocol.LdapServer/Nexid.Protocol.LdapServer.Api/Nexid.Protocol.LdapServer.Api.csproj, APP_DLL: Nexid.Protocol.LdapServer.Api.dll } }
+    ports: [ "389:3389" ]   # plain LDAP + StartTLS; LDAPS (636) needs Nexid__LdapServer__CertificatePath
+    environment:
+      <<: *env
+      Nexid__LdapServer__RequireSecureBind: "false"   # local evaluation only
+      Nexid__LdapServer__PublicHost: "localhost"
+
+  radius:
+    <<: *service
+    build: { <<: *build, args: { PROJECT: src/Services/Protocol.Radius/Nexid.Protocol.Radius.Api/Nexid.Protocol.Radius.Api.csproj, APP_DLL: Nexid.Protocol.Radius.Api.dll } }
+    ports: [ "1812:1812/udp" ]
+    environment:
+      <<: *env
+      Nexid__Radius__PublicHost: "localhost"
+
+  scim:
+    <<: *service
+    build: { <<: *build, args: { PROJECT: src/Services/Protocol.Scim/Nexid.Protocol.Scim.Api/Nexid.Protocol.Scim.Api.csproj, APP_DLL: Nexid.Protocol.Scim.Api.dll } }
+
+  directory:
+    <<: *service
+    build: { <<: *build, args: { PROJECT: src/Services/Directory/Nexid.Directory.Api/Nexid.Directory.Api.csproj, APP_DLL: Nexid.Directory.Api.dll } }
+
+  tenant:
+    <<: *service
+    build: { <<: *build, args: { PROJECT: src/Services/Tenant/Nexid.Tenant.Api/Nexid.Tenant.Api.csproj, APP_DLL: Nexid.Tenant.Api.dll } }
+    environment:
+      <<: *env
+      Nexid__Bootstrap__Slug: "acme"
+      Nexid__Bootstrap__Name: "Acme Corp"
+      Nexid__Bootstrap__AdminEmail: "admin@acme.test"
+      Nexid__Bootstrap__AdminPassword: "${NEXID_ADMIN_PASSWORD:-Nexid-Dev-Only-Pa55phrase!}"
+      Nexid__Bootstrap__Plan: "Enterprise"
+
+  governance:
+    <<: *service
+    build: { <<: *build, args: { PROJECT: src/Services/Governance/Nexid.Governance.Api/Nexid.Governance.Api.csproj, APP_DLL: Nexid.Governance.Api.dll } }
+
+  audit:
+    <<: *service
+    build: { <<: *build, args: { PROJECT: src/Services/Audit/Nexid.Audit.Api/Nexid.Audit.Api.csproj, APP_DLL: Nexid.Audit.Api.dll } }
+
+  privacy:
+    <<: *service
+    build: { <<: *build, args: { PROJECT: src/Services/Privacy/Nexid.Privacy.Api/Nexid.Privacy.Api.csproj, APP_DLL: Nexid.Privacy.Api.dll } }
+
+  # ── Authorization (src/Services/Authz.*): decision point + RBAC, Groups, ABAC, ReBAC; public through the gateway ──
+  # Same database (schemas authz_*). Tokens: Nexid access tokens with audience nexid-authz; the issuer is the public
+  # origin (localhost:8080) while discovery/JWKS are fetched from the gateway inside the network.
+  authz-decision:
+    <<: *authz
+    build: { <<: *build, args: { PROJECT: src/Services/Authz.Decision/Nexid.Authz.Decision.Api/Nexid.Authz.Decision.Api.csproj, APP_DLL: Nexid.Authz.Decision.Api.dll } }
+
+  authz-rbac:
+    <<: *authz
+    build: { <<: *build, args: { PROJECT: src/Services/Authz.Rbac/Nexid.Authz.Rbac.Api/Nexid.Authz.Rbac.Api.csproj, APP_DLL: Nexid.Authz.Rbac.Api.dll } }
+
+  authz-groups:
+    <<: *authz
+    build: { <<: *build, args: { PROJECT: src/Services/Authz.Groups/Nexid.Authz.Groups.Api/Nexid.Authz.Groups.Api.csproj, APP_DLL: Nexid.Authz.Groups.Api.dll } }
+
+  authz-abac:
+    <<: *authz
+    build: { <<: *build, args: { PROJECT: src/Services/Authz.Abac/Nexid.Authz.Abac.Api/Nexid.Authz.Abac.Api.csproj, APP_DLL: Nexid.Authz.Abac.Api.dll } }
+
+  authz-rebac:
+    <<: *authz
+    build: { <<: *build, args: { PROJECT: src/Services/Authz.Rebac/Nexid.Authz.Rebac.Api/Nexid.Authz.Rebac.Api.csproj, APP_DLL: Nexid.Authz.Rebac.Api.dll } }
+
+volumes:
+  pgdata:
+  mssqldata:
+  oradata:
+  mysqldata:

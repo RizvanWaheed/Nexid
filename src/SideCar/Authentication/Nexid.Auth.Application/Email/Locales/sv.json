@@ -1,0 +1,14 @@
+{
+  "confirm.subject": "Bekräfta ditt {tenant}-konto",
+  "confirm.intro": "Bekräfta din e-postadress för att aktivera ditt {tenant}-konto.",
+  "confirm.action": "Bekräfta e-post",
+  "confirm.note": "Länken går ut om 24 timmar. Om du inte har skapat ett konto kan du ignorera det här meddelandet.",
+  "reset.subject": "Återställ ditt lösenord för {tenant}",
+  "reset.intro": "En återställning av lösenordet har begärts för ditt {tenant}-konto.",
+  "reset.action": "Välj ett nytt lösenord",
+  "reset.note": "Länken går ut om 1 timme. Om du inte har begärt detta kan du ignorera det här e-postmeddelandet.",
+  "invite.subject": "Du har bjudits in till {tenant}",
+  "invite.intro": "En administratör har skapat ett konto åt dig i {tenant}.",
+  "invite.action": "Ange ditt lösenord",
+  "footer": "Skickat av {product}"
+}

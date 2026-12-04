@@ -1,0 +1,128 @@
+using Nexid.Auth;
+using Nexid.Auth.Http;
+using Nexid.Gateway.Security;
+using Yarp.ReverseProxy.Configuration;
+
+namespace Nexid.Gateway.Routing;
+
+/// <summary>
+/// The public API surface: each path prefix belongs to exactly one microservice. Specific patterns carry a lower order
+/// than the catch-all of the same prefix (e.g. app roles live in Directory, protocol settings in the protocol services,
+/// the rest of /api/admin/apps in the App Registry).
+/// </summary>
+public static class ServiceRoutesRouting
+{
+    private const string Rest = "{**rest}";
+
+    public static readonly IReadOnlyList<RouteSpecRouting> Table =
+    [
+        // Sign-in orchestration and sessions
+        new($"/api/session/{Rest}", ServiceNames.Session, RateLimit: RateLimitPoliciesSecurity.Auth),
+        new($"/api/account/sessions/{Rest}", ServiceNames.Session),
+        new($"/api/admin/sessions/{Rest}", ServiceNames.Session),
+
+        // Authentication-method services
+        new($"/api/auth/password/{Rest}", ServiceNames.Password, RateLimit: RateLimitPoliciesSecurity.Auth),
+        new($"/api/account/password/{Rest}", ServiceNames.Password, RateLimit: RateLimitPoliciesSecurity.Auth),
+        new($"/api/admin/users/{{userId}}/password/{Rest}", ServiceNames.Password, Order: -10),
+        new($"/api/auth/totp/{Rest}", ServiceNames.Totp, RateLimit: RateLimitPoliciesSecurity.Auth),
+        new($"/api/account/mfa/{Rest}", ServiceNames.Totp, RateLimit: RateLimitPoliciesSecurity.Auth),
+        new($"/api/auth/passkey/{Rest}", ServiceNames.Passkey, RateLimit: RateLimitPoliciesSecurity.Auth),
+        new($"/api/account/passkeys/{Rest}", ServiceNames.Passkey),
+        new($"/api/auth/external/{Rest}", ServiceNames.Federation, RateLimit: RateLimitPoliciesSecurity.Auth),
+        new($"/api/account/external-logins/{Rest}", ServiceNames.Federation),
+        new($"/api/admin/identity-providers/{Rest}", ServiceNames.Federation),
+        new($"/api/admin/ldap/{Rest}", ServiceNames.Ldap),
+
+        // Protocol services. OIDC owns the interactive OpenID Connect endpoints and discovery/JWKS; OAuth 2.0 owns the
+        // back-channel token, introspection, revocation and device endpoints. Both sign with the same keys over one store.
+        new("/connect/token", ServiceNames.OAuth, Order: -10, RateLimit: RateLimitPoliciesSecurity.Token),
+        new("/connect/introspect", ServiceNames.OAuth, Order: -10, RateLimit: RateLimitPoliciesSecurity.Token),
+        new("/connect/revoke", ServiceNames.OAuth, Order: -10, RateLimit: RateLimitPoliciesSecurity.Token),
+        new("/connect/device", ServiceNames.OAuth, Order: -10, RateLimit: RateLimitPoliciesSecurity.Token),
+        new("/connect/verify", ServiceNames.OAuth, Order: -10, RateLimit: RateLimitPoliciesSecurity.Auth),
+        new($"/connect/{Rest}", ServiceNames.Oidc),
+        new($"/.well-known/{Rest}", ServiceNames.Oidc),
+        new($"/saml/{Rest}", ServiceNames.Saml, RateLimit: RateLimitPoliciesSecurity.Auth),
+        new($"/api/auth/saml/{Rest}", ServiceNames.Saml, RateLimit: RateLimitPoliciesSecurity.Auth),
+        new($"/api/admin/saml/{Rest}", ServiceNames.Saml),
+        new($"/wsfed/{Rest}", ServiceNames.WsFederation, RateLimit: RateLimitPoliciesSecurity.Auth),
+        new($"/api/auth/kerberos/{Rest}", ServiceNames.Kerberos, RateLimit: RateLimitPoliciesSecurity.Auth),
+        new($"/api/admin/kerberos/{Rest}", ServiceNames.Kerberos),
+        new($"/scim/{Rest}", ServiceNames.Scim, RateLimit: RateLimitPoliciesSecurity.Api),
+        new($"/api/admin/scim/{Rest}", ServiceNames.Scim),
+
+        // Applications: the App Registry owns the application and its policy; each protocol service owns its settings.
+        new("/api/onboarding/reference-client", ServiceNames.AppRegistry, Order: -10),
+        new($"/api/admin/apps/{{appId}}/oauth/{Rest}", ServiceNames.OAuth, Order: -10),
+        new($"/api/admin/apps/{{appId}}/saml/{Rest}", ServiceNames.Saml, Order: -10),
+        new($"/api/admin/apps/{{appId}}/wsfed/{Rest}", ServiceNames.WsFederation, Order: -10),
+        new($"/api/admin/apps/{{appId}}/ldap/{Rest}", ServiceNames.LdapServer, Order: -10),
+        new($"/api/admin/apps/{{appId}}/radius/{Rest}", ServiceNames.Radius, Order: -10),
+        new($"/api/admin/apps/{{appId}}/roles/{Rest}", ServiceNames.Directory, Order: -10),
+        new($"/api/admin/apps/{{appId}}/assignments", ServiceNames.Directory, Order: -10),
+        new($"/api/admin/apps/{Rest}", ServiceNames.AppRegistry),
+
+        // Directory
+        new("/api/account/me", ServiceNames.Directory),
+        new("/api/account/entitlements", ServiceNames.Directory),
+        new("/api/account/catalog", ServiceNames.Directory),
+        new($"/api/admin/users/{Rest}", ServiceNames.Directory),
+        new($"/api/admin/groups/{Rest}", ServiceNames.Directory),
+
+        // Tenancy and onboarding
+        new("/api/auth/context", ServiceNames.Tenant),
+        new("/api/onboarding/slug-available", ServiceNames.Tenant, Order: -5),
+        new($"/api/onboarding/{Rest}", ServiceNames.Tenant, RateLimit: RateLimitPoliciesSecurity.Signup),
+        new($"/api/admin/tenant/{Rest}", ServiceNames.Tenant),
+
+        // Governance
+        new($"/api/account/access-requests/{Rest}", ServiceNames.Governance),
+        new($"/api/account/approvals/{Rest}", ServiceNames.Governance),
+        new($"/api/account/reviews/{Rest}", ServiceNames.Governance),
+        new($"/api/admin/access-requests/{Rest}", ServiceNames.Governance),
+        new($"/api/admin/reviews/{Rest}", ServiceNames.Governance),
+        new($"/api/admin/reports/{Rest}", ServiceNames.Governance),
+
+        // Audit and SIEM
+        new($"/api/admin/audit/{Rest}", ServiceNames.Audit),
+        new($"/api/admin/webhooks/{Rest}", ServiceNames.Audit),
+
+        // Privacy
+        new($"/api/account/privacy/{Rest}", ServiceNames.Privacy),
+        new($"/api/admin/privacy/{Rest}", ServiceNames.Privacy),
+
+        // Authorization (bearer tokens with audience nexid-authz; not cookie/CSRF based). The AuthZEN paths are the
+        // standard ones; /internal/** of these services stays unreachable (InternalPathGuardMiddleware).
+        new("/.well-known/authzen-configuration", ServiceNames.AuthzDecision, Order: -10),
+        new($"/access/v1/{Rest}", ServiceNames.AuthzDecision, RateLimit: RateLimitPoliciesSecurity.Check),
+        new($"/v1/decision/{Rest}", ServiceNames.AuthzDecision),
+        new($"/v1/rbac/{Rest}", ServiceNames.AuthzRbac),
+        new($"/v1/groups/{Rest}", ServiceNames.AuthzGroups),
+        new($"/v1/abac/{Rest}", ServiceNames.AuthzAbac),
+        new("/v1/rebac/check", ServiceNames.AuthzRebac, Order: -10, RateLimit: RateLimitPoliciesSecurity.Check),
+        new($"/v1/rebac/{Rest}", ServiceNames.AuthzRebac),
+    ];
+
+    public static IReadOnlyList<RouteConfig> BuildRoutes() =>
+        Table.Select((r, i) => new RouteConfig
+        {
+            RouteId = $"{r.Service}-{i:D2}",
+            ClusterId = r.Service,
+            Order = r.Order,
+            RateLimiterPolicy = r.RateLimit ?? RateLimitPoliciesSecurity.Api,
+            Match = new RouteMatch { Path = r.Path },
+        }).ToList();
+
+    public static IReadOnlyList<ClusterConfig> BuildClusters(IConfiguration configuration) =>
+        Table.Select(r => r.Service).Distinct().Select(service => new ClusterConfig
+        {
+            ClusterId = service,
+            Destinations = new Dictionary<string, DestinationConfig>
+            {
+                // Swarm/K8s service VIP: replicas are load-balanced by the orchestrator.
+                ["primary"] = new() { Address = ServiceClientRegistrationHttp.BaseAddress(configuration, service) },
+            },
+            HttpRequest = new Yarp.ReverseProxy.Forwarder.ForwarderRequestConfig { ActivityTimeout = TimeSpan.FromSeconds(100) },
+        }).ToList();
+}

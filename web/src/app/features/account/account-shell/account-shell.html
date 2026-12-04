@@ -1,0 +1,32 @@
+<header class="topbar">
+  <div class="inner">
+    <a routerLink="/account" class="brand">
+      @if (store.me()?.tenant?.branding?.logoUrl; as logo) {
+        <img [src]="logo" alt="" />
+      } @else {
+        <span class="mark">{{ (store.me()?.tenant?.name ?? 'N').charAt(0) }}</span>
+      }
+      <span>{{ store.me()?.tenant?.branding?.displayName ?? store.me()?.tenant?.name }}</span>
+    </a>
+    <div class="row">
+      @if (store.canSeeAdmin()) {
+        <a class="btn sm" routerLink="/admin">{{ 'Admin portal' | t }}</a>
+      }
+      <nx-language-picker compact />
+      <span class="who small">{{ store.me()?.displayName }}</span>
+      <button class="btn sm ghost" (click)="store.logout()">{{ 'Sign out' | t }}</button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <nav class="tabs" [attr.aria-label]="'Account' | t">
+    <a routerLink="/account" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{
+      'Profile' | t
+    }}</a>
+    <a routerLink="/account/security" routerLinkActive="active">{{ 'Security' | t }}</a>
+    <a routerLink="/account/sessions" routerLinkActive="active">{{ 'Devices & sessions' | t }}</a>
+    <a routerLink="/account/access" routerLinkActive="active">{{ 'Access' | t }}</a>
+    <a routerLink="/account/privacy" routerLinkActive="active">{{ 'Privacy & data' | t }}</a>
+  </nav>
+  <router-outlet />
+</div>

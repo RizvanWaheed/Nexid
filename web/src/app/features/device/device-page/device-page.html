@@ -1,0 +1,57 @@
+<nx-auth-layout>
+  <div class="stack">
+    <h1>{{ 'Connect a device' | t }}</h1>
+    @switch (status()) {
+      @case ('approved') {
+        <div class="alert success">{{ 'Device connected. You can return to your device.' | t }}</div>
+      }
+      @case ('denied') {
+        <div class="alert error">
+          {{ 'The request was denied{reason}.' | t: { reason: reason() ? ' (' + reason() + ')' : '' } }}
+        </div>
+      }
+      @default {
+        @if (error() === 'invalid_code') {
+          <div class="alert error">{{ 'That code is invalid or has expired.' | t }}</div>
+        }
+        @if (user_code(); as code) {
+          <p>
+            <strong>{{ app() || ('An application' | t) }}</strong> {{ 'is asking to access your account.' | t }}
+          </p>
+          <div class="secret user-code">{{ code }}</div>
+          <p class="small muted">
+            {{ 'Only continue if this code is shown on the device you are signing in to.' | t }}
+          </p>
+          @if (scopeList().length) {
+            <div class="small">
+              {{ 'Requested access:' | t }}
+              @for (s of scopeList(); track s) {
+                <span class="badge">{{ s }}</span>
+              }
+            </div>
+          }
+          <form method="post" [action]="endpoints.protocol.deviceVerify" class="row">
+            <input type="hidden" name="user_code" [value]="code" />
+            <button class="btn primary" type="submit" name="decision" value="approve">{{ 'Allow' | t }}</button>
+            <button class="btn" type="submit" name="decision" value="deny">{{ 'Deny' | t }}</button>
+          </form>
+        } @else {
+          <form method="get" [action]="endpoints.protocol.deviceVerify" class="stack">
+            <label class="field">
+              <span>{{ 'Code shown on your device' | t }}</span>
+              <input
+                type="text"
+                name="user_code"
+                autocomplete="one-time-code"
+                autofocus
+                required
+                [placeholder]="'XXXX-XXXX' | t"
+              />
+            </label>
+            <button class="btn primary block" type="submit">{{ 'Continue' | t }}</button>
+          </form>
+        }
+      }
+    }
+  </div>
+</nx-auth-layout>

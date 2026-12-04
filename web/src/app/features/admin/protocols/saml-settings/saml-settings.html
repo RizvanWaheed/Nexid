@@ -1,0 +1,124 @@
+<nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
+<div class="grid-2 align-start">
+  <form class="card stack" (ngSubmit)="save()">
+    <h2>{{ 'Service provider' | t }}</h2>
+    @if (store.isAdmin()) {
+      <div class="row">
+        <input type="url" name="mu" [(ngModel)]="metadataUrl" [placeholder]="examples.samlSpMetadataUrl" class="grow" />
+        <button class="btn" type="button" (click)="importMetadata()" [disabled]="!metadataUrl && !metadataXml">
+          {{ 'Import metadata' | t }}
+        </button>
+      </div>
+      <details>
+        <summary class="small">{{ '…or paste metadata XML' | t }}</summary>
+        <textarea name="mx" [(ngModel)]="metadataXml" rows="5"></textarea>
+      </details>
+    }
+    <label class="field">
+      <span>{{ 'Entity ID (issuer of AuthnRequests)' | t }}</span>
+      <input type="text" name="e" [(ngModel)]="form.entityId" required />
+    </label>
+    <label class="field">
+      <span>{{ 'Assertion consumer service URLs (HTTP-POST, one per line; first is default)' | t }}</span>
+      <textarea name="acs" [(ngModel)]="acs"></textarea>
+    </label>
+    <div class="grid-2">
+      <label class="field">
+        <span>{{ 'Single logout URL' | t }}</span>
+        <input type="url" name="slo" [(ngModel)]="form.singleLogoutUrl" />
+      </label>
+      <label class="field">
+        <span>{{ 'Logout binding' | t }}</span>
+        <select name="slb" [(ngModel)]="form.singleLogoutBinding">
+          <option value="Redirect">{{ 'HTTP-Redirect' | t }}</option>
+          <option value="Post">{{ 'HTTP-POST' | t }}</option>
+        </select>
+      </label>
+    </div>
+    <div class="grid-2">
+      <label class="field">
+        <span>{{ 'NameID format' | t }}</span>
+        <select name="nf" [(ngModel)]="form.nameIdFormat">
+          <option value="EmailAddress">{{ 'E-mail address' | t }}</option>
+          <option value="Persistent">{{ 'Persistent (opaque user id)' | t }}</option>
+          <option value="Transient">{{ 'Transient' | t }}</option>
+          <option value="Unspecified">{{ 'Unspecified (claim below)' | t }}</option>
+        </select>
+      </label>
+      @if (form.nameIdFormat === 'Unspecified') {
+        <label class="field">
+          <span>{{ 'NameID claim' | t }}</span>
+          <select name="nc" [(ngModel)]="form.nameIdClaim">
+            <option value="email">{{ 'email' | t }}</option>
+            <option value="preferred_username">{{ 'user name' | t }}</option>
+            <option value="sub">{{ 'user id' | t }}</option>
+          </select>
+        </label>
+      }
+      <label class="field">
+        <span>{{ 'Attribute names' | t }}</span>
+        <select name="ap" [(ngModel)]="form.attributeProfile">
+          <option value="Basic">{{ 'Claim names (email, given_name…)' | t }}</option>
+          <option value="Oid">{{ 'OID URIs (urn:oid:…)' | t }}</option>
+          <option value="Microsoft">{{ 'WS-* claim URIs (ADFS style)' | t }}</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>{{ 'Assertion lifetime (minutes)' | t }}</span>
+        <input type="number" name="lt" min="1" max="60" [(ngModel)]="form.assertionLifetimeMinutes" />
+      </label>
+    </div>
+    <label class="field">
+      <span>{{ 'SP signing certificates (PEM; one block each)' | t }}</span>
+      <textarea name="sc" [(ngModel)]="signing" rows="4" [placeholder]="'-----BEGIN CERTIFICATE-----' | t"></textarea>
+    </label>
+    <label class="field">
+      <span>{{ 'SP encryption certificate (PEM)' | t }}</span>
+      <textarea name="ec" [(ngModel)]="encryption" rows="3"></textarea>
+    </label>
+    <div class="stack-sm">
+      <label class="check small">
+        <input type="checkbox" name="rs" [(ngModel)]="form.requireSignedRequests" />
+        <span>{{ 'Require signed AuthnRequests' | t }}</span>
+      </label>
+      <label class="check small">
+        <input type="checkbox" name="sr" [(ngModel)]="form.signResponse" />
+        <span>{{ 'Sign the response' | t }}</span>
+      </label>
+      <label class="check small">
+        <input type="checkbox" name="sa" [(ngModel)]="form.signAssertion" />
+        <span>{{ 'Sign the assertion' | t }}</span>
+      </label>
+      <label class="check small">
+        <input type="checkbox" name="ea" [(ngModel)]="form.encryptAssertion" />
+        <span>{{ 'Encrypt the assertion (AES-256 / RSA-OAEP)' | t }}</span>
+      </label>
+      <label class="check small">
+        <input type="checkbox" name="ii" [(ngModel)]="form.allowIdpInitiated" />
+        <span>{{ 'Allow IdP-initiated sign-in (launch from the portal)' | t }}</span>
+      </label>
+    </div>
+    @if (form.allowIdpInitiated) {
+      <label class="field">
+        <span>{{ 'Default RelayState' | t }}</span>
+        <input type="text" name="drs" [(ngModel)]="form.defaultRelayState" />
+      </label>
+    }
+    @if (view()) {
+      <p class="small muted">
+        {{ 'IdP-initiated launch URL:' | t }}
+        <code>{{
+          '{singleSignOnUrl}/init/{appId}' | t: { singleSignOnUrl: idp()?.singleSignOnUrl, appId: appId() }
+        }}</code>
+      </p>
+    }
+    @if (store.isAdmin()) {
+      <div>
+        <button class="btn primary" type="submit" [disabled]="!form.entityId || !acs">
+          {{ 'Save SAML settings' | t }}
+        </button>
+      </div>
+    }
+  </form>
+  <nx-idp-endpoints [endpoints]="idp()" [title]="'Enter these at the service provider' | t" />
+</div>

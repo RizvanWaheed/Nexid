@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Nexid.Protocol.OAuth.Application\Nexid.Protocol.OAuth.Application.csproj" />
+    <ProjectReference Include="..\..\Protocol.Shared\Nexid.Protocols.OpenIddict\Nexid.Protocols.OpenIddict.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Nexid.Tests" />
+  </ItemGroup>
+</Project>

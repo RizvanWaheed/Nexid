@@ -1,0 +1,610 @@
+{
+  "generated": "2026-11-29T09:43:03.157Z",
+  "totals": {
+    "login": 107,
+    "account": 135,
+    "admin": 787
+  },
+  "locales": {
+    "ca": {
+      "translated": 137,
+      "total": 1029,
+      "areas": {
+        "login": {
+          "translated": 107,
+          "total": 107,
+          "percent": 100
+        },
+        "account": {
+          "translated": 19,
+          "total": 135,
+          "percent": 14.1
+        },
+        "admin": {
+          "translated": 11,
+          "total": 787,
+          "percent": 1.4
+        }
+      },
+      "unused": 0,
+      "invalid": [],
+      "percent": 13.3
+    },
+    "cs": {
+      "translated": 137,
+      "total": 1029,
+      "areas": {
+        "login": {
+          "translated": 107,
+          "total": 107,
+          "percent": 100
+        },
+        "account": {
+          "translated": 19,
+          "total": 135,
+          "percent": 14.1
+        },
+        "admin": {
+          "translated": 11,
+          "total": 787,
+          "percent": 1.4
+        }
+      },
+      "unused": 0,
+      "invalid": [],
+      "percent": 13.3
+    },
+    "da": {
+      "translated": 137,
+      "total": 1029,
+      "areas": {
+        "login": {
+          "translated": 107,
+          "total": 107,
+          "percent": 100
+        },
+        "account": {
+          "translated": 19,
+          "total": 135,
+          "percent": 14.1
+        },
+        "admin": {
+          "translated": 11,
+          "total": 787,
+          "percent": 1.4
+        }
+      },
+      "unused": 0,
+      "invalid": [],
+      "percent": 13.3
+    },
+    "de": {
+      "translated": 137,
+      "total": 1029,
+      "areas": {
+        "login": {
+          "translated": 107,
+          "total": 107,
+          "percent": 100
+        },
+        "account": {
+          "translated": 19,
+          "total": 135,
+          "percent": 14.1
+        },
+        "admin": {
+          "translated": 11,
+          "total": 787,
+          "percent": 1.4
+        }
+      },
+      "unused": 0,
+      "invalid": [],
+      "percent": 13.3
+    },
+    "el": {
+      "translated": 137,
+      "total": 1029,
+      "areas": {
+        "login": {
+          "translated": 107,
+          "total": 107,
+          "percent": 100
+        },
+        "account": {
+          "translated": 19,
+          "total": 135,
+          "percent": 14.1
+        },
+        "admin": {
+          "translated": 11,
+          "total": 787,
+          "percent": 1.4
+        }
+      },
+      "unused": 0,
+      "invalid": [],
+      "percent": 13.3
+    },
+    "es": {
+      "translated": 137,
+      "total": 1029,
+      "areas": {
+        "login": {
+          "translated": 107,
+          "total": 107,
+          "percent": 100
+        },
+        "account": {
+          "translated": 19,
+          "total": 135,
+          "percent": 14.1
+        },
+        "admin": {
+          "translated": 11,
+          "total": 787,
+          "percent": 1.4
+        }
+      },
+      "unused": 0,
+      "invalid": [],
+      "percent": 13.3
+    },
+    "fa": {
+      "translated": 137,
+      "total": 1029,
+      "areas": {
+        "login": {
+          "translated": 107,
+          "total": 107,
+          "percent": 100
+        },
+        "account": {
+          "translated": 19,
+          "total": 135,
+          "percent": 14.1
+        },
+        "admin": {
+          "translated": 11,
+          "total": 787,
+          "percent": 1.4
+        }
+      },
+      "unused": 0,
+      "invalid": [],
+      "percent": 13.3
+    },
+    "fr": {
+      "translated": 137,
+      "total": 1029,
+      "areas": {
+        "login": {
+          "translated": 107,
+          "total": 107,
+          "percent": 100
+        },
+        "account": {
+          "translated": 19,
+          "total": 135,
+          "percent": 14.1
+        },
+        "admin": {
+          "translated": 11,
+          "total": 787,
+          "percent": 1.4
+        }
+      },
+      "unused": 0,
+      "invalid": [],
+      "percent": 13.3
+    },
+    "hu": {
+      "translated": 137,
+      "total": 1029,
+      "areas": {
+        "login": {
+          "translated": 107,
+          "total": 107,
+          "percent": 100
+        },
+        "account": {
+          "translated": 19,
+          "total": 135,
+          "percent": 14.1
+        },
+        "admin": {
+          "translated": 11,
+          "total": 787,
+          "percent": 1.4
+        }
+      },
+      "unused": 0,
+      "invalid": [],
+      "percent": 13.3
+    },
+    "hy": {
+      "translated": 137,
+      "total": 1029,
+      "areas": {
+        "login": {
+          "translated": 107,
+          "total": 107,
+          "percent": 100
+        },
+        "account": {
+          "translated": 19,
+          "total": 135,
+          "percent": 14.1
+        },
+        "admin": {
+          "translated": 11,
+          "total": 787,
+          "percent": 1.4
+        }
+      },
+      "unused": 0,
+      "invalid": [],
+      "percent": 13.3
+    },
+    "id": {
+      "translated": 137,
+      "total": 1029,
+      "areas": {
+        "login": {
+          "translated": 107,
+          "total": 107,
+          "percent": 100
+        },
+        "account": {
+          "translated": 19,
+          "total": 135,
+          "percent": 14.1
+        },
+        "admin": {
+          "translated": 11,
+          "total": 787,
+          "percent": 1.4
+        }
+      },
+      "unused": 0,
+      "invalid": [],
+      "percent": 13.3
+    },
+    "it": {
+      "translated": 137,
+      "total": 1029,
+      "areas": {
+        "login": {
+          "translated": 107,
+          "total": 107,
+          "percent": 100
+        },
+        "account": {
+          "translated": 19,
+          "total": 135,
+          "percent": 14.1
+        },
+        "admin": {
+          "translated": 11,
+          "total": 787,
+          "percent": 1.4
+        }
+      },
+      "unused": 0,
+      "invalid": [],
+      "percent": 13.3
+    },
+    "ja": {
+      "translated": 137,
+      "total": 1029,
+      "areas": {
+        "login": {
+          "translated": 107,
+          "total": 107,
+          "percent": 100
+        },
+        "account": {
+          "translated": 19,
+          "total": 135,
+          "percent": 14.1
+        },
+        "admin": {
+          "translated": 11,
+          "total": 787,
+          "percent": 1.4
+        }
+      },
+      "unused": 0,
+      "invalid": [],
+      "percent": 13.3
+    },
+    "ka": {
+      "translated": 137,
+      "total": 1029,
+      "areas": {
+        "login": {
+          "translated": 107,
+          "total": 107,
+          "percent": 100
+        },
+        "account": {
+          "translated": 19,
+          "total": 135,
+          "percent": 14.1
+        },
+        "admin": {
+          "translated": 11,
+          "total": 787,
+          "percent": 1.4
+        }
+      },
+      "unused": 0,
+      "invalid": [],
+      "percent": 13.3
+    },
+    "nl": {
+      "translated": 137,
+      "total": 1029,
+      "areas": {
+        "login": {
+          "translated": 107,
+          "total": 107,
+          "percent": 100
+        },
+        "account": {
+          "translated": 19,
+          "total": 135,
+          "percent": 14.1
+        },
+        "admin": {
+          "translated": 11,
+          "total": 787,
+          "percent": 1.4
+        }
+      },
+      "unused": 0,
+      "invalid": [],
+      "percent": 13.3
+    },
+    "pt-BR": {
+      "translated": 137,
+      "total": 1029,
+      "areas": {
+        "login": {
+          "translated": 107,
+          "total": 107,
+          "percent": 100
+        },
+        "account": {
+          "translated": 19,
+          "total": 135,
+          "percent": 14.1
+        },
+        "admin": {
+          "translated": 11,
+          "total": 787,
+          "percent": 1.4
+        }
+      },
+      "unused": 0,
+      "invalid": [],
+      "percent": 13.3
+    },
+    "ro": {
+      "translated": 137,
+      "total": 1029,
+      "areas": {
+        "login": {
+          "translated": 107,
+          "total": 107,
+          "percent": 100
+        },
+        "account": {
+          "translated": 19,
+          "total": 135,
+          "percent": 14.1
+        },
+        "admin": {
+          "translated": 11,
+          "total": 787,
+          "percent": 1.4
+        }
+      },
+      "unused": 0,
+      "invalid": [],
+      "percent": 13.3
+    },
+    "ru": {
+      "translated": 137,
+      "total": 1029,
+      "areas": {
+        "login": {
+          "translated": 107,
+          "total": 107,
+          "percent": 100
+        },
+        "account": {
+          "translated": 19,
+          "total": 135,
+          "percent": 14.1
+        },
+        "admin": {
+          "translated": 11,
+          "total": 787,
+          "percent": 1.4
+        }
+      },
+      "unused": 0,
+      "invalid": [],
+      "percent": 13.3
+    },
+    "sl": {
+      "translated": 137,
+      "total": 1029,
+      "areas": {
+        "login": {
+          "translated": 107,
+          "total": 107,
+          "percent": 100
+        },
+        "account": {
+          "translated": 19,
+          "total": 135,
+          "percent": 14.1
+        },
+        "admin": {
+          "translated": 11,
+          "total": 787,
+          "percent": 1.4
+        }
+      },
+      "unused": 0,
+      "invalid": [],
+      "percent": 13.3
+    },
+    "sv": {
+      "translated": 137,
+      "total": 1029,
+      "areas": {
+        "login": {
+          "translated": 107,
+          "total": 107,
+          "percent": 100
+        },
+        "account": {
+          "translated": 19,
+          "total": 135,
+          "percent": 14.1
+        },
+        "admin": {
+          "translated": 11,
+          "total": 787,
+          "percent": 1.4
+        }
+      },
+      "unused": 0,
+      "invalid": [],
+      "percent": 13.3
+    },
+    "tr": {
+      "translated": 137,
+      "total": 1029,
+      "areas": {
+        "login": {
+          "translated": 107,
+          "total": 107,
+          "percent": 100
+        },
+        "account": {
+          "translated": 19,
+          "total": 135,
+          "percent": 14.1
+        },
+        "admin": {
+          "translated": 11,
+          "total": 787,
+          "percent": 1.4
+        }
+      },
+      "unused": 0,
+      "invalid": [],
+      "percent": 13.3
+    },
+    "uk": {
+      "translated": 137,
+      "total": 1029,
+      "areas": {
+        "login": {
+          "translated": 107,
+          "total": 107,
+          "percent": 100
+        },
+        "account": {
+          "translated": 19,
+          "total": 135,
+          "percent": 14.1
+        },
+        "admin": {
+          "translated": 11,
+          "total": 787,
+          "percent": 1.4
+        }
+      },
+      "unused": 0,
+      "invalid": [],
+      "percent": 13.3
+    },
+    "vi": {
+      "translated": 137,
+      "total": 1029,
+      "areas": {
+        "login": {
+          "translated": 107,
+          "total": 107,
+          "percent": 100
+        },
+        "account": {
+          "translated": 19,
+          "total": 135,
+          "percent": 14.1
+        },
+        "admin": {
+          "translated": 11,
+          "total": 787,
+          "percent": 1.4
+        }
+      },
+      "unused": 0,
+      "invalid": [],
+      "percent": 13.3
+    },
+    "zh-Hans": {
+      "translated": 137,
+      "total": 1029,
+      "areas": {
+        "login": {
+          "translated": 107,
+          "total": 107,
+          "percent": 100
+        },
+        "account": {
+          "translated": 19,
+          "total": 135,
+          "percent": 14.1
+        },
+        "admin": {
+          "translated": 11,
+          "total": 787,
+          "percent": 1.4
+        }
+      },
+      "unused": 0,
+      "invalid": [],
+      "percent": 13.3
+    },
+    "zh-Hant": {
+      "translated": 137,
+      "total": 1029,
+      "areas": {
+        "login": {
+          "translated": 107,
+          "total": 107,
+          "percent": 100
+        },
+        "account": {
+          "translated": 19,
+          "total": 135,
+          "percent": 14.1
+        },
+        "admin": {
+          "translated": 11,
+          "total": 787,
+          "percent": 1.4
+        }
+      },
+      "unused": 0,
+      "invalid": [],
+      "percent": 13.3
+    }
+  }
+}

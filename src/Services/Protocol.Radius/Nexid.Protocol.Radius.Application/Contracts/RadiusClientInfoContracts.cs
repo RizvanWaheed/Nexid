@@ -1,0 +1,8 @@
+using System.Net;
+using Nexid.Protocol.Radius.Domain;
+
+namespace Nexid.Protocol.Radius.Application.Contracts;
+
+/// <summary>Runtime view of a NAS client with its decrypted shared secret.</summary>
+public sealed record RadiusClientInfoContracts(Guid Id, Guid TenantId, Guid ApplicationId, string Name, IPNetwork Network, byte[] Secret, bool RequireMessageAuthenticator,
+    RadiusMfaMode MfaMode, bool SendRolesAsFilterId);

@@ -1,0 +1,14 @@
+{
+  "confirm.subject": "確認您的 {tenant} 帳戶",
+  "confirm.intro": "請確認您的電子郵件地址以啟用 {tenant} 帳戶。",
+  "confirm.action": "確認電子郵件",
+  "confirm.note": "此連結將於 24 小時後失效。若您未建立帳戶,請忽略此郵件。",
+  "reset.subject": "重設您的 {tenant} 密碼",
+  "reset.intro": "有人要求重設您 {tenant} 帳戶的密碼。",
+  "reset.action": "選擇新密碼",
+  "reset.note": "連結將於 1 小時後失效。若這不是您提出的要求,請忽略此郵件。",
+  "invite.subject": "您已獲邀加入 {tenant}",
+  "invite.intro": "管理員已在 {tenant} 為您建立帳戶。",
+  "invite.action": "設定密碼",
+  "footer": "由 {product} 寄送"
+}

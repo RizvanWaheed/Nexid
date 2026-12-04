@@ -1,0 +1,85 @@
+<div class="page-header">
+  <div>
+    <h1>{{ 'Sessions' | t }}</h1>
+    <p>{{ '{filteredCount} active sessions · auto-refreshes every 15 s' | t: { filteredCount: filtered().length } }}</p>
+  </div>
+  @if (store.isAdmin()) {
+    <div class="row">
+      <button class="btn danger" [disabled]="!selected().size" (click)="revokeSelected()">
+        {{ 'Revoke selected ({size})' | t: { size: selected().size } }}
+      </button>
+      <button class="btn danger" (click)="revokeAll()">{{ 'Sign out everyone' | t }}</button>
+    </div>
+  }
+</div>
+<nx-alert [message]="message()" kind="info" />
+<div class="row mb-sm">
+  <input
+    class="filter-input"
+    type="search"
+    [placeholder]="'Filter by user, IP or device…' | t"
+    [ngModel]="filter()"
+    (ngModelChange)="filter.set($event)"
+  />
+  <label class="check small">
+    <input type="checkbox" [ngModel]="noMfaOnly()" (ngModelChange)="noMfaOnly.set($event)" />
+    <span>{{ 'Without MFA only' | t }}</span>
+  </label>
+</div>
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>
+          <input type="checkbox" (change)="toggleAll($event)" />
+        </th>
+        <th>{{ 'User' | t }}</th>
+        <th>{{ 'Device' | t }}</th>
+        <th>{{ 'IP' | t }}</th>
+        <th>{{ 'Started' | t }}</th>
+        <th>{{ 'Last active' | t }}</th>
+        <th>{{ 'Auth' | t }}</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (s of filtered(); track s.id) {
+        <tr>
+          <td>
+            <input type="checkbox" [checked]="selected().has(s.id)" [disabled]="s.current" (change)="toggle(s.id)" />
+          </td>
+          <td>
+            <a [routerLink]="['/admin/users', s.userId]">{{ s.user }}</a>
+            <div class="small muted">{{ s.email }}</div>
+          </td>
+          <td [title]="s.userAgent ?? ''">
+            {{ s.deviceLabel }}
+            @if (s.current) {
+              <span class="badge ok">{{ 'you' | t }}</span>
+            }
+          </td>
+          <td class="mono small">{{ s.ipAddress }}</td>
+          <td>{{ s.createdAt | nxDate: 'short' }}</td>
+          <td>{{ s.lastSeenAt | ago }}</td>
+          <td>
+            @if (s.mfa) {
+              <span class="badge ok">{{ 'MFA' | t }}</span>
+            } @else {
+              <span class="badge warn">{{ '1FA' | t }}</span>
+            }
+            <span class="small muted">{{ s.authMethods.join(', ') }}</span>
+          </td>
+          <td class="right">
+            @if (store.isAdmin() && !s.current) {
+              <button class="btn sm danger" (click)="revoke(s.id)">{{ 'Revoke' | t }}</button>
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="8" class="empty">{{ 'No active sessions.' | t }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

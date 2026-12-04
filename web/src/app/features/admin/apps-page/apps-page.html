@@ -1,0 +1,143 @@
+<div class="page-header">
+  <div>
+    <h1>{{ 'Applications' | t }}</h1>
+    <p>
+      {{
+        'Every application uses one protocol — OIDC, OAuth 2.0, SAML 2.0, WS-Federation, LDAP or RADIUS — and shares the same sign-in policy, MFA and roles.'
+          | t
+      }}
+    </p>
+  </div>
+  @if (store.isAdmin()) {
+    <button class="btn primary" (click)="creating.set(!creating())">
+      {{ creating() ? ('Close' | t) : ('Register application' | t) }}
+    </button>
+  }
+</div>
+
+@if (secret(); as s) {
+  <div class="card stack mb">
+    <h2>{{ 'Client credentials for {clientId}' | t: { clientId: s.clientId } }}</h2>
+    <p class="small">{{ 'Copy the client secret now — it is stored hashed and cannot be shown again.' | t }}</p>
+    <div class="secret">
+      {{ 'client_id: {clientId}' | t: { clientId: s.clientId } }}<br />{{
+        'client_secret: {clientSecret}' | t: { clientSecret: s.clientSecret }
+      }}
+    </div>
+    <div>
+      <button class="btn" (click)="open(s.id)">{{ 'Continue to configuration' | t }}</button>
+    </div>
+  </div>
+}
+
+@if (creating()) {
+  <form class="card stack mb" (ngSubmit)="create()">
+    <h2>{{ 'Register application' | t }}</h2>
+    <label class="field">
+      <span>{{ 'Name' | t }}</span>
+      <input type="text" name="n" [(ngModel)]="displayName" required />
+    </label>
+    <div class="types">
+      @for (t of types; track t.id) {
+        <label class="type" [class.selected]="type === t.id">
+          <input type="radio" name="type" [value]="t.id" [(ngModel)]="type" />
+          <strong>{{ t.label | t }}</strong>
+          <span class="small muted">{{ t.hint | t }}</span>
+        </label>
+      }
+    </div>
+    @if (selected().kind && selected().kind !== 'Machine') {
+      <label class="field">
+        <span>{{ 'Redirect URIs (one per line)' | t }}</span>
+        <textarea name="r" [(ngModel)]="redirects" [placeholder]="examples.redirectUri"></textarea>
+      </label>
+      <label class="field">
+        <span>{{ 'Post-logout redirect URIs' | t }}</span>
+        <textarea name="p" [(ngModel)]="postLogout" [placeholder]="examples.postLogoutRedirectUri"></textarea>
+      </label>
+      <div class="row">
+        <label class="check small">
+          <input type="checkbox" name="rt" [(ngModel)]="allowRefreshTokens" />
+          <span>{{ 'Allow refresh tokens (offline_access)' | t }}</span>
+        </label>
+        @if (selected().kind === 'Native') {
+          <label class="check small">
+            <input type="checkbox" name="df" [(ngModel)]="allowDeviceFlow" />
+            <span>{{ 'Allow device flow (RFC 8628)' | t }}</span>
+          </label>
+        }
+      </div>
+    } @else if (!selected().kind) {
+      <p class="small muted">
+        {{
+          'The {protocol} settings (endpoints, certificates, attributes) are configured on the next page.'
+            | t: { protocol: protocolLabels[selected().protocol] }
+        }}
+      </p>
+    }
+    <nx-alert [message]="error()" />
+    <div>
+      <button class="btn primary" type="submit" [disabled]="!displayName || busy()">{{ 'Register' | t }}</button>
+    </div>
+  </form>
+}
+
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>{{ 'Application' | t }}</th>
+        <th>{{ 'Protocol' | t }}</th>
+        <th>{{ 'Identifier' | t }}</th>
+        <th>{{ 'MFA' | t }}</th>
+        <th>{{ 'Access' | t }}</th>
+        <th>{{ 'Status' | t }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (a of apps(); track a.id) {
+        <tr class="clickable" (click)="open(a.id)">
+          <td>
+            <strong>{{ a.displayName }}</strong>
+            @if (a.isReferenceApp) {
+              <span class="badge info">{{ 'reference' | t }}</span>
+            }
+          </td>
+          <td>{{ protocolLabels[a.protocol] }}</td>
+          <td class="mono small">
+            @if (a.protocolKey) {
+              {{ a.protocolKey }}
+            } @else {
+              <span class="badge warn">{{ 'not configured' | t }}</span>
+            }
+          </td>
+          <td>
+            @if (a.mfaPolicy !== 'Optional') {
+              <span class="badge ok">{{ a.mfaPolicy | words }}</span>
+            } @else {
+              <span class="muted">{{ 'Optional' | t }}</span>
+            }
+          </td>
+          <td>
+            @if (a.requireAssignment) {
+              <span class="badge">{{ 'assigned only' | t }}</span>
+            } @else {
+              <span class="muted">{{ 'everyone' | t }}</span>
+            }
+          </td>
+          <td>
+            @if (a.enabled) {
+              <span class="badge ok">{{ 'enabled' | t }}</span>
+            } @else {
+              <span class="badge bad">{{ 'disabled' | t }}</span>
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6" class="empty">{{ 'No applications.' | t }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,13 @@
+bin/
+obj/
+*.user
+.vs/
+.idea/
+TestResults/
+certs/
+*.pfx
+web/node_modules/
+web/dist/
+web/.angular/
+src/Nexid.Api/wwwroot/*
+!src/Nexid.Api/wwwroot/.gitkeep

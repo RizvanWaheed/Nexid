@@ -1,0 +1,54 @@
+<nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
+<form class="card stack" (ngSubmit)="save()">
+  <h2>{{ 'Relying party' | t }}</h2>
+  <label class="field">
+    <span>{{ 'Realm (wtrealm / audience)' | t }}</span>
+    <input type="text" name="r" [(ngModel)]="form.realm" [placeholder]="'urn:sharepoint:portal' | t" required />
+  </label>
+  <label class="field">
+    <span>{{ 'Reply URLs (wreply, one per line)' | t }}</span>
+    <textarea name="ru" [(ngModel)]="replies" [placeholder]="examples.wsfedReplyUrl"></textarea>
+  </label>
+  <div class="grid-2">
+    <label class="field">
+      <span>{{ 'Token type' | t }}</span>
+      <select name="tt" [(ngModel)]="form.tokenType">
+        <option value="Saml11">{{ 'SAML 1.1 (SharePoint, WIF)' | t }}</option>
+        <option value="Saml20">{{ 'SAML 2.0' | t }}</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>{{ 'Name identifier' | t }}</span>
+      <select name="ni" [(ngModel)]="form.nameIdClaim">
+        <option value="email">{{ 'E-mail' | t }}</option>
+        <option value="preferred_username">{{ 'User name' | t }}</option>
+        <option value="sub">{{ 'User id' | t }}</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>{{ 'Token lifetime (minutes)' | t }}</span>
+      <input type="number" name="lt" min="5" max="600" [(ngModel)]="form.tokenLifetimeMinutes" />
+    </label>
+  </div>
+  @if (view(); as v) {
+    <div class="small stack-sm">
+      <div>
+        <span class="muted">{{ 'Passive endpoint / issuer:' | t }}</span> <code>{{ v.passiveEndpoint }}</code>
+      </div>
+      <div>
+        <span class="muted">{{ 'Federation metadata:' | t }}</span> <code>{{ v.metadataUrl }}</code>
+      </div>
+      <div>
+        <span class="muted">{{ 'Signing certificate thumbprints (SHA-256):' | t }}</span>
+        @for (t of v.signingCertificateThumbprints; track t) {
+          <code>{{ t }}</code>
+        }
+      </div>
+    </div>
+  }
+  @if (store.isAdmin()) {
+    <div>
+      <button class="btn primary" type="submit" [disabled]="!form.realm || !replies">{{ 'Save' | t }}</button>
+    </div>
+  }
+</form>

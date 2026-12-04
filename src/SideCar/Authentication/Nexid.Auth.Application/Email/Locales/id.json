@@ -1,0 +1,14 @@
+{
+  "confirm.subject": "Konfirmasi akun {tenant} Anda",
+  "confirm.intro": "Konfirmasi alamat email Anda untuk mengaktifkan akun {tenant} Anda.",
+  "confirm.action": "Konfirmasi email",
+  "confirm.note": "Tautan ini kedaluwarsa dalam 24 jam. Jika Anda tidak membuat akun, abaikan pesan ini.",
+  "reset.subject": "Atur ulang kata sandi {tenant} Anda",
+  "reset.intro": "Pengaturan ulang kata sandi diminta untuk akun {tenant} Anda.",
+  "reset.action": "Pilih kata sandi baru",
+  "reset.note": "Tautan kedaluwarsa dalam 1 jam. Jika Anda tidak memintanya, abaikan email ini.",
+  "invite.subject": "Anda diundang ke {tenant}",
+  "invite.intro": "Administrator telah membuat akun untuk Anda di {tenant}.",
+  "invite.action": "Atur kata sandi Anda",
+  "footer": "Dikirim oleh {product}"
+}

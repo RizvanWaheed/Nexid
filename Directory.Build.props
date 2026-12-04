@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+  <!-- The authorization platform (src/Services/Authz.*, its building blocks src/SideCar/Authorization and the SDK in
+       src/Sdk) is published under its own product name. -->
+  <PropertyGroup Condition="$(MSBuildProjectName.StartsWith('Nexid.Authz.'))">
+    <Product>Nexid Authorization</Product>
+  </PropertyGroup>
+</Project>

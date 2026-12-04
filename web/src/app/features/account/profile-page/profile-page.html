@@ -1,0 +1,77 @@
+@if (store.me(); as me) {
+  <div class="grid-2">
+    <form class="card stack" (ngSubmit)="save()">
+      <h2>{{ 'Profile' | t }}</h2>
+      @if (me.source === 'Ldap') {
+        <nx-alert kind="info" [message]="'Your profile is managed by your organisation\'s directory.' | t" />
+      }
+      <label class="field">
+        <span>{{ 'Display name' | t }}</span>
+        <input type="text" name="dn" [(ngModel)]="form.displayName" [disabled]="me.source === 'Ldap'" />
+      </label>
+      <div class="grid-2">
+        <label class="field">
+          <span>{{ 'Given name' | t }}</span>
+          <input type="text" name="gn" [(ngModel)]="form.givenName" [disabled]="me.source === 'Ldap'" />
+        </label>
+        <label class="field">
+          <span>{{ 'Family name' | t }}</span>
+          <input type="text" name="fn" [(ngModel)]="form.familyName" [disabled]="me.source === 'Ldap'" />
+        </label>
+      </div>
+      <div class="grid-2">
+        <label class="field">
+          <span>{{ 'Phone' | t }}</span>
+          <input type="text" name="ph" [(ngModel)]="form.phoneNumber" [disabled]="me.source === 'Ldap'" />
+        </label>
+        <label class="field">
+          <span>{{ 'Language' | t }}</span>
+          <select name="loc" [(ngModel)]="form.locale">
+            <option [ngValue]="null">{{ 'Browser default' | t }}</option>
+            @for (l of languages(); track l.code) {
+              <option [ngValue]="l.code" [attr.lang]="l.code">{{ l.native }}</option>
+            }
+          </select>
+        </label>
+      </div>
+      <nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
+      <div>
+        <button class="btn primary" type="submit" [disabled]="busy()">{{ 'Save changes' | t }}</button>
+      </div>
+    </form>
+    <div class="card stack-sm">
+      <h2>{{ 'Account' | t }}</h2>
+      <dl class="facts">
+        <dt>{{ 'User name' | t }}</dt>
+        <dd>{{ me.userName }}</dd>
+        <dt>{{ 'E-mail' | t }}</dt>
+        <dd>
+          {{ me.email }}
+          @if (me.emailConfirmed) {
+            <span class="badge ok">{{ 'verified' | t }}</span>
+          } @else {
+            <span class="badge warn">{{ 'unverified' | t }}</span>
+          }
+        </dd>
+        <dt>{{ 'Organisation' | t }}</dt>
+        <dd>
+          {{ me.tenant.name }} <span class="muted">({{ me.tenant.slug }})</span>
+        </dd>
+        <dt>{{ 'Account source' | t }}</dt>
+        <dd>{{ me.source | words }}</dd>
+        @if (me.department) {
+          <dt>{{ 'Department' | t }}</dt>
+          <dd>{{ me.department }}</dd>
+        }
+        @if (me.jobTitle) {
+          <dt>{{ 'Title' | t }}</dt>
+          <dd>{{ me.jobTitle }}</dd>
+        }
+        <dt>{{ 'Member since' | t }}</dt>
+        <dd>{{ me.createdAt | nxDate: ('mediumDate' | t) }}</dd>
+        <dt>{{ 'This sign-in' | t }}</dt>
+        <dd>{{ me.amr.join(' · ') }}</dd>
+      </dl>
+    </div>
+  </div>
+}

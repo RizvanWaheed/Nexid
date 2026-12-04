@@ -1,0 +1,81 @@
+<div class="stack">
+  <section class="card stack">
+    <div class="row between">
+      <div>
+        <h2>{{ 'Download your data' | t }}</h2>
+        <p class="muted small">
+          {{
+            'A machine-readable JSON copy of your profile, sign-in activity, devices, access and requests (portability).'
+              | t
+          }}
+        </p>
+      </div>
+      <button class="btn primary" (click)="exportNow()">{{ 'Download JSON' | t }}</button>
+    </div>
+  </section>
+
+  <form class="card stack" (ngSubmit)="submit()">
+    <h2>{{ 'Make a privacy request' | t }}</h2>
+    <p class="muted small">{{ 'Requests are answered within 15 days, as required by LGPD art. 19.' | t }}</p>
+    <label class="field">
+      <span>{{ 'Request type' | t }}</span>
+      <select name="type" [(ngModel)]="type">
+        <option value="Access">{{ 'Confirm and access the data you hold about me' | t }}</option>
+        <option value="Rectification">{{ 'Correct inaccurate or incomplete data' | t }}</option>
+        <option value="Portability">{{ 'Port my data to another provider' | t }}</option>
+        <option value="Erasure">{{ 'Delete my personal data' | t }}</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>{{ 'Details' | t }}</span>
+      <textarea name="details" [(ngModel)]="details" [placeholder]="'Optional: describe what you need' | t"></textarea>
+    </label>
+    @if (type === 'Erasure') {
+      <nx-alert
+        kind="warn"
+        [message]="
+          'Erasure removes your account and sign-in methods. Security audit records are retained where the law requires (LGPD art. 16).'
+            | t
+        "
+      />
+    }
+    <nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
+    <div>
+      <button class="btn primary" type="submit">{{ 'Submit request' | t }}</button>
+    </div>
+  </form>
+
+  <section class="card stack">
+    <h2>{{ 'Your requests' | t }}</h2>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>{{ 'Type' | t }}</th>
+            <th>{{ 'Status' | t }}</th>
+            <th>{{ 'Received' | t }}</th>
+            <th>{{ 'Due' | t }}</th>
+            <th>{{ 'Outcome' | t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of requests(); track r.id) {
+            <tr>
+              <td>{{ r.type }}</td>
+              <td>
+                <nx-status [value]="r.status" />
+              </td>
+              <td>{{ r.receivedAt | nxDate: ('mediumDate' | t) }}</td>
+              <td>{{ r.dueAt | nxDate: ('mediumDate' | t) }}</td>
+              <td class="small">{{ r.resolutionNotes }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="empty">{{ 'No privacy requests.' | t }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

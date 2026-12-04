@@ -1,0 +1,99 @@
+<div class="page-header">
+  <div>
+    <h1>{{ 'Compliance reports' | t }}</h1>
+    <p>{{ 'Evidence for audits (ISO 27001, SOC 2, LGPD). Every export is recorded in the audit log.' | t }}</p>
+  </div>
+  <button class="btn" (click)="exportCsv()">{{ 'Export CSV' | t }}</button>
+</div>
+<nav class="tabs">
+  <button [class.active]="report() === 'no-mfa'" (click)="show('no-mfa')">{{ 'Users without MFA' | t }}</button>
+  <button [class.active]="report() === 'inactive'" (click)="show('inactive')">{{ 'Inactive users' | t }}</button>
+  <button [class.active]="report() === 'privileged'" (click)="show('privileged')">{{ 'Privileged users' | t }}</button>
+  <button [class.active]="report() === 'entitlements'" (click)="show('entitlements')">{{ 'Entitlements' | t }}</button>
+</nav>
+@if (report() === 'inactive') {
+  <div class="row mb-sm">
+    <span class="small">{{ 'No sign-in for' | t }}</span>
+    <input class="days-input" type="number" [(ngModel)]="days" (change)="show('inactive')" />
+    <span class="small">{{ 'days' | t }}</span>
+  </div>
+}
+@if (report() === 'entitlements') {
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{{ 'User' | t }}</th>
+          <th>{{ 'Application' | t }}</th>
+          <th>{{ 'Role' | t }}</th>
+          <th>{{ 'Granted via' | t }}</th>
+          <th>{{ 'Granted' | t }}</th>
+          <th>{{ 'Expires' | t }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of entitlements(); track $index) {
+          <tr>
+            <td>
+              <a [routerLink]="['/admin/users', r.userId]">{{ r.userName }}</a>
+            </td>
+            <td>{{ r.application }}</td>
+            <td>
+              {{ r.role }}
+              @if (r.privileged) {
+                <span class="badge bad">{{ 'privileged' | t }}</span>
+              }
+            </td>
+            <td>{{ r.grantedVia }}</td>
+            <td>{{ r.grantedAt | nxDate: ('mediumDate' | t) }}</td>
+            <td>{{ r.expiresAt ? (r.expiresAt | nxDate: ('mediumDate' | t)) : '—' }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="empty">{{ 'No entitlements.' | t }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{{ 'User' | t }}</th>
+          <th>{{ 'Status' | t }}</th>
+          <th>{{ 'Source' | t }}</th>
+          <th>{{ 'Role' | t }}</th>
+          <th>{{ 'MFA' | t }}</th>
+          <th>{{ 'Last sign-in' | t }}</th>
+          <th>{{ 'Created' | t }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (u of users(); track u.id) {
+          <tr>
+            <td>
+              <a [routerLink]="['/admin/users', u.id]">{{ u.displayName ?? u.userName }}</a>
+              <div class="small muted">{{ u.email }}</div>
+            </td>
+            <td>
+              <nx-status [value]="u.status" />
+            </td>
+            <td>{{ u.source | words }}</td>
+            <td>{{ u.adminRole | words }}</td>
+            <td>
+              <nx-status [value]="u.mfaEnrolled" [trueLabel]="'Enrolled' | t" [falseLabel]="'None' | t" />
+            </td>
+            <td>{{ u.lastLoginAt | ago }}</td>
+            <td>{{ u.createdAt | nxDate: ('mediumDate' | t) }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="7" class="empty">{{ 'No users in this report.' | t }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

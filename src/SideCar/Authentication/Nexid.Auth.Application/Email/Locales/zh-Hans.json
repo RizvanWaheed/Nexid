@@ -1,0 +1,14 @@
+{
+  "confirm.subject": "确认您的 {tenant} 账户",
+  "confirm.intro": "请确认您的电子邮件地址以激活 {tenant} 账户。",
+  "confirm.action": "确认电子邮件",
+  "confirm.note": "此链接将在 24 小时后过期。如果您没有创建账户,请忽略此邮件。",
+  "reset.subject": "重置您的 {tenant} 密码",
+  "reset.intro": "有人请求重置您的 {tenant} 账户密码。",
+  "reset.action": "选择新密码",
+  "reset.note": "链接将在 1 小时后过期。如果这不是您发起的请求,请忽略此邮件。",
+  "invite.subject": "您已被邀请加入 {tenant}",
+  "invite.intro": "管理员已在 {tenant} 中为您创建了账户。",
+  "invite.action": "设置密码",
+  "footer": "由 {product} 发送"
+}

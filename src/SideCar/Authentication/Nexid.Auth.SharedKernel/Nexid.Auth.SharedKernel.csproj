@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Domain layer shared by every identity service: enums, value objects, policies, identity-only exceptions.
+       Builds on Nexid.Common.SharedKernel (wire names, common exceptions, tenant-owned marker). -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="Nexid.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Common\Nexid.Common.SharedKernel\Nexid.Common.SharedKernel.csproj" />
+  </ItemGroup>
+</Project>

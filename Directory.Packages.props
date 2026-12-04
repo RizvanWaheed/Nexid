@@ -1,0 +1,87 @@
+<Project>
+  <!--
+    Central package management for every project in Nexid.slnx (identity services, authorization services, gateway, Aspire
+    AppHost, tests). Synchronised 2026-12-02 with the .NET 10.0.15 servicing release (SDK 10.0.404, 2026-11-10).
+
+    Rules:
+      * Runtime-aligned packages (Microsoft.AspNetCore.*, Microsoft.EntityFrameworkCore.*, Microsoft.Extensions.* that ship
+        with the runtime, System.*) use one version: $(NexidRuntimePackageVersion). Bump it with the monthly patch Tuesday.
+      * Stay on the 10.x line of everything that also ships an 11.x line (.NET 11 GA 2026-11-10): an 11.x package pulls
+        Microsoft.Extensions 11.x into a net10.0 app. Microsoft.Extensions.Http.Resilience is pinned to 10.11.x for that reason.
+      * All Aspire.* packages must match the Aspire CLI bundle (17.0.0).
+  -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <NexidRuntimePackageVersion>10.0.15</NexidRuntimePackageVersion>
+    <NexidAspireVersion>17.0.0</NexidAspireVersion>
+    <NexidOpenTelemetryVersion>1.21.0</NexidOpenTelemetryVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- ASP.NET Core (runtime-aligned) -->
+    <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="$(NexidRuntimePackageVersion)" />
+    <PackageVersion Include="Microsoft.AspNetCore.Authentication.Negotiate" Version="$(NexidRuntimePackageVersion)" />
+    <PackageVersion Include="Microsoft.AspNetCore.DataProtection.EntityFrameworkCore" Version="$(NexidRuntimePackageVersion)" />
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="$(NexidRuntimePackageVersion)" />
+
+    <!-- EF Core (runtime-aligned) and the database providers (Database:Provider) -->
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="$(NexidRuntimePackageVersion)" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="$(NexidRuntimePackageVersion)" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="$(NexidRuntimePackageVersion)" />
+    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
+    <PackageVersion Include="Oracle.EntityFrameworkCore" Version="10.23.26400" />
+    <PackageVersion Include="MySql.EntityFrameworkCore" Version="10.0.12" />
+
+    <!-- Microsoft.Extensions (runtime-aligned) -->
+    <PackageVersion Include="Microsoft.Extensions.Caching.Abstractions" Version="$(NexidRuntimePackageVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="$(NexidRuntimePackageVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" Version="$(NexidRuntimePackageVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="$(NexidRuntimePackageVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Http" Version="$(NexidRuntimePackageVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Identity.Core" Version="$(NexidRuntimePackageVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="$(NexidRuntimePackageVersion)" />
+    <!-- dotnet/extensions ships monthly on its own numbering; 11.x requires Microsoft.Extensions 11. -->
+    <PackageVersion Include="Microsoft.Extensions.Http.Resilience" Version="10.11.1" />
+    <PackageVersion Include="System.Security.Cryptography.Xml" Version="$(NexidRuntimePackageVersion)" />
+
+    <!-- Shared cache (Nexid.Common.Caching): Redis-protocol caches through StackExchange.Redis, and the cloud identities
+         used to sign in to managed caches — Microsoft Entra ID (Azure), AWS IAM (ElastiCache), Google IAM (Memorystore).
+         Memcached uses Nexid's own text-protocol client (no package). -->
+    <PackageVersion Include="Microsoft.Azure.StackExchangeRedis" Version="3.3.1" />
+    <PackageVersion Include="Azure.Identity" Version="1.21.0" />
+    <PackageVersion Include="AWSSDK.Core" Version="4.0.100.9" />
+    <PackageVersion Include="Google.Apis.Auth" Version="1.76.0" />
+
+    <!-- Protocols and identity -->
+    <PackageVersion Include="OpenIddict.AspNetCore" Version="7.9.0" />
+    <PackageVersion Include="OpenIddict.EntityFrameworkCore" Version="7.9.0" />
+    <PackageVersion Include="Fido2.AspNet" Version="4.3.3" />
+    <PackageVersion Include="Novell.Directory.Ldap.NETStandard" Version="4.0.0" />
+    <PackageVersion Include="Yarp.ReverseProxy" Version="2.3.0" />
+
+    <!-- Observability: OTLP export when OTEL_EXPORTER_OTLP_ENDPOINT is set (e.g. by the Aspire AppHost).
+         1.21 keeps net10.0 on Microsoft.Extensions 10.x (only its netstandard2.0 group moved to 11.x). -->
+    <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="$(NexidOpenTelemetryVersion)" />
+    <PackageVersion Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="$(NexidOpenTelemetryVersion)" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.AspNetCore" Version="$(NexidOpenTelemetryVersion)" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="$(NexidOpenTelemetryVersion)" />
+
+    <!-- Aspire 17 AppHost (src/Aspire/Nexid.AppHost): plain Microsoft.NET.Sdk + path-based AddDotnetProject. -->
+    <PackageVersion Include="Aspire.Hosting.AppHost" Version="$(NexidAspireVersion)" />
+    <PackageVersion Include="Aspire.Hosting.Dotnet" Version="$(NexidAspireVersion)" />
+    <PackageVersion Include="Aspire.Hosting.PostgreSQL" Version="$(NexidAspireVersion)" />
+    <PackageVersion Include="Aspire.Hosting.SqlServer" Version="$(NexidAspireVersion)" />
+    <PackageVersion Include="Aspire.Hosting.MySql" Version="$(NexidAspireVersion)" />
+    <PackageVersion Include="Aspire.Hosting.Redis" Version="$(NexidAspireVersion)" />
+    <PackageVersion Include="Aspire.Hosting.JavaScript" Version="$(NexidAspireVersion)" />
+
+    <!-- Tests: xUnit.net v3 on Microsoft.Testing.Platform v2 (global.json "test.runner"). The test projects are executables;
+         Microsoft.NET.Test.Sdk and xunit.runner.visualstudio (VSTest) are no longer used. -->
+    <PackageVersion Include="xunit.v3" Version="4.0.3" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Client examples (examples/dotnet): relying parties of Nexid, not used by the server. -->
+    <PackageVersion Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="$(NexidRuntimePackageVersion)" />
+    <PackageVersion Include="Microsoft.AspNetCore.Authentication.WsFederation" Version="$(NexidRuntimePackageVersion)" />
+    <PackageVersion Include="Sustainsys.Saml2.AspNetCore2" Version="2.11.2" />
+  </ItemGroup>
+</Project>

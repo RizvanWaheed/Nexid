@@ -1,0 +1,42 @@
+@if (endpoints(); as e) {
+  <div class="card stack small">
+    <h2>{{ title() | t }}</h2>
+    @if (role() === 'idp') {
+      <div>
+        <span class="muted">{{ 'Metadata URL / entity ID:' | t }}</span> <code>{{ e.metadataUrl }}</code>
+      </div>
+      <div>
+        <span class="muted">{{ 'Single sign-on (Redirect & POST):' | t }}</span> <code>{{ e.singleSignOnUrl }}</code>
+      </div>
+      <div>
+        <span class="muted">{{ 'Single logout:' | t }}</span> <code>{{ e.singleLogoutUrl }}</code>
+      </div>
+    } @else {
+      <div>
+        <span class="muted">{{ 'SP metadata URL / entity ID:' | t }}</span> <code>{{ e.spEntityId }}</code>
+      </div>
+      <div>
+        <span class="muted">{{ 'Assertion consumer service (POST):' | t }}</span> <code>{{ e.acsUrl }}</code>
+      </div>
+      <div>
+        <span class="muted">{{ 'Single logout:' | t }}</span> <code>{{ e.singleLogoutUrl }}</code>
+      </div>
+    }
+    @for (c of e.signingCertificates; track c.thumbprint) {
+      <details>
+        <summary>
+          {{
+            'Signing certificate {active} · SHA-256 {slice}… · expires {date}'
+              | t
+                : {
+                    active: c.active ? ('(active)' | t) : ('(previous)' | t),
+                    slice: c.thumbprint.slice(0, 16),
+                    date: (c.notAfter | nxDate: 'mediumDate'),
+                  }
+          }}
+        </summary>
+        <pre class="secret certificate-pem">{{ c.pem }}</pre>
+      </details>
+    }
+  </div>
+}

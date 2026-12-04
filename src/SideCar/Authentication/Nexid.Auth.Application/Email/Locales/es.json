@@ -1,0 +1,14 @@
+{
+  "confirm.subject": "Confirma tu cuenta de {tenant}",
+  "confirm.intro": "Confirma tu dirección de correo electrónico para activar tu cuenta de {tenant}.",
+  "confirm.action": "Confirmar correo electrónico",
+  "confirm.note": "Este enlace caduca en 24 horas. Si no creaste una cuenta, ignora este mensaje.",
+  "reset.subject": "Restablece tu contraseña de {tenant}",
+  "reset.intro": "Se solicitó restablecer la contraseña de tu cuenta de {tenant}.",
+  "reset.action": "Elegir una contraseña nueva",
+  "reset.note": "El enlace caduca en 1 hora. Si no lo solicitaste, ignora este correo.",
+  "invite.subject": "Te invitaron a {tenant}",
+  "invite.intro": "Un administrador creó una cuenta para ti en {tenant}.",
+  "invite.action": "Establecer tu contraseña",
+  "footer": "Enviado por {product}"
+}

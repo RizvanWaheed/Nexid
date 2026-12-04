@@ -1,0 +1,41 @@
+using Nexid.Auth;
+using Nexid.Auth.Clients;
+using Nexid.Common.Cqrs;
+using Nexid.Auth.Hosting;
+using Nexid.Auth.Messaging;
+using Nexid.Auth.Messaging.Events;
+using Nexid.Auth.Persistence;
+using Nexid.Protocol.WsFederation.Api.Adapters;
+using Nexid.Protocol.WsFederation.Api.Endpoints;
+using Nexid.Protocol.WsFederation.Application.Abstractions;
+using Nexid.Protocol.WsFederation.Application.EventHandlers;
+using Nexid.Protocol.WsFederation.Application.Services;
+using Nexid.Protocol.WsFederation.Infrastructure.Adapters;
+using Nexid.Protocol.WsFederation.Infrastructure.Persistence;
+using Nexid.Protocol.WsFederation.Infrastructure.Workers;
+using Nexid.Common.Hosting;
+using Nexid.Common.Persistence;
+
+var builder = WebApplication.CreateBuilder(args);
+builder.AddNexidServiceDefaults(ServiceNames.WsFederation);
+builder.Services.AddCqrs(typeof(Program).Assembly);
+
+var services = builder.Services;
+services.AddServiceDatabase<WsFedDbContextPersistence>(builder.Configuration, WsFedDbContextPersistence.SchemaName);
+services.AddScoped<IWsFedDbContextAbstractions>(sp => sp.GetRequiredService<WsFedDbContextPersistence>());
+services.AddSingleton<IWsFedTokenWriterAbstractions, WsFedTokenWriterAdapters>();
+services.AddScoped<WsFedSigningKeyService>();
+services.AddScoped<WsFedSignInInteractorServices>();
+services.AddScoped<WsFedSignOutService>();
+services.AddScoped<RelyingPartyAdminService>();
+services.AddSingleton<FreshnessProtectorAdapters>();
+services.AddHostedService<WsFedHousekeepingWorker>();
+services.AddEventHandler<TenantCacheInvalidationHandlerClients, TenantChangedEvents>();
+services.AddEventHandler<ApplicationDeletedHandlerEventHandlers, ApplicationDeletedEvents>();
+services.AddEventHandler<UserErasedHandlerEventHandlers, UserErasedEvents>();
+
+var app = builder.Build();
+await app.Services.InitializeDatabaseAsync<WsFedDbContextPersistence>();
+app.UseNexidServiceDefaults();
+app.MapEndpoints(typeof(Program).Assembly);
+await app.RunAsync();

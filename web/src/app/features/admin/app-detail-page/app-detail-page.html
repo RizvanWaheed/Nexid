@@ -1,0 +1,327 @@
+@if (app(); as a) {
+  <div class="page-header">
+    <div>
+      <a routerLink="/admin/apps" class="small">{{ '← Applications' | t }}</a>
+      <h1>{{ a.displayName }}</h1>
+      <p>
+        {{ protocolLabels[a.protocol] }} ·
+        @if (a.protocolKey) {
+          <code>{{ a.protocolKey }}</code>
+        } @else {
+          <span class="badge warn">{{ 'protocol not configured' | t }}</span>
+        }
+        {{ '· created {date}' | t: { date: (a.createdAt | nxDate: 'mediumDate') } }}
+      </p>
+    </div>
+    @if (store.isAdmin() && !a.isReferenceApp) {
+      <div class="row">
+        <button class="btn danger" (click)="remove()">{{ 'Delete' | t }}</button>
+      </div>
+    }
+  </div>
+  <nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
+
+  <nav class="tabs">
+    @for (t of tabs; track t) {
+      <button type="button" [class.active]="tab() === t" (click)="tab.set(t)">{{ t | t }}</button>
+    }
+  </nav>
+
+  @switch (tab()) {
+    @case ('Sign-in policy') {
+      <form class="card stack" (ngSubmit)="savePolicy()">
+        <h2>{{ 'Multi-factor authentication' | t }}</h2>
+        <div class="stack-sm">
+          <label class="check">
+            <input type="radio" name="mfa" value="Optional" [(ngModel)]="policy.mfaPolicy" />
+            <span>{{ 'Optional — users choose' | t }}</span>
+          </label>
+          <label class="check">
+            <input type="radio" name="mfa" value="Required" [(ngModel)]="policy.mfaPolicy" />
+            <span>{{ 'Required for everyone' | t }}</span>
+          </label>
+          <label class="check">
+            <input type="radio" name="mfa" value="RequiredForGroups" [(ngModel)]="policy.mfaPolicy" />
+            <span>{{ 'Required for members of selected groups' | t }}</span>
+          </label>
+        </div>
+        @if (policy.mfaPolicy === 'RequiredForGroups') {
+          <div class="chips">
+            @for (g of groups(); track g.id) {
+              <label class="check small">
+                <input type="checkbox" [checked]="policy.mfaGroupIds.includes(g.id)" (change)="toggleGroup(g.id)" />
+                <span>{{ g.name }}</span>
+              </label>
+            }
+          </div>
+        }
+        <p class="small muted">
+          {{
+            'Users without a second factor are guided through enrolment on their next sign-in. Clients can also request MFA with'
+              | t
+          }}
+          <code>{{ 'acr_values=mfa' | t }}</code
+          >.
+        </p>
+        <hr />
+        <h2>{{ 'Allowed login methods' | t }}</h2>
+        <div class="row">
+          @for (m of methods; track m.flag) {
+            <label class="check">
+              <input type="checkbox" [checked]="hasMethod(m.flag)" (change)="toggleMethod(m.flag)" />
+              <span>{{ m.label | t }}</span>
+            </label>
+          }
+        </div>
+        <hr />
+        <label class="check">
+          <input type="checkbox" name="ra" [(ngModel)]="policy.requireAssignment" />
+          <span>{{ 'Only users assigned an application role may sign in' | t }}</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" name="en" [(ngModel)]="policy.enabled" />
+          <span>{{ 'Application enabled' | t }}</span>
+        </label>
+        <div class="grid-2">
+          <div class="field">
+            <span>{{ 'Owner (approves role requests)' | t }}</span>
+            <nx-user-picker [placeholder]="'Search owner…' | t" (picked)="policy.ownerUserId = $event.id" />
+            @if (policy.ownerUserId) {
+              <small
+                >{{ 'Owner assigned ·' | t }}
+                <a href="" (click)="$event.preventDefault(); policy.ownerUserId = null">{{ 'clear' | t }}</a>
+              </small>
+            }
+          </div>
+          <label class="field">
+            <span>{{ 'Logo URL (shown on the login page)' | t }}</span>
+            <input type="url" name="logo" [(ngModel)]="policy.logoUrl" [placeholder]="examples.logoUrl" />
+          </label>
+        </div>
+        @if (store.isAdmin()) {
+          <div>
+            <button class="btn primary" type="submit">{{ 'Save policy' | t }}</button>
+          </div>
+        }
+      </form>
+    }
+    @case ('Protocol') {
+      <form class="card stack mb" (ngSubmit)="saveDetails()">
+        <div class="grid-2">
+          <label class="field">
+            <span>{{ 'Name' | t }}</span>
+            <input type="text" name="n" [(ngModel)]="details.displayName" />
+          </label>
+          <label class="field">
+            <span>{{ 'Description' | t }}</span>
+            <input type="text" name="d" [(ngModel)]="details.description" />
+          </label>
+        </div>
+        @if (store.isAdmin()) {
+          <div>
+            <button class="btn" type="submit">{{ 'Save name' | t }}</button>
+          </div>
+        }
+      </form>
+      @switch (a.protocol) {
+        @case ('Oidc') {
+          <nx-oidc-settings [appId]="a.id" [machine]="false" (changed)="refresh()" />
+        }
+        @case ('OAuth') {
+          <nx-oidc-settings [appId]="a.id" [machine]="true" (changed)="refresh()" />
+        }
+        @case ('Saml') {
+          <nx-saml-settings [appId]="a.id" (changed)="refresh()" />
+        }
+        @case ('WsFederation') {
+          <nx-wsfed-settings [appId]="a.id" (changed)="refresh()" />
+        }
+        @case ('Ldap') {
+          <nx-ldap-app-settings [appId]="a.id" (changed)="refresh()" />
+        }
+        @case ('Radius') {
+          <nx-radius-settings [appId]="a.id" (changed)="refresh()" />
+        }
+      }
+    }
+    @case ('Claims') {
+      <div class="card stack">
+        <p class="small muted">
+          {{
+            'Standard claims (sub, name, email, roles, groups, tenant, sid, amr, auth_time) are released by scope for OIDC/OAuth; SAML and WS-Federation receive every claim marked "ID token" as an attribute, the LDAP server exposes the attributes chosen on the Protocol tab. Add custom claims below.'
+              | t
+          }}
+        </p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>{{ 'Claim' | t }}</th>
+                <th>{{ 'Source' | t }}</th>
+                <th>{{ 'Value / attribute' | t }}</th>
+                <th>{{ 'Only with scope' | t }}</th>
+                <th>{{ 'ID token' | t }}</th>
+                <th>{{ 'Access token' | t }}</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (c of claims; track $index) {
+                <tr>
+                  <td>
+                    <input type="text" [(ngModel)]="c.claimType" [placeholder]="'department' | t" />
+                  </td>
+                  <td>
+                    <select [(ngModel)]="c.source">
+                      <option value="UserAttribute">{{ 'User attribute' | t }}</option>
+                      <option value="Static">{{ 'Static value' | t }}</option>
+                      <option value="GroupNames">{{ 'Group names' | t }}</option>
+                      <option value="AppRoles">{{ 'App roles' | t }}</option>
+                    </select>
+                  </td>
+                  <td>
+                    @if (c.source === 'UserAttribute') {
+                      <select [(ngModel)]="c.value">
+                        @for (attr of attributes; track attr) {
+                          <option [value]="attr">{{ attr }}</option>
+                        }
+                      </select>
+                    } @else if (c.source === 'Static') {
+                      <input type="text" [(ngModel)]="c.value" />
+                    } @else {
+                      <span class="muted small">—</span>
+                    }
+                  </td>
+                  <td>
+                    <input type="text" [(ngModel)]="c.requiredScope" [placeholder]="'(any)' | t" />
+                  </td>
+                  <td>
+                    <input type="checkbox" [(ngModel)]="c.includeInIdToken" />
+                  </td>
+                  <td>
+                    <input type="checkbox" [(ngModel)]="c.includeInAccessToken" />
+                  </td>
+                  <td>
+                    <button class="btn sm ghost" (click)="claims.splice($index, 1)">✕</button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        @if (store.isAdmin()) {
+          <div class="row">
+            <button class="btn" (click)="addClaim()">{{ 'Add claim' | t }}</button>
+            <button class="btn primary" (click)="saveClaims()">{{ 'Save claims' | t }}</button>
+          </div>
+        }
+      </div>
+    }
+    @case ('Roles') {
+      <div class="grid-2">
+        <section class="card stack">
+          <h2>{{ 'Roles' | t }}</h2>
+          @for (r of a.roles; track r.id) {
+            <div class="row between">
+              <span>
+                <strong>{{ r.name }}</strong>
+                @if (r.privileged) {
+                  <span class="badge bad">{{ 'privileged' | t }}</span>
+                }
+                @if (r.requestable) {
+                  <span class="badge info">{{
+                    'requestable{maxDurationDays}'
+                      | t: { maxDurationDays: r.maxDurationDays ? ' · ' + r.maxDurationDays + 'd' : '' }
+                  }}</span>
+                }
+                <div class="small muted">{{ r.description }}</div>
+              </span>
+              @if (store.isAdmin()) {
+                <button class="btn sm danger" (click)="deleteRole(r.id)">{{ 'Delete' | t }}</button>
+              }
+            </div>
+          } @empty {
+            <p class="muted small">
+              {{ 'No roles defined. Roles are emitted in the' | t }} <code>{{ 'role' | t }}</code> {{ 'claim.' | t }}
+            </p>
+          }
+          @if (store.isAdmin()) {
+            <hr />
+            <form class="stack-sm" (ngSubmit)="addRole()">
+              <div class="row">
+                <input
+                  class="name-input"
+                  type="text"
+                  name="rn"
+                  [(ngModel)]="role.name"
+                  [placeholder]="'Role name' | t"
+                />
+                <input
+                  type="text"
+                  name="rd"
+                  [(ngModel)]="role.description"
+                  [placeholder]="'Description' | t"
+                  class="grow"
+                />
+              </div>
+              <div class="row">
+                <label class="check small">
+                  <input type="checkbox" name="rq" [(ngModel)]="role.requestable" />
+                  <span>{{ 'Requestable' | t }}</span>
+                </label>
+                <input
+                  class="max-duration-days-input"
+                  type="number"
+                  name="md"
+                  [(ngModel)]="role.maxDurationDays"
+                  [placeholder]="'Max days' | t"
+                />
+                <label class="check small">
+                  <input type="checkbox" name="rp" [(ngModel)]="role.privileged" />
+                  <span>{{ 'Privileged' | t }}</span>
+                </label>
+                <button class="btn" type="submit" [disabled]="!role.name">{{ 'Add role' | t }}</button>
+              </div>
+            </form>
+          }
+        </section>
+        <section class="card stack">
+          <h2>{{ 'Assignments' | t }}</h2>
+          @if (store.isAdmin() && a.roles.length) {
+            <div class="row">
+              <select class="role-id-select" [(ngModel)]="groupAssign.roleId">
+                <option [ngValue]="null">{{ 'Role…' | t }}</option>
+                @for (r of a.roles; track r.id) {
+                  <option [ngValue]="r.id">{{ r.name }}</option>
+                }
+              </select>
+              <select class="group-id-select" [(ngModel)]="groupAssign.groupId">
+                <option [ngValue]="null">{{ 'Group…' | t }}</option>
+                @for (g of groups(); track g.id) {
+                  <option [ngValue]="g.id">{{ g.name }}</option>
+                }
+              </select>
+              <button class="btn" [disabled]="!groupAssign.roleId || !groupAssign.groupId" (click)="assignGroup()">
+                {{ 'Assign to group' | t }}
+              </button>
+            </div>
+            <p class="small muted">{{ "Assign to individual users from the user's page." | t }}</p>
+          }
+          @for (x of assignments(); track x.id) {
+            <div class="small row between">
+              <span>
+                <strong>{{ x.role }}</strong> → {{ x.user ?? 'group ' + x.group }}</span
+              >
+              <span class="muted"
+                >{{ x.source | words
+                }}{{ x.expiresAt ? (' · until ' | t) + (x.expiresAt | nxDate: ('mediumDate' | t)) : '' }}</span
+              >
+            </div>
+          } @empty {
+            <p class="muted small">{{ 'Nobody is assigned.' | t }}</p>
+          }
+        </section>
+      </div>
+    }
+  }
+}

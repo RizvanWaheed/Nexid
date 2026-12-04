@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Aspire 17 AppHost: plain Microsoft.NET.Sdk with the hosting packages (Aspire.AppHost.Sdk and AddProject<T> are deprecated
+    in 17.0). Services are added by path with AddDotnetProject, so there are no ProjectReferences and no generated
+    Projects.* types. Run it with the Aspire CLI bundle from src/Aspire/Nexid.AppHost: aspire run (see docs/guides/getting-started/aspire.md)
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <UserSecretsId>nexid-apphost-6f0d3b8e-2c41-4a8e-9d55-7a3c1e2b9f10</UserSecretsId>
+    <!-- AddDotnetProject shipped as experimental before 17.0; keep the build clean whichever way the diagnostic goes. -->
+    <NoWarn>$(NoWarn);ASPIREDOTNETPROJECT001</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.AppHost" />
+    <PackageReference Include="Aspire.Hosting.Dotnet" />
+    <PackageReference Include="Aspire.Hosting.PostgreSQL" />
+    <PackageReference Include="Aspire.Hosting.SqlServer" />
+    <PackageReference Include="Aspire.Hosting.MySql" />
+    <PackageReference Include="Aspire.Hosting.Redis" />
+    <PackageReference Include="Aspire.Hosting.JavaScript" />
+  </ItemGroup>
+</Project>

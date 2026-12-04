@@ -1,0 +1,55 @@
+<div class="card stack">
+  <div class="row between">
+    <div>
+      <h2>{{ "Where you're signed in" | t }}</h2>
+      <p class="muted small">
+        {{ "Revoke any session you don't recognise. Revocation applies immediately, including connected apps." | t }}
+      </p>
+    </div>
+    <button class="btn danger" (click)="revokeOthers()" [disabled]="busy() || sessions().length < 2">
+      {{ 'Sign out other sessions' | t }}
+    </button>
+  </div>
+  <nx-alert [message]="message()" kind="info" />
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{{ 'Device' | t }}</th>
+          <th>{{ 'IP address' | t }}</th>
+          <th>{{ 'Signed in' | t }}</th>
+          <th>{{ 'Last active' | t }}</th>
+          <th>{{ 'Method' | t }}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (s of sessions(); track s.id) {
+          <tr>
+            <td>
+              {{ s.deviceLabel }}
+              @if (s.current) {
+                <span class="badge ok">{{ 'this device' | t }}</span>
+              }
+            </td>
+            <td class="mono">{{ s.ipAddress }}</td>
+            <td>{{ s.createdAt | nxDate: 'medium' }}</td>
+            <td>{{ s.lastSeenAt | ago }}</td>
+            <td>
+              @if (s.authMethods.includes('mfa')) {
+                <span class="badge ok">{{ 'MFA' | t }}</span>
+              } @else {
+                <span class="badge">{{ 'single factor' | t }}</span>
+              }
+            </td>
+            <td class="right">
+              @if (!s.current) {
+                <button class="btn sm danger" (click)="revoke(s.id)">{{ 'Revoke' | t }}</button>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,73 @@
+<nx-auth-layout [ctx]="ctxService.context()" [loading]="busy()">
+  @if (done()) {
+    <div class="stack">
+      <h1>{{ 'Check your inbox' | t }}</h1>
+      <p>
+        {{
+          'If the address can be registered, we sent a confirmation link to {email}. Follow it to activate your account.'
+            | t: { email: email }
+        }}
+      </p>
+      <a class="btn block" routerLink="/login" [queryParams]="{ tenant: tenant() }">{{ 'Back to sign in' | t }}</a>
+    </div>
+  } @else if (ctxService.context(); as ctx) {
+    @if (!ctx.selfRegistration) {
+      <nx-alert
+        kind="info"
+        [message]="'Self-registration is disabled for this organisation. Contact your administrator.' | t"
+      />
+    } @else {
+      <form class="stack" (ngSubmit)="register()">
+        <h1>{{ 'Create your account' | t }}</h1>
+        <label class="field">
+          <span>{{ 'Full name' | t }}</span>
+          <input type="text" name="name" [(ngModel)]="displayName" autocomplete="name" />
+        </label>
+        <label class="field">
+          <span>{{ 'E-mail' | t }}</span>
+          <input type="email" name="email" [(ngModel)]="email" autocomplete="email" required />
+        </label>
+        <label class="field">
+          <span>{{ 'Password' | t }}</span>
+          <input
+            type="password"
+            name="password"
+            [(ngModel)]="password"
+            autocomplete="new-password"
+            required
+            [attr.minlength]="ctx.passwordPolicy.minLength"
+          />
+          <small>{{ policyHint() }}</small>
+        </label>
+        <label class="check small">
+          <input type="checkbox" name="terms" [(ngModel)]="accept" required />
+          <span
+            >{{ 'I accept the' | t }}
+            @if (ctx.branding.termsUrl) {
+              <a [href]="ctx.branding.termsUrl" target="_blank" rel="noopener">{{ 'terms' | t }}</a>
+            } @else {
+              {{ 'terms' | t }}
+            }
+            {{ 'and' | t }}
+            @if (ctx.branding.privacyPolicyUrl) {
+              <a [href]="ctx.branding.privacyPolicyUrl" target="_blank" rel="noopener">{{ 'privacy policy' | t }}</a>
+            } @else {
+              {{ 'privacy policy' | t }}
+            }
+            .
+          </span>
+        </label>
+        <nx-alert [message]="error()" />
+        <button class="btn primary block" type="submit" [disabled]="busy() || !accept || !email || !password">
+          {{ 'Create account' | t }}
+        </button>
+        <p class="small muted">
+          {{ 'Already registered?' | t }}
+          <a routerLink="/login" [queryParams]="{ tenant: ctx.tenant.slug, returnUrl: returnUrl() }">{{
+            'Sign in' | t
+          }}</a>
+        </p>
+      </form>
+    }
+  }
+</nx-auth-layout>

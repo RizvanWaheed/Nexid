@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="..\Nexid.Authz.Decision.Infrastructure\Nexid.Authz.Decision.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\SideCar\Authorization\Nexid.Authz.Web\Nexid.Authz.Web.csproj" />
+  </ItemGroup>
+</Project>

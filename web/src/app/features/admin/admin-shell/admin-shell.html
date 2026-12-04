@@ -1,0 +1,46 @@
+<div class="shell">
+  <aside>
+    <div class="brand">
+      <span class="mark">{{ (store.me()?.tenant?.name ?? 'N').charAt(0) }}</span>
+      <div>
+        <div class="name">{{ store.me()?.tenant?.name }}</div>
+        <div class="plan">{{ '{plan} plan' | t: { plan: store.me()?.tenant?.plan } }}</div>
+      </div>
+    </div>
+    @if (store.me()?.tenant?.children?.length && store.isAdmin()) {
+      <label class="switch">
+        <span>{{ 'Managing' | t }}</span>
+        <select [ngModel]="tenants.actAs()" (ngModelChange)="actAs($event)">
+          <option [ngValue]="null">{{ '{name} (this tenant)' | t: { name: store.me()?.tenant?.name } }}</option>
+          @for (c of store.me()?.tenant?.children; track c.id) {
+            <option [ngValue]="c.id">↳ {{ c.name }}</option>
+          }
+        </select>
+      </label>
+    }
+    @for (section of nav; track section.title) {
+      <div class="section">{{ section.title | t }}</div>
+      @for (item of section.items; track item.path) {
+        <a [routerLink]="item.path" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: !!item.exact }">{{
+          item.label | t
+        }}</a>
+      }
+    }
+    <div class="foot">
+      <nx-language-picker compact />
+      <a routerLink="/account">{{ 'My account' | t }}</a>
+      <button class="link" (click)="store.logout()">{{ 'Sign out' | t }}</button>
+    </div>
+  </aside>
+  <main>
+    @if (tenants.actAs()) {
+      <div class="alert warn acting">
+        {{ 'You are administering a child tenant. Changes apply to that organisation.' | t }}
+      </div>
+    }
+    @if (!store.isAdmin()) {
+      <div class="alert info acting">{{ 'Auditor access: read-only.' | t }}</div>
+    }
+    <router-outlet />
+  </main>
+</div>

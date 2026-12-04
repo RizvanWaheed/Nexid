@@ -1,0 +1,57 @@
+using System.Text.Encodings.Web;
+using Nexid.Auth.SharedKernel;
+
+namespace Nexid.Auth.Email;
+
+/// <summary>
+/// Transactional e-mails in the recipient's language (<see cref="EmailTextEmail"/>): the user's profile locale when the tenant
+/// offers it, otherwise the tenant default, otherwise English. <c>{tenant}</c> and <c>{product}</c> are substituted after
+/// HTML encoding; the tenant name is shown in bold in the body.
+/// </summary>
+public static class EmailTemplatesEmail
+{
+    public static (string Subject, string Html) ConfirmEmail(string product, string tenantName, string link, string? locale = null)
+    {
+        var x = EmailTextEmail.For(locale);
+        return (Plain(x["confirm.subject"], tenantName), Layout(x, product, $"""
+            <p>{Rich(x["confirm.intro"], tenantName)}</p>
+            <p><a href="{Enc(link)}">{Enc(x["confirm.action"])}</a></p>
+            <p>{Enc(x["confirm.note"])}</p>
+            """));
+    }
+
+    public static (string Subject, string Html) ResetPassword(string product, string tenantName, string link, string? locale = null)
+    {
+        var x = EmailTextEmail.For(locale);
+        return (Plain(x["reset.subject"], tenantName), Layout(x, product, $"""
+            <p>{Rich(x["reset.intro"], tenantName)}</p>
+            <p><a href="{Enc(link)}">{Enc(x["reset.action"])}</a></p>
+            <p>{Enc(x["reset.note"])}</p>
+            """));
+    }
+
+    public static (string Subject, string Html) Invitation(string product, string tenantName, string link, string? locale = null)
+    {
+        var x = EmailTextEmail.For(locale);
+        return (Plain(x["invite.subject"], tenantName), Layout(x, product, $"""
+            <p>{Rich(x["invite.intro"], tenantName)}</p>
+            <p><a href="{Enc(link)}">{Enc(x["invite.action"])}</a></p>
+            """));
+    }
+
+    private static string Enc(string s) => HtmlEncoder.Default.Encode(s);
+    private static string Plain(string template, string tenant) => template.Replace("{tenant}", tenant, StringComparison.Ordinal);
+    private static string Rich(string template, string tenant) =>
+        Enc(template).Replace(Enc("{tenant}"), "<strong>" + Enc(tenant) + "</strong>", StringComparison.Ordinal);
+
+    private static string Layout(EmailTextEmail x, string product, string body)
+    {
+        var info = LocalesDomain.All.First(l => l.Code == x.Locale);
+        return $"""
+            <!doctype html><html lang="{x.Locale}" dir="{(info.RightToLeft ? "rtl" : "ltr")}"><body style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#0f172a;max-width:560px;margin:auto;padding:24px">
+            {body}
+            <hr style="border:none;border-top:1px solid #e2e8f0;margin:24px 0"><p style="color:#64748b;font-size:12px">{Enc(x["footer"]).Replace(Enc("{product}"), Enc(product), StringComparison.Ordinal)}</p>
+            </body></html>
+            """;
+    }
+}

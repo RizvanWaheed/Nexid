@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The shared distributed cache of both platforms and of the authorization SDK: in-process, Redis protocol (Redis OSS,
+       Valkey, Redis Cluster on AWS, Azure, Google Cloud, Oracle Cloud or self-hosted) or Memcached, with password, AWS IAM,
+       Microsoft Entra ID or Google IAM sign-in. Packable because Nexid.Authz.Client depends on it. -->
+  <PropertyGroup>
+    <PackageId>Nexid.Common.Caching</PackageId>
+    <Description>Distributed cache configuration of Nexid: Redis OSS, Valkey and Memcached on AWS, Azure, Google Cloud, Oracle Cloud or self-hosted.</Description>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" />
+    <PackageReference Include="Microsoft.Azure.StackExchangeRedis" />
+    <PackageReference Include="Azure.Identity" />
+    <PackageReference Include="AWSSDK.Core" />
+    <PackageReference Include="Google.Apis.Auth" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Nexid.Tests" />
+    <InternalsVisibleTo Include="Nexid.Authz.Tests" />
+  </ItemGroup>
+</Project>

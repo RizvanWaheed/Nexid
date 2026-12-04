@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Nexid.Authz.Decision.Domain\Nexid.Authz.Decision.Domain.csproj" />
+    <ProjectReference Include="..\..\..\SideCar\Authorization\Nexid.Authz.Application\Nexid.Authz.Application.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Nexid.Authz.Tests" />
+  </ItemGroup>
+</Project>

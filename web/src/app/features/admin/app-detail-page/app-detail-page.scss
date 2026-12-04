@@ -1,0 +1,28 @@
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0.5rem 0;
+}
+
+td input[type="text"],
+td select {
+  height: 32px;
+  min-width: 120px;
+}
+
+.name-input {
+  max-width: 200px;
+}
+
+.max-duration-days-input {
+  max-width: 110px;
+}
+
+.role-id-select {
+  max-width: 160px;
+}
+
+.group-id-select {
+  max-width: 200px;
+}

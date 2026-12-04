@@ -1,0 +1,14 @@
+{
+  "confirm.subject": "Confirma el teu compte de {tenant}",
+  "confirm.intro": "Confirma la teva adreça de correu electrònic per activar el compte de {tenant}.",
+  "confirm.action": "Confirma el correu electrònic",
+  "confirm.note": "Aquest enllaç caduca d’aquí a 24 hores. Si no has creat cap compte, ignora aquest missatge.",
+  "reset.subject": "Restableix la contrasenya de {tenant}",
+  "reset.intro": "S’ha sol·licitat restablir la contrasenya del teu compte de {tenant}.",
+  "reset.action": "Tria una contrasenya nova",
+  "reset.note": "L’enllaç caduca d’aquí a 1 hora. Si no ho has sol·licitat, ignora aquest correu.",
+  "invite.subject": "T’han convidat a {tenant}",
+  "invite.intro": "Un administrador t’ha creat un compte a {tenant}.",
+  "invite.action": "Defineix la contrasenya",
+  "footer": "Enviat per {product}"
+}

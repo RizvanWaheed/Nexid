@@ -1,0 +1,14 @@
+{
+  "confirm.subject": "Confirmez votre compte {tenant}",
+  "confirm.intro": "Confirmez votre adresse e-mail pour activer votre compte {tenant}.",
+  "confirm.action": "Confirmer l’e-mail",
+  "confirm.note": "Ce lien expire dans 24 heures. Si vous n’avez pas créé de compte, ignorez ce message.",
+  "reset.subject": "Réinitialisez votre mot de passe {tenant}",
+  "reset.intro": "Une réinitialisation du mot de passe a été demandée pour votre compte {tenant}.",
+  "reset.action": "Choisir un nouveau mot de passe",
+  "reset.note": "Le lien expire dans 1 heure. Si vous n’êtes pas à l’origine de cette demande, ignorez cet e-mail.",
+  "invite.subject": "Vous avez été invité à rejoindre {tenant}",
+  "invite.intro": "Un administrateur vous a créé un compte dans {tenant}.",
+  "invite.action": "Définir votre mot de passe",
+  "footer": "Envoyé par {product}"
+}

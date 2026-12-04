@@ -1,0 +1,20 @@
+<div class="picker">
+  <input
+    type="search"
+    [placeholder]="placeholder() | t"
+    [(ngModel)]="term"
+    (ngModelChange)="search()"
+    autocomplete="off"
+  />
+  @if (results().length) {
+    <ul>
+      @for (u of results(); track u.id) {
+        <li>
+          <button type="button" (click)="pick(u)">
+            {{ u.displayName ?? u.userName }} <span class="muted small">{{ u.email }}</span>
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</div>

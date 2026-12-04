@@ -1,0 +1,375 @@
+<div class="page-header">
+  <div>
+    <h1>{{ 'Settings' | t }}</h1>
+    <p>{{ 'Organisation, login branding and security policies.' | t }}</p>
+  </div>
+</div>
+<nav class="tabs">
+  @for (t of tabs; track t) {
+    <button type="button" [class.active]="tab() === t" (click)="tab.set(t)">{{ t | t }}</button>
+  }
+</nav>
+<nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
+
+@if (settings(); as s) {
+  @switch (tab()) {
+    @case ('Organisation') {
+      <div class="grid-2">
+        <form class="card stack" (ngSubmit)="put('name', { name: name })">
+          <h2>{{ 'Organisation' | t }}</h2>
+          <label class="field">
+            <span>{{ 'Name' | t }}</span>
+            <input type="text" name="n" [(ngModel)]="name" />
+          </label>
+          <div class="small muted">
+            {{ 'Identifier' | t }} <code>{{ s.slug }}</code>
+            {{ '· created {date}' | t: { date: (s.createdAt | nxDate: 'mediumDate') } }}
+            @if (s.parent) {
+              {{ '· child of' | t }} <strong>{{ s.parent.name }}</strong>
+            }
+          </div>
+          <div>
+            <button class="btn primary" type="submit" [disabled]="!canEdit()">{{ 'Save' | t }}</button>
+          </div>
+        </form>
+        <div class="card stack-sm">
+          <h2>{{ 'Plan: {plan}' | t: { plan: s.license.plan } }}</h2>
+          <div>
+            {{ 'Active identities:' | t }} <strong>{{ s.license.activeIdentities | number }}</strong> /
+            {{ s.license.maxActiveIdentities ? (s.license.maxActiveIdentities | number) : 'unlimited' }}
+          </div>
+          <div>
+            {{ 'Child tenants:' | t }} <strong>{{ s.license.childTenants }}</strong> /
+            {{ s.license.maxChildTenants ?? 'unlimited' }}
+          </div>
+          <div class="row">
+            <span class="badge ok">{{ 'SSO (OIDC/OAuth2)' | t }}</span>
+            <span class="badge ok">{{ 'WebAuthn & TOTP' | t }}</span>
+            <span class="badge ok">{{ 'Branding' | t }}</span>
+            <span class="badge ok">{{ 'Audit logs' | t }}</span>
+            <span class="badge" [class.ok]="s.license.limits.ldapConnectors">{{ 'LDAP connectors' | t }}</span>
+            <span class="badge" [class.ok]="s.license.limits.federationConnectors">{{ 'Federation' | t }}</span>
+            <span class="badge" [class.ok]="s.license.limits.siemWebhooks">{{ 'SIEM webhooks' | t }}</span>
+          </div>
+        </div>
+      </div>
+    }
+    @case ('Branding') {
+      <div class="grid-2">
+        <form class="card stack" (ngSubmit)="saveBranding()">
+          <div class="grid-2">
+            <label class="field">
+              <span>{{ 'Display name' | t }}</span>
+              <input type="text" name="dn" [(ngModel)]="branding.displayName" />
+            </label>
+            <label class="field">
+              <span>{{ 'Login title' | t }}</span>
+              <input type="text" name="lt" [(ngModel)]="branding.loginTitle" [placeholder]="'Sign in' | t" />
+            </label>
+          </div>
+          <label class="field">
+            <span>{{ 'Login subtitle' | t }}</span>
+            <input type="text" name="ls" [(ngModel)]="branding.loginSubtitle" />
+          </label>
+          <label class="field">
+            <span>{{ 'Logo URL (HTTPS)' | t }}</span>
+            <input type="url" name="lo" [(ngModel)]="branding.logoUrl" />
+          </label>
+          <label class="field">
+            <span>{{ 'Favicon URL (HTTPS)' | t }}</span>
+            <input type="url" name="fa" [(ngModel)]="branding.faviconUrl" />
+          </label>
+          <div class="row">
+            @for (c of colors; track c.key) {
+              <label class="field">
+                <span>{{ c.label | t }}</span>
+                <div class="row">
+                  <input type="color" [name]="c.key" [(ngModel)]="branding[c.key]" />
+                  <code class="small">{{ branding[c.key] }}</code>
+                </div>
+              </label>
+            }
+          </div>
+          <div class="grid-2">
+            <label class="field">
+              <span>{{ 'Privacy policy URL' | t }}</span>
+              <input type="url" name="pp" [(ngModel)]="branding.privacyPolicyUrl" />
+            </label>
+            <label class="field">
+              <span>{{ 'Terms URL' | t }}</span>
+              <input type="url" name="tu" [(ngModel)]="branding.termsUrl" />
+            </label>
+          </div>
+          <label class="field">
+            <span>{{ 'Support e-mail' | t }}</span>
+            <input type="email" name="se" [(ngModel)]="branding.supportEmail" />
+          </label>
+          <div class="row">
+            <button class="btn primary" type="submit" [disabled]="!canEdit()">{{ 'Save branding' | t }}</button>
+            <a class="btn" [href]="'/login?tenant=' + s.slug + '&force=1'" target="_blank" rel="noopener">{{
+              'Open login page' | t
+            }}</a>
+          </div>
+        </form>
+        <div class="preview" [style.background]="branding.backgroundColor">
+          <div class="pcard" [style.background]="branding.surfaceColor" [style.color]="branding.textColor">
+            <div class="row">
+              @if (branding.logoUrl) {
+                <img [src]="branding.logoUrl" alt="" height="32" />
+              } @else {
+                <span
+                  class="pmark"
+                  [style.background]="branding.primaryColor"
+                  [style.color]="contrast(branding.primaryColor)"
+                  >{{ (branding.displayName || s.name).charAt(0) }}</span
+                >
+              }
+              <strong>{{ branding.displayName || s.name }}</strong>
+            </div>
+            <h2 class="mt">{{ branding.loginTitle || ('Sign in' | t) }}</h2>
+            <p class="small muted">{{ branding.loginSubtitle }}</p>
+            <div class="pinput"></div>
+            <div class="pinput"></div>
+            <div
+              class="pbtn"
+              [style.background]="branding.primaryColor"
+              [style.color]="contrast(branding.primaryColor)"
+            >
+              {{ 'Sign in' | t }}
+            </div>
+            <div class="pbtn outline">{{ 'Sign in with a passkey' | t }}</div>
+          </div>
+        </div>
+      </div>
+    }
+    @case ('Password policy') {
+      <form class="card stack" (ngSubmit)="put('password-policy', password)">
+        <div class="grid">
+          <label class="field">
+            <span>{{ 'Minimum length' | t }}</span>
+            <input type="number" name="ml" [(ngModel)]="password.minLength" min="8" max="128" />
+            <small>{{ 'NIST SP 800-63B recommends ≥ 8; 12+ is a good default.' | t }}</small>
+          </label>
+          <label class="field">
+            <span>{{ 'Lock after failed attempts' | t }}</span>
+            <input type="number" name="mf" [(ngModel)]="password.maxFailedAttempts" />
+          </label>
+          <label class="field">
+            <span>{{ 'Lockout duration (minutes)' | t }}</span>
+            <input type="number" name="lm" [(ngModel)]="password.lockoutMinutes" />
+          </label>
+        </div>
+        <div class="row">
+          <label class="check">
+            <input type="checkbox" name="u" [(ngModel)]="password.requireUppercase" />
+            <span>{{ 'Uppercase' | t }}</span>
+          </label>
+          <label class="check">
+            <input type="checkbox" name="l" [(ngModel)]="password.requireLowercase" />
+            <span>{{ 'Lowercase' | t }}</span>
+          </label>
+          <label class="check">
+            <input type="checkbox" name="d" [(ngModel)]="password.requireDigit" />
+            <span>{{ 'Digit' | t }}</span>
+          </label>
+          <label class="check">
+            <input type="checkbox" name="s" [(ngModel)]="password.requireSymbol" />
+            <span>{{ 'Symbol' | t }}</span>
+          </label>
+        </div>
+        <hr />
+        <label class="check">
+          <input type="checkbox" name="h" [(ngModel)]="password.hibpEnabled" />
+          <span>{{
+            'Block compromised passwords (Have I Been Pwned, k-anonymity — passwords never leave the server)' | t
+          }}</span>
+        </label>
+        @if (password.hibpEnabled) {
+          <label class="field hibp-min-breach-count-field">
+            <span>{{ 'Reject when seen in at least N breaches' | t }}</span>
+            <input type="number" name="hc" [(ngModel)]="password.hibpMinBreachCount" min="1" />
+          </label>
+        }
+        <div>
+          <button class="btn primary" type="submit" [disabled]="!canEdit()">{{ 'Save policy' | t }}</button>
+        </div>
+      </form>
+    }
+    @case ('Sessions') {
+      <form class="card stack" (ngSubmit)="put('session-policy', session)">
+        <div class="grid">
+          <label class="field">
+            <span>{{ 'Idle timeout (minutes)' | t }}</span>
+            <input type="number" name="it" [(ngModel)]="session.idleTimeoutMinutes" />
+          </label>
+          <label class="field">
+            <span>{{ 'Absolute lifetime (hours)' | t }}</span>
+            <input type="number" name="al" [(ngModel)]="session.absoluteLifetimeHours" />
+          </label>
+          <label class="field">
+            <span>{{ '"Keep me signed in" (days)' | t }}</span>
+            <input type="number" name="rm" [(ngModel)]="session.rememberMeDays" />
+          </label>
+          <label class="field">
+            <span>{{ 'Max concurrent sessions per user' | t }}</span>
+            <input type="number" name="ms" [(ngModel)]="session.maxSessionsPerUser" />
+          </label>
+        </div>
+        <p class="small muted">
+          {{
+            'When the limit is reached, the oldest session is signed out. Refresh tokens stop working when their session ends.'
+              | t
+          }}
+        </p>
+        <div>
+          <button class="btn primary" type="submit" [disabled]="!canEdit()">{{ 'Save' | t }}</button>
+        </div>
+      </form>
+    }
+    @case ('Registration') {
+      <form class="card stack" (ngSubmit)="saveRegistration()">
+        <label class="check">
+          <input type="checkbox" name="sr" [(ngModel)]="registration.selfRegistrationEnabled" />
+          <span>{{ 'Allow self-registration (CIAM)' | t }}</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" name="ec" [(ngModel)]="registration.requireEmailConfirmation" />
+          <span>{{ 'Require e-mail confirmation before first sign-in' | t }}</span>
+        </label>
+        <label class="field">
+          <span>{{ 'Restrict to e-mail domains (comma-separated, empty = any)' | t }}</span>
+          <input type="text" name="ad" [(ngModel)]="domains" [placeholder]="'example.com, example.com.br' | t" />
+        </label>
+        <label class="field privacy-policy-version-field">
+          <span>{{ 'Privacy policy version (recorded with consent)' | t }}</span>
+          <input type="text" name="pv" [(ngModel)]="registration.privacyPolicyVersion" placeholder="2026-01" />
+        </label>
+        <div>
+          <button class="btn primary" type="submit" [disabled]="!canEdit()">{{ 'Save' | t }}</button>
+        </div>
+      </form>
+    }
+    @case ('Languages') {
+      <form class="card stack" (ngSubmit)="saveLocalization()">
+        <p class="muted small">
+          {{
+            'Languages offered on the sign-in pages, the account console, the admin console and e-mails. Users pick one with the language selector or in their profile; otherwise the browser language is used when offered, then the default.'
+              | t
+          }}
+        </p>
+        <label class="field default-locale-field">
+          <span>{{ 'Default language' | t }}</span>
+          <select name="dl" [(ngModel)]="localization.defaultLocale">
+            @for (l of locales; track l.code) {
+              @if (offered(l.code)) {
+                <option [value]="l.code">{{ l.native }} — {{ l.english }}</option>
+              }
+            }
+          </select>
+        </label>
+        <label class="check">
+          <input
+            type="checkbox"
+            name="all"
+            [checked]="offerAll()"
+            (change)="setOfferAll($any($event.target).checked)"
+          />
+          <span>{{ 'Offer every available language' | t }}</span>
+        </label>
+        @if (!offerAll()) {
+          <div class="langs">
+            @for (l of locales; track l.code) {
+              <label class="check" [attr.lang]="l.code">
+                <input
+                  type="checkbox"
+                  [name]="'l-' + l.code"
+                  [checked]="offered(l.code)"
+                  (change)="toggleLocale(l.code, $any($event.target).checked)"
+                  [disabled]="l.code === localization.defaultLocale"
+                />
+                <span
+                  >{{ l.native }} <span class="muted small">{{ l.english }}</span>
+                </span>
+              </label>
+            }
+          </div>
+        }
+        <div>
+          <button class="btn primary" type="submit" [disabled]="!canEdit()">{{ 'Save' | t }}</button>
+        </div>
+      </form>
+    }
+    @case ('Access control') {
+      <nx-authorization-settings [canEdit]="canEdit()" />
+    }
+    @case ('Child tenants') {
+      <div class="stack">
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>{{ 'Organisation' | t }}</th>
+                <th>{{ 'Identifier' | t }}</th>
+                <th>{{ 'Active users' | t }}</th>
+                <th>{{ 'Sub-tenants' | t }}</th>
+                <th>{{ 'Created' | t }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (c of children(); track c.id) {
+                <tr>
+                  <td>
+                    <strong>{{ c.name }}</strong>
+                  </td>
+                  <td class="mono">{{ c.slug }}</td>
+                  <td>{{ c.activeUsers }}</td>
+                  <td>{{ c.grandchildren }}</td>
+                  <td>{{ c.createdAt | nxDate: ('mediumDate' | t) }}</td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="5" class="empty">
+                    {{
+                      'No child tenants. Use them for subsidiaries, business units or B2B customers with isolated data.'
+                        | t
+                    }}
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        @if (canEdit()) {
+          <form class="card stack" (ngSubmit)="createChild()">
+            <h2>{{ 'New child tenant' | t }}</h2>
+            <div class="grid">
+              <label class="field">
+                <span>{{ 'Name' | t }}</span>
+                <input type="text" name="cn" [(ngModel)]="child.name" required />
+              </label>
+              <label class="field">
+                <span>{{ 'Identifier' | t }}</span>
+                <input type="text" name="cs" [(ngModel)]="child.slug" pattern="[a-z0-9-]+" required />
+              </label>
+              <label class="field">
+                <span>{{ 'Administrator e-mail' | t }}</span>
+                <input type="email" name="ce" [(ngModel)]="child.adminEmail" required />
+              </label>
+            </div>
+            <p class="small muted">
+              {{
+                'The administrator receives an invitation. You can also manage the child from the tenant switcher in the sidebar.'
+                  | t
+              }}
+            </p>
+            <div>
+              <button class="btn primary" type="submit" [disabled]="!child.name || !child.slug || !child.adminEmail">
+                {{ 'Create' | t }}
+              </button>
+            </div>
+          </form>
+        }
+      </div>
+    }
+  }
+}

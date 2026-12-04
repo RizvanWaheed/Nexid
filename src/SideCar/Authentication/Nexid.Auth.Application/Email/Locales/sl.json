@@ -1,0 +1,14 @@
+{
+  "confirm.subject": "Potrdite svoj račun {tenant}",
+  "confirm.intro": "Potrdite e-poštni naslov, da aktivirate račun {tenant}.",
+  "confirm.action": "Potrdi e-pošto",
+  "confirm.note": "Povezava poteče čez 24 ur. Če niste ustvarili računa, prezrite to sporočilo.",
+  "reset.subject": "Ponastavite geslo za {tenant}",
+  "reset.intro": "Zahtevana je bila ponastavitev gesla za vaš račun {tenant}.",
+  "reset.action": "Izberite novo geslo",
+  "reset.note": "Povezava poteče čez 1 uro. Če tega niste zahtevali, prezrite to e-poštno sporočilo.",
+  "invite.subject": "Povabljeni ste v {tenant}",
+  "invite.intro": "Skrbnik vam je ustvaril račun v {tenant}.",
+  "invite.action": "Nastavite geslo",
+  "footer": "Poslal {product}"
+}

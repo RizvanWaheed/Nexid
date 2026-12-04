@@ -1,0 +1,174 @@
+<div class="page-header">
+  <div>
+    <h1>{{ 'LDAP / Active Directory' | t }}</h1>
+    <p>
+      {{
+        'Pass-through authentication, just-in-time provisioning and scheduled sync for on-premises and hybrid directories.'
+          | t
+      }}
+    </p>
+  </div>
+  @if (store.isAdmin()) {
+    <button class="btn primary" (click)="startNew()">{{ 'Add connector' | t }}</button>
+  }
+</div>
+<nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
+
+@if (editing()) {
+  <form class="card stack my" (ngSubmit)="save()">
+    <h2>{{ '{editId} connector' | t: { editId: editId() ? ('Edit' | t) : ('New' | t) } }}</h2>
+    <div class="row">
+      <label class="check">
+        <input
+          type="radio"
+          name="type"
+          [value]="true"
+          [(ngModel)]="form.isActiveDirectory"
+          (ngModelChange)="preset($event)"
+        />
+        <span>{{ 'Active Directory' | t }}</span>
+      </label>
+      <label class="check">
+        <input
+          type="radio"
+          name="type"
+          [value]="false"
+          [(ngModel)]="form.isActiveDirectory"
+          (ngModelChange)="preset($event)"
+        />
+        <span>{{ 'OpenLDAP / FreeIPA / 389-DS' | t }}</span>
+      </label>
+    </div>
+    <div class="grid">
+      <label class="field">
+        <span>{{ 'Name' | t }}</span>
+        <input type="text" name="n" [(ngModel)]="form.name" required />
+      </label>
+      <label class="field">
+        <span>{{ 'Host' | t }}</span>
+        <input type="text" name="h" [(ngModel)]="form.host" [placeholder]="'dc01.corp.local' | t" required />
+      </label>
+      <label class="field">
+        <span>{{ 'Port (LDAPS)' | t }}</span>
+        <input type="number" name="p" [(ngModel)]="form.port" />
+      </label>
+      <label class="field">
+        <span>{{ 'Bind DN / UPN' | t }}</span>
+        <input type="text" name="bd" [(ngModel)]="form.bindDn" [placeholder]="'svc-nexid@corp.local' | t" required />
+      </label>
+      <label class="field">
+        <span>{{ 'Bind password' | t }}</span>
+        <input
+          type="password"
+          name="bp"
+          [(ngModel)]="form.bindPassword"
+          [placeholder]="editId() ? ('Leave blank to keep' | t) : ''"
+          autocomplete="off"
+        />
+      </label>
+      <label class="field">
+        <span>{{ 'Base DN' | t }}</span>
+        <input type="text" name="b" [(ngModel)]="form.baseDn" [placeholder]="'DC=corp,DC=local' | t" required />
+      </label>
+      <label class="field">
+        <span>{{ 'Login attribute' | t }}</span>
+        <input type="text" name="la" [(ngModel)]="form.loginAttribute" />
+      </label>
+      <label class="field">
+        <span>{{ 'Sync every (minutes, 0 = manual)' | t }}</span>
+        <input type="number" name="si" [(ngModel)]="form.syncIntervalMinutes" />
+      </label>
+    </div>
+    <label class="field">
+      <span>{{ 'User filter' | t }}</span>
+      <input type="text" name="uf" [(ngModel)]="form.userFilter" class="mono" />
+    </label>
+    <details>
+      <summary class="small">{{ 'Attribute mapping' | t }}</summary>
+      <div class="grid mt-sm">
+        @for (k of mapKeys; track k) {
+          <label class="field">
+            <span>{{ k }}</span>
+            <input type="text" [name]="'m' + k" [(ngModel)]="form.attributeMap[k]" />
+          </label>
+        }
+      </div>
+    </details>
+    <div class="row">
+      <label class="check">
+        <input type="checkbox" name="jit" [(ngModel)]="form.jitProvisioning" />
+        <span>{{ 'Provision users at first sign-in' | t }}</span>
+      </label>
+      <label class="check">
+        <input type="checkbox" name="sg" [(ngModel)]="form.syncGroups" />
+        <span>{{ 'Sync group memberships' | t }}</span>
+      </label>
+      <label class="check">
+        <input type="checkbox" name="dm" [(ngModel)]="form.deprovisionMissing" />
+        <span>{{ 'Deprovision users removed from the directory' | t }}</span>
+      </label>
+      <label class="check">
+        <input type="checkbox" name="en" [(ngModel)]="form.enabled" />
+        <span>{{ 'Enabled' | t }}</span>
+      </label>
+    </div>
+    <div class="row">
+      <button class="btn primary" type="submit">{{ 'Save' | t }}</button>
+      <button class="btn" type="button" (click)="editing.set(false)">{{ 'Cancel' | t }}</button>
+    </div>
+  </form>
+}
+
+<div class="stack">
+  @for (c of connectors(); track c.id) {
+    <div class="card stack-sm">
+      <div class="row between">
+        <div>
+          <h2>
+            {{ c.name }}
+            @if (!c.enabled) {
+              <span class="badge">{{ 'disabled' | t }}</span>
+            }
+          </h2>
+          <div class="small muted">
+            {{
+              '{isActiveDirectory} · ldaps://{host}:{port} · {baseDn} · {users} users'
+                | t
+                  : {
+                      isActiveDirectory: c.isActiveDirectory ? ('Active Directory' | t) : 'LDAP',
+                      host: c.host,
+                      port: c.port,
+                      baseDn: c.baseDn,
+                      users: c.users,
+                    }
+            }}
+          </div>
+        </div>
+        @if (store.isAdmin()) {
+          <div class="row">
+            <button class="btn sm" (click)="test(c)" [disabled]="busy()">{{ 'Test connection' | t }}</button>
+            <button class="btn sm" (click)="sync(c)" [disabled]="busy()">{{ 'Sync now' | t }}</button>
+            <button class="btn sm" (click)="edit(c)">{{ 'Edit' | t }}</button>
+            <button class="btn sm danger" (click)="remove(c)">{{ 'Delete' | t }}</button>
+          </div>
+        }
+      </div>
+      <div class="small">
+        {{ 'Last sync: {ago}' | t: { ago: (c.lastSyncAt | ago) } }}
+        @if (c.lastSyncAt) {
+          ({{ c.lastSyncAt | nxDate: 'short' }})
+        }
+        @if (c.lastSyncSucceeded === true) {
+          <span class="badge ok">{{ 'ok' | t }}</span>
+        } @else if (c.lastSyncSucceeded === false) {
+          <span class="badge bad">{{ 'failed' | t }}</span>
+        }
+        @if (c.lastSyncMessage) {
+          <div class="muted">{{ c.lastSyncMessage }}</div>
+        }
+      </div>
+    </div>
+  } @empty {
+    <div class="card empty">{{ 'No directory connectors. Available on the Pro and Enterprise plans.' | t }}</div>
+  }
+</div>

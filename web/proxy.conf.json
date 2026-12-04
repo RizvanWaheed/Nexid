@@ -1,0 +1,8 @@
+{
+  "/api": { "target": "http://localhost:8080", "changeOrigin": false, "xfwd": true },
+  "/connect": { "target": "http://localhost:8080", "changeOrigin": false, "xfwd": true },
+  "/.well-known": { "target": "http://localhost:8080", "changeOrigin": false, "xfwd": true },
+  "/saml": { "target": "http://localhost:8080", "changeOrigin": false, "xfwd": true },
+  "/wsfed": { "target": "http://localhost:8080", "changeOrigin": false, "xfwd": true },
+  "/health": { "target": "http://localhost:8080", "secure": false }
+}

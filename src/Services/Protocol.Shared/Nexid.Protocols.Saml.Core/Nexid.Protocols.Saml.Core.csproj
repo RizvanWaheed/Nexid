@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- SAML 2.0 XML plumbing shared by the SAML and WS-Federation services: safe parsing, bindings, XML-DSig with
+       signature-wrapping defences, XML-Enc, metadata and certificates. Infrastructure only. -->
+  <ItemGroup>
+    <PackageReference Include="System.Security.Cryptography.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Nexid.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,86 @@
+<div class="page-header">
+  <div>
+    <h1>{{ 'SCIM provisioning' | t }}</h1>
+    <p>
+      {{
+        'Connect Entra ID, Okta, Workday or any SCIM 2.0 client to manage the directory automatically (joiner / mover / leaver).'
+          | t
+      }}
+    </p>
+  </div>
+</div>
+<div class="card stack small mb">
+  <div>
+    <span class="muted">{{ 'Tenant URL:' | t }}</span> <code>{{ baseUrl() }}</code>
+  </div>
+  <div class="muted">
+    {{
+      'Authentication: bearer token (one per client). Supported: Users and Groups (GET with filter/paging, POST, PUT, PATCH, DELETE), ServiceProviderConfig, ResourceTypes, Schemas. DELETE deprovisions the user (sign-in disabled everywhere, entitlements removed).'
+        | t
+    }}
+  </div>
+</div>
+<nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
+@if (token()) {
+  <div class="secret mb">{{ 'Bearer token (shown once): {token}' | t: { token: token() } }}</div>
+}
+
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>{{ 'Client' | t }}</th>
+        <th>{{ 'Token' | t }}</th>
+        <th>{{ 'Last used' | t }}</th>
+        <th>{{ 'Expires' | t }}</th>
+        <th>{{ 'Status' | t }}</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (c of clients(); track c.id) {
+        <tr>
+          <td>
+            <strong>{{ c.name }}</strong>
+          </td>
+          <td class="mono small">{{ c.tokenHint }}</td>
+          <td class="small">{{ c.lastUsedAt ? (c.lastUsedAt | nxDate: 'short') : 'never' }}</td>
+          <td class="small">{{ c.expiresAt ? (c.expiresAt | nxDate: ('mediumDate' | t)) : 'never' }}</td>
+          <td>
+            @if (c.enabled) {
+              <span class="badge ok">{{ 'enabled' | t }}</span>
+            } @else {
+              <span class="badge bad">{{ 'disabled' | t }}</span>
+            }
+          </td>
+          <td>
+            @if (store.isAdmin()) {
+              <span class="row">
+                <button class="btn sm" (click)="toggle(c)">{{ c.enabled ? 'Disable' : 'Enable' }}</button>
+                <button class="btn sm danger" (click)="remove(c.id)">{{ 'Delete' | t }}</button>
+              </span>
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6" class="empty">{{ 'No provisioning clients.' | t }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+@if (store.isAdmin()) {
+  <form class="card row mt" (ngSubmit)="create()">
+    <input type="text" name="n" [(ngModel)]="name" [placeholder]="'Entra ID provisioning' | t" class="grow" />
+    <input
+      class="days-input"
+      type="number"
+      name="d"
+      [(ngModel)]="days"
+      [placeholder]="'Expires in days (optional)' | t"
+    />
+    <button class="btn primary" type="submit" [disabled]="!name">{{ 'Create token' | t }}</button>
+  </form>
+}
