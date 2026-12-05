@@ -2,7 +2,7 @@
 
 * **Authentication Services:** OCID, SAML, LDAP, etc. You don't need to deploy all authentication services together. Select and deploy only the authentication mechanism you require.
 
-* **Authorization Services:** RAC, RBAC, ABAC, etc. Similarly, you don't need to implement all authorization models together. Choose and deploy only the authorization service that meets your requirements.
+* **Authorization Services:** RBAC, ReBAC, ABAC, etc. Similarly, you don't need to implement all authorization models together. Choose and deploy only the authorization service that meets your requirements.
 
 * **The principle is simple:** Deploy what you need, when you need it. Keep the architecture modular, flexible, and scalable.
 
