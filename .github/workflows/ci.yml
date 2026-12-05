@@ -1,0 +1,64 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  orchestration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: pip install pyyaml
+      - run: python3 scripts/verify-orchestration.py --verbose
+
+  api:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: { POSTGRES_DB: nexid, POSTGRES_USER: nexid, POSTGRES_PASSWORD: nexid }
+        ports: ["5432:5432"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with: { global-json-file: global.json }
+      - run: dotnet restore Nexid.slnx
+      - run: dotnet build Nexid.slnx -c Release --no-restore -warnaserror:CS8602,CS8604
+      # Microsoft.Testing.Platform (global.json): solution and options are named arguments.
+      - run: dotnet test --solution Nexid.slnx -c Release --no-build
+
+  web:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: web } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 26 }
+      - run: npm install --no-audit --no-fund
+      - run: npm run format:check
+      - run: npm run build
+
+  # Client examples of the other stacks (the .NET ones are in Nexid.slnx and build in the "api" job).
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - name: Node.js examples
+        working-directory: examples/node
+        run: npm install --no-audit --no-fund && npm run build
+      - name: Browser SPA example
+        working-directory: examples/node/spa
+        env: { NEXID_ISSUER: "http://localhost:8080", NEXID_SPA_CLIENT_ID: "ci-placeholder" }
+        run: npm install --no-audit --no-fund && npm run build
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 21, cache: maven }
+      - name: Java examples
+        working-directory: examples/java
+        run: mvn -B -ntp verify -DskipTests
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - name: Python examples
+        run: python -m compileall -q examples/python examples/seed
