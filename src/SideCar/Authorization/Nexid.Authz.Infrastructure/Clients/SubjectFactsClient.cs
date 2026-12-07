@@ -2,6 +2,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using Nexid.Authz.Contracts;
 using Nexid.Authz.SharedKernel;
+using Nexid.Common.Deployment;
 
 namespace Nexid.Authz.Clients;
 
@@ -27,12 +28,18 @@ public sealed class RolesFactsClient(HttpClient http)
     }
 }
 
-/// <summary><see cref="ISubjectFactsClientContracts"/> over the two services above.</summary>
-public sealed class SubjectFactsClient(GroupsFactsClient groups, RolesFactsClient roles) : ISubjectFactsClientContracts
+/// <summary>
+/// <see cref="ISubjectFactsClientContracts"/> over the two services above. A model that is not deployed (Nexid:Modules)
+/// contributes no facts: no groups without the Groups service, no roles without RBAC. That is an answer, not a failure,
+/// so engines keep deciding on what they have instead of reporting Indeterminate.
+/// </summary>
+public sealed class SubjectFactsClient(GroupsFactsClient groups, RolesFactsClient roles, DeployedModulesDeployment modules) : ISubjectFactsClientContracts
 {
+    private static readonly IReadOnlyList<string> None = [];
+
     public Task<IReadOnlyList<string>> GroupsOfAsync(SubjectKey subject, Dictionary<string, JsonElement>? attributes, CancellationToken ct) =>
-        groups.GroupsOfAsync(subject, attributes, ct);
+        modules.IsDeployed(ServiceNames.Host(ServiceNames.Groups)) ? groups.GroupsOfAsync(subject, attributes, ct) : Task.FromResult(None);
 
     public Task<IReadOnlyList<string>> RolesOfAsync(SubjectKey subject, IReadOnlyList<string> groupNames, string? scope, CancellationToken ct) =>
-        roles.RolesOfAsync(subject, groupNames, scope, ct);
+        modules.IsDeployed(ServiceNames.Host(ServiceNames.Rbac)) ? roles.RolesOfAsync(subject, groupNames, scope, ct) : Task.FromResult(None);
 }

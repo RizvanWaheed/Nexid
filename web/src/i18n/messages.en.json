@@ -1914,6 +1914,9 @@
   "No sign-in for": [
     "features/admin/reports-page/reports-page.html"
   ],
+  "No sign-in protocol module is deployed (Nexid:Modules). Deploy oidc, oauth, saml, wsfed, ldapserver or radius to register applications.": [
+    "features/admin/apps-page/apps-page.html"
+  ],
   "No users in this report.": [
     "features/admin/reports-page/reports-page.html"
   ],
@@ -1935,6 +1938,9 @@
   ],
   "not configured": [
     "features/admin/apps-page/apps-page.html"
+  ],
+  "Not deployed": [
+    "features/admin/authorization-settings/authorization-settings.html"
   ],
   "Not signed in": [
     "features/reference/reference-page/reference-page.html"
@@ -3075,6 +3081,9 @@
   ],
   "The external account was linked.": [
     "features/account/security-page/security-page.html"
+  ],
+  "The Groups service is not deployed: decisions use direct role, attribute and relationship assignments only (no group membership).": [
+    "features/admin/authorization-settings/authorization-settings.html"
   ],
   "The identity provider did not send an e-mail address.": [
     "features/auth/login-page/login-page.ts"

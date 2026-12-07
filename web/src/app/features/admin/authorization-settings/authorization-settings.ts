@@ -1,4 +1,4 @@
-import { Component, inject, input, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, input, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Api } from '../../../core/api';
 import { problemMessage } from '../../../core/problem-message';
@@ -6,6 +6,7 @@ import { TranslatePipe, tk } from '../../../core/i18n';
 import { AlertBox } from '../../../shared/ui';
 import { AuthorizationProfile } from '../models/settings.authorization-profile';
 import { API } from '../../../core/api-endpoints';
+import { PlatformModules } from '../../../core/platform-modules.service';
 
 /** Settings → Access control: which access-control models the organisation uses and how entitlements reach applications. */
 @Component({
@@ -16,6 +17,7 @@ import { API } from '../../../core/api-endpoints';
 })
 export class AuthorizationSettings implements OnInit {
   private readonly api = inject(Api);
+  private readonly modules = inject(PlatformModules);
   readonly canEdit = input(false);
 
   protected readonly message = signal<string | null>(null);
@@ -24,7 +26,7 @@ export class AuthorizationSettings implements OnInit {
   protected readonly profile = signal<AuthorizationProfile | null>(null);
   protected attributes = '';
 
-  protected readonly models = [
+  private readonly allModels = [
     {
       key: 'rbac',
       label: tk('Role-based (RBAC)'),
@@ -42,6 +44,17 @@ export class AuthorizationSettings implements OnInit {
       hint: tk('Owners, editors, viewers, folders and teams (Zanzibar)'),
     },
   ];
+  /**
+   * Models whose service runs here (authz-<model> in Nexid:Modules). A model that is enabled but not deployed is still
+   * listed, marked, so it can be switched off; the server refuses to enable one that is not deployed.
+   */
+  protected readonly models = computed(() =>
+    this.allModels
+      .filter(m => this.modules.has(`authz-${m.key}`) || this.profile()?.enabledModels.includes(m.key))
+      .map(m => ({ ...m, deployed: this.modules.has(`authz-${m.key}`) })),
+  );
+  /** Without the Groups service, the other models evaluate direct assignments only (no group expansion). */
+  protected readonly groupsMissing = computed(() => !this.modules.has('authz-groups'));
   protected readonly deliveries = [
     {
       key: 'token',

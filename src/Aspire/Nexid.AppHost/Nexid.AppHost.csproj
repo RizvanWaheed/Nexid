@@ -11,6 +11,13 @@
     <NoWarn>$(NoWarn);ASPIREDOTNETPROJECT001</NoWarn>
   </PropertyGroup>
   <ItemGroup>
+    <!-- The module catalogue (Nexid:Modules) is shared as source, so the AppHost keeps no project references. -->
+    <Compile Include="..\..\SideCar\Common\Nexid.Common.Application\Deployment\ModuleKindDeployment.cs" Link="Deployment\ModuleKindDeployment.cs" />
+    <Compile Include="..\..\SideCar\Common\Nexid.Common.Application\Deployment\ModuleDeployment.cs" Link="Deployment\ModuleDeployment.cs" />
+    <Compile Include="..\..\SideCar\Common\Nexid.Common.Application\Deployment\ModuleCatalogDeployment.cs" Link="Deployment\ModuleCatalogDeployment.cs" />
+    <Compile Include="..\..\SideCar\Common\Nexid.Common.Application\Deployment\DeployedModulesDeployment.cs" Link="Deployment\DeployedModulesDeployment.cs" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="Aspire.Hosting.AppHost" />
     <PackageReference Include="Aspire.Hosting.Dotnet" />
     <PackageReference Include="Aspire.Hosting.PostgreSQL" />

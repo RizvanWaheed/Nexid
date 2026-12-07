@@ -16,6 +16,7 @@ import { TotpStatus } from '../models/security.totp-status';
 import { LinkedAccounts } from '../models/security.linked-accounts';
 import { NxDatePipe, TranslatePipe, t, tk } from '../../../core/i18n';
 import { API } from '../../../core/api-endpoints';
+import { PlatformModules } from '../../../core/platform-modules.service';
 
 @Component({
   selector: 'nx-security',
@@ -27,6 +28,8 @@ export class SecurityPage implements OnInit {
   private readonly api = inject(Api);
   private readonly store = inject(AuthStore);
   private readonly tenants = inject(TenantService);
+  /** Each credential section needs its module (Nexid:Modules): totp, passkey, federation. */
+  protected readonly modules = inject(PlatformModules);
   readonly linked = input<string>();
   protected readonly linkedParam = this.linked;
 
@@ -45,11 +48,19 @@ export class SecurityPage implements OnInit {
 
   /** Each credential type is owned by its own service; the page composes them. */
   private async refresh(): Promise<void> {
+    // A module that is not deployed contributes an empty section instead of a failed request.
+    await this.modules.load();
     const [password, totp, passkeys, linked] = await Promise.all([
       this.api.get<PasswordStatus>(API.account.password),
-      this.api.get<TotpStatus>(API.account.totp),
-      this.api.get<Security['passkeys']>(API.account.passkeys),
-      this.api.get<LinkedAccounts>(API.account.externalLogins),
+      this.modules.has('totp')
+        ? this.api.get<TotpStatus>(API.account.totp)
+        : Promise.resolve<TotpStatus>({ enabled: false, recoveryCodesLeft: 0 }),
+      this.modules.has('passkey')
+        ? this.api.get<Security['passkeys']>(API.account.passkeys)
+        : Promise.resolve<Security['passkeys']>([]),
+      this.modules.has('federation')
+        ? this.api.get<LinkedAccounts>(API.account.externalLogins)
+        : Promise.resolve<LinkedAccounts>({ links: [], availableProviders: [] }),
     ]);
     this.security.set({
       hasPassword: password.hasPassword,

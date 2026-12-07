@@ -1,4 +1,6 @@
+using Microsoft.Extensions.Configuration;
 using Nexid.Auth;
+using Nexid.Common.Deployment;
 using Nexid.Gateway.Context;
 using Nexid.Gateway.Routing;
 
@@ -98,6 +100,37 @@ public sealed class ServiceRoutesTestsGateway
         Assert.Equal(ServiceNames.Federation, Owner("/api/auth/external/"));
         Assert.Equal(ServiceNames.Ldap, Owner("/api/admin/ldap/"));
         Assert.Equal(ServiceNames.Session, Owner("/api/session/"));
+    }
+
+    [Fact]
+    public void Only_deployed_modules_get_routes_and_clusters()
+    {
+        var modules = DeployedModulesDeployment.Parse("oidc,authz-rbac");
+        var routes = ServiceRoutesRouting.BuildRoutes(modules);
+        var clusters = ServiceRoutesRouting.BuildClusters(new ConfigurationBuilder().Build(), modules);
+
+        Assert.All(routes, r => Assert.True(modules.IsDeployed(r.ClusterId!), r.ClusterId));
+        Assert.Contains(routes, r => r.ClusterId == ServiceNames.OAuth);           // required by oidc
+        Assert.Contains(routes, r => r.ClusterId == ServiceNames.AuthzDecision);   // required by authz-rbac
+        Assert.DoesNotContain(routes, r => r.ClusterId == ServiceNames.Saml);
+        Assert.DoesNotContain(clusters, c => c.ClusterId == ServiceNames.Saml);
+        Assert.Equal(routes.Select(r => r.ClusterId).Distinct().Order(), clusters.Select(c => c.ClusterId).Order());
+
+        // Route ids keep the table index, so they are the same whatever is deployed.
+        var everything = ServiceRoutesRouting.BuildRoutes(DeployedModulesDeployment.All);
+        Assert.Equal(ServiceRoutesRouting.Table.Count, everything.Count);
+        Assert.All(routes, r => Assert.Contains(everything, e => e.RouteId == r.RouteId && e.Match.Path == r.Match.Path));
+    }
+
+    [Fact]
+    public void Routes_of_modules_that_are_not_deployed_answer_not_deployed()
+    {
+        var modules = DeployedModulesDeployment.Parse("totp");
+        var missing = ServiceRoutesRouting.NotDeployed(modules);
+        Assert.Contains(missing, r => r.Service == ServiceNames.Saml);
+        Assert.DoesNotContain(missing, r => r.Service == ServiceNames.Totp || r.Service == ServiceNames.Directory);
+        Assert.Equal(ServiceRoutesRouting.Table.Count, missing.Count + ServiceRoutesRouting.BuildRoutes(modules).Count);
+        Assert.Empty(ServiceRoutesRouting.NotDeployed(DeployedModulesDeployment.All));
     }
 
     [Theory]

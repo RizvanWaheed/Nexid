@@ -2,6 +2,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Nexid.Auth.Http;
 using Nexid.Auth.Security;
+using Nexid.Common.Deployment;
 
 namespace Nexid.Auth.Clients;
 
@@ -16,6 +17,7 @@ public static class InternalJsonClientRegistrationClients
                     c.BaseAddress = new Uri(ServiceClientRegistrationHttp.BaseAddress(configuration, service));
                     c.Timeout = TimeSpan.FromSeconds(20);
                 })
+                .AddModuleGate(service)
                 .AddHttpMessageHandler<ServiceTokenHandlerSecurity>();
         }
         services.AddTransient<InternalJsonClient>();

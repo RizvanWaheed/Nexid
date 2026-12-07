@@ -163,6 +163,12 @@ export const API = {
     logout: `${api}/session/logout`,
   },
 
+  /** Installation facts, public (no sign-in). */
+  platform: {
+    /** The modules this installation runs (Nexid:Modules): the console hides features of the others. */
+    modules: `${api}/platform/modules`,
+  },
+
   onboarding: {
     signup: `${api}/onboarding/signup`,
     slugAvailable: `${api}/onboarding/slug-available`,

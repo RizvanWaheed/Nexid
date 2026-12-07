@@ -3,6 +3,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Http.Resilience;
 using Nexid.Authz.Security;
+using Nexid.Common.Deployment;
 
 namespace Nexid.Authz.Clients;
 
@@ -29,6 +30,7 @@ public static class ServiceClients
     {
         services.AddTransient<ServiceTokenHandlerSecurity>();
         var builder = services.AddHttpClient<TClient, TImplementation>(c => c.BaseAddress = new Uri(BaseAddress(configuration, serviceName)))
+            .AddModuleGate(ServiceNames.Host(serviceName)) // a model that is not deployed (Nexid:Modules) fails at once
             .AddHttpMessageHandler<ServiceTokenHandlerSecurity>();
         builder.AddStandardResilienceHandler(o =>
         {

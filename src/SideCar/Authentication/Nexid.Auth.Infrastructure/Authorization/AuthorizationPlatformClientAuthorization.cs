@@ -9,6 +9,7 @@ using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
 using Nexid.Auth.SharedKernel;
+using Nexid.Common.Deployment;
 
 namespace Nexid.Auth.Authorization;
 
@@ -127,6 +128,10 @@ public static class AuthorizationPlatformExtensionsAuthorization
     {
         var section = configuration.GetSection(AuthorizationPlatformOptionsAuthorization.Section);
         services.AddOptions<AuthorizationPlatformOptionsAuthorization>().Bind(section);
+        // Without the decision point (Nexid:Modules) the bridge is off: tokens carry no authz_* claims and the console hides
+        // the access profile, instead of every token request waiting for a service that does not exist.
+        if (!DeployedModulesDeployment.From(configuration).IsDeployed(ModuleCatalogDeployment.AuthorizationDecision))
+            services.PostConfigure<AuthorizationPlatformOptionsAuthorization>(o => o.Enabled = false);
         var address = section["DecisionAddress"] is { Length: > 0 } explicitAddress ? explicitAddress
             : configuration["services:authz-decision:http:0"] is { Length: > 0 } aspire ? aspire
             : "http://authz-decision:8080";

@@ -8,6 +8,7 @@ using Nexid.Auth.Security;
 using Nexid.Auth.Tenancy;
 using Nexid.Common.Caching.Hosting;
 using Nexid.Common.Tenancy;
+using Nexid.Common.Deployment;
 
 namespace Nexid.Auth.Hosting;
 
@@ -20,6 +21,9 @@ public static class NexidCoreExtensionsHosting
         var configuration = builder.Configuration;
         builder.AddNexidTelemetry(serviceName);
 
+        // Which modules run in this installation (Nexid:Modules): calls to the others fail fast, features that need
+        // them are hidden or refused.
+        services.AddDeployedModules(configuration);
         services.Configure<NexidOptions>(configuration.GetSection(NexidOptions.Section));
         services.Configure<InternalTokenOptionsSecurity>(configuration.GetSection(InternalTokenOptionsSecurity.Section));
         services.PostConfigure<InternalTokenOptionsSecurity>(o => o.Service = serviceName);

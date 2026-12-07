@@ -37,8 +37,16 @@
       <span>{{ 'Name' | t }}</span>
       <input type="text" name="n" [(ngModel)]="displayName" required />
     </label>
+    @if (!types().length) {
+      <p class="alert warn">
+        {{
+          'No sign-in protocol module is deployed (Nexid:Modules). Deploy oidc, oauth, saml, wsfed, ldapserver or radius to register applications.'
+            | t
+        }}
+      </p>
+    }
     <div class="types">
-      @for (t of types; track t.id) {
+      @for (t of types(); track t.id) {
         <label class="type" [class.selected]="type === t.id">
           <input type="radio" name="type" [value]="t.id" [(ngModel)]="type" />
           <strong>{{ t.label | t }}</strong>

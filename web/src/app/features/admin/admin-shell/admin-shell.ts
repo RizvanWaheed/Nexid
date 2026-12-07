@@ -1,7 +1,8 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { TenantService } from '../../../core/tenant.service';
+import { PlatformModules } from '../../../core/platform-modules.service';
 import { AuthStore } from '../../../core/auth.store';
 import { NavItem } from '../models/admin-shell.nav-item';
 import { LanguagePicker, TranslatePipe, tk } from '../../../core/i18n';
@@ -16,7 +17,9 @@ export class AdminShell {
   protected readonly store = inject(AuthStore);
   protected readonly tenants = inject(TenantService);
 
-  protected readonly nav: { title: string; items: NavItem[] }[] = [
+  private readonly modules = inject(PlatformModules);
+
+  private readonly allNav: { title: string; items: NavItem[] }[] = [
     { title: tk('Overview'), items: [{ path: '/admin', label: tk('Dashboard'), exact: true }] },
     {
       title: tk('Directory'),
@@ -29,20 +32,20 @@ export class AdminShell {
       title: tk('Access'),
       items: [
         { path: '/admin/apps', label: tk('Applications') },
-        { path: '/admin/identity-providers', label: tk('Social & OIDC federation') },
-        { path: '/admin/saml', label: tk('SAML federation') },
-        { path: '/admin/ldap', label: tk('LDAP / Active Directory') },
-        { path: '/admin/kerberos', label: tk('Windows sign-in (Kerberos)') },
-        { path: '/admin/scim', label: tk('SCIM provisioning') },
+        { path: '/admin/identity-providers', label: tk('Social & OIDC federation'), module: 'federation' },
+        { path: '/admin/saml', label: tk('SAML federation'), module: 'saml' },
+        { path: '/admin/ldap', label: tk('LDAP / Active Directory'), module: 'ldap' },
+        { path: '/admin/kerberos', label: tk('Windows sign-in (Kerberos)'), module: 'kerberos' },
+        { path: '/admin/scim', label: tk('SCIM provisioning'), module: 'scim' },
         { path: '/admin/sessions', label: tk('Sessions') },
       ],
     },
     {
       title: tk('Governance'),
       items: [
-        { path: '/admin/access-requests', label: tk('Access requests') },
-        { path: '/admin/reviews', label: tk('Access reviews') },
-        { path: '/admin/reports', label: tk('Compliance reports') },
+        { path: '/admin/access-requests', label: tk('Access requests'), module: 'governance' },
+        { path: '/admin/reviews', label: tk('Access reviews'), module: 'governance' },
+        { path: '/admin/reports', label: tk('Compliance reports'), module: 'governance' },
       ],
     },
     {
@@ -50,11 +53,18 @@ export class AdminShell {
       items: [
         { path: '/admin/audit', label: tk('Audit log') },
         { path: '/admin/siem', label: tk('SIEM webhooks') },
-        { path: '/admin/privacy', label: 'DSAR (LGPD)' },
+        { path: '/admin/privacy', label: 'DSAR (LGPD)', module: 'privacy' },
       ],
     },
     { title: tk('Organisation'), items: [{ path: '/admin/settings', label: tk('Settings & branding') }] },
   ];
+
+  /** The navigation without pages of modules this installation does not run; empty sections are dropped. */
+  protected readonly nav = computed(() =>
+    this.allNav
+      .map(section => ({ ...section, items: section.items.filter(i => !i.module || this.modules.has(i.module)) }))
+      .filter(section => section.items.length),
+  );
 
   protected actAs(id: string | null): void {
     this.tenants.setActAs(id);

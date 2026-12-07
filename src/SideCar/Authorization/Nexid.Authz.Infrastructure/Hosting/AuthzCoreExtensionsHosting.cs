@@ -9,6 +9,7 @@ using Nexid.Common.Cqrs;
 using Nexid.Authz.Security;
 using Nexid.Authz.Tenancy;
 using Nexid.Common.Tenancy;
+using Nexid.Common.Deployment;
 
 namespace Nexid.Authz.Hosting;
 
@@ -27,6 +28,9 @@ public static class AuthzCoreExtensionsHosting
         builder.AddAuthzTelemetry(serviceName);
 
         services.TryAddSingleton(TimeProvider.System);
+        // Which authorization models run here (Nexid:Modules): the decision point skips the others, engines resolve no
+        // group or role facts from a model that is not deployed.
+        services.AddDeployedModules(configuration);
         services.AddSingleton(new ServiceIdentitySecurity(serviceName));
         services.AddScoped<ITenantContextTenancy, TenantContextTenancy>();
         services.AddScoped<ITenantScopeTenancy>(sp => sp.GetRequiredService<ITenantContextTenancy>());

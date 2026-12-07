@@ -1,0 +1,159 @@
+# Nexid Helm chart. Guide: docs/guides/server/kubernetes.md. Modules: docs/guides/server/deployment-profiles.md.
+#
+#   helm upgrade --install nexid deploy/helm/nexid -n nexid --create-namespace -f my-values.yaml
+#
+# Service names are the DNS names the services call (http://session:8080, http://authz-decision:8080), so they are not
+# prefixed with the release name: install one release per namespace.
+
+# Examples:  modules: [oidc, totp, saml, authz-rbac]   or   --set modules="{oidc,totp}"
+
+# -- Optional modules to deploy (Nexid:Modules): a list or a comma-separated string. "*" = every module, "core" = none.
+# The core (gateway, session, directory, tenant, appregistry, password, audit) always runs; a module brings what it
+# requires (oidc → oauth, authz-* → authz-decision); "authz" = every authorization module. An unknown name fails the render.
+modules: ["*"]
+
+image:
+  # -- Registry and repository prefix: images are `registry/nexid-service:tag` (Dockerfile header).
+  registry: registry.example.com
+  # -- Defaults to the chart's appVersion.
+  tag: ""
+  # -- Image pull policy of every Nexid container.
+  pullPolicy: IfNotPresent
+# -- Pull secrets for a private registry, for example [{ name: regcred }].
+imagePullSecrets: []
+
+# -- Externally visible origin of the gateway (token issuer, metadata, e-mail links). Must match what browsers use.
+publicOrigin: https://id.example.com
+# -- Parent domain for subdomain tenants (acme.id.example.com); also the passkey relying party. Empty: no subdomains.
+baseDomain: id.example.com
+# -- Lets anyone create an organisation (tenant) from the sign-up page (Nexid:AllowPublicSignup, tenant service).
+allowPublicSignup: false
+smtp:
+  # -- SMTP relay for invitations and password resets (Nexid:Smtp:Host). More SMTP settings: extraConfig.
+  host: ""
+
+database:
+  # -- PostgreSql, SqlServer, Oracle or MySql. The database runs outside the cluster; its connection string is in the secret.
+  provider: PostgreSql
+  # -- Retries transient database errors (Database:EnableRetryOnFailure).
+  enableRetryOnFailure: true
+
+secrets:
+  # -- Secret with keys internal-key, authz-internal-key, db-connection and optionally db-read-connection
+  # (Always On / replica with ApplicationIntent=ReadOnly). Create it before installing (see the guide).
+  existingSecret: nexid-secrets
+  # -- Evaluation only: let the chart create existingSecret from the values below (they end up in the release history).
+  create: false
+  # -- With create: internal-key (openssl rand -base64 48).
+  internalKey: ""
+  # -- With create: authz-internal-key (openssl rand -base64 48).
+  authzInternalKey: ""
+  # -- With create: db-connection, the full connection string with its password.
+  dbConnection: ""
+  # -- With create: db-read-connection (optional read replica).
+  dbReadConnection: ""
+
+# -- OIDC / OAuth 2.0 token signing certificate: secret with signing.pfx and optionally password (oauth, oidc).
+oidcSigning:
+  secretName: nexid-oidc-signing
+
+ldapServer:
+  # -- Host name applications use for the LDAP server (shown in the console).
+  publicHost: ldap.example.com
+  # -- Secret with tls.pfx (LDAPS / StartTLS) and optionally password.
+  certificateSecret: nexid-ldaps-cert
+  # -- LDAP clients are identified by address: keep externalTrafficPolicy Local (no SNAT).
+  service:
+    type: LoadBalancer
+    externalTrafficPolicy: Local
+    loadBalancerIP: ""
+    annotations: {}
+
+radius:
+  # -- Host name network devices use for RADIUS (shown in the console).
+  publicHost: radius.example.com
+  # -- NAS clients are identified by source address: keep externalTrafficPolicy Local (no SNAT).
+  service:
+    type: LoadBalancer
+    externalTrafficPolicy: Local
+    loadBalancerIP: ""
+    annotations: {}
+
+kerberos:
+  # -- Secret with http.keytab (HTTP/<host>@REALM) and krb5.conf.
+  secretName: nexid-kerberos
+
+cache:
+  redis:
+    # -- A single in-cluster Redis without persistence, for evaluation. Production: false, and set cache.settings.
+    enabled: true
+    # -- Redis image of the in-cluster cache.
+    image: redis:7-alpine
+    resources:
+      requests: { cpu: 50m, memory: 64Mi }
+      limits: { memory: 256Mi }
+  # -- Cache__* settings when cache.redis.enabled is false (docs/guides/server/caching.md), for example
+  #   { Kind: Redis, Endpoints__0: "my-redis.example.internal:6380", UseTls: "true" }
+  settings: {}
+
+# -- Extra environment for every identity service and the gateway, as Section__Key: value.
+extraConfig: {}
+# -- Extra environment for every authorization service, as Section__Key: value.
+authzExtraConfig: {}
+
+ingress:
+  # -- Ingress for the gateway (console, sign-in, protocols, authorization APIs).
+  enabled: true
+  # -- Ingress class; the annotations below are for ingress-nginx.
+  className: nginx
+  # -- Ingress annotations.
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: 8m
+    nginx.ingress.kubernetes.io/proxy-buffer-size: 16k
+  # -- Host of publicOrigin, plus *.baseDomain for subdomain tenants when baseDomain is set.
+  wildcard: true
+  tls:
+    # -- Terminate TLS at the ingress.
+    enabled: true
+    # -- Certificate for the host (and the wildcard).
+    secretName: nexid-tls
+
+networkPolicy:
+  # -- Deny inbound traffic to Nexid pods except between them, from the ingress controller and to the listeners.
+  enabled: true
+  # -- Namespace of the ingress controller (allowed to reach the gateway).
+  ingressControllerNamespaceSelector:
+    kubernetes.io/metadata.name: ingress-nginx
+  # -- Who may reach the LDAP server and RADIUS listeners through their LoadBalancer services.
+  listenerSources: [0.0.0.0/0]
+
+# -- Applied to every Nexid service; override per service under services.<name>.
+defaults:
+  # -- Replicas when the autoscaler is off.
+  replicas: 2
+  # -- Container resources (the autoscaler needs CPU requests).
+  resources:
+    requests: { cpu: 100m, memory: 192Mi }
+    limits: { memory: 512Mi }
+  hpa:
+    # -- HorizontalPodAutoscaler on CPU (needs the metrics server).
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 6
+    targetCPUUtilizationPercentage: 70
+  pdb:
+    # -- PodDisruptionBudget: keep minAvailable replicas during node drains.
+    enabled: true
+    minAvailable: 1
+  # -- Pod annotations (for example for a service mesh).
+  podAnnotations: {}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+  # -- Extra container environment, as a list of name/value (or valueFrom) entries.
+  extraEnv: []
+
+# Example:  services: { gateway: { hpa: { maxReplicas: 10 } }, authz-decision: { resources: { limits: { memory: 1Gi } } } }
+
+# -- Per-service overrides of defaults, by service name (same keys as defaults, plus image for a full image reference).
+services: {}

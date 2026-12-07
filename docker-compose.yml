@@ -6,6 +6,15 @@
 #   docker compose --env-file deploy/db/oracle.env up         # Oracle Database 23ai Free
 #   docker compose --env-file deploy/db/mysql.env up          # MySQL 8.4 LTS
 # Every service runs in Development with the built-in internal signing key; production uses deploy/docker-stack.yml.
+#
+# Modules (deploy what you need): the core (gateway, session, directory, tenant, appregistry, password, audit, redis)
+# always runs. Every optional module is a Compose profile named after it; "all" selects every module and is in the
+# default .env. Choose with COMPOSE_PROFILES (not --profile, so the services learn the same list through Nexid__Modules):
+#   COMPOSE_PROFILES=postgres,all docker compose up                                   # everything (default)
+#   COMPOSE_PROFILES=postgres,oidc,totp docker compose up                             # OIDC/OAuth + MFA only
+#   COMPOSE_PROFILES=postgres,saml,ldap,authz-rbac docker compose up                  # SAML, AD sign-in, RBAC (+ decision)
+# A module starts what it requires (oidc → oauth, authz-* → authz-decision); "authz" = every authorization module.
+# See docs/guides/server/deployment-profiles.md.
 x-build: &build
   context: .
   target: service
@@ -27,6 +36,8 @@ x-service: &service
     Cache__Kind: Redis
     Cache__Endpoints__0: "redis:6379"
     Nexid__PublicOrigin: "http://localhost:8080"
+    # The modules this stack runs, from COMPOSE_PROFILES (NEXID_MODULES overrides); without profiles Compose starts the core only.
+    Nexid__Modules: "${NEXID_MODULES:-${COMPOSE_PROFILES:-core}}"
     Nexid__Internal__SigningKey: "${NEXID_INTERNAL_KEY:-}"
     # Bridge to the authorization services (token entitlements, access profile in the console); same key as theirs.
     Nexid__Authorization__SigningKey: "${AUTHZ_INTERNAL_KEY:-}"
@@ -53,6 +64,8 @@ x-authz: &authz
     Authz__Authentication__RequireHttpsMetadata: "false"
     Authz__Authentication__DevelopmentMode: "${AUTHZ_DEV_AUTH:-false}"
     Authz__Internal__SigningKey: "${AUTHZ_INTERNAL_KEY:-}"
+    # The modules this stack runs, from COMPOSE_PROFILES (NEXID_MODULES overrides); without profiles Compose starts the core only.
+    Nexid__Modules: "${NEXID_MODULES:-${COMPOSE_PROFILES:-core}}"
     # Blank the localhost pins of appsettings.Development.json: peers resolve as http://authz-{model}:8080.
     Services__decision: ""
     Services__rbac: ""
@@ -139,10 +152,12 @@ services:
 
   totp:
     <<: *service
+    profiles: [ totp, all ]
     build: { <<: *build, args: { PROJECT: src/Services/Auth.Totp/Nexid.Auth.Totp.Api/Nexid.Auth.Totp.Api.csproj, APP_DLL: Nexid.Auth.Totp.Api.dll } }
 
   passkey:
     <<: *service
+    profiles: [ passkey, all ]
     build: { <<: *build, args: { PROJECT: src/Services/Auth.Passkey/Nexid.Auth.Passkey.Api/Nexid.Auth.Passkey.Api.csproj, APP_DLL: Nexid.Auth.Passkey.Api.dll } }
     environment:
       <<: *env
@@ -152,14 +167,17 @@ services:
 
   federation:
     <<: *service
+    profiles: [ federation, all ]
     build: { <<: *build, args: { PROJECT: src/Services/Auth.Federation/Nexid.Auth.Federation.Api/Nexid.Auth.Federation.Api.csproj, APP_DLL: Nexid.Auth.Federation.Api.dll } }
 
   ldap:
     <<: *service
+    profiles: [ ldap, all ]
     build: { <<: *build, args: { PROJECT: src/Services/Auth.Ldap/Nexid.Auth.Ldap.Api/Nexid.Auth.Ldap.Api.csproj, APP_DLL: Nexid.Auth.Ldap.Api.dll } }
 
   kerberos:
     <<: *service
+    profiles: [ kerberos, all ]
     build: { <<: *build, target: kerberos, args: { PROJECT: src/Services/Auth.Kerberos/Nexid.Auth.Kerberos.Api/Nexid.Auth.Kerberos.Api.csproj, APP_DLL: Nexid.Auth.Kerberos.Api.dll } }
     # SPNEGO needs a keytab with HTTP/<host>@REALM and a krb5.conf, e.g.:
     # volumes: [ "./secrets/http.keytab:/etc/krb5/http.keytab:ro", "./secrets/krb5.conf:/etc/krb5.conf:ro" ]
@@ -173,10 +191,12 @@ services:
 
   oauth:
     <<: *service
+    profiles: [ oauth, oidc, all ]
     build: { <<: *build, args: { PROJECT: src/Services/Protocol.OAuth/Nexid.Protocol.OAuth.Api/Nexid.Protocol.OAuth.Api.csproj, APP_DLL: Nexid.Protocol.OAuth.Api.dll } }
 
   oidc:
     <<: *service
+    profiles: [ oidc, all ]
     build: { <<: *build, args: { PROJECT: src/Services/Protocol.Oidc/Nexid.Protocol.Oidc.Api/Nexid.Protocol.Oidc.Api.csproj, APP_DLL: Nexid.Protocol.Oidc.Api.dll } }
     depends_on:
       postgres: { condition: service_healthy, required: false }
@@ -188,14 +208,17 @@ services:
 
   saml:
     <<: *service
+    profiles: [ saml, all ]
     build: { <<: *build, args: { PROJECT: src/Services/Protocol.Saml/Nexid.Protocol.Saml.Api/Nexid.Protocol.Saml.Api.csproj, APP_DLL: Nexid.Protocol.Saml.Api.dll } }
 
   wsfed:
     <<: *service
+    profiles: [ wsfed, all ]
     build: { <<: *build, args: { PROJECT: src/Services/Protocol.WsFederation/Nexid.Protocol.WsFederation.Api/Nexid.Protocol.WsFederation.Api.csproj, APP_DLL: Nexid.Protocol.WsFederation.Api.dll } }
 
   ldapserver:
     <<: *service
+    profiles: [ ldapserver, all ]
     build: { <<: *build, args: { PROJECT: src/Services/Protocol.LdapServer/Nexid.Protocol.LdapServer.Api/Nexid.Protocol.LdapServer.Api.csproj, APP_DLL: Nexid.Protocol.LdapServer.Api.dll } }
     ports: [ "389:3389" ]   # plain LDAP + StartTLS; LDAPS (636) needs Nexid__LdapServer__CertificatePath
     environment:
@@ -205,6 +228,7 @@ services:
 
   radius:
     <<: *service
+    profiles: [ radius, all ]
     build: { <<: *build, args: { PROJECT: src/Services/Protocol.Radius/Nexid.Protocol.Radius.Api/Nexid.Protocol.Radius.Api.csproj, APP_DLL: Nexid.Protocol.Radius.Api.dll } }
     ports: [ "1812:1812/udp" ]
     environment:
@@ -213,6 +237,7 @@ services:
 
   scim:
     <<: *service
+    profiles: [ scim, all ]
     build: { <<: *build, args: { PROJECT: src/Services/Protocol.Scim/Nexid.Protocol.Scim.Api/Nexid.Protocol.Scim.Api.csproj, APP_DLL: Nexid.Protocol.Scim.Api.dll } }
 
   directory:
@@ -232,6 +257,7 @@ services:
 
   governance:
     <<: *service
+    profiles: [ governance, all ]
     build: { <<: *build, args: { PROJECT: src/Services/Governance/Nexid.Governance.Api/Nexid.Governance.Api.csproj, APP_DLL: Nexid.Governance.Api.dll } }
 
   audit:
@@ -240,6 +266,7 @@ services:
 
   privacy:
     <<: *service
+    profiles: [ privacy, all ]
     build: { <<: *build, args: { PROJECT: src/Services/Privacy/Nexid.Privacy.Api/Nexid.Privacy.Api.csproj, APP_DLL: Nexid.Privacy.Api.dll } }
 
   # ── Authorization (src/Services/Authz.*): decision point + RBAC, Groups, ABAC, ReBAC; public through the gateway ──
@@ -247,22 +274,27 @@ services:
   # origin (localhost:8080) while discovery/JWKS are fetched from the gateway inside the network.
   authz-decision:
     <<: *authz
+    profiles: [ authz-decision, authz-rbac, authz-groups, authz-abac, authz-rebac, authz, all ]
     build: { <<: *build, args: { PROJECT: src/Services/Authz.Decision/Nexid.Authz.Decision.Api/Nexid.Authz.Decision.Api.csproj, APP_DLL: Nexid.Authz.Decision.Api.dll } }
 
   authz-rbac:
     <<: *authz
+    profiles: [ authz-rbac, authz, all ]
     build: { <<: *build, args: { PROJECT: src/Services/Authz.Rbac/Nexid.Authz.Rbac.Api/Nexid.Authz.Rbac.Api.csproj, APP_DLL: Nexid.Authz.Rbac.Api.dll } }
 
   authz-groups:
     <<: *authz
+    profiles: [ authz-groups, authz, all ]
     build: { <<: *build, args: { PROJECT: src/Services/Authz.Groups/Nexid.Authz.Groups.Api/Nexid.Authz.Groups.Api.csproj, APP_DLL: Nexid.Authz.Groups.Api.dll } }
 
   authz-abac:
     <<: *authz
+    profiles: [ authz-abac, authz, all ]
     build: { <<: *build, args: { PROJECT: src/Services/Authz.Abac/Nexid.Authz.Abac.Api/Nexid.Authz.Abac.Api.csproj, APP_DLL: Nexid.Authz.Abac.Api.dll } }
 
   authz-rebac:
     <<: *authz
+    profiles: [ authz-rebac, authz, all ]
     build: { <<: *build, args: { PROJECT: src/Services/Authz.Rebac/Nexid.Authz.Rebac.Api/Nexid.Authz.Rebac.Api.csproj, APP_DLL: Nexid.Authz.Rebac.Api.dll } }
 
 volumes:

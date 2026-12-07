@@ -11,6 +11,7 @@ using Nexid.Authz.Tenancy;
 using Nexid.Authz.Decision.Application.Abstractions;
 using Nexid.Authz.Decision.Domain;
 using Nexid.Authz.SharedKernel;
+using Nexid.Common.Deployment;
 
 namespace Nexid.Authz.Decision.Application.Services;
 
@@ -60,6 +61,7 @@ public sealed class PolicyDecisionPointServices(
     ITenantContextTenancy tenant,
     ICallerSecurity caller,
     TimeProvider time,
+    DeployedModulesDeployment modules,
     ILogger<PolicyDecisionPointServices> logger)
 {
     /// <summary>Engines that use the subject's groups and would otherwise each ask the Groups service.</summary>
@@ -109,6 +111,8 @@ public sealed class PolicyDecisionPointServices(
     private async Task<SubjectFactsContracts?> ResolveFactsAsync(EngineCheckRequestContracts request, ResolvedBinding binding, CancellationToken ct)
     {
         if (!binding.Engines.Any(GroupConsumers.Contains)) return null;
+        // Groups not deployed (Nexid:Modules): the subject has no groups; engines evaluate direct assignments only.
+        if (!modules.IsDeployed(ServiceNames.Host(ServiceNames.Groups))) return new SubjectFactsContracts(Groups: []);
         try
         {
             var groups = await facts.GroupsOfAsync(request.Subject.Key, request.Subject.Properties, ct);

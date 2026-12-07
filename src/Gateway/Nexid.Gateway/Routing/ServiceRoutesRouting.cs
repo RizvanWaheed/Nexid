@@ -1,5 +1,6 @@
 using Nexid.Auth;
 using Nexid.Auth.Http;
+using Nexid.Common.Deployment;
 using Nexid.Gateway.Security;
 using Yarp.ReverseProxy.Configuration;
 
@@ -104,18 +105,19 @@ public static class ServiceRoutesRouting
         new($"/v1/rebac/{Rest}", ServiceNames.AuthzRebac),
     ];
 
-    public static IReadOnlyList<RouteConfig> BuildRoutes() =>
-        Table.Select((r, i) => new RouteConfig
+    /// <summary>Routes of the deployed modules only; the others answer 404 "not deployed" (<see cref="NotDeployed"/>).</summary>
+    public static IReadOnlyList<RouteConfig> BuildRoutes(DeployedModulesDeployment modules) =>
+        Table.Select((r, i) => (Spec: r, Index: i)).Where(x => modules.IsDeployed(x.Spec.Service)).Select(x => new RouteConfig
         {
-            RouteId = $"{r.Service}-{i:D2}",
-            ClusterId = r.Service,
-            Order = r.Order,
-            RateLimiterPolicy = r.RateLimit ?? RateLimitPoliciesSecurity.Api,
-            Match = new RouteMatch { Path = r.Path },
+            RouteId = $"{x.Spec.Service}-{x.Index:D2}",
+            ClusterId = x.Spec.Service,
+            Order = x.Spec.Order,
+            RateLimiterPolicy = x.Spec.RateLimit ?? RateLimitPoliciesSecurity.Api,
+            Match = new RouteMatch { Path = x.Spec.Path },
         }).ToList();
 
-    public static IReadOnlyList<ClusterConfig> BuildClusters(IConfiguration configuration) =>
-        Table.Select(r => r.Service).Distinct().Select(service => new ClusterConfig
+    public static IReadOnlyList<ClusterConfig> BuildClusters(IConfiguration configuration, DeployedModulesDeployment modules) =>
+        Table.Select(r => r.Service).Distinct().Where(modules.IsDeployed).Select(service => new ClusterConfig
         {
             ClusterId = service,
             Destinations = new Dictionary<string, DestinationConfig>
@@ -125,4 +127,11 @@ public static class ServiceRoutesRouting
             },
             HttpRequest = new Yarp.ReverseProxy.Forwarder.ForwarderRequestConfig { ActivityTimeout = TimeSpan.FromSeconds(100) },
         }).ToList();
+
+    /// <summary>
+    /// Path prefixes of modules that are not deployed. The gateway answers them with 404 and a problem naming the module,
+    /// rather than 502 from a missing upstream. Routes of deployed modules always win (lower order).
+    /// </summary>
+    public static IReadOnlyList<RouteSpecRouting> NotDeployed(DeployedModulesDeployment modules) =>
+        Table.Where(r => !modules.IsDeployed(r.Service)).ToList();
 }

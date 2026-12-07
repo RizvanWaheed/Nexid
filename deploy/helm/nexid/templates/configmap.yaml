@@ -1,0 +1,58 @@
+{{- $modules := include "nexid.modules" . | fromJson -}}
+{{- $cache := dict -}}
+{{- if .Values.cache.redis.enabled -}}
+{{- $cache = dict "Cache__Kind" "Redis" "Cache__Endpoints__0" "redis:6379" -}}
+{{- else -}}
+{{- range $k, $v := .Values.cache.settings }}{{- $_ := set $cache (printf "Cache__%s" $k) $v -}}{{- end -}}
+{{- end -}}
+# Settings shared by the identity services and the gateway.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nexid-config
+  labels:
+    {{- include "nexid.labels" (dict "root" . "name" "nexid-config" "component" "config") | nindent 4 }}
+data:
+  ASPNETCORE_ENVIRONMENT: Production
+  Database__Provider: {{ .Values.database.provider | quote }}
+  Database__EnableRetryOnFailure: {{ .Values.database.enableRetryOnFailure | quote }}
+  Nexid__PublicOrigin: {{ required "publicOrigin is required" .Values.publicOrigin | quote }}
+  Nexid__BaseDomain: {{ .Values.baseDomain | quote }}
+  Nexid__Smtp__Host: {{ .Values.smtp.host | quote }}
+  {{- range $k, $v := $cache }}
+  {{ $k }}: {{ $v | quote }}
+  {{- end }}
+  {{- range $k, $v := .Values.extraConfig }}
+  {{ $k }}: {{ $v | quote }}
+  {{- end }}
+---
+# Settings shared by the authorization services (src/Services/Authz.*).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nexid-authz-config
+  labels:
+    {{- include "nexid.labels" (dict "root" . "name" "nexid-authz-config" "component" "config") | nindent 4 }}
+data:
+  ASPNETCORE_ENVIRONMENT: Production
+  Database__Provider: {{ .Values.database.provider | quote }}
+  Database__EnableRetryOnFailure: {{ .Values.database.enableRetryOnFailure | quote }}
+  Authz__Authentication__Authority: {{ .Values.publicOrigin | quote }}
+  # Discovery and JWKS are read from the gateway inside the cluster; tokens are validated against the public issuer.
+  Authz__Authentication__BackchannelAddress: http://gateway:8080
+  {{- range $k, $v := $cache }}
+  {{ $k }}: {{ $v | quote }}
+  {{- end }}
+  {{- range $k, $v := .Values.authzExtraConfig }}
+  {{ $k }}: {{ $v | quote }}
+  {{- end }}
+---
+# The modules this release runs (Nexid:Modules): calls to the others fail at once and the console hides them.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nexid-modules
+  labels:
+    {{- include "nexid.labels" (dict "root" . "name" "nexid-modules" "component" "config") | nindent 4 }}
+data:
+  Nexid__Modules: {{ $modules.value | quote }}

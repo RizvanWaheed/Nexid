@@ -1,3 +1,4 @@
+using Nexid.Common.Deployment;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Http.Resilience;
@@ -42,6 +43,7 @@ public static class DecisionInfrastructure
         foreach (var engine in ServiceNames.Engines)
         {
             services.AddHttpClient(HttpEngineClientEngines.ClientName(engine), c => c.BaseAddress = new Uri(ServiceClients.BaseAddress(configuration, engine)))
+                .AddModuleGate(ServiceNames.Host(engine))
                 .AddHttpMessageHandler<ServiceTokenHandlerSecurity>()
                 .AddStandardResilienceHandler(o =>
                 {

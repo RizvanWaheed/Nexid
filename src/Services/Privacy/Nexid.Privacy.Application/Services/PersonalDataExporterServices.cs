@@ -3,6 +3,7 @@ using System.Text.Json.Nodes;
 using Microsoft.EntityFrameworkCore;
 using Nexid.Auth;
 using Nexid.Auth.Clients;
+using Nexid.Common.Deployment;
 using Nexid.Privacy.Application.Abstractions;
 
 namespace Nexid.Privacy.Application.Services;
@@ -10,14 +11,17 @@ namespace Nexid.Privacy.Application.Services;
 /// <summary>
 /// Builds the access/portability export by fanning out to every service that holds personal data
 /// (GET /internal/privacy/export/{userId}). An unavailable holder fails the export instead of producing an incomplete one.
+/// Holders whose module is not deployed (Nexid:Modules) hold no data here and are listed under <c>notDeployed</c>.
 /// </summary>
-public sealed class PersonalDataExporterServices(IInternalJsonClientClientContracts fanout, IPrivacyDbContextAbstractions db, TimeProvider time)
+public sealed class PersonalDataExporterServices(IInternalJsonClientClientContracts fanout, IPrivacyDbContextAbstractions db, DeployedModulesDeployment modules,
+    TimeProvider time)
 {
     private static readonly JsonSerializerOptions Indented = new(JsonSerializerDefaults.Web) { WriteIndented = true };
 
     public async Task<string> BuildAsync(Guid userId, CancellationToken ct = default)
     {
-        var tasks = ServiceNames.PersonalDataHolders.ToDictionary(s => s, s => fanout.GetAsync(s, $"internal/privacy/export/{userId}", ct));
+        var holders = ServiceNames.PersonalDataHolders.Where(modules.IsDeployed).ToList();
+        var tasks = holders.ToDictionary(s => s, s => fanout.GetAsync(s, $"internal/privacy/export/{userId}", ct));
         try
         {
             await Task.WhenAll(tasks.Values);
@@ -34,6 +38,7 @@ public sealed class PersonalDataExporterServices(IInternalJsonClientClientContra
             ["generatedAt"] = time.GetUtcNow(),
             ["legalBasis"] = "LGPD art. 18, II and V (access and portability)",
             ["subjectId"] = userId,
+            ["notDeployed"] = new JsonArray(ServiceNames.PersonalDataHolders.Except(holders).Select(s => (JsonNode?)JsonValue.Create(s)).ToArray()),
         };
         foreach (var (service, task) in tasks)
             root[service] = (await task) is { } element ? JsonNode.Parse(element.GetRawText()) : null;

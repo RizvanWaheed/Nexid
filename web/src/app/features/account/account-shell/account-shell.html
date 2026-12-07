@@ -26,7 +26,9 @@
     <a routerLink="/account/security" routerLinkActive="active">{{ 'Security' | t }}</a>
     <a routerLink="/account/sessions" routerLinkActive="active">{{ 'Devices & sessions' | t }}</a>
     <a routerLink="/account/access" routerLinkActive="active">{{ 'Access' | t }}</a>
-    <a routerLink="/account/privacy" routerLinkActive="active">{{ 'Privacy & data' | t }}</a>
+    @if (modules.has('privacy')) {
+      <a routerLink="/account/privacy" routerLinkActive="active">{{ 'Privacy & data' | t }}</a>
+    }
   </nav>
   <router-outlet />
 </div>

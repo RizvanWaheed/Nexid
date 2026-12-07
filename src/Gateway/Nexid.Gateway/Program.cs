@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.HttpOverrides;
 using Nexid.Auth;
 using Nexid.Auth.Hosting;
+using Nexid.Common.Deployment;
 using Nexid.Gateway.Context;
 using Nexid.Gateway.Routing;
 using Nexid.Gateway.Security;
@@ -11,6 +12,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.AddNexidCore(ServiceNames.Gateway);
 
 var services = builder.Services;
+var modules = DeployedModulesDeployment.From(builder.Configuration);
 services.ConfigureHttpJsonOptions(o => o.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 services.AddProblemDetails();
 services.AddHealthChecks();
@@ -28,7 +30,7 @@ services.AddScoped<TenantResolverContext>();
 services.AddSingleton<ContextTokenFactoryContext>();
 services.AddGatewayRateLimiting();
 services.AddReverseProxy()
-    .LoadFromMemory(ServiceRoutesRouting.BuildRoutes(), ServiceRoutesRouting.BuildClusters(builder.Configuration))
+    .LoadFromMemory(ServiceRoutesRouting.BuildRoutes(modules), ServiceRoutesRouting.BuildClusters(builder.Configuration, modules))
     .AddTransforms(ContextTokenTransformContext.Apply);
 
 var app = builder.Build();
@@ -47,6 +49,28 @@ app.UseMiddleware<GatewayContextMiddlewareContext>();
 app.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = _ => false });
 app.MapHealthChecks("/health/ready");
 app.MapReverseProxy();
+
+// What this installation runs (Nexid:Modules), for the console and the sign-in pages. Public: no secret in it.
+app.MapGet("/api/platform/modules", (DeployedModulesDeployment deployed) => Results.Ok(new
+{
+    everything = deployed.Everything,
+    modules = ModuleCatalogDeployment.All.Select(m => new
+    {
+        name = m.Name,
+        kind = m.Kind.ToString(),
+        title = m.Title,
+        core = m.IsCore,
+        deployed = deployed.IsDeployed(m.Name),
+        requires = m.Requires,
+    }),
+}));
+foreach (var route in ServiceRoutesRouting.NotDeployed(modules))
+{
+    var module = route.Service;
+    app.Map(route.Path, () => Results.Problem(statusCode: StatusCodes.Status404NotFound, title: $"The {module} module is not deployed.",
+            detail: $"This installation does not run {module} (Nexid:Modules).", extensions: new Dictionary<string, object?> { ["code"] = "module_not_deployed", ["module"] = module }))
+        .WithOrder(1000);
+}
 app.MapFallback("/api/{**path}", () => Results.Problem(statusCode: StatusCodes.Status404NotFound, title: "Not found."));
 app.MapFallbackToFile("index.html"); // Angular SPA (wwwroot) with client-side routing
 await app.RunAsync();

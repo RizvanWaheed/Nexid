@@ -1,14 +1,14 @@
 {
-  "generated": "2026-11-29T09:43:03.157Z",
+  "generated": "2026-12-07T04:21:57.729Z",
   "totals": {
     "login": 107,
     "account": 135,
-    "admin": 787
+    "admin": 807
   },
   "locales": {
     "ca": {
       "translated": 137,
-      "total": 1029,
+      "total": 1049,
       "areas": {
         "login": {
           "translated": 107,
@@ -22,17 +22,17 @@
         },
         "admin": {
           "translated": 11,
-          "total": 787,
+          "total": 807,
           "percent": 1.4
         }
       },
       "unused": 0,
       "invalid": [],
-      "percent": 13.3
+      "percent": 13.1
     },
     "cs": {
       "translated": 137,
-      "total": 1029,
+      "total": 1049,
       "areas": {
         "login": {
           "translated": 107,
@@ -46,17 +46,17 @@
         },
         "admin": {
           "translated": 11,
-          "total": 787,
+          "total": 807,
           "percent": 1.4
         }
       },
       "unused": 0,
       "invalid": [],
-      "percent": 13.3
+      "percent": 13.1
     },
     "da": {
       "translated": 137,
-      "total": 1029,
+      "total": 1049,
       "areas": {
         "login": {
           "translated": 107,
@@ -70,17 +70,17 @@
         },
         "admin": {
           "translated": 11,
-          "total": 787,
+          "total": 807,
           "percent": 1.4
         }
       },
       "unused": 0,
       "invalid": [],
-      "percent": 13.3
+      "percent": 13.1
     },
     "de": {
       "translated": 137,
-      "total": 1029,
+      "total": 1049,
       "areas": {
         "login": {
           "translated": 107,
@@ -94,17 +94,17 @@
         },
         "admin": {
           "translated": 11,
-          "total": 787,
+          "total": 807,
           "percent": 1.4
         }
       },
       "unused": 0,
       "invalid": [],
-      "percent": 13.3
+      "percent": 13.1
     },
     "el": {
       "translated": 137,
-      "total": 1029,
+      "total": 1049,
       "areas": {
         "login": {
           "translated": 107,
@@ -118,17 +118,17 @@
         },
         "admin": {
           "translated": 11,
-          "total": 787,
+          "total": 807,
           "percent": 1.4
         }
       },
       "unused": 0,
       "invalid": [],
-      "percent": 13.3
+      "percent": 13.1
     },
     "es": {
       "translated": 137,
-      "total": 1029,
+      "total": 1049,
       "areas": {
         "login": {
           "translated": 107,
@@ -142,17 +142,17 @@
         },
         "admin": {
           "translated": 11,
-          "total": 787,
+          "total": 807,
           "percent": 1.4
         }
       },
       "unused": 0,
       "invalid": [],
-      "percent": 13.3
+      "percent": 13.1
     },
     "fa": {
       "translated": 137,
-      "total": 1029,
+      "total": 1049,
       "areas": {
         "login": {
           "translated": 107,
@@ -166,17 +166,17 @@
         },
         "admin": {
           "translated": 11,
-          "total": 787,
+          "total": 807,
           "percent": 1.4
         }
       },
       "unused": 0,
       "invalid": [],
-      "percent": 13.3
+      "percent": 13.1
     },
     "fr": {
       "translated": 137,
-      "total": 1029,
+      "total": 1049,
       "areas": {
         "login": {
           "translated": 107,
@@ -190,17 +190,17 @@
         },
         "admin": {
           "translated": 11,
-          "total": 787,
+          "total": 807,
           "percent": 1.4
         }
       },
       "unused": 0,
       "invalid": [],
-      "percent": 13.3
+      "percent": 13.1
     },
     "hu": {
       "translated": 137,
-      "total": 1029,
+      "total": 1049,
       "areas": {
         "login": {
           "translated": 107,
@@ -214,17 +214,17 @@
         },
         "admin": {
           "translated": 11,
-          "total": 787,
+          "total": 807,
           "percent": 1.4
         }
       },
       "unused": 0,
       "invalid": [],
-      "percent": 13.3
+      "percent": 13.1
     },
     "hy": {
       "translated": 137,
-      "total": 1029,
+      "total": 1049,
       "areas": {
         "login": {
           "translated": 107,
@@ -238,17 +238,17 @@
         },
         "admin": {
           "translated": 11,
-          "total": 787,
+          "total": 807,
           "percent": 1.4
         }
       },
       "unused": 0,
       "invalid": [],
-      "percent": 13.3
+      "percent": 13.1
     },
     "id": {
       "translated": 137,
-      "total": 1029,
+      "total": 1049,
       "areas": {
         "login": {
           "translated": 107,
@@ -262,17 +262,17 @@
         },
         "admin": {
           "translated": 11,
-          "total": 787,
+          "total": 807,
           "percent": 1.4
         }
       },
       "unused": 0,
       "invalid": [],
-      "percent": 13.3
+      "percent": 13.1
     },
     "it": {
       "translated": 137,
-      "total": 1029,
+      "total": 1049,
       "areas": {
         "login": {
           "translated": 107,
@@ -286,17 +286,17 @@
         },
         "admin": {
           "translated": 11,
-          "total": 787,
+          "total": 807,
           "percent": 1.4
         }
       },
       "unused": 0,
       "invalid": [],
-      "percent": 13.3
+      "percent": 13.1
     },
     "ja": {
       "translated": 137,
-      "total": 1029,
+      "total": 1049,
       "areas": {
         "login": {
           "translated": 107,
@@ -310,17 +310,17 @@
         },
         "admin": {
           "translated": 11,
-          "total": 787,
+          "total": 807,
           "percent": 1.4
         }
       },
       "unused": 0,
       "invalid": [],
-      "percent": 13.3
+      "percent": 13.1
     },
     "ka": {
       "translated": 137,
-      "total": 1029,
+      "total": 1049,
       "areas": {
         "login": {
           "translated": 107,
@@ -334,17 +334,17 @@
         },
         "admin": {
           "translated": 11,
-          "total": 787,
+          "total": 807,
           "percent": 1.4
         }
       },
       "unused": 0,
       "invalid": [],
-      "percent": 13.3
+      "percent": 13.1
     },
     "nl": {
       "translated": 137,
-      "total": 1029,
+      "total": 1049,
       "areas": {
         "login": {
           "translated": 107,
@@ -358,17 +358,17 @@
         },
         "admin": {
           "translated": 11,
-          "total": 787,
+          "total": 807,
           "percent": 1.4
         }
       },
       "unused": 0,
       "invalid": [],
-      "percent": 13.3
+      "percent": 13.1
     },
     "pt-BR": {
       "translated": 137,
-      "total": 1029,
+      "total": 1049,
       "areas": {
         "login": {
           "translated": 107,
@@ -382,17 +382,17 @@
         },
         "admin": {
           "translated": 11,
-          "total": 787,
+          "total": 807,
           "percent": 1.4
         }
       },
       "unused": 0,
       "invalid": [],
-      "percent": 13.3
+      "percent": 13.1
     },
     "ro": {
       "translated": 137,
-      "total": 1029,
+      "total": 1049,
       "areas": {
         "login": {
           "translated": 107,
@@ -406,17 +406,17 @@
         },
         "admin": {
           "translated": 11,
-          "total": 787,
+          "total": 807,
           "percent": 1.4
         }
       },
       "unused": 0,
       "invalid": [],
-      "percent": 13.3
+      "percent": 13.1
     },
     "ru": {
       "translated": 137,
-      "total": 1029,
+      "total": 1049,
       "areas": {
         "login": {
           "translated": 107,
@@ -430,17 +430,17 @@
         },
         "admin": {
           "translated": 11,
-          "total": 787,
+          "total": 807,
           "percent": 1.4
         }
       },
       "unused": 0,
       "invalid": [],
-      "percent": 13.3
+      "percent": 13.1
     },
     "sl": {
       "translated": 137,
-      "total": 1029,
+      "total": 1049,
       "areas": {
         "login": {
           "translated": 107,
@@ -454,17 +454,17 @@
         },
         "admin": {
           "translated": 11,
-          "total": 787,
+          "total": 807,
           "percent": 1.4
         }
       },
       "unused": 0,
       "invalid": [],
-      "percent": 13.3
+      "percent": 13.1
     },
     "sv": {
       "translated": 137,
-      "total": 1029,
+      "total": 1049,
       "areas": {
         "login": {
           "translated": 107,
@@ -478,17 +478,17 @@
         },
         "admin": {
           "translated": 11,
-          "total": 787,
+          "total": 807,
           "percent": 1.4
         }
       },
       "unused": 0,
       "invalid": [],
-      "percent": 13.3
+      "percent": 13.1
     },
     "tr": {
       "translated": 137,
-      "total": 1029,
+      "total": 1049,
       "areas": {
         "login": {
           "translated": 107,
@@ -502,17 +502,17 @@
         },
         "admin": {
           "translated": 11,
-          "total": 787,
+          "total": 807,
           "percent": 1.4
         }
       },
       "unused": 0,
       "invalid": [],
-      "percent": 13.3
+      "percent": 13.1
     },
     "uk": {
       "translated": 137,
-      "total": 1029,
+      "total": 1049,
       "areas": {
         "login": {
           "translated": 107,
@@ -526,17 +526,17 @@
         },
         "admin": {
           "translated": 11,
-          "total": 787,
+          "total": 807,
           "percent": 1.4
         }
       },
       "unused": 0,
       "invalid": [],
-      "percent": 13.3
+      "percent": 13.1
     },
     "vi": {
       "translated": 137,
-      "total": 1029,
+      "total": 1049,
       "areas": {
         "login": {
           "translated": 107,
@@ -550,17 +550,17 @@
         },
         "admin": {
           "translated": 11,
-          "total": 787,
+          "total": 807,
           "percent": 1.4
         }
       },
       "unused": 0,
       "invalid": [],
-      "percent": 13.3
+      "percent": 13.1
     },
     "zh-Hans": {
       "translated": 137,
-      "total": 1029,
+      "total": 1049,
       "areas": {
         "login": {
           "translated": 107,
@@ -574,17 +574,17 @@
         },
         "admin": {
           "translated": 11,
-          "total": 787,
+          "total": 807,
           "percent": 1.4
         }
       },
       "unused": 0,
       "invalid": [],
-      "percent": 13.3
+      "percent": 13.1
     },
     "zh-Hant": {
       "translated": 137,
-      "total": 1029,
+      "total": 1049,
       "areas": {
         "login": {
           "translated": 107,
@@ -598,13 +598,13 @@
         },
         "admin": {
           "translated": 11,
-          "total": 787,
+          "total": 807,
           "percent": 1.4
         }
       },
       "unused": 0,
       "invalid": [],
-      "percent": 13.3
+      "percent": 13.1
     }
   }
 }

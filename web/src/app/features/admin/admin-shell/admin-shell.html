@@ -18,7 +18,7 @@
         </select>
       </label>
     }
-    @for (section of nav; track section.title) {
+    @for (section of nav(); track section.title) {
       <div class="section">{{ section.title | t }}</div>
       @for (item of section.items; track item.path) {
         <a [routerLink]="item.path" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: !!item.exact }">{{

@@ -1,0 +1,43 @@
+{{- if .Values.ingress.enabled }}
+{{- $host := (urlParse .Values.publicOrigin).host | splitList ":" | first }}
+{{- $hosts := list $host }}
+{{- if and .Values.ingress.wildcard .Values.baseDomain }}
+{{- $hosts = append $hosts (printf "*.%s" .Values.baseDomain) | uniq }}
+{{- end }}
+# Browsers and applications reach the gateway (console, sign-in, OIDC/OAuth, SAML, WS-Fed, SCIM, authorization APIs).
+# The gateway trusts X-Forwarded-For/Proto/Host from one proxy hop.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: nexid
+  labels:
+    {{- include "nexid.labels" (dict "root" . "name" "gateway" "component" "core") | nindent 4 }}
+  {{- with .Values.ingress.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  {{- with .Values.ingress.className }}
+  ingressClassName: {{ . }}
+  {{- end }}
+  {{- if .Values.ingress.tls.enabled }}
+  tls:
+    - hosts:
+        {{- range $hosts }}
+        - {{ . | quote }}
+        {{- end }}
+      secretName: {{ .Values.ingress.tls.secretName }}
+  {{- end }}
+  rules:
+    {{- range $hosts }}
+    - host: {{ . | quote }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: gateway
+                port: { number: 8080 }
+    {{- end }}
+{{- end }}

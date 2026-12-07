@@ -12,6 +12,32 @@ jobs:
       - run: pip install pyyaml
       - run: python3 scripts/verify-orchestration.py --verbose
 
+  # Kubernetes: the Helm chart and the Kustomize tree render for several module selections and are valid manifests.
+  kubernetes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: pip install pyyaml
+      - run: python3 scripts/gen-k8s.py --check
+      - uses: azure/setup-helm@v4
+      - name: Helm lint and render
+        run: |
+          helm lint deploy/helm/nexid
+          mkdir -p out
+          helm template nexid deploy/helm/nexid -n nexid > out/helm-all.yaml
+          helm template nexid deploy/helm/nexid -n nexid --set modules=core > out/helm-core.yaml
+          helm template nexid deploy/helm/nexid -n nexid --set 'modules={oidc,totp,saml,authz-rbac}' --set cache.redis.enabled=false > out/helm-some.yaml
+          helm template nexid deploy/helm/nexid -n nexid --set 'modules={ldapserver,radius,kerberos}' --set ingress.enabled=false > out/helm-listeners.yaml
+          ! helm template nexid deploy/helm/nexid --set modules=samll 2>/dev/null   # unknown module fails the render
+      - name: Kustomize render
+        run: |
+          kubectl kustomize deploy/k8s/overlays/all > out/kustomize-all.yaml
+          kubectl kustomize deploy/k8s/overlays/example > out/kustomize-example.yaml
+          python3 scripts/select-modules.py saml,ldap,authz --kustomize deploy/k8s/overlays/ci
+          kubectl kustomize deploy/k8s/overlays/ci > out/kustomize-ci.yaml
+      - name: Validate manifests
+        run: docker run --rm -v "$PWD/out:/out" ghcr.io/yannh/kubeconform:latest -strict -summary /out
+
   api:
     runs-on: ubuntu-latest
     services:

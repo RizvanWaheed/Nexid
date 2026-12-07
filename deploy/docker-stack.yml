@@ -1,4 +1,7 @@
 # Docker Swarm production stack:  docker stack deploy -c deploy/docker-stack.yml nexid
+# Only some modules (deploy what you need): Swarm has no profiles, so write a stack with just those services first:
+#   python3 scripts/select-modules.py oidc,totp,authz-rbac -o deploy/docker-stack.selected.yml
+#   docker stack deploy -c deploy/docker-stack.selected.yml nexid
 # Prerequisites (once):
 #   openssl rand -base64 48 | docker secret create nexid_internal_key -
 #   docker secret create nexid_oidc_signing scripts/out/signing.pfx      # scripts/generate-signing-cert.sh (OIDC + OAuth 2.0 token keys)
@@ -28,6 +31,8 @@ x-service: &service
     Cache__Kind: Redis
     Cache__Endpoints__0: "redis:6379"
     Nexid__PublicOrigin: "${PUBLIC_ORIGIN}"
+    # Modules this stack runs (Nexid:Modules); scripts/select-modules.py writes a stack with only the chosen ones.
+    Nexid__Modules: "${NEXID_MODULES:-*}"
     Nexid__BaseDomain: "${BASE_DOMAIN}"
     Nexid__Smtp__Host: "${SMTP_HOST}"
   # Secrets are read at start-up by scripts/swarm-entrypoint.sh (exports Nexid__Internal__SigningKey and the DB password).
@@ -54,6 +59,8 @@ x-authz: &authz
     Cache__Endpoints__0: "redis:6379"
     Authz__Authentication__Authority: "${PUBLIC_ORIGIN}"
     Authz__Authentication__BackchannelAddress: "http://gateway:8080"
+    # Modules this stack runs (Nexid:Modules); scripts/select-modules.py writes a stack with only the chosen ones.
+    Nexid__Modules: "${NEXID_MODULES:-*}"
   entrypoint: ["/bin/sh", "/app/swarm-entrypoint.sh"]
   deploy: *deploy
 
