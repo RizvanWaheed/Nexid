@@ -10,6 +10,7 @@ import { Approval } from '../models/access.approval';
 import { ReviewItem } from '../models/access.review-item';
 import { NxDatePipe, TranslatePipe, t, tk } from '../../../core/i18n';
 import { API } from '../../../core/api-endpoints';
+import { PlatformModules } from '../../../core/platform-modules.service';
 
 /** Self-service IGA: current entitlements, request catalog, owner approvals and reviewer certifications. */
 @Component({
@@ -20,6 +21,9 @@ import { API } from '../../../core/api-endpoints';
 })
 export class AccessPage implements OnInit {
   private readonly api = inject(Api);
+  private readonly modules = inject(PlatformModules);
+  /** Requests, approvals and reviews come from the governance module; entitlements from the directory (core). */
+  protected readonly governance = signal(true);
   protected readonly entitlements = signal<Entitlement[]>([]);
   protected readonly catalog = signal<CatalogItem[]>([]);
   protected readonly requests = signal<MyRequest[]>([]);
@@ -36,12 +40,16 @@ export class AccessPage implements OnInit {
   }
 
   private async refresh(): Promise<void> {
+    await this.modules.load();
+    const governance = this.modules.has('governance');
+    this.governance.set(governance);
+    const none = <T>(): Promise<T[]> => Promise.resolve([]);
     const [ent, cat, req, appr, rev] = await Promise.all([
       this.api.get<Entitlement[]>(API.account.entitlements),
       this.api.get<{ roles: CatalogItem[]; groups: CatalogItem[] }>(API.account.catalog),
-      this.api.get<MyRequest[]>(API.account.accessRequests),
-      this.api.get<Approval[]>(API.account.approvals),
-      this.api.get<ReviewItem[]>(API.account.reviews),
+      governance ? this.api.get<MyRequest[]>(API.account.accessRequests) : none<MyRequest>(),
+      governance ? this.api.get<Approval[]>(API.account.approvals) : none<Approval>(),
+      governance ? this.api.get<ReviewItem[]>(API.account.reviews) : none<ReviewItem>(),
     ]);
     this.entitlements.set(ent);
     this.catalog.set([...cat.roles, ...cat.groups]);

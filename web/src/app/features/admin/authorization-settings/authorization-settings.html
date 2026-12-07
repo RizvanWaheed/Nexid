@@ -8,18 +8,29 @@
           | t
       }}
     </p>
+    @if (groupsMissing()) {
+      <p class="alert warn small">
+        {{
+          'The Groups service is not deployed: decisions use direct role, attribute and relationship assignments only (no group membership).'
+            | t
+        }}
+      </p>
+    }
     <div class="models">
-      @for (m of models; track m.key) {
+      @for (m of models(); track m.key) {
         <label class="check">
           <input
             type="checkbox"
             [name]="'m-' + m.key"
             [checked]="f.enabledModels.includes(m.key)"
             (change)="toggle(f.enabledModels, m.key, $any($event.target).checked)"
-            [disabled]="!canEdit()"
+            [disabled]="!canEdit() || (!m.deployed && !f.enabledModels.includes(m.key))"
           />
           <span>
             <strong>{{ m.label | t }}</strong>
+            @if (!m.deployed) {
+              <span class="badge warn">{{ 'Not deployed' | t }}</span>
+            }
             <br />
             <span class="muted small">{{ m.hint | t }}</span>
           </span>

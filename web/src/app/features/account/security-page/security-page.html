@@ -4,85 +4,89 @@
     <nx-alert kind="success" [message]="'The external account was linked.' | t" />
   }
   @if (security(); as s) {
-    <section class="card stack">
-      <div class="row between">
-        <div>
-          <h2>{{ 'Passkeys & security keys' | t }}</h2>
-          <p class="muted small">
-            {{ 'Passwordless sign-in with Touch ID, Face ID, Windows Hello or a hardware key (FIDO2).' | t }}
-          </p>
+    @if (modules.has('passkey')) {
+      <section class="card stack">
+        <div class="row between">
+          <div>
+            <h2>{{ 'Passkeys & security keys' | t }}</h2>
+            <p class="muted small">
+              {{ 'Passwordless sign-in with Touch ID, Face ID, Windows Hello or a hardware key (FIDO2).' | t }}
+            </p>
+          </div>
+          @if (passkeysSupported) {
+            <button class="btn primary" (click)="addPasskey()" [disabled]="busy()">{{ 'Add passkey' | t }}</button>
+          }
         </div>
-        @if (passkeysSupported) {
-          <button class="btn primary" (click)="addPasskey()" [disabled]="busy()">{{ 'Add passkey' | t }}</button>
-        }
-      </div>
-      @if (s.passkeys.length) {
-        <div class="table-wrap">
-          <table class="table">
-            <thead>
-              <tr>
-                <th>{{ 'Name' | t }}</th>
-                <th>{{ 'Added' | t }}</th>
-                <th>{{ 'Last used' | t }}</th>
-                <th>{{ 'Type' | t }}</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (k of s.passkeys; track k.id) {
+        @if (s.passkeys.length) {
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
                 <tr>
-                  <td>{{ k.nickname }}</td>
-                  <td>{{ k.createdAt | nxDate: ('mediumDate' | t) }}</td>
-                  <td>{{ k.lastUsedAt | ago }}</td>
-                  <td>
-                    @if (k.isBackupEligible) {
-                      <span class="badge info">{{ 'synced passkey' | t }}</span>
-                    } @else {
-                      <span class="badge">{{ 'device-bound' | t }}</span>
-                    }
-                  </td>
-                  <td class="right nowrap">
-                    <button class="btn sm ghost" (click)="rename(k.id, k.nickname)">{{ 'Rename' | t }}</button>
-                    <button class="btn sm danger" (click)="removePasskey(k.id)">{{ 'Remove' | t }}</button>
-                  </td>
+                  <th>{{ 'Name' | t }}</th>
+                  <th>{{ 'Added' | t }}</th>
+                  <th>{{ 'Last used' | t }}</th>
+                  <th>{{ 'Type' | t }}</th>
+                  <th></th>
                 </tr>
-              }
-            </tbody>
-          </table>
-        </div>
-      } @else {
-        <p class="muted small">{{ 'No passkeys yet.' | t }}</p>
-      }
-    </section>
-
-    <section class="card stack">
-      <div class="row between">
-        <div>
-          <h2>{{ 'Authenticator app' | t }}</h2>
-          <p class="muted small">{{ 'Time-based one-time codes (TOTP, RFC 6238).' | t }}</p>
-        </div>
-        @if (s.totpEnabled) {
-          <span class="badge ok">{{ 'Enabled' | t }}</span>
-        } @else if (!enrolling()) {
-          <button class="btn" (click)="enrolling.set(true)">{{ 'Set up' | t }}</button>
+              </thead>
+              <tbody>
+                @for (k of s.passkeys; track k.id) {
+                  <tr>
+                    <td>{{ k.nickname }}</td>
+                    <td>{{ k.createdAt | nxDate: ('mediumDate' | t) }}</td>
+                    <td>{{ k.lastUsedAt | ago }}</td>
+                    <td>
+                      @if (k.isBackupEligible) {
+                        <span class="badge info">{{ 'synced passkey' | t }}</span>
+                      } @else {
+                        <span class="badge">{{ 'device-bound' | t }}</span>
+                      }
+                    </td>
+                    <td class="right nowrap">
+                      <button class="btn sm ghost" (click)="rename(k.id, k.nickname)">{{ 'Rename' | t }}</button>
+                      <button class="btn sm danger" (click)="removePasskey(k.id)">{{ 'Remove' | t }}</button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <p class="muted small">{{ 'No passkeys yet.' | t }}</p>
         }
-      </div>
-      @if (codes(); as c) {
-        <nx-recovery-codes [codes]="c" />
-      }
-      @if (enrolling() && !s.totpEnabled) {
-        <nx-totp-enroll (enrolled)="onEnrolled($event)" />
-      }
-      @if (s.totpEnabled) {
-        <div class="row">
-          <span class="small muted">{{
-            '{recoveryCodesLeft} recovery codes left' | t: { recoveryCodesLeft: s.recoveryCodesLeft }
-          }}</span>
-          <button class="btn sm" (click)="regenerate()">{{ 'New recovery codes' | t }}</button>
-          <button class="btn sm danger" (click)="disableTotp()">{{ 'Remove' | t }}</button>
+      </section>
+    }
+
+    @if (modules.has('totp')) {
+      <section class="card stack">
+        <div class="row between">
+          <div>
+            <h2>{{ 'Authenticator app' | t }}</h2>
+            <p class="muted small">{{ 'Time-based one-time codes (TOTP, RFC 6238).' | t }}</p>
+          </div>
+          @if (s.totpEnabled) {
+            <span class="badge ok">{{ 'Enabled' | t }}</span>
+          } @else if (!enrolling()) {
+            <button class="btn" (click)="enrolling.set(true)">{{ 'Set up' | t }}</button>
+          }
         </div>
-      }
-    </section>
+        @if (codes(); as c) {
+          <nx-recovery-codes [codes]="c" />
+        }
+        @if (enrolling() && !s.totpEnabled) {
+          <nx-totp-enroll (enrolled)="onEnrolled($event)" />
+        }
+        @if (s.totpEnabled) {
+          <div class="row">
+            <span class="small muted">{{
+              '{recoveryCodesLeft} recovery codes left' | t: { recoveryCodesLeft: s.recoveryCodesLeft }
+            }}</span>
+            <button class="btn sm" (click)="regenerate()">{{ 'New recovery codes' | t }}</button>
+            <button class="btn sm danger" (click)="disableTotp()">{{ 'Remove' | t }}</button>
+          </div>
+        }
+      </section>
+    }
 
     @if (!s.directoryManaged) {
       <form class="card stack" (ngSubmit)="changePassword()">
@@ -115,28 +119,32 @@
       </section>
     }
 
-    <section class="card stack">
-      <h2>{{ 'Linked accounts' | t }}</h2>
-      @for (l of s.externalLogins; track l.id) {
-        <div class="row between">
-          <span
-            >{{ l.provider }}
-            @if (l.email) {
-              <span class="muted small"> · {{ l.email }}</span>
+    @if (modules.has('federation')) {
+      <section class="card stack">
+        <h2>{{ 'Linked accounts' | t }}</h2>
+        @for (l of s.externalLogins; track l.id) {
+          <div class="row between">
+            <span
+              >{{ l.provider }}
+              @if (l.email) {
+                <span class="muted small"> · {{ l.email }}</span>
+              }
+            </span>
+            <button class="btn sm danger" (click)="unlink(l.id)">{{ 'Unlink' | t }}</button>
+          </div>
+        } @empty {
+          <p class="muted small">{{ 'No external accounts linked.' | t }}</p>
+        }
+        @if (s.availableProviders.length) {
+          <div class="row">
+            @for (p of s.availableProviders; track p.id) {
+              <a class="btn sm" [href]="linkUrl(p.id)">{{
+                'Link {displayName}' | t: { displayName: p.displayName }
+              }}</a>
             }
-          </span>
-          <button class="btn sm danger" (click)="unlink(l.id)">{{ 'Unlink' | t }}</button>
-        </div>
-      } @empty {
-        <p class="muted small">{{ 'No external accounts linked.' | t }}</p>
-      }
-      @if (s.availableProviders.length) {
-        <div class="row">
-          @for (p of s.availableProviders; track p.id) {
-            <a class="btn sm" [href]="linkUrl(p.id)">{{ 'Link {displayName}' | t: { displayName: p.displayName } }}</a>
-          }
-        </div>
-      }
-    </section>
+          </div>
+        }
+      </section>
+    }
   }
 </div>

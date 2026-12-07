@@ -9,6 +9,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Nexid.Authz.Contracts;
 using Nexid.Authz.Security;
+using Nexid.Common.Deployment;
 using Nexid.Common.SharedKernel;
 
 namespace Nexid.Authz.Hosting;
@@ -45,6 +46,13 @@ public static class AuthzServiceDefaultsHosting
             app.Logger.LogWarning("Development authentication is on: header-less requests act as an administrator of X-Authz-Tenant.");
         if (string.IsNullOrWhiteSpace(auth.Authority) && !app.Environment.IsDevelopment())
             throw new InvalidOperationException($"{AuthzAuthenticationOptionsSecurity.Section}:Authority (the Nexid issuer) is required.");
+        var modules = app.Services.GetRequiredService<DeployedModulesDeployment>();
+        if (!modules.Everything)
+        {
+            app.Logger.LogInformation("Deployed modules ({Key}): {Modules}", DeployedModulesDeployment.ConfigurationKey, modules);
+            if (!modules.IsDeployed(ServiceNames.Host(ServiceNames.Groups)))
+                app.Logger.LogInformation("The Groups service is not deployed: subjects have no groups; RBAC and ABAC evaluate direct assignments only.");
+        }
 
         app.UseForwardedHeaders();
         app.UseExceptionHandler();

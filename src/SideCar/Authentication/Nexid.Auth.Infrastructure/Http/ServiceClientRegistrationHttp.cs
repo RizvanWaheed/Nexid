@@ -1,13 +1,17 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Http.Resilience;
+using Nexid.Common.Deployment;
 using Nexid.Auth.Security;
 
 namespace Nexid.Auth.Http;
 
 public static class ServiceClientRegistrationHttp
 {
-    /// <summary>Typed client for another microservice; base address from Services:{name}; signed with a service token.</summary>
+    /// <summary>
+    /// Typed client for another microservice; base address from Services:{name}; signed with a service token. A call to a
+    /// module that is not deployed (Nexid:Modules) fails at once with ModuleNotDeployedExceptionDeployment.
+    /// </summary>
     public static IHttpClientBuilder AddServiceClient<TClient>(this IServiceCollection services, IConfiguration configuration, string serviceName)
         where TClient : class
     {
@@ -16,6 +20,7 @@ public static class ServiceClientRegistrationHttp
             c.BaseAddress = new Uri(BaseAddress(configuration, serviceName));
             c.Timeout = TimeSpan.FromSeconds(15);
         });
+        builder.AddModuleGate(serviceName); // first: no token, no retries for a module that is not deployed
         builder.AddHttpMessageHandler<ServiceTokenHandlerSecurity>();
         builder.AddStandardResilienceHandler(o => o.Retry.DisableForUnsafeHttpMethods());
         return builder;

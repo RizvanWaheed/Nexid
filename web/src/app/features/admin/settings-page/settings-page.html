@@ -5,7 +5,7 @@
   </div>
 </div>
 <nav class="tabs">
-  @for (t of tabs; track t) {
+  @for (t of tabs(); track t) {
     <button type="button" [class.active]="tab() === t" (click)="tab.set(t)">{{ t | t }}</button>
   }
 </nav>

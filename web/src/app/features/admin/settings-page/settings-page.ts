@@ -1,5 +1,5 @@
 import { DecimalPipe } from '@angular/common';
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Api } from '../../../core/api';
 import { problemMessage } from '../../../core/problem-message';
@@ -16,6 +16,7 @@ import { LocalizationPolicy } from '../models/settings.localization-policy';
 import { Child } from '../models/settings.child';
 import { Tab } from '../models/settings.tab';
 import { AuthorizationSettings } from '../authorization-settings/authorization-settings';
+import { PlatformModules } from '../../../core/platform-modules.service';
 import { LOCALES, NxDatePipe, TranslatePipe, tk } from '../../../core/i18n';
 import { API } from '../../../core/api-endpoints';
 
@@ -28,7 +29,8 @@ import { API } from '../../../core/api-endpoints';
 export class SettingsPage implements OnInit {
   private readonly api = inject(Api);
   private readonly store = inject(AuthStore);
-  protected readonly tabs: Tab[] = [
+  private readonly modules = inject(PlatformModules);
+  private readonly allTabs: Tab[] = [
     tk('Organisation'),
     tk('Branding'),
     tk('Password policy'),
@@ -38,6 +40,10 @@ export class SettingsPage implements OnInit {
     tk('Access control'),
     tk('Child tenants'),
   ];
+  /** Access control needs the authorization decision service (authz-decision in Nexid:Modules). */
+  protected readonly tabs = computed(() =>
+    this.allTabs.filter(t => t !== 'Access control' || this.modules.has('authz-decision')),
+  );
   protected readonly tab = signal<Tab>('Organisation');
   protected readonly colors: {
     key: 'primaryColor' | 'accentColor' | 'backgroundColor' | 'surfaceColor' | 'textColor';

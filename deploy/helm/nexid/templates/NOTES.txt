@@ -1,0 +1,31 @@
+{{- $modules := include "nexid.modules" . | fromJson -}}
+Nexid {{ .Chart.AppVersion }} is installed in namespace {{ .Release.Namespace }}.
+
+Modules (Nexid__Modules): {{ $modules.value }}
+Services: {{ join ", " $modules.deployed }}
+
+Console and sign-in: {{ .Values.publicOrigin }}
+What this installation runs: {{ .Values.publicOrigin }}/api/platform/modules
+
+Watch the services start (each applies its schema at start-up under a database lease):
+  kubectl -n {{ .Release.Namespace }} get pods -l app.kubernetes.io/part-of=nexid -w
+{{- if not .Values.secrets.create }}
+
+The pods need the secret "{{ .Values.secrets.existingSecret }}" (internal-key, authz-internal-key, db-connection).
+{{- end }}
+{{- if or (has "oauth" $modules.deployed) (has "oidc" $modules.deployed) }}
+Token signing certificate: secret "{{ .Values.oidcSigning.secretName }}" (signing.pfx, password).
+{{- end }}
+{{- if has "ldapserver" $modules.deployed }}
+LDAP server: kubectl -n {{ .Release.Namespace }} get service ldapserver-public   (certificate: secret "{{ .Values.ldapServer.certificateSecret }}")
+{{- end }}
+{{- if has "radius" $modules.deployed }}
+RADIUS: kubectl -n {{ .Release.Namespace }} get service radius-public
+{{- end }}
+{{- if has "kerberos" $modules.deployed }}
+Kerberos: secret "{{ .Values.kerberos.secretName }}" (http.keytab, krb5.conf).
+{{- end }}
+{{- if .Values.cache.redis.enabled }}
+
+The in-cluster Redis is for evaluation. Production: cache.redis.enabled=false and cache.settings (managed cache).
+{{- end }}

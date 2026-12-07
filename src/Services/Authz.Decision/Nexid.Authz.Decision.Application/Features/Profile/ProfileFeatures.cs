@@ -7,6 +7,7 @@ using Nexid.Authz.Decision.Application.Abstractions;
 using Nexid.Authz.Decision.Application.Contracts;
 using Nexid.Authz.Decision.Domain;
 using Nexid.Authz.SharedKernel;
+using Nexid.Common.Deployment;
 using Nexid.Common.SharedKernel;
 
 namespace Nexid.Authz.Decision.Application.Features.Profile;
@@ -22,9 +23,15 @@ public sealed record GetProfileSummaryQueryProfile : IQueryCqrs<ProfileSummaryCo
 
 internal static class ProfileSupportProfile
 {
-    public static async Task<IReadOnlyList<string>> WarningsAsync(IDecisionDbContextAbstractions db, AccessProfile profile, CancellationToken ct)
+    public static async Task<IReadOnlyList<string>> WarningsAsync(IDecisionDbContextAbstractions db, AccessProfile profile, DeployedModulesDeployment modules,
+        CancellationToken ct)
     {
         var warnings = new List<string>();
+        var absent = profile.EnabledModels.Where(m => !modules.IsDeployed(ServiceNames.Host(m))).ToList();
+        if (absent.Count > 0)
+            warnings.Add($"Enabled model(s) {string.Join(", ", absent)} are not deployed in this installation (Nexid:Modules); they are skipped.");
+        if (!modules.IsDeployed(ServiceNames.Host(ServiceNames.Groups)) && (profile.Enabled(ServiceNames.Rbac) || profile.Enabled(ServiceNames.Abac)))
+            warnings.Add("The Groups service is not deployed: subjects have no groups, so RBAC and ABAC use direct assignments and attributes only.");
         var settings = await db.Settings.AsNoTracking().FirstOrDefaultAsync(ct) ?? DecisionSettings.Defaults();
         var offDefaults = settings.DefaultEngines.Where(e => !profile.Enabled(e)).ToList();
         if (offDefaults.Count > 0) warnings.Add($"The default engines include disabled model(s) {string.Join(", ", offDefaults)}; they are skipped.");
@@ -42,16 +49,18 @@ internal static class ProfileSupportProfile
     }
 }
 
-public sealed class GetAccessProfileQueryHandlerProfile(IDecisionDbContextAbstractions db) : IQueryHandlerCqrs<GetAccessProfileQueryProfile, AccessProfileViewContracts>
+public sealed class GetAccessProfileQueryHandlerProfile(IDecisionDbContextAbstractions db, DeployedModulesDeployment modules)
+    : IQueryHandlerCqrs<GetAccessProfileQueryProfile, AccessProfileViewContracts>
 {
     public async Task<AccessProfileViewContracts> HandleAsync(GetAccessProfileQueryProfile query, CancellationToken ct)
     {
         var profile = await db.Profiles.AsNoTracking().FirstOrDefaultAsync(ct) ?? AccessProfile.Defaults();
-        return AccessProfileViewContracts.From(profile, await ProfileSupportProfile.WarningsAsync(db, profile, ct));
+        return AccessProfileViewContracts.From(profile, await ProfileSupportProfile.WarningsAsync(db, profile, modules, ct));
     }
 }
 
-public sealed class UpdateAccessProfileCommandHandlerProfile(IDecisionDbContextAbstractions db, IRevisionWriterPersistence writer, ICallerSecurity caller, TimeProvider time)
+public sealed class UpdateAccessProfileCommandHandlerProfile(IDecisionDbContextAbstractions db, IRevisionWriterPersistence writer, ICallerSecurity caller, TimeProvider time,
+    DeployedModulesDeployment modules)
     : ICommandHandlerCqrs<UpdateAccessProfileCommandProfile, OutcomeCqrs>
 {
     public async Task<OutcomeCqrs> HandleAsync(UpdateAccessProfileCommandProfile command, CancellationToken ct)
@@ -70,7 +79,10 @@ public sealed class UpdateAccessProfileCommandHandlerProfile(IDecisionDbContextA
         };
         // Content of a disabled model is dropped rather than refused when the caller kept the default content.
         if (i.Content is null) candidate.Content = candidate.Content.Where(c => AccessProfile.ContentSources[c].Any(candidate.Enabled)).ToList();
-        var problems = AccessProfileRules.Problems(candidate);
+        var problems = AccessProfileRules.Problems(candidate).ToList();
+        // A model can only be enabled where it runs (Nexid:Modules); the console offers only deployed models.
+        problems.AddRange(candidate.EnabledModels.Where(m => ServiceNames.Engines.Contains(m) && !modules.IsDeployed(ServiceNames.Host(m)))
+            .Select(m => $"The {m} model is not deployed in this installation."));
         if (problems.Count > 0)
             throw new DomainValidationExceptionDomain(problems[0], new Dictionary<string, string[]> { ["profile"] = [.. problems] });
 
@@ -96,7 +108,7 @@ public sealed class UpdateAccessProfileCommandHandlerProfile(IDecisionDbContextA
             profile.Version++;
             profile.UpdatedAt = time.GetUtcNow();
             profile.UpdatedBy = caller.Id;
-            return (AccessProfileViewContracts.From(profile, await ProfileSupportProfile.WarningsAsync(db, profile, ct)),
+            return (AccessProfileViewContracts.From(profile, await ProfileSupportProfile.WarningsAsync(db, profile, modules, ct)),
                 $"Models {string.Join("+", profile.EnabledModels)}; delivery {profile.Delivery} ({string.Join(",", profile.Content)})");
         }, ct);
         return OutcomeCqrs.Ok(view);

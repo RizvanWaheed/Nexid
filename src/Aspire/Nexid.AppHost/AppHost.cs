@@ -11,7 +11,11 @@
 //   Nexid:Database       PostgreSql | SqlServer | Oracle | MySql
 //   Nexid:WebDevServer   true = also run `npm run start` in web/ (ng serve on http://localhost:4200)
 //   Nexid:GatewayPort    host port of the gateway (default 8080; the Angular proxy and WebAuthn origins expect 8080)
-//   Nexid:Authorization  true (default) = also run the authorization services (decision, rbac, groups, abac, rebac)
+//   Nexid:Modules        the optional modules to run, e.g. "oidc,saml,totp,authz-rbac" (default * = all). The core
+//                        (gateway, session, directory, tenant, appregistry, password, audit) always runs; a module brings
+//                        what it requires (oidc → oauth, authz-* → authz-decision); "authz" = every authorization module.
+//                        Every service is told the same list. See docs/guides/server/deployment-profiles.md.
+//   Nexid:Authorization  false = none of the authorization services, whatever Nexid:Modules says (default true)
 //   Nexid:AuthzDevelopmentAuthentication  true = authorization APIs accept calls without a token (X-Authz-Tenant header);
 //                        default false: they require Nexid access tokens for the audience nexid-authz
 // Parameters (prompted by the dashboard or set under Parameters:…): admin-password, oracle-password.
@@ -22,12 +26,26 @@ using Aspire.Hosting.ApplicationModel;
 using Aspire.Hosting.Dotnet;
 using Microsoft.Extensions.Configuration;
 using Nexid.AppHost;
+using Nexid.Common.Deployment;
 
 var builder = DistributedApplication.CreateBuilder(args);
 
 var engine = DatabaseEngine.Parse(builder.Configuration["Nexid:Database"]);
 var gatewayPort = builder.Configuration.GetValue("Nexid:GatewayPort", 8080);
 var publicOrigin = $"http://localhost:{gatewayPort}";
+
+// ── Modules (deploy what you need) ─────────────────────────────────────────────────────────────────────────
+var selected = DeployedModulesDeployment.From(builder.Configuration);
+if (selected.Unknown.Count > 0)
+    throw new InvalidOperationException($"Nexid:Modules: unknown module(s) {string.Join(", ", selected.Unknown)}.");
+var authorizationOn = builder.Configuration.GetValue("Nexid:Authorization", true);
+bool Deployed(string module) =>
+    selected.IsDeployed(module) && (authorizationOn || ModuleCatalogDeployment.Find(module)?.Kind != ModuleKindDeployment.Authorization);
+var optional = ModuleCatalogDeployment.All.Where(m => !m.IsCore).ToList();
+// The list every service gets, so calls to modules that do not run fail at once and the console hides them.
+var modulesValue = optional.All(m => Deployed(m.Name)) ? "*"
+    : optional.Any(m => Deployed(m.Name)) ? string.Join(',', optional.Where(m => Deployed(m.Name)).Select(m => m.Name))
+    : ModuleCatalogDeployment.CoreOnly; // an empty value would mean every module
 
 var adminPassword = builder.AddParameter("admin-password", "Nexid-Dev-Only-Pa55phrase!", secret: true);
 
@@ -40,10 +58,12 @@ var database = NexidDatabase.Add(builder, engine);
 // ── Services ────────────────────────────────────────────────────────────────────────────────────────────────
 var services = new Dictionary<string, IResourceBuilder<DotnetProjectResource>>(StringComparer.Ordinal);
 
-IResourceBuilder<DotnetProjectResource> Service(string name, string relativePath)
+IResourceBuilder<DotnetProjectResource>? Service(string name, string relativePath)
 {
+    if (!Deployed(name)) return null; // not in Nexid:Modules
     var service = builder.AddDotnetProject(name, Path.Combine("..", "..", relativePath))
         .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
+        .WithEnvironment("Nexid__Modules", modulesValue)
         .WithEnvironment("Database__Provider", engine.Provider)
         .WithEnvironment("Database__CreateDatabaseIfMissing", "true")
         .WithEnvironment("Database__StartupConnectAttempts", engine.StartupConnectAttempts.ToString())
@@ -61,7 +81,7 @@ Service("session", "Services/Session/Nexid.Session.Api/Nexid.Session.Api.csproj"
 Service("password", "Services/Auth.Password/Nexid.Auth.Password.Api/Nexid.Auth.Password.Api.csproj");
 Service("totp", "Services/Auth.Totp/Nexid.Auth.Totp.Api/Nexid.Auth.Totp.Api.csproj");
 Service("passkey", "Services/Auth.Passkey/Nexid.Auth.Passkey.Api/Nexid.Auth.Passkey.Api.csproj")
-    .WithEnvironment("Nexid__WebAuthn__RelyingPartyId", "localhost")
+    ?.WithEnvironment("Nexid__WebAuthn__RelyingPartyId", "localhost")
     .WithEnvironment("Nexid__WebAuthn__Origins__0", publicOrigin)
     .WithEnvironment("Nexid__WebAuthn__Origins__1", "http://localhost:4200");
 Service("federation", "Services/Auth.Federation/Nexid.Auth.Federation.Api/Nexid.Auth.Federation.Api.csproj");
@@ -69,27 +89,27 @@ Service("ldap", "Services/Auth.Ldap/Nexid.Auth.Ldap.Api/Nexid.Auth.Ldap.Api.cspr
 // SPNEGO needs a keytab (HTTP/<host>@REALM) and krb5.conf; without them the service starts and Windows sign-in reports
 // "not available". Point Nexid:KerberosKeytab at a keytab to enable it (see docs/guides/getting-started/aspire.md).
 var kerberos = Service("kerberos", "Services/Auth.Kerberos/Nexid.Auth.Kerberos.Api/Nexid.Auth.Kerberos.Api.csproj");
-if (builder.Configuration["Nexid:KerberosKeytab"] is { Length: > 0 } keytab)
+if (kerberos is not null && builder.Configuration["Nexid:KerberosKeytab"] is { Length: > 0 } keytab)
     kerberos.WithEnvironment("KRB5_KTNAME", keytab);
 
 Service("appregistry", "Services/AppRegistry/Nexid.AppRegistry.Api/Nexid.AppRegistry.Api.csproj");
 var oauth = Service("oauth", "Services/Protocol.OAuth/Nexid.Protocol.OAuth.Api/Nexid.Protocol.OAuth.Api.csproj");
-Service("oidc", "Services/Protocol.Oidc/Nexid.Protocol.Oidc.Api/Nexid.Protocol.Oidc.Api.csproj")
-    .WaitFor(oauth); // OAuth creates the shared token store
+var oidc = Service("oidc", "Services/Protocol.Oidc/Nexid.Protocol.Oidc.Api/Nexid.Protocol.Oidc.Api.csproj");
+if (oidc is not null && oauth is not null) oidc.WaitFor(oauth); // OAuth creates the shared token store (oidc requires oauth)
 Service("saml", "Services/Protocol.Saml/Nexid.Protocol.Saml.Api/Nexid.Protocol.Saml.Api.csproj");
 Service("wsfed", "Services/Protocol.WsFederation/Nexid.Protocol.WsFederation.Api/Nexid.Protocol.WsFederation.Api.csproj");
 Service("ldapserver", "Services/Protocol.LdapServer/Nexid.Protocol.LdapServer.Api/Nexid.Protocol.LdapServer.Api.csproj")
-    .WithEnvironment("Nexid__LdapServer__RequireSecureBind", "false") // local evaluation only
+    ?.WithEnvironment("Nexid__LdapServer__RequireSecureBind", "false") // local evaluation only
     .WithEnvironment("Nexid__LdapServer__PublicHost", "localhost")
     .WithEndpoint(port: 3389, targetPort: 3389, scheme: "ldap", name: "ldap", isProxied: false);
 Service("radius", "Services/Protocol.Radius/Nexid.Protocol.Radius.Api/Nexid.Protocol.Radius.Api.csproj")
-    .WithEnvironment("Nexid__Radius__PublicHost", "localhost")
+    ?.WithEnvironment("Nexid__Radius__PublicHost", "localhost")
     .WithEndpoint(port: 1812, targetPort: 1812, scheme: "radius", name: "radius", isProxied: false, protocol: ProtocolType.Udp);
 Service("scim", "Services/Protocol.Scim/Nexid.Protocol.Scim.Api/Nexid.Protocol.Scim.Api.csproj");
 
 Service("directory", "Services/Directory/Nexid.Directory.Api/Nexid.Directory.Api.csproj");
 Service("tenant", "Services/Tenant/Nexid.Tenant.Api/Nexid.Tenant.Api.csproj")
-    .WithEnvironment("Nexid__Bootstrap__Slug", "acme")
+    ?.WithEnvironment("Nexid__Bootstrap__Slug", "acme")
     .WithEnvironment("Nexid__Bootstrap__Name", "Acme Corp")
     .WithEnvironment("Nexid__Bootstrap__AdminEmail", "admin@acme.test")
     .WithEnvironment("Nexid__Bootstrap__AdminPassword", adminPassword)
@@ -107,15 +127,17 @@ foreach (var (name, service) in services)
 // ── Authorization (src/Services/Authz.*): decision point + one service per access-control model ────────────────
 // Same database (own schemas authz_*), same Redis; Nexid's OIDC service is their token issuer.
 var authzServices = new Dictionary<string, IResourceBuilder<DotnetProjectResource>>(StringComparer.Ordinal);
-if (builder.Configuration.GetValue("Nexid:Authorization", true))
+if (Deployed(ModuleCatalogDeployment.AuthorizationDecision))
 {
     var authzDevelopmentAuthentication = builder.Configuration.GetValue("Nexid:AuthzDevelopmentAuthentication", false);
     string[] authzModels = ["decision", "rbac", "groups", "abac", "rebac"];
 
-    IResourceBuilder<DotnetProjectResource> AuthzService(string model, string relativePath)
+    void AuthzService(string model, string relativePath)
     {
+        if (!Deployed($"authz-{model}")) return; // a model not in Nexid:Modules
         var service = builder.AddDotnetProject($"authz-{model}", Path.Combine("..", "..", relativePath))
             .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
+            .WithEnvironment("Nexid__Modules", modulesValue)
             .WithEnvironment("Database__Provider", engine.Provider)
             .WithEnvironment("Database__CreateDatabaseIfMissing", "true")
             .WithEnvironment("Database__StartupConnectAttempts", engine.StartupConnectAttempts.ToString())
@@ -131,7 +153,6 @@ if (builder.Configuration.GetValue("Nexid:Authorization", true))
         // services__authz-{model}__http__0 values injected by WithReference win.
         foreach (var other in authzModels) service.WithEnvironment($"Services__{other}", "");
         authzServices.Add(service.Resource.Name, service);
-        return service;
     }
 
     AuthzService("rbac", "Services/Authz.Rbac/Nexid.Authz.Rbac.Api/Nexid.Authz.Rbac.Api.csproj");
@@ -151,14 +172,14 @@ if (builder.Configuration.GetValue("Nexid:Authorization", true))
 }
 else
 {
-    // Identity only: tokens carry no authz_* claims and the console hides the tenant access profile. Without this the
-    // bridge would call http://authz-decision:8080, which does not exist here, on every token request.
+    // Identity only: tokens carry no authz_* claims and the console hides the tenant access profile. Nexid:Modules already
+    // turns the bridge off; the explicit setting also covers Nexid:Authorization=false.
     foreach (var bridge in new[] { "oauth", "tenant" })
         if (services.TryGetValue(bridge, out var nexidService)) nexidService.WithEnvironment("Nexid__Authorization__Enabled", "false");
 }
 
 // ── Gateway (public entry point, serves the built SPA and proxies /api, /connect, /saml, …) ─────────────────
-var gateway = Service("gateway", "Gateway/Nexid.Gateway/Nexid.Gateway.csproj")
+var gateway = Service("gateway", "Gateway/Nexid.Gateway/Nexid.Gateway.csproj")!
     .WithEndpoint("http", e =>
     {
         e.Port = gatewayPort;   // fixed: public origin, WebAuthn origins and the Angular proxy use it

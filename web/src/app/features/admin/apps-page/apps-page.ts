@@ -1,10 +1,11 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Api } from '../../../core/api';
 import { problemMessage } from '../../../core/problem-message';
 import { AuthStore } from '../../../core/auth.store';
-import { PROTOCOL_LABELS } from '../../../core/models';
+import { PROTOCOL_LABELS, PROTOCOL_MODULES } from '../../../core/models';
+import { PlatformModules } from '../../../core/platform-modules.service';
 import { AlertBox, WordsPipe } from '../../../shared/ui';
 import { AppRow } from '../models/apps.app-row';
 import { NewAppType } from '../models/apps.new-app-type';
@@ -78,7 +79,9 @@ export class AppsPage implements OnInit {
   private readonly api = inject(Api);
   private readonly router = inject(Router);
   protected readonly store = inject(AuthStore);
-  protected readonly types = TYPES;
+  private readonly modules = inject(PlatformModules);
+  /** Only protocols whose module runs here (Nexid:Modules): the server rejects the others. */
+  protected readonly types = computed(() => TYPES.filter(t => this.modules.has(PROTOCOL_MODULES[t.protocol])));
   protected readonly protocolLabels = PROTOCOL_LABELS;
   protected readonly apps = signal<AppRow[]>([]);
   protected readonly creating = signal(false);
@@ -93,10 +96,13 @@ export class AppsPage implements OnInit {
   protected allowDeviceFlow = false;
 
   protected selected(): NewAppType {
-    return TYPES.find(t => t.id === this.type) ?? TYPES[0];
+    const types = this.types();
+    return types.find(t => t.id === this.type) ?? types[0] ?? TYPES[0];
   }
 
   async ngOnInit(): Promise<void> {
+    await this.modules.load();
+    if (!this.types().some(t => t.id === this.type)) this.type = this.types()[0]?.id ?? this.type;
     this.apps.set(await this.api.get<AppRow[]>(API.admin.apps));
   }
 

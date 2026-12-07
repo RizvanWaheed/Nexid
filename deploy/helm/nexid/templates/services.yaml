@@ -1,0 +1,218 @@
+{{- /*
+One Deployment, Service, PodDisruptionBudget and HorizontalPodAutoscaler per deployed Nexid service, plus the
+LoadBalancer services of the LDAP server and RADIUS. The service list is files/services.yaml (scripts/gen-k8s.py).
+*/ -}}
+{{- $root := . -}}
+{{- $modules := include "nexid.modules" . | fromJson -}}
+{{- $checksum := include (print $.Template.BasePath "/configmap.yaml") . | sha256sum -}}
+{{- range $svc := (include "nexid.services" . | fromYaml).services }}
+{{- if has $svc.name $modules.deployed }}
+{{- $o := mergeOverwrite (deepCopy $root.Values.defaults) (deepCopy (get $root.Values.services $svc.name | default dict)) -}}
+{{- $component := ternary "core" "module" $svc.core -}}
+{{- $labels := dict "root" $root "name" $svc.name "component" $component -}}
+{{- $configMap := ternary "nexid-authz-config" "nexid-config" (eq $svc.platform "authorization") }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $svc.name }}
+  labels:
+    {{- include "nexid.labels" $labels | nindent 4 }}
+spec:
+  {{- if not $o.hpa.enabled }}
+  replicas: {{ $o.replicas }}
+  {{- end }}
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      {{- include "nexid.selectorLabels" $labels | nindent 6 }}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  template:
+    metadata:
+      labels:
+        {{- include "nexid.labels" $labels | nindent 8 }}
+      annotations:
+        checksum/config: {{ $checksum }}
+        {{- with $o.podAnnotations }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+    spec:
+      automountServiceAccountToken: false
+      {{- with $root.Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: { type: RuntimeDefault }
+      terminationGracePeriodSeconds: 30
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              {{- include "nexid.selectorLabels" $labels | nindent 14 }}
+      {{- with $o.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with $o.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with $o.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: {{ $svc.name }}
+          image: {{ $o.image | default (include "nexid.image" (dict "root" $root "image" $svc.image)) }}
+          imagePullPolicy: {{ $root.Values.image.pullPolicy }}
+          ports:
+            - { name: http, containerPort: 8080, protocol: TCP }
+            {{- range $svc.ports }}
+            - { name: {{ .name }}, containerPort: {{ .containerPort }}, protocol: {{ .protocol }} }
+            {{- end }}
+          envFrom:
+            - configMapRef: { name: {{ $configMap }} }
+            - configMapRef: { name: nexid-modules }
+          env:
+            {{- if eq $svc.platform "authorization" }}
+            - name: Authz__Internal__SigningKey
+              valueFrom: { secretKeyRef: { name: {{ $root.Values.secrets.existingSecret }}, key: authz-internal-key } }
+            - name: ConnectionStrings__Authz
+              valueFrom: { secretKeyRef: { name: {{ $root.Values.secrets.existingSecret }}, key: db-connection } }
+            - name: ConnectionStrings__AuthzRead
+              valueFrom: { secretKeyRef: { name: {{ $root.Values.secrets.existingSecret }}, key: db-read-connection, optional: true } }
+            {{- else }}
+            - name: Nexid__Internal__SigningKey
+              valueFrom: { secretKeyRef: { name: {{ $root.Values.secrets.existingSecret }}, key: internal-key } }
+            - name: ConnectionStrings__Nexid
+              valueFrom: { secretKeyRef: { name: {{ $root.Values.secrets.existingSecret }}, key: db-connection } }
+            - name: ConnectionStrings__NexidRead
+              valueFrom: { secretKeyRef: { name: {{ $root.Values.secrets.existingSecret }}, key: db-read-connection, optional: true } }
+            {{- end }}
+            {{- range $svc.secretEnv }}
+            - name: {{ .name }}
+              valueFrom: { secretKeyRef: { name: {{ include "nexid.secretName" (dict "root" $root "role" .secret) }}, key: {{ .key }}{{ if .optional }}, optional: true{{ end }} } }
+            {{- end }}
+            {{- range $k, $v := $svc.config }}
+            - name: {{ $k }}
+              value: {{ tpl $v $root | quote }}
+            {{- end }}
+            {{- with $o.extraEnv }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          startupProbe:
+            httpGet: { path: /health/live, port: http }
+            periodSeconds: 5
+            failureThreshold: 60
+          livenessProbe:
+            httpGet: { path: /health/live, port: http }
+            periodSeconds: 10
+            failureThreshold: 3
+          readinessProbe:
+            httpGet: { path: /health/ready, port: http }
+            periodSeconds: 10
+            failureThreshold: 3
+          {{- if $svc.preStopSleep }}
+          lifecycle:
+            preStop:
+              exec: { command: ["sleep", "{{ $svc.preStopSleep }}"] }
+          {{- end }}
+          resources:
+            {{- toYaml $o.resources | nindent 12 }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+            {{- range $svc.mounts }}
+            - { name: {{ .secret | kebabcase }}, mountPath: {{ .path }}, readOnly: true }
+            {{- end }}
+      volumes:
+        - { name: tmp, emptyDir: {} }
+        {{- range $svc.mounts }}
+        - name: {{ .secret | kebabcase }}
+          secret: { secretName: {{ include "nexid.secretName" (dict "root" $root "role" .secret) }}, defaultMode: 0400 }
+        {{- end }}
+---
+# The service name is the DNS name the other services call (http://{{ $svc.name }}:8080).
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $svc.name }}
+  labels:
+    {{- include "nexid.labels" $labels | nindent 4 }}
+spec:
+  selector:
+    {{- include "nexid.selectorLabels" $labels | nindent 4 }}
+  ports:
+    - { name: http, port: 8080, targetPort: http, protocol: TCP }
+{{- if $o.pdb.enabled }}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ $svc.name }}
+  labels:
+    {{- include "nexid.labels" $labels | nindent 4 }}
+spec:
+  minAvailable: {{ $o.pdb.minAvailable }}
+  selector:
+    matchLabels:
+      {{- include "nexid.selectorLabels" $labels | nindent 6 }}
+{{- end }}
+{{- if $o.hpa.enabled }}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: {{ $svc.name }}
+  labels:
+    {{- include "nexid.labels" $labels | nindent 4 }}
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: {{ $svc.name }} }
+  minReplicas: {{ $o.hpa.minReplicas }}
+  maxReplicas: {{ $o.hpa.maxReplicas }}
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: { type: Utilization, averageUtilization: {{ $o.hpa.targetCPUUtilizationPercentage }} }
+{{- end }}
+{{- with $svc.public }}
+{{- $pub := index $root.Values .values }}
+---
+# Clients reach the listener from outside the cluster; externalTrafficPolicy Local keeps their address (no SNAT).
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $svc.name }}-public
+  labels:
+    {{- include "nexid.labels" $labels | nindent 4 }}
+  {{- with $pub.service.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  type: {{ $pub.service.type }}
+  {{- if ne $pub.service.type "ClusterIP" }}
+  externalTrafficPolicy: {{ $pub.service.externalTrafficPolicy }}
+  {{- end }}
+  {{- with $pub.service.loadBalancerIP }}
+  loadBalancerIP: {{ . }}
+  {{- end }}
+  selector:
+    {{- include "nexid.selectorLabels" $labels | nindent 4 }}
+  ports:
+    {{- range .ports }}
+    - { name: {{ .name }}, port: {{ .port }}, targetPort: {{ .targetPort }}, protocol: {{ .protocol }} }
+    {{- end }}
+{{- end }}
+{{- end }}
+{{- end }}

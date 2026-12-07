@@ -11,3 +11,6 @@ web/dist/
 web/.angular/
 src/Nexid.Api/wwwroot/*
 !src/Nexid.Api/wwwroot/.gitkeep
+
+# scripts/select-modules.py output
+deploy/docker-stack.selected.yml

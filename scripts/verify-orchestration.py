@@ -105,7 +105,9 @@ for model, rel in authz_models:
 
 # environment set for every resource of a platform (inside the Service / AuthzService helpers)
 def helper_body(name: str) -> str:
-    m = re.search(r"IResourceBuilder<DotnetProjectResource>\s+" + name + r"\(.*?\)\s*\{(.*?)\n\s*return service;", app, re.S)
+    # Service returns the builder (null when the module is not deployed); AuthzService is void.
+    m = re.search(r"(?:IResourceBuilder<DotnetProjectResource>\??|void)\s+" + name
+                  + r"\(.*?\)\s*\{(.*?)\n\s*(?:return service;|authzServices\.Add\()", app, re.S)
     return m.group(1) if m else ""
 
 
@@ -226,7 +228,8 @@ authz_options = option_classes([*AUTHZ_ROOTS, COMMON_BB])
 # Sections bound by name without an options class.
 identity_options.setdefault("Nexid", set()).update({"PublicOrigin", "AllowPublicSignup"})
 GENERIC = {"ASPNETCORE_ENVIRONMENT", "DOTNET_ENVIRONMENT", "KRB5_KTNAME", "KRB5_CONFIG", "ASPNETCORE_URLS", "APP_DLL",
-           "NEXID_INTERNAL_KEY_FILE", "NEXID_DB_PASSWORD_FILE", "AUTHZ_INTERNAL_KEY_FILE", "OTEL_EXPORTER_OTLP_ENDPOINT"}
+           "NEXID_INTERNAL_KEY_FILE", "NEXID_DB_PASSWORD_FILE", "AUTHZ_INTERNAL_KEY_FILE", "OTEL_EXPORTER_OTLP_ENDPOINT",
+           "Nexid__Modules"}  # read by DeployedModulesDeployment.From (both platforms), checked in section "modules" below
 
 
 def setting_problem(key: str, platform: str, options: dict[str, set[str]] | None = None) -> str | None:
@@ -527,6 +530,73 @@ for pattern in ("*.csproj", "*.props", "*.targets", "*.slnx", "*.config", "*.res
             error("xml", f"{x.relative_to(REPO)}: not well-formed XML ({e})")
 if VERBOSE:
     note("xml", f"{xml_checked} MSBuild/XML files are well-formed")
+
+# --------------------------------------------------------------------------- modules (deploy what you need)
+# One catalogue (ModuleCatalogDeployment.cs) drives the services, the AppHost, the Compose profiles and the Swarm script.
+catalog_code = read(SRC / "SideCar/Common/Nexid.Common.Application/Deployment/ModuleCatalogDeployment.cs")
+catalog_consts = dict(re.findall(r'const string (\w+) = "([^"]+)";', catalog_code))
+catalog_arrays = {n: [catalog_consts.get(x.strip(), x.strip().strip('"')) for x in b.split(",") if x.strip()]
+                  for n, b in re.findall(r"string\[\] (\w+) = \[([^\]]*)\];", catalog_code)}
+module_kind, module_requires = {}, {}
+for mname, kind, req in re.findall(r'new\((\w+|"[^"]+"), ModuleKindDeployment\.(\w+), "[^"]*", (\w+|\[[^\]]*\])\)', catalog_code):
+    mname = catalog_consts.get(mname, mname.strip('"'))
+    module_kind[mname] = kind
+    module_requires[mname] = catalog_arrays[req] if req in catalog_arrays else [r.strip().strip('"') for r in req.strip("[]").split(",") if r.strip()]
+expected_modules = set(identity_names) | {"authz-" + m for m in ("decision", "rbac", "groups", "abac", "rebac")}
+if set(module_kind) != expected_modules:
+    error("modules", f"ModuleCatalogDeployment and the service names differ: missing {sorted(expected_modules - set(module_kind))}, "
+                     f"extra {sorted(set(module_kind) - expected_modules)}")
+for mname, reqs in module_requires.items():
+    for r in reqs:
+        if r not in module_kind:
+            error("modules", f"{mname} requires unknown module {r}")
+compose_data = yaml.safe_load(read(REPO / "docker-compose.yml")) if yaml else None
+if compose_data:
+    for mname, kind in module_kind.items():
+        svc = compose_data["services"].get(mname)
+        if svc is None:
+            error("modules", f"docker-compose.yml has no service {mname}")
+            continue
+        profiles = set(svc.get("profiles") or [])
+        if kind == "Core":
+            if profiles:
+                error("modules", f"docker-compose.yml {mname} is core and must have no profile (has {sorted(profiles)})")
+            continue
+        wanted = {mname, "all"} | {m for m, reqs in module_requires.items() if mname in reqs}
+        if kind == "Authorization":
+            wanted.add("authz")
+        if not wanted <= profiles:
+            error("modules", f"docker-compose.yml {mname}: profiles {sorted(profiles)} lack {sorted(wanted - profiles)}")
+for f in ("docker-compose.yml", "deploy/docker-stack.yml"):
+    text = read(REPO / f)
+    if text.count("Nexid__Modules:") < 2:
+        error("modules", f"{f}: both service anchors (identity and authorization) must set Nexid__Modules")
+apphost_text = read(SRC / "Aspire/Nexid.AppHost/AppHost.cs")
+if apphost_text.count('WithEnvironment("Nexid__Modules", modulesValue)') < 2:
+    error("modules", "AppHost.cs: identity and authorization services must both get Nexid__Modules")
+if "ModuleCatalogDeployment.cs" not in read(SRC / "Aspire/Nexid.AppHost/Nexid.AppHost.csproj"):
+    error("modules", "Nexid.AppHost.csproj must link the module catalogue (Compile Include … Deployment/*.cs)")
+if VERBOSE:
+    note("modules", f"{len(module_kind)} modules ({sum(k == 'Core' for k in module_kind.values())} core): catalogue, Compose profiles, stack and AppHost agree")
+
+# --------------------------------------------------------------------------- kubernetes (Helm chart and Kustomize)
+# deploy/k8s and deploy/helm/nexid/files are generated from the catalogue by scripts/gen-k8s.py; they must be current.
+import subprocess  # noqa: E402
+
+k8s = subprocess.run([sys.executable, str(REPO / "scripts" / "gen-k8s.py"), "--check"], capture_output=True, text=True)
+if k8s.returncode != 0:
+    for line in (k8s.stdout + k8s.stderr).splitlines():
+        if line.startswith("out of date") or "Error" in line or "differ" in line:
+            error("kubernetes", line)
+    if not any(e.startswith("[kubernetes]") for e in errors):
+        error("kubernetes", "scripts/gen-k8s.py --check failed: " + (k8s.stderr or k8s.stdout).strip()[-300:])
+helpers = read(REPO / "deploy" / "helm" / "nexid" / "templates" / "_helpers.tpl")
+ignored = set(re.findall(r'"(\w+)"', re.search(r"IgnoredNames =\s*new HashSet<string>\(\[([^\]]*)\]", catalog_code).group(1)))
+helm_ignored = set(re.findall(r'"(\w+)"', re.search(r'has \$name \(list ([^)]*)\)', helpers).group(1)))
+if helm_ignored != ignored | {"core"}:
+    error("kubernetes", f"_helpers.tpl ignores {sorted(helm_ignored)}, the services ignore {sorted(ignored)} plus core")
+if VERBOSE and k8s.returncode == 0:
+    note("kubernetes", "deploy/k8s and the Helm chart data are current; the chart resolves modules like the services")
 
 # --------------------------------------------------------------------------- report
 for n in notes:

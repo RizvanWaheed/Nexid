@@ -1,3 +1,5 @@
+using Nexid.Auth.SharedKernel;
+
 namespace Nexid.Auth;
 
 /// <summary>Logical service names: used as token issuers ("nexid:{name}") and as keys under the Services configuration section.</summary>
@@ -46,6 +48,18 @@ public static class ServiceNames
         Gateway, Session, Password, Totp, Passkey, Federation, Ldap, Kerberos, AppRegistry, Oidc, OAuth, Saml, WsFederation, LdapServer,
         Radius, Scim, Directory, Tenant, Governance, Audit, Privacy,
     ];
+
+    /// <summary>The protocol service (and deployable module) that serves applications of <paramref name="protocol"/>.</summary>
+    public static string Of(AppProtocolDomain protocol) => protocol switch
+    {
+        AppProtocolDomain.Oidc => Oidc,
+        AppProtocolDomain.OAuth => OAuth,
+        AppProtocolDomain.Saml => Saml,
+        AppProtocolDomain.WsFederation => WsFederation,
+        AppProtocolDomain.Radius => Radius,
+        AppProtocolDomain.Ldap => LdapServer,
+        _ => throw new ArgumentOutOfRangeException(nameof(protocol), protocol, null),
+    };
 
     /// <summary>Services that hold personal data and expose /internal/privacy/export/{userId}.</summary>
     public static readonly IReadOnlyList<string> PersonalDataHolders =

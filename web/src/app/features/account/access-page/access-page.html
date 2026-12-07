@@ -101,75 +101,77 @@
     </div>
   </section>
 
-  <form class="card stack" (ngSubmit)="request()">
-    <h2>{{ 'Request access' | t }}</h2>
-    <div class="grid-2">
-      <label class="field">
-        <span>{{ 'What do you need?' | t }}</span>
-        <select name="item" [(ngModel)]="selected" required>
-          <option [ngValue]="null" disabled>{{ 'Select…' | t }}</option>
-          @for (i of catalog(); track i.id) {
-            <option [ngValue]="i">{{ i.application ? i.application + ' / ' : ('Group: ' | t) }}{{ i.name }}</option>
+  @if (governance()) {
+    <form class="card stack" (ngSubmit)="request()">
+      <h2>{{ 'Request access' | t }}</h2>
+      <div class="grid-2">
+        <label class="field">
+          <span>{{ 'What do you need?' | t }}</span>
+          <select name="item" [(ngModel)]="selected" required>
+            <option [ngValue]="null" disabled>{{ 'Select…' | t }}</option>
+            @for (i of catalog(); track i.id) {
+              <option [ngValue]="i">{{ i.application ? i.application + ' / ' : ('Group: ' | t) }}{{ i.name }}</option>
+            }
+          </select>
+          @if (selected?.description) {
+            <small>{{ selected?.description }}</small>
           }
-        </select>
-        @if (selected?.description) {
-          <small>{{ selected?.description }}</small>
-        }
-      </label>
+        </label>
+        <label class="field">
+          <span>{{ 'Duration (days, optional)' | t }}</span>
+          <input type="number" name="days" [(ngModel)]="days" min="1" [attr.max]="selected?.maxDurationDays" />
+          @if (selected?.maxDurationDays) {
+            <small>{{ 'Maximum {maxDurationDays} days' | t: { maxDurationDays: selected?.maxDurationDays } }}</small>
+          }
+        </label>
+      </div>
       <label class="field">
-        <span>{{ 'Duration (days, optional)' | t }}</span>
-        <input type="number" name="days" [(ngModel)]="days" min="1" [attr.max]="selected?.maxDurationDays" />
-        @if (selected?.maxDurationDays) {
-          <small>{{ 'Maximum {maxDurationDays} days' | t: { maxDurationDays: selected?.maxDurationDays } }}</small>
-        }
+        <span>{{ 'Business justification' | t }}</span>
+        <textarea name="why" [(ngModel)]="justification" required minlength="10"></textarea>
       </label>
-    </div>
-    <label class="field">
-      <span>{{ 'Business justification' | t }}</span>
-      <textarea name="why" [(ngModel)]="justification" required minlength="10"></textarea>
-    </label>
-    <div>
-      <button class="btn primary" type="submit" [disabled]="!selected || justification.length < 10">
-        {{ 'Submit request' | t }}
-      </button>
-    </div>
-  </form>
+      <div>
+        <button class="btn primary" type="submit" [disabled]="!selected || justification.length < 10">
+          {{ 'Submit request' | t }}
+        </button>
+      </div>
+    </form>
 
-  <section class="card stack">
-    <h2>{{ 'My requests' | t }}</h2>
-    <div class="table-wrap">
-      <table class="table">
-        <thead>
-          <tr>
-            <th>{{ 'Access' | t }}</th>
-            <th>{{ 'Status' | t }}</th>
-            <th>{{ 'Submitted' | t }}</th>
-            <th>{{ 'Decision' | t }}</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (r of requests(); track r.id) {
+    <section class="card stack">
+      <h2>{{ 'My requests' | t }}</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
             <tr>
-              <td>{{ r.target }}</td>
-              <td>
-                <nx-status [value]="r.status" />
-              </td>
-              <td>{{ r.createdAt | nxDate: 'medium' }}</td>
-              <td class="small">{{ r.decisionComment }}</td>
-              <td class="right">
-                @if (r.status === 'Pending') {
-                  <button class="btn sm" (click)="cancel(r.id)">{{ 'Cancel' | t }}</button>
-                }
-              </td>
+              <th>{{ 'Access' | t }}</th>
+              <th>{{ 'Status' | t }}</th>
+              <th>{{ 'Submitted' | t }}</th>
+              <th>{{ 'Decision' | t }}</th>
+              <th></th>
             </tr>
-          } @empty {
-            <tr>
-              <td colspan="5" class="empty">{{ 'No requests.' | t }}</td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    </div>
-  </section>
+          </thead>
+          <tbody>
+            @for (r of requests(); track r.id) {
+              <tr>
+                <td>{{ r.target }}</td>
+                <td>
+                  <nx-status [value]="r.status" />
+                </td>
+                <td>{{ r.createdAt | nxDate: 'medium' }}</td>
+                <td class="small">{{ r.decisionComment }}</td>
+                <td class="right">
+                  @if (r.status === 'Pending') {
+                    <button class="btn sm" (click)="cancel(r.id)">{{ 'Cancel' | t }}</button>
+                  }
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="5" class="empty">{{ 'No requests.' | t }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
 </div>

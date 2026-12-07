@@ -4,6 +4,7 @@ using Nexid.Auth;
 using Nexid.Auth.Clients;
 using Nexid.Auth.Contracts;
 using Nexid.Common.Cqrs;
+using Nexid.Common.Deployment;
 using Nexid.Auth.Security;
 using Nexid.Auth.Tenancy;
 using Nexid.Auth.SharedKernel;
@@ -14,7 +15,7 @@ using static Nexid.Tenant.Application.Features.Public.AuthContextSupportPublic;
 namespace Nexid.Tenant.Application.Features.Public.AuthContext;
 
 /// <summary>Handles <see cref="GetQueryAuthContext"/> (GET <c>/api/auth/context</c>: Get context).</summary>
-public sealed class GetQueryHandlerAuthContext(ITenantContextTenancy tc, ICurrentUserSecurity me, IAppRegistryClientClientContracts apps, IFederationClientClientContracts federation, ILdapClientClientContracts ldap, IInternalJsonClientClientContracts fanout, ILoggerFactory loggers) : IQueryHandlerCqrs<GetQueryAuthContext, AuthContextResponseContracts>
+public sealed class GetQueryHandlerAuthContext(ITenantContextTenancy tc, ICurrentUserSecurity me, IAppRegistryClientClientContracts apps, IFederationClientClientContracts federation, ILdapClientClientContracts ldap, IInternalJsonClientClientContracts fanout, DeployedModulesDeployment modules, ILoggerFactory loggers) : IQueryHandlerCqrs<GetQueryAuthContext, AuthContextResponseContracts>
 {
     public async Task<AuthContextResponseContracts> HandleAsync(GetQueryAuthContext query, CancellationToken ct)
     {
@@ -29,12 +30,16 @@ public sealed class GetQueryHandlerAuthContext(ITenantContextTenancy tc, ICurren
             { Protocol: AppProtocolDomain p, ProtocolKey: { } key } => Degrade(apps.GetByProtocolKeyAsync(p, key, ct), null, ServiceNames.AppRegistry, logger),
             _ => Task.FromResult<ApplicationInfoDtoContracts?>(null),
         };
-        var socialTask = Degrade(federation.GetPublicProvidersAsync(ct), [], ServiceNames.Federation, logger);
-        var ldapTask = tenant.Limits.LdapConnectors ? Degrade(ldap.IsEnabledAsync(ct), false, ServiceNames.Ldap, logger) : Task.FromResult(false);
-        var samlTask = tenant.Limits.FederationConnectors
+        // Sign-in methods whose module is not deployed (Nexid:Modules) are not offered and not asked.
+        var socialTask = modules.IsDeployed(ServiceNames.Federation)
+            ? Degrade(federation.GetPublicProvidersAsync(ct), [], ServiceNames.Federation, logger)
+            : Task.FromResult<IReadOnlyList<PublicProviderDtoContracts>>([]);
+        var ldapTask = tenant.Limits.LdapConnectors && modules.IsDeployed(ServiceNames.Ldap)
+            ? Degrade(ldap.IsEnabledAsync(ct), false, ServiceNames.Ldap, logger) : Task.FromResult(false);
+        var samlTask = tenant.Limits.FederationConnectors && modules.IsDeployed(ServiceNames.Saml)
             ? Degrade(fanout.GetAsync(ServiceNames.Saml, "internal/login-options", ct), null, ServiceNames.Saml, logger)
             : Task.FromResult<JsonElement?>(null);
-        var kerberosTask = tenant.Limits.FederationConnectors
+        var kerberosTask = tenant.Limits.FederationConnectors && modules.IsDeployed(ServiceNames.Kerberos)
             ? Degrade(fanout.GetAsync(ServiceNames.Kerberos, "internal/login-options", ct), null, ServiceNames.Kerberos, logger)
             : Task.FromResult<JsonElement?>(null);
         await Task.WhenAll(appTask, socialTask, ldapTask, samlTask, kerberosTask);
@@ -61,7 +66,8 @@ public sealed class GetQueryHandlerAuthContext(ITenantContextTenancy tc, ICurren
         return new AuthContextResponseContracts(
             new AuthTenantViewContracts(tenant.Id, tenant.Slug, tenant.Name),
             tenant.Branding,
-            new LoginMethodsViewContracts(allowed.HasFlag(LoginMethodsDomain.Password) || ldapEnabled, allowed.HasFlag(LoginMethodsDomain.Passkey), ldapEnabled, kerberos, providers),
+            new LoginMethodsViewContracts(allowed.HasFlag(LoginMethodsDomain.Password) || ldapEnabled,
+                allowed.HasFlag(LoginMethodsDomain.Passkey) && modules.IsDeployed(ServiceNames.Passkey), ldapEnabled, kerberos, providers),
             tenant.Registration.SelfRegistrationEnabled,
             new PasswordPolicyViewContracts(policy.MinLength, policy.RequireUppercase, policy.RequireLowercase, policy.RequireDigit, policy.RequireSymbol, policy.HibpEnabled),
             application is null ? null : new AuthApplicationViewContracts(application.DisplayName, application.LogoUrl, application.MfaPolicy == MfaPolicyModeDomain.Required),

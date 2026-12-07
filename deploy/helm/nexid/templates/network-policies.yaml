@@ -1,0 +1,67 @@
+{{- if .Values.networkPolicy.enabled }}
+{{- $modules := include "nexid.modules" . | fromJson }}
+# Nothing reaches a Nexid pod unless a policy below allows it. Egress is not restricted: the services reach the
+# database, SMTP, identity providers and LDAP directories outside the cluster.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: nexid-default-deny-ingress
+spec:
+  podSelector:
+    matchLabels: { app.kubernetes.io/part-of: nexid }
+  policyTypes: [Ingress]
+---
+# Services call each other and Redis inside the namespace.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: nexid-allow-internal
+spec:
+  podSelector:
+    matchLabels: { app.kubernetes.io/part-of: nexid }
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: { app.kubernetes.io/part-of: nexid }
+---
+# The ingress controller reaches the gateway.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: nexid-allow-ingress-controller
+spec:
+  podSelector:
+    matchLabels: { app.kubernetes.io/name: gateway, app.kubernetes.io/part-of: nexid }
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              {{- toYaml .Values.networkPolicy.ingressControllerNamespaceSelector | nindent 14 }}
+      ports:
+        - { port: 8080, protocol: TCP }
+{{- if or (has "ldapserver" $modules.deployed) (has "radius" $modules.deployed) }}
+---
+# LDAP and RADIUS clients reach the listeners through their LoadBalancer services.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: nexid-allow-listeners
+spec:
+  podSelector:
+    matchExpressions:
+      - { key: app.kubernetes.io/name, operator: In, values: [ldapserver, radius] }
+    matchLabels: { app.kubernetes.io/part-of: nexid }
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        {{- range .Values.networkPolicy.listenerSources }}
+        - ipBlock: { cidr: {{ . }} }
+        {{- end }}
+      ports:
+        - { port: 3389, protocol: TCP }
+        - { port: 3636, protocol: TCP }
+        - { port: 1812, protocol: UDP }
+{{- end }}
+{{- end }}
