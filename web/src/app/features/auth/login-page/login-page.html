@@ -84,6 +84,49 @@
         </button>
       }
 
+      @if (ctx.methods.biometric; as bio) {
+        @if (biometric(); as b) {
+          <div class="card stack-sm">
+            <strong>{{
+              b.mode === 'verify'
+                ? ('Sign in as {user} with {modality}'
+                  | t: { user: username, modality: (modalityLabel(b.modality) | t) })
+                : ('Sign in with {modality}' | t: { modality: (modalityLabel(b.modality) | t) })
+            }}</strong>
+            <nx-biometric-capture
+              [modality]="b.modality"
+              [action]="'Verify' | t"
+              [disabled]="busy()"
+              (captured)="biometricCaptured($event)"
+              (cancelled)="biometric.set(null)"
+            />
+          </div>
+        } @else {
+          @if (!ctx.methods.password && bio.verify) {
+            <label class="field">
+              <span>{{ 'User name or e-mail' | t }}</span>
+              <input type="text" name="bioLogin" [(ngModel)]="username" autocomplete="username" />
+            </label>
+          }
+          <div class="stack-sm">
+            @if (bio.verify) {
+              @for (m of bio.modalities; track m) {
+                <button class="btn block" type="button" (click)="startBiometric(m, 'verify')" [disabled]="busy()">
+                  {{ 'Sign in with {modality}' | t: { modality: (modalityLabel(m) | t) } }}
+                </button>
+              }
+            }
+            @if (bio.identify) {
+              @for (m of bio.identifyModalities; track m) {
+                <button class="btn block" type="button" (click)="startBiometric(m, 'identify')" [disabled]="busy()">
+                  {{ 'Sign in with {modality} — no user name' | t: { modality: (modalityLabel(m) | t) } }}
+                </button>
+              }
+            }
+          </div>
+        }
+      }
+
       @if (ctx.methods.providers.length || ctx.methods.kerberos) {
         <div class="divider">
           <span>{{ 'or continue with' | t }}</span>

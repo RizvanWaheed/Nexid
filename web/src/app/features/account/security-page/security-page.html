@@ -88,6 +88,10 @@
       </section>
     }
 
+    @if (modules.has('biometric')) {
+      <nx-biometrics-card />
+    }
+
     @if (!s.directoryManaged) {
       <form class="card stack" (ngSubmit)="changePassword()">
         <h2>{{ s.hasPassword ? ('Change password' | t) : ('Set a password' | t) }}</h2>

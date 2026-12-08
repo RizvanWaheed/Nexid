@@ -5,4 +5,5 @@ export const LOGIN_METHOD_FLAGS = {
   Ldap: 8,
   Federation: 16,
   Kerberos: 32,
+  Biometric: 64,
 } as const;

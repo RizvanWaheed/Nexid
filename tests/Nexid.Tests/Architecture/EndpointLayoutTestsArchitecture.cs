@@ -26,7 +26,7 @@ public sealed partial class EndpointLayoutTestsArchitecture
         var data = new TheoryData<string>();
         foreach (var api in System.IO.Directory.EnumerateDirectories(Path.Combine(Root, "src", "Services"), "*.Api", SearchOption.AllDirectories).Order())
         {
-            if (ServiceFoldersArchitecture.IsAuthorization(api)) continue; // own surfaces: Nexid.Authz.Tests
+            if (ServiceFoldersArchitecture.HasOwnRules(api)) continue; // own surfaces: Nexid.Authz.Tests, Nexid.Bio.Tests
             var endpoints = Path.Combine(api, "Endpoints");
             if (!System.IO.Directory.Exists(endpoints)) continue;
             foreach (var file in System.IO.Directory.EnumerateFiles(endpoints, "*.cs", SearchOption.AllDirectories).Order())
@@ -62,7 +62,7 @@ public sealed partial class EndpointLayoutTestsArchitecture
     {
         foreach (var program in System.IO.Directory.EnumerateFiles(Path.Combine(Root, "src", "Services"), "Program.cs", SearchOption.AllDirectories))
         {
-            if (ServiceFoldersArchitecture.IsAuthorization(program)) continue;
+            if (ServiceFoldersArchitecture.HasOwnRules(program)) continue;
             var endpoints = Path.Combine(Path.GetDirectoryName(program)!, "Endpoints");
             if (!System.IO.Directory.Exists(endpoints)) continue;
             var text = File.ReadAllText(program);

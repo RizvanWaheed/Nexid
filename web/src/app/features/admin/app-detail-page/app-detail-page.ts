@@ -88,6 +88,7 @@ export class AppDetailPage implements OnInit {
     { flag: LOGIN_METHOD_FLAGS.Ldap, label: 'LDAP / AD' },
     { flag: LOGIN_METHOD_FLAGS.Federation, label: tk('Enterprise federation (OIDC/SAML)') },
     { flag: LOGIN_METHOD_FLAGS.Kerberos, label: 'Windows (Kerberos)' },
+    { flag: LOGIN_METHOD_FLAGS.Biometric, label: tk('Biometric (face, fingerprint, …)') },
   ];
   protected readonly protocolLabels = PROTOCOL_LABELS;
   protected readonly attributes = ATTRIBUTES;

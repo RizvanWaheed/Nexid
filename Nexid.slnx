@@ -12,6 +12,13 @@
     <Project Path="src/SideCar/Authorization/Nexid.Authz.SharedKernel/Nexid.Authz.SharedKernel.csproj" />
     <Project Path="src/SideCar/Authorization/Nexid.Authz.Web/Nexid.Authz.Web.csproj" />
   </Folder>
+  <Folder Name="/SideCar/Biometrics/">
+    <Project Path="src/SideCar/Biometrics/Nexid.Bio.Application/Nexid.Bio.Application.csproj" />
+    <Project Path="src/SideCar/Biometrics/Nexid.Bio.Infrastructure/Nexid.Bio.Infrastructure.csproj" />
+    <Project Path="src/SideCar/Biometrics/Nexid.Bio.Modality/Nexid.Bio.Modality.csproj" />
+    <Project Path="src/SideCar/Biometrics/Nexid.Bio.SharedKernel/Nexid.Bio.SharedKernel.csproj" />
+    <Project Path="src/SideCar/Biometrics/Nexid.Bio.Web/Nexid.Bio.Web.csproj" />
+  </Folder>
   <Folder Name="/SideCar/Common/">
     <Project Path="src/SideCar/Common/Nexid.Common.Application/Nexid.Common.Application.csproj" />
     <Project Path="src/SideCar/Common/Nexid.Common.Caching/Nexid.Common.Caching.csproj" />
@@ -149,6 +156,50 @@
     <Project Path="src/Services/Protocol.WsFederation/Nexid.Protocol.WsFederation.Domain/Nexid.Protocol.WsFederation.Domain.csproj" />
     <Project Path="src/Services/Protocol.WsFederation/Nexid.Protocol.WsFederation.Infrastructure/Nexid.Protocol.WsFederation.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/Authentication/Auth.Biometric/">
+    <Project Path="src/Services/Auth.Biometric/Nexid.Auth.Biometric.Api/Nexid.Auth.Biometric.Api.csproj" />
+    <Project Path="src/Services/Auth.Biometric/Nexid.Auth.Biometric.Application/Nexid.Auth.Biometric.Application.csproj" />
+    <Project Path="src/Services/Auth.Biometric/Nexid.Auth.Biometric.Domain/Nexid.Auth.Biometric.Domain.csproj" />
+    <Project Path="src/Services/Auth.Biometric/Nexid.Auth.Biometric.Infrastructure/Nexid.Auth.Biometric.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Biometrics/Bio.Ear/">
+    <Project Path="src/Services/Bio.Ear/Nexid.Bio.Ear.Api/Nexid.Bio.Ear.Api.csproj" />
+  </Folder>
+  <Folder Name="/Biometrics/Bio.Face/">
+    <Project Path="src/Services/Bio.Face/Nexid.Bio.Face.Api/Nexid.Bio.Face.Api.csproj" />
+    <Project Path="src/Services/Bio.Face/Nexid.Bio.Face.Infrastructure/Nexid.Bio.Face.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Biometrics/Bio.FingerVein/">
+    <Project Path="src/Services/Bio.FingerVein/Nexid.Bio.FingerVein.Api/Nexid.Bio.FingerVein.Api.csproj" />
+  </Folder>
+  <Folder Name="/Biometrics/Bio.Fingerprint/">
+    <Project Path="src/Services/Bio.Fingerprint/Nexid.Bio.Fingerprint.Api/Nexid.Bio.Fingerprint.Api.csproj" />
+    <Project Path="src/Services/Bio.Fingerprint/Nexid.Bio.Fingerprint.Infrastructure/Nexid.Bio.Fingerprint.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Biometrics/Bio.Gait/">
+    <Project Path="src/Services/Bio.Gait/Nexid.Bio.Gait.Api/Nexid.Bio.Gait.Api.csproj" />
+  </Folder>
+  <Folder Name="/Biometrics/Bio.HandGeometry/">
+    <Project Path="src/Services/Bio.HandGeometry/Nexid.Bio.HandGeometry.Api/Nexid.Bio.HandGeometry.Api.csproj" />
+  </Folder>
+  <Folder Name="/Biometrics/Bio.Iris/">
+    <Project Path="src/Services/Bio.Iris/Nexid.Bio.Iris.Api/Nexid.Bio.Iris.Api.csproj" />
+  </Folder>
+  <Folder Name="/Biometrics/Bio.PalmPrint/">
+    <Project Path="src/Services/Bio.PalmPrint/Nexid.Bio.PalmPrint.Api/Nexid.Bio.PalmPrint.Api.csproj" />
+  </Folder>
+  <Folder Name="/Biometrics/Bio.PalmVein/">
+    <Project Path="src/Services/Bio.PalmVein/Nexid.Bio.PalmVein.Api/Nexid.Bio.PalmVein.Api.csproj" />
+  </Folder>
+  <Folder Name="/Biometrics/Bio.Retina/">
+    <Project Path="src/Services/Bio.Retina/Nexid.Bio.Retina.Api/Nexid.Bio.Retina.Api.csproj" />
+  </Folder>
+  <Folder Name="/Biometrics/Bio.Subjects/">
+    <Project Path="src/Services/Bio.Subjects/Nexid.Bio.Subjects.Api/Nexid.Bio.Subjects.Api.csproj" />
+    <Project Path="src/Services/Bio.Subjects/Nexid.Bio.Subjects.Application/Nexid.Bio.Subjects.Application.csproj" />
+    <Project Path="src/Services/Bio.Subjects/Nexid.Bio.Subjects.Domain/Nexid.Bio.Subjects.Domain.csproj" />
+    <Project Path="src/Services/Bio.Subjects/Nexid.Bio.Subjects.Infrastructure/Nexid.Bio.Subjects.Infrastructure.csproj" />
+  </Folder>
   <Folder Name="/Authorization/Authz.Abac/">
     <Project Path="src/Services/Authz.Abac/Nexid.Authz.Abac.Api/Nexid.Authz.Abac.Api.csproj" />
     <Project Path="src/Services/Authz.Abac/Nexid.Authz.Abac.Application/Nexid.Authz.Abac.Application.csproj" />
@@ -184,6 +235,7 @@
   </Folder>
   <Folder Name="/Tests/">
     <Project Path="tests/Nexid.Authz.Tests/Nexid.Authz.Tests.csproj" />
+    <Project Path="tests/Nexid.Bio.Tests/Nexid.Bio.Tests.csproj" />
     <Project Path="tests/Nexid.Tests/Nexid.Tests.csproj" />
   </Folder>
   <Folder Name="/Examples/">

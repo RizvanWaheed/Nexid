@@ -35,7 +35,7 @@ public static class NexidTelemetryHosting
             .WithMetrics(m => m
                 .AddAspNetCoreInstrumentation()
                 .AddHttpClientInstrumentation()
-                .AddMeter("System.Runtime", "Microsoft.AspNetCore.Server.Kestrel", "Microsoft.EntityFrameworkCore", "Npgsql"))
+                .AddMeter("System.Runtime", "Microsoft.AspNetCore.Server.Kestrel", "Microsoft.EntityFrameworkCore", "Npgsql", "Nexid.Biometrics"))
             .WithTracing(t =>
             {
                 t.AddSource(builder.Environment.ApplicationName, "Npgsql")

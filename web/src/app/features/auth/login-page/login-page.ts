@@ -5,11 +5,14 @@ import { Api } from '../../../core/api';
 import { TenantService } from '../../../core/tenant.service';
 import { problemCode } from '../../../core/problem-code';
 import { problemMessage } from '../../../core/problem-message';
-import { AssertionResult, CeremonyOptions } from '../../../core/models';
+import { AssertionResult, CeremonyOptions, biometricModality } from '../../../core/models';
+import { captureForm } from '../../../core/capture-form';
 import { SignInFlow } from '../../../core/signin';
 import { getAssertion } from '../../../core/get-assertion';
 import { webauthnSupported } from '../../../core/webauthn-supported';
 import { AlertBox } from '../../../shared/ui';
+import { BiometricCapture } from '../../../shared/biometric-capture/biometric-capture';
+import { BiometricCaptured } from '../../../shared/biometric-captured';
 import { AuthContextService } from '../auth-context.service';
 import { AuthLayout } from '../auth-layout/auth-layout';
 import { TranslatePipe, tk } from '../../../core/i18n';
@@ -36,7 +39,7 @@ const ERRORS: Record<string, string> = {
 
 @Component({
   selector: 'nx-login',
-  imports: [FormsModule, RouterLink, AuthLayout, AlertBox, TranslatePipe],
+  imports: [FormsModule, RouterLink, AuthLayout, AlertBox, BiometricCapture, TranslatePipe],
   templateUrl: './login-page.html',
   styleUrl: './login-page.scss',
 })
@@ -60,6 +63,9 @@ export class LoginPage implements OnInit {
   protected username = '';
   protected password = '';
   protected remember = false;
+  /** Biometric sign-in in progress: with a login (1:1) or without (identify-only, 1:N). */
+  protected readonly biometric = signal<{ modality: string; mode: 'verify' | 'identify' } | null>(null);
+  protected readonly modalityLabel = (slug: string): string => biometricModality(slug).label;
 
   async ngOnInit(): Promise<void> {
     const code = this.errorCode();
@@ -108,6 +114,32 @@ export class LoginPage implements OnInit {
       const credential = await getAssertion(options);
       return this.api.post<AssertionResult>(API.auth.passkeyVerify, { flowId, credential });
     });
+  }
+
+  protected startBiometric(modality: string, mode: 'verify' | 'identify'): void {
+    this.error.set(null);
+    if (mode === 'verify' && !this.username.trim()) {
+      this.error.set(tk('Enter your user name or e-mail first.'));
+      return;
+    }
+    this.biometric.set({ modality, mode });
+  }
+
+  protected async biometricCaptured(sample: BiometricCaptured): Promise<void> {
+    const b = this.biometric();
+    if (!b) return;
+    await this.run(() =>
+      b.mode === 'verify'
+        ? this.api.post<AssertionResult>(
+            API.auth.biometricSignIn(b.modality),
+            captureForm(sample.images, { login: this.username.trim() }, sample.source),
+          )
+        : this.api.post<AssertionResult>(
+            API.auth.biometricIdentify(b.modality),
+            captureForm(sample.images, {}, sample.source),
+          ),
+    );
+    this.biometric.set(null);
   }
 
   /** Redirect-based methods (social, OIDC/SAML federation, Kerberos) start at a server route that returns to /login/complete. */

@@ -10,6 +10,10 @@ public sealed class LoginMethodPolicyTestsAppRegistry
     [InlineData(new[] { "pwd" }, LoginMethodsDomain.Password, true)]
     [InlineData(new[] { "pwd", "otp", "mfa" }, LoginMethodsDomain.Passkey, false)]
     [InlineData(new[] { "hwk", "mfa" }, LoginMethodsDomain.Passkey, true)]
+    [InlineData(new[] { "bio", "face" }, LoginMethodsDomain.Biometric, true)]
+    [InlineData(new[] { "bio", "face" }, LoginMethodsDomain.Password, false)]
+    [InlineData(new[] { "pwd", "bio", "iris", "mfa" }, LoginMethodsDomain.Password, true)]   // biometric second factor: a password sign-in
+    [InlineData(new[] { "pwd", "bio", "iris", "mfa" }, LoginMethodsDomain.Biometric, false)]
     [InlineData(new[] { "fed", "social" }, LoginMethodsDomain.Password | LoginMethodsDomain.Social, true)]
     [InlineData(new[] { "fed", "enterprise" }, LoginMethodsDomain.Social, false)]
     [InlineData(new[] { "pwd", "ldap" }, LoginMethodsDomain.Ldap, true)]

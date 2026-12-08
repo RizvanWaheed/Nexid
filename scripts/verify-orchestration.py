@@ -97,7 +97,7 @@ identity_names = name_list("All")
 authz_names = name_list("Authorization")
 
 resources: dict[str, dict] = {}
-for m in re.finditer(r'\bService\("([a-z]+)",\s*"([^"]+)"\)', app):
+for m in re.finditer(r'\bService\("([a-z-]+)",\s*"([^"]+)"\)', app):
     resources[m.group(1)] = {"path": SRC / m.group(2), "platform": "identity"}
 authz_models = re.findall(r'\bAuthzService\("([a-z]+)",\s*"([^"]+)"\)', app)
 for model, rel in authz_models:
@@ -120,7 +120,7 @@ health = {"identity": re.findall(r'WithHttpHealthCheck\("([^"]+)"\)', helper_bod
 
 # per-resource environment: Service("x", ...).WithEnvironment(...) chains
 specific_env: dict[str, list[str]] = defaultdict(list)
-for m in re.finditer(r'(?:var\s+(\w+)\s*=\s*)?\bService\("([a-z]+)",\s*"[^"]+"\)((?:\s*\.\w+\((?:[^()]|\([^()]*\))*\))*)\s*;', app):
+for m in re.finditer(r'(?:var\s+(\w+)\s*=\s*)?\bService\("([a-z-]+)",\s*"[^"]+"\)((?:\s*\.\w+\((?:[^()]|\([^()]*\))*\))*)\s*;', app):
     specific_env[m.group(2)] += re.findall(r'WithEnvironment\("([^"]+)"', m.group(3))
     if m.group(1):
         for v in re.finditer(re.escape(m.group(1)) + r'\.WithEnvironment\("([^"]+)"', app):
@@ -151,12 +151,12 @@ if re.search(r"foreach \(var \(_, service\) in authzServices\)\s*gateway\.WithRe
 
 # waits
 waits: dict[str, set[str]] = defaultdict(set)
-for m in re.finditer(r'\bService\("([a-z]+)",\s*"[^"]+"\)((?:\s*\.\w+\((?:[^()]|\([^()]*\))*\))*)', app):
+for m in re.finditer(r'\bService\("([a-z-]+)",\s*"[^"]+"\)((?:\s*\.\w+\((?:[^()]|\([^()]*\))*\))*)', app):
     for w in re.findall(r"\.WaitFor\((\w+)\)", m.group(2)):
         waits[m.group(1)].add(w)
 if re.search(r"gateway\.WithReference\(service\)\.WaitFor\(service\)", app):
     waits["gateway"] |= set(identity_services)
-var_of = {m.group(1): m.group(2) for m in re.finditer(r'var\s+(\w+)\s*=\s*Service\("([a-z]+)"', app)}
+var_of = {m.group(1): m.group(2) for m in re.finditer(r'var\s+(\w+)\s*=\s*Service\("([a-z-]+)"', app)}
 
 
 # --------------------------------------------------------------------------- 1. resources
@@ -229,6 +229,7 @@ authz_options = option_classes([*AUTHZ_ROOTS, COMMON_BB])
 identity_options.setdefault("Nexid", set()).update({"PublicOrigin", "AllowPublicSignup"})
 GENERIC = {"ASPNETCORE_ENVIRONMENT", "DOTNET_ENVIRONMENT", "KRB5_KTNAME", "KRB5_CONFIG", "ASPNETCORE_URLS", "APP_DLL",
            "NEXID_INTERNAL_KEY_FILE", "NEXID_DB_PASSWORD_FILE", "AUTHZ_INTERNAL_KEY_FILE", "OTEL_EXPORTER_OTLP_ENDPOINT",
+           "BIO_TEMPLATE_KEY_FILE", "BIO_TEMPLATE_KEY_ID", "BIO_TEMPLATE_PREVIOUS_KEYS_FILE",  # swarm-entrypoint.sh
            "Nexid__Modules"}  # read by DeployedModulesDeployment.From (both platforms), checked in section "modules" below
 
 

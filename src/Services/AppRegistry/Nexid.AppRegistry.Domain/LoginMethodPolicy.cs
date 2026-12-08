@@ -14,6 +14,8 @@ public static class LoginMethodPolicy
             amr.Contains("ldap") ? LoginMethodsDomain.Ldap :
             amr.Contains("pwd") ? LoginMethodsDomain.Password :
             amr.Contains("hwk") ? LoginMethodsDomain.Passkey :
+            // Last: a biometric is the primary method only when nothing else was (password + face MFA is a password sign-in).
+            amr.Contains("bio") ? LoginMethodsDomain.Biometric :
             LoginMethodsDomain.None;
         return primary != LoginMethodsDomain.None && (allowed & primary) != 0;
     }

@@ -119,6 +119,15 @@ export const routes: Routes = [
       },
       { path: 'scim', loadComponent: () => import('./features/admin/scim-page/scim-page').then(m => m.ScimPage) },
       {
+        path: 'biometrics',
+        loadComponent: () => import('./features/admin/biometrics-page/biometrics-page').then(m => m.BiometricsPage),
+      },
+      {
+        path: 'biometric-subjects',
+        loadComponent: () =>
+          import('./features/admin/biometric-subjects-page/biometric-subjects-page').then(m => m.BiometricSubjectsPage),
+      },
+      {
         path: 'sessions',
         loadComponent: () => import('./features/admin/sessions-page/sessions-page').then(m => m.AdminSessionsPage),
       },

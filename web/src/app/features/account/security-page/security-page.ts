@@ -7,6 +7,7 @@ import { AuthStore } from '../../../core/auth.store';
 import { createCredential } from '../../../core/create-credential';
 import { webauthnSupported } from '../../../core/webauthn-supported';
 import { RecoveryCodes } from '../../../shared/recovery-codes/recovery-codes';
+import { BiometricsCard } from '../biometrics-card/biometrics-card';
 import { TotpEnroll } from '../../../shared/totp-enroll/totp-enroll';
 import { TotpEnrolled } from '../../../shared/totp-enrolled';
 import { AgoPipe, AlertBox } from '../../../shared/ui';
@@ -20,7 +21,7 @@ import { PlatformModules } from '../../../core/platform-modules.service';
 
 @Component({
   selector: 'nx-security',
-  imports: [FormsModule, AgoPipe, AlertBox, TotpEnroll, RecoveryCodes, TranslatePipe, NxDatePipe],
+  imports: [FormsModule, AgoPipe, AlertBox, TotpEnroll, RecoveryCodes, BiometricsCard, TranslatePipe, NxDatePipe],
   templateUrl: './security-page.html',
   styleUrl: './security-page.scss',
 })

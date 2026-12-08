@@ -272,3 +272,221 @@ services:
   secretEnv: []
   mounts: []
   ports: []
+- name: bio-subjects
+  platform: identity
+  core: false
+  image: nexid-bio-subjects
+  config:
+    Nexid__Biometrics__Api__Authority: '{{ .Values.publicOrigin }}'
+    Nexid__Biometrics__Api__BackchannelAddress: http://gateway:8080
+  secretEnv: []
+  mounts: []
+  ports: []
+- name: biometric
+  platform: identity
+  core: false
+  image: nexid-biometric
+  config: {}
+  secretEnv: []
+  mounts: []
+  ports: []
+- name: bio-face
+  platform: identity
+  core: false
+  image: nexid-bio-face
+  config:
+    Nexid__Biometrics__Api__Authority: '{{ .Values.publicOrigin }}'
+    Nexid__Biometrics__Api__BackchannelAddress: http://gateway:8080
+    Nexid__Biometrics__TemplateProtection__ActiveKeyId: k1
+  secretEnv:
+  - name: Nexid__Biometrics__TemplateProtection__Keys__k1
+    secret: biometrics
+    key: face
+  mounts: []
+  ports: []
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      memory: 1536Mi
+- name: bio-fingerprint
+  platform: identity
+  core: false
+  image: nexid-bio-fingerprint
+  config:
+    Nexid__Biometrics__Api__Authority: '{{ .Values.publicOrigin }}'
+    Nexid__Biometrics__Api__BackchannelAddress: http://gateway:8080
+    Nexid__Biometrics__TemplateProtection__ActiveKeyId: k1
+  secretEnv:
+  - name: Nexid__Biometrics__TemplateProtection__Keys__k1
+    secret: biometrics
+    key: fingerprint
+  mounts: []
+  ports: []
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      memory: 1536Mi
+- name: bio-iris
+  platform: identity
+  core: false
+  image: nexid-bio-iris
+  config:
+    Nexid__Biometrics__Api__Authority: '{{ .Values.publicOrigin }}'
+    Nexid__Biometrics__Api__BackchannelAddress: http://gateway:8080
+    Nexid__Biometrics__TemplateProtection__ActiveKeyId: k1
+  secretEnv:
+  - name: Nexid__Biometrics__TemplateProtection__Keys__k1
+    secret: biometrics
+    key: iris
+  mounts: []
+  ports: []
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      memory: 1536Mi
+- name: bio-palm-print
+  platform: identity
+  core: false
+  image: nexid-bio-palm-print
+  config:
+    Nexid__Biometrics__Api__Authority: '{{ .Values.publicOrigin }}'
+    Nexid__Biometrics__Api__BackchannelAddress: http://gateway:8080
+    Nexid__Biometrics__TemplateProtection__ActiveKeyId: k1
+  secretEnv:
+  - name: Nexid__Biometrics__TemplateProtection__Keys__k1
+    secret: biometrics
+    key: palm-print
+  mounts: []
+  ports: []
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      memory: 1536Mi
+- name: bio-retina
+  platform: identity
+  core: false
+  image: nexid-bio-retina
+  config:
+    Nexid__Biometrics__Api__Authority: '{{ .Values.publicOrigin }}'
+    Nexid__Biometrics__Api__BackchannelAddress: http://gateway:8080
+    Nexid__Biometrics__TemplateProtection__ActiveKeyId: k1
+  secretEnv:
+  - name: Nexid__Biometrics__TemplateProtection__Keys__k1
+    secret: biometrics
+    key: retina
+  mounts: []
+  ports: []
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      memory: 1536Mi
+- name: bio-finger-vein
+  platform: identity
+  core: false
+  image: nexid-bio-finger-vein
+  config:
+    Nexid__Biometrics__Api__Authority: '{{ .Values.publicOrigin }}'
+    Nexid__Biometrics__Api__BackchannelAddress: http://gateway:8080
+    Nexid__Biometrics__TemplateProtection__ActiveKeyId: k1
+  secretEnv:
+  - name: Nexid__Biometrics__TemplateProtection__Keys__k1
+    secret: biometrics
+    key: finger-vein
+  mounts: []
+  ports: []
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      memory: 1536Mi
+- name: bio-palm-vein
+  platform: identity
+  core: false
+  image: nexid-bio-palm-vein
+  config:
+    Nexid__Biometrics__Api__Authority: '{{ .Values.publicOrigin }}'
+    Nexid__Biometrics__Api__BackchannelAddress: http://gateway:8080
+    Nexid__Biometrics__TemplateProtection__ActiveKeyId: k1
+  secretEnv:
+  - name: Nexid__Biometrics__TemplateProtection__Keys__k1
+    secret: biometrics
+    key: palm-vein
+  mounts: []
+  ports: []
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      memory: 1536Mi
+- name: bio-hand-geometry
+  platform: identity
+  core: false
+  image: nexid-bio-hand-geometry
+  config:
+    Nexid__Biometrics__Api__Authority: '{{ .Values.publicOrigin }}'
+    Nexid__Biometrics__Api__BackchannelAddress: http://gateway:8080
+    Nexid__Biometrics__TemplateProtection__ActiveKeyId: k1
+  secretEnv:
+  - name: Nexid__Biometrics__TemplateProtection__Keys__k1
+    secret: biometrics
+    key: hand-geometry
+  mounts: []
+  ports: []
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      memory: 1536Mi
+- name: bio-ear
+  platform: identity
+  core: false
+  image: nexid-bio-ear
+  config:
+    Nexid__Biometrics__Api__Authority: '{{ .Values.publicOrigin }}'
+    Nexid__Biometrics__Api__BackchannelAddress: http://gateway:8080
+    Nexid__Biometrics__TemplateProtection__ActiveKeyId: k1
+  secretEnv:
+  - name: Nexid__Biometrics__TemplateProtection__Keys__k1
+    secret: biometrics
+    key: ear
+  mounts: []
+  ports: []
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      memory: 1536Mi
+- name: bio-gait
+  platform: identity
+  core: false
+  image: nexid-bio-gait
+  config:
+    Nexid__Biometrics__Api__Authority: '{{ .Values.publicOrigin }}'
+    Nexid__Biometrics__Api__BackchannelAddress: http://gateway:8080
+    Nexid__Biometrics__TemplateProtection__ActiveKeyId: k1
+  secretEnv:
+  - name: Nexid__Biometrics__TemplateProtection__Keys__k1
+    secret: biometrics
+    key: gait
+  mounts: []
+  ports: []
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      memory: 1536Mi

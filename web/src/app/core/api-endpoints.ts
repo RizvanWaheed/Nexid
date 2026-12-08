@@ -26,6 +26,9 @@ export const API = {
   account: {
     me: `${account}/me`,
     accessRequests: `${account}/access-requests`,
+    biometrics: `${account}/biometrics`,
+    /** Enroll (POST multipart) or remove (DELETE) one modality. */
+    biometric: (modality: string) => `${account}/biometrics/${modality}`,
     accessRequestCancel: (id: string) => `${account}/access-requests/${id}/cancel`,
     approvals: `${account}/approvals`,
     approval: (id: string) => `${account}/approvals/${id}`,
@@ -72,6 +75,14 @@ export const API = {
     auditEventTypes: `${admin}/audit/event-types`,
     auditVerify: `${admin}/audit/verify`,
     auditExport: `${admin}/audit/export`,
+
+    biometricPolicy: `${admin}/biometrics/policy`,
+    biometricSubjects: `${admin}/biometrics/subjects`,
+    biometricSubject: (id: string) => `${admin}/biometrics/subjects/${id}`,
+    biometricSubjectTemplates: (id: string) => `${admin}/biometrics/subjects/${id}/templates`,
+    /** A modality service: `subPath` such as `/capabilities`, `/stats`, `/keys/rewrap`, `/identifications`,
+     *  `/subjects/{id}/enrollments`, `/subjects/{id}/verifications`, `/subjects/{id}/templates[/{templateId}]`. */
+    biometricModality: (modality: string, subPath = '') => `${admin}/biometrics/${modality}${subPath}`,
 
     groups: `${admin}/groups`,
     group: (id: string) => `${admin}/groups/${id}`,
@@ -153,6 +164,13 @@ export const API = {
     passkeyMfaOptions: `${auth}/passkey/mfa/options`,
     passkeyMfaVerify: `${auth}/passkey/mfa/verify`,
     totpVerify: `${auth}/totp/verify`,
+    biometricOptions: `${auth}/biometric/options`,
+    /** Multipart: login + images. */
+    biometricSignIn: (modality: string) => `${auth}/biometric/${modality}/sign-in`,
+    /** Multipart: pendingToken + images. */
+    biometricMfa: (modality: string) => `${auth}/biometric/${modality}/mfa`,
+    /** Multipart: images only (identify-only sign-in). */
+    biometricIdentify: (modality: string) => `${auth}/biometric/${modality}/identify`,
     totpRecovery: `${auth}/totp/recovery`,
   },
 

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuring biometrics - Nexid 1.6.0</title>
+<meta name="description" content="Learn how to run the biometric services, enable biometric sign-in (primary, MFA, identify-only) and integrate applications with the biometric API.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/highlight.css">
+<script src="../../assets/js/mermaid.min.js" defer></script>
+<script src="../../assets/js/search-index.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="kind-guide" data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../../index.html">Documentation</a><a href="../index.html" class="active">Guides</a><a href="../../diagrams/index.html">Diagrams</a><a href="../../reference/admin-rest-api.html">API</a><a href="../../configuration/index.html">Configuration</a><a href="../../release-notes/1.6.0.html">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.6.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="guide-layout">
+  <aside class="sidenav" id="sidenav" aria-label="Guides"><div class="side-title"><a href="../index.html">All guides</a></div><div class="side-cat">Getting started</div><ul><li><a href="../getting-started/docker-compose.html">Docker Compose</a></li><li><a href="../getting-started/aspire.html">Aspire</a></li><li><a href="../getting-started/docker-swarm.html">Docker Swarm</a></li><li><a href="../getting-started/kubernetes.html">Kubernetes</a></li><li><a href="../getting-started/client-examples.html">Client examples</a></li></ul><div class="side-cat">Applications</div><ul><li><a href="../applications/single-page-apps.html">Configuring single-page applications</a></li><li><a href="../applications/native-apps.html">Configuring mobile and native apps</a></li></ul><div class="side-cat">Server</div><ul><li><a href="configuration.html">Configuring Nexid</a></li><li><a href="production.html">Configuring Nexid for production</a></li><li><a href="deployment-profiles.html">Deploying only the modules you need</a></li><li><a href="containers.html">Running Nexid in containers</a></li><li><a href="hostname.html">Configuring the hostname and tenant routing</a></li><li><a href="reverse-proxy.html">Using a reverse proxy</a></li><li><a href="tls.html">Configuring TLS</a></li><li><a href="database.html">Configuring the database</a></li><li><a href="caching.html">Configuring caching</a></li><li><a href="keys-and-secrets.html">Managing keys and secrets</a></li><li><a href="authorization.html">Configuring authorization</a></li><li><a href="ldap-listener.html">Configuring the LDAP listener</a></li><li><a href="radius-listener.html">Configuring the RADIUS listener</a></li><li><a href="kerberos.html">Configuring Kerberos</a></li><li><a href="localization.html">Configuring languages</a></li><li><a href="health.html">Enabling health checks</a></li><li><a href="observability.html">Logging, monitoring and alerts</a></li><li><a href="biometrics.html" class="current" aria-current="page">Configuring biometrics</a></li></ul><div class="side-cat">High availability</div><ul><li><a href="../high-availability/concepts.html">Concepts for multi-node deployments</a></li><li><a href="../high-availability/deploy-swarm.html">Deploying Nexid across a Swarm cluster</a></li><li><a href="../high-availability/scaling.html">Scaling and capacity</a></li><li><a href="../high-availability/backup-restore.html">Backup and disaster recovery</a></li></ul><div class="side-cat">Operations</div><ul><li><a href="../operations/runbooks.html">Operational runbooks</a></li></ul></aside>
+  <main id="main" class="guide-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Documentation</a><span class="sep">›</span><a href="../index.html">Guides</a><span class="sep">›</span><span>Server</span></nav>
+    <header class="guide-head"><h1>Configuring biometrics</h1><p class="lead">Learn how to run the biometric services, enable biometric sign-in (primary, MFA, identify-only) and integrate applications with the biometric API.</p></header>
+    <article class="content"><p>Nexid recognises people by face, fingerprint, iris, palm print, retina, finger vein, palm vein, hand geometry, ear and gait. Users can sign in with a biometric, use one as a second factor, or — on supervised devices — be identified by a biometric alone. Applications register people and enroll, verify (1:1) and identify (1:N) them through the biometric API.</p>
+<h2 id="services"><a class="anchor" href="#services" aria-hidden="true">#</a>Services</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Module</th>
+<th>Service</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>biometric</code></td>
+<td><code>src/Services/Auth.Biometric</code></td>
+<td>The organisation's biometric login policy and sign-in options, self-service enrollment (relayed to the modality services) and the biometric factors shown to the session service.</td>
+</tr>
+<tr class="even">
+<td><code>bio-subjects</code></td>
+<td><code>src/Services/Bio.Subjects</code></td>
+<td>The registry of biometric subjects (people) of each organisation. A subject linked to a user is that user's biometric identity (its id is the user id).</td>
+</tr>
+<tr class="odd">
+<td><code>bio-face</code>, <code>bio-fingerprint</code>, <code>bio-iris</code>, <code>bio-palm-print</code>, <code>bio-retina</code>, <code>bio-finger-vein</code>, <code>bio-palm-vein</code>, <code>bio-hand-geometry</code>, <code>bio-ear</code>, <code>bio-gait</code></td>
+<td><code>src/Services/Bio.&lt;Modality&gt;</code></td>
+<td>One service per modality: quality and liveness checks, template extraction, encrypted template storage, 1:1 and 1:N matching, template CRUD — and <strong>its own sign-in endpoints</strong> (<code>/api/auth/biometric/&lt;modality&gt;/sign-in</code>, <code>/mfa</code>, <code>/identify</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<p>They run on the identity building blocks: same database (schemas <code>biometric</code>, <code>bio_subjects</code>, <code>bio_&lt;modality&gt;</code>, or table prefixes on MySQL and Oracle), same outbox event bus, same context tokens and tenancy, same audit trail. Every module brings <code>bio-subjects</code>. Deploy what you need:</p>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="nv">COMPOSE_PROFILES</span><span class="o">=</span>postgres,biometric,bio-face<span class="w"> </span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w">        </span><span class="c1"># face sign-in only</span>
+<span class="nv">COMPOSE_PROFILES</span><span class="o">=</span>postgres,biometrics<span class="w"> </span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w">                </span><span class="c1"># every biometric module</span>
+aspire<span class="w"> </span>run<span class="w"> </span>--project<span class="w"> </span>src/Aspire/Nexid.AppHost<span class="w"> </span>--<span class="w"> </span>--Nexid:Modules<span class="o">=</span>biometric,bio-face,bio-fingerprint
+</code></pre></div>
+<p><code>Nexid:Modules=biometrics</code> selects every biometric module (Aspire, Compose, Swarm <code>select-modules.py</code>, Helm and Kustomize). In Aspire, <code>--Nexid:Biometrics=false</code> turns them all off.</p>
+<figure class="figure" id="dgm-1"><div class="diagram"><pre class="mermaid">flowchart LR
+    B[Browser: login, MFA, account pages] --&gt;|/api/auth/biometric/&amp;lt;modality&amp;gt;/**&lt;br/&gt;/api/auth/biometric/options&lt;br/&gt;/api/account/biometrics/**| G[Gateway]
+    A[Application back end] --&gt;|/v1/biometrics/**&lt;br/&gt;Bearer token, audience nexid-biometrics| G
+    C[Admin console] --&gt;|/api/admin/biometrics/**| G
+    G --&gt; BIO[biometric]
+    G --&gt; S[bio-subjects]
+    G --&gt; M[bio-face · bio-fingerprint · …]
+    BIO --&gt;|enrollment relay| S
+    BIO --&gt;|enrollment relay| M
+    M --&gt;|internal/login-options| BIO
+    M --&gt;|sign-in assertion| SES
+    S -- BiometricSubjectRegistered / StatusChanged / Deleted --&gt; M
+    M -- BiometricEnrolled / Removed --&gt; BIO
+    BIO -- FactorEnrolled / FactorRemoved --&gt; SES[session]
+</pre></div></figure>
+<h2 id="models"><a class="anchor" href="#models" aria-hidden="true">#</a>Models</h2>
+<p>The face service uses SCRFD (detection), ArcFace (recognition) and MiniFASNet (passive liveness) on ONNX Runtime; fingerprint uses SourceAFIS and needs no model. The other modalities run a configurable ONNX embedding model. <strong>Models are not shipped.</strong> Put the <code>.onnx</code> files in <code>src/Services/Bio.&lt;Modality&gt;/Nexid.Bio.&lt;Modality&gt;.Api/models/</code> before you build the image (each folder's <code>README.md</code> names the files and their licences), or mount a directory at <code>/app/models</code>. A modality without its model starts, reports itself unavailable (<code>available: false</code> in its capabilities and in Admin → Biometrics) and refuses captures with <code>503</code>.</p>
+<p>Each modality is configured under <code>Nexid:Biometrics</code> (<code>Policy</code>, <code>Engine</code>, <code>Imaging</code>, <code>Gallery</code>, <code>TemplateProtection</code>, <code>Api</code>); the defaults are in its <code>appsettings.json</code>.</p>
+<h2 id="template-keys"><a class="anchor" href="#template-keys" aria-hidden="true">#</a>Template keys</h2>
+<p>Templates are encrypted with AES-256-GCM. The associated data binds each template to its organisation, subject, modality, finger/eye/hand and algorithm, so a template copied to another row, subject or organisation does not decrypt. <strong>Each modality service has its own keyring</strong>; never share a key between services.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Platform</th>
+<th>Where the key comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Development (Aspire, Compose)</td>
+<td><code>appsettings.Development.json</code> of each modality service (a public development key).</td>
+</tr>
+<tr class="even">
+<td>Swarm</td>
+<td>Docker secret <code>nexid_bio_&lt;modality&gt;_key_&lt;id&gt;</code>, loaded by <code>swarm-entrypoint.sh</code> from <code>BIO_TEMPLATE_KEY_FILE</code> and <code>BIO_TEMPLATE_KEY_ID</code>.</td>
+</tr>
+<tr class="odd">
+<td>Kubernetes</td>
+<td>Secret <code>nexid-biometric-keys</code> (key = modality slug), used as key id <code>k1</code>.</td>
+</tr>
+<tr class="even">
+<td>Anything else</td>
+<td><code>Nexid__Biometrics__TemplateProtection__ActiveKeyId</code> and <code>Nexid__Biometrics__TemplateProtection__Keys__&lt;id&gt;</code> (base64, 32 bytes).</td>
+</tr>
+</tbody>
+</table></div>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code>openssl<span class="w"> </span>rand<span class="w"> </span>-base64<span class="w"> </span><span class="m">32</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>docker<span class="w"> </span>secret<span class="w"> </span>create<span class="w"> </span>nexid_bio_face_key_2026a<span class="w"> </span>-
+</code></pre></div>
+<p><strong>Rotation.</strong> Add the new key and make it active, keep the old one (Swarm: <code>BIO_TEMPLATE_PREVIOUS_KEYS_FILE</code> with lines <code>&lt;id&gt;=&lt;base64&gt;</code>; Kubernetes: <code>extraEnv</code>) and restart the modality. The key belongs to the service, not to an organisation, so each modality re-encrypts the templates of <strong>every</strong> organisation itself: a background worker (one replica at a time, under a database lease) re-encrypts templates still on an older key every <code>Nexid:Biometrics:TemplateProtection:RewrapInterval</code> (default <code>00:10:00</code>; <code>00:00:00</code> turns it off). Each template stays bound to its own organisation, subject and position. An organisation's administrator can also re-encrypt their own organisation at once: Admin → Biometrics → <em>Re-encrypt</em>, or <code>POST /api/admin/biometrics/&lt;modality&gt;/keys/rewrap?batchSize=500</code> until <code>remaining</code> is <code>0</code>. Remove the old key once no template uses it (the worker logs any template it cannot decrypt).</p>
+<h2 id="biometric-sign-in"><a class="anchor" href="#biometric-sign-in" aria-hidden="true">#</a>Biometric sign-in</h2>
+<p>Admin → <strong>Biometric sign-in</strong> sets the organisation's policy. It is off until enabled.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Modalities</td>
+<td>Which biometrics users may enroll and use (only deployed modalities are listed).</td>
+</tr>
+<tr class="even">
+<td>User name + biometric (1:1)</td>
+<td>First factor: the user types a user name, then presents the biometric (<code>POST /api/auth/biometric/&lt;modality&gt;/sign-in</code>).</td>
+</tr>
+<tr class="odd">
+<td>Biometric as the second factor</td>
+<td>After a password, LDAP, social or SAML sign-in the MFA page offers each enrolled biometric (<code>biometric:&lt;modality&gt;</code>).</td>
+</tr>
+<tr class="even">
+<td>Biometric alone (1:N)</td>
+<td>First factor without a user name (<code>/identify</code>). The best candidate must be a user and beat the next one by the <em>margin</em>; otherwise sign-in is refused. Use it on shared, supervised devices.</td>
+</tr>
+<tr class="odd">
+<td>Liveness</td>
+<td>Refuse matches whose capture carried no liveness score where the modality has a detector (face).</td>
+</tr>
+<tr class="even">
+<td>Self-service enrollment</td>
+<td>Users enroll from Account → Security; otherwise administrators enroll at a supervised station (Admin → Biometric subjects).</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every modality service signs users in itself, so each one has the same three endpoints under its own prefix:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Endpoint</th>
+<th>Body (multipart)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>POST /api/auth/biometric/&lt;modality&gt;/sign-in</code></td>
+<td><code>login</code>, <code>images</code></td>
+<td>First-factor assertion (user name + biometric, 1:1)</td>
+</tr>
+<tr class="even">
+<td><code>POST /api/auth/biometric/&lt;modality&gt;/mfa</code></td>
+<td><code>pendingToken</code>, <code>images</code></td>
+<td>Second-factor assertion for a pending sign-in or a step-up</td>
+</tr>
+<tr class="odd">
+<td><code>POST /api/auth/biometric/&lt;modality&gt;/identify</code></td>
+<td><code>images</code></td>
+<td>First-factor assertion for the one user the 1:N search finds</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pass the returned <code>assertion</code> to <code>POST /api/session/establish</code> (or continue the pending sign-in), exactly as with a password or passkey. Each service reads the organisation's policy from the biometric service on every attempt (<code>/internal/login-options</code>); when that service is not deployed or does not answer, biometric sign-in is refused. <code>GET /api/auth/biometric/options</code> tells a login page what to offer.</p>
+<p>How it fits the sign-in protocol:</p>
+<ul>
+<li>Biometrics are <em>something you are</em>. A modality service asserts <code>amr</code> <code>bio</code> plus its own RFC 8176 value where one exists (<code>bio-face</code> → <code>face</code>, <code>bio-fingerprint</code> → <code>fpt</code>, <code>bio-iris</code> → <code>iris</code>, <code>bio-retina</code> → <code>retina</code>), at stage <strong>First</strong> (primary, identify-only) or <strong>Second</strong> (MFA) — never a complete sign-in on its own. The session service rejects a modality asserting any other modality's <code>amr</code>.</li>
+<li>After a biometric first factor, the session service asks for a second factor <strong>of another kind</strong> (passkey, authenticator app) when the user has one; it never offers another biometric.</li>
+<li>First-factor failures all answer <code>401 invalid_biometric</code> with the same message (unknown user, not enrolled, no match, poor capture, lockout) so the endpoint cannot be used to learn who is enrolled. The reason is in the audit log (<code>user.login.failed</code>, <code>data.method = biometric</code>).</li>
+<li>Each modality locks a subject out after <code>Policy:MaxFailedVerifications</code> failures within <code>Policy:LockoutWindow</code>.</li>
+<li>An application allows biometric sign-in with the <strong>Biometric</strong> login method (<code>LoginMethodsDomain.Biometric</code>). New applications allow every method; applications saved before 1.6 keep their list, so tick <em>Biometric</em> where wanted.</li>
+<li>Adding a biometric when another is already enrolled, and removing one, need a second factor in the session (<code>step_up_required</code>). An administrator's <strong>MFA reset</strong> deletes the user's biometric subject, and so every template.</li>
+<li>Disabling a user suspends their subject in every modality; erasing a user (privacy) deletes it.</li>
+</ul>
+<h2 id="biometric-api-for-applications"><a class="anchor" href="#biometric-api-for-applications" aria-hidden="true">#</a>Biometric API for applications</h2>
+<p>Applications call <code>/v1/biometrics/**</code> with Nexid access tokens. Create an OAuth application of kind <em>Machine</em> (or use a user's token) and allow the scopes under <strong>Biometric API (audience nexid-biometrics)</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Scope</th>
+<th>Allows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>biometrics.read</code></td>
+<td>Read subjects, capabilities and template metadata</td>
+</tr>
+<tr class="even">
+<td><code>biometrics.enroll</code></td>
+<td>Register subjects, enroll, delete a template</td>
+</tr>
+<tr class="odd">
+<td><code>biometrics.verify</code></td>
+<td>1:1 verification</td>
+</tr>
+<tr class="even">
+<td><code>biometrics.identify</code></td>
+<td>1:N identification</td>
+</tr>
+<tr class="odd">
+<td><code>biometrics.admin</code></td>
+<td>All of the above, plus suspend, delete and erase</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Route</th>
+<th>Service</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>POST /v1/biometrics/subjects</code> · <code>GET /v1/biometrics/subjects[/{id}]</code> · <code>GET /v1/biometrics/subjects/lookup?externalId=</code> · <code>PATCH /v1/biometrics/subjects/{id}[/status]</code> · <code>DELETE /v1/biometrics/subjects/{id}</code> · <code>GET /v1/biometrics/subjects/{id}/templates</code></td>
+<td><code>bio-subjects</code></td>
+</tr>
+<tr class="even">
+<td><code>GET /v1/biometrics/modalities</code></td>
+<td><code>bio-subjects</code> (capabilities of every modality)</td>
+</tr>
+<tr class="odd">
+<td><code>GET /v1/biometrics/&lt;modality&gt;/capabilities</code> · <code>POST …/subjects/{id}/enrollments</code> · <code>POST …/subjects/{id}/verifications</code> · <code>POST …/identifications</code> · <code>GET …/subjects/{id}/templates</code> · <code>DELETE …/subjects/{id}/templates/{templateId}</code> · <code>DELETE …/subjects/{id}</code></td>
+<td><code>bio-&lt;modality&gt;</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Captures are <code>multipart/form-data</code>: <code>images</code> (1–32 JPEG, PNG, BMP or WebP files, 10 MB each), <code>position</code> (finger, eye, hand or ear where required), <code>source</code> (<code>Camera</code>, <code>Scanner</code>, <code>Upload</code>, <code>Video</code>). Ready-made clients for 13 platforms are in <a href="../../../../examples/biometrics/README.md"><code>examples/biometrics</code></a>.</p>
+<p><strong>Upload size.</strong> The gateway accepts request bodies up to Kestrel's default of 30 MB, and the ingress example (<code>nginx.ingress.kubernetes.io/proxy-body-size</code>) 8 MB. Raise them for many-frame captures (gait sends up to 32 frames).</p>
+<h2 id="privacy-and-audit"><a class="anchor" href="#privacy-and-audit" aria-hidden="true">#</a>Privacy and audit</h2>
+<ul>
+<li>Images are processed in memory and never stored; only encrypted templates are. Data-subject exports list template metadata (modality, position, quality, date), never template data.</li>
+<li>Every enrollment, verification, identification, deletion and key rotation is in the audit log as <code>biometric.&lt;operation&gt;</code> with the actor (<code>user:</code>, <code>client:</code> or <code>service:</code>), decision, score and threshold.</li>
+<li>Metrics: meter <code>Nexid.Biometrics</code> (operations by modality and outcome, durations).</li>
+</ul>
+</article>
+    <nav class="pager"><a class="prev" href="observability.html"><small>Previous</small>Logging, monitoring and alerts</a><span></span></nav>
+    <footer class="sitefoot"><span>Nexid 1.6.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../../guides/server/biometrics.md">View source</a></span></footer>
+  </main>
+  <aside class="pagetoc" aria-label="On this page"><div class="pagetoc-title">On this page</div><ul class="toc-list"><li><a href="#services">Services</a></li><li><a href="#models">Models</a></li><li><a href="#template-keys">Template keys</a></li><li><a href="#biometric-sign-in">Biometric sign-in</a></li><li><a href="#biometric-api-for-applications">Biometric API for applications</a></li><li><a href="#privacy-and-audit">Privacy and audit</a></li></ul></aside>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

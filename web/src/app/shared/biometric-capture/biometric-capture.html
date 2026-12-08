@@ -1,0 +1,40 @@
+<div class="capture stack-sm">
+  <p class="small muted">{{ info().hint | t }}</p>
+  @if (cameraOn()) {
+    <div class="viewport" [class.mirror]="info().facing === 'user'">
+      <video #video autoplay muted playsinline></video>
+      @if (modality() === 'face') {
+        <div class="oval" aria-hidden="true"></div>
+      }
+    </div>
+    <div class="row">
+      <button class="btn primary" type="button" (click)="capture()" [disabled]="disabled() || capturing()">
+        {{ capturing() ? ('Hold still…' | t) : (action() | t) }}
+      </button>
+      <button class="btn ghost" type="button" (click)="cancel()">{{ 'Cancel' | t }}</button>
+    </div>
+  } @else {
+    <div class="row">
+      @if (info().camera && cameraSupported) {
+        <button class="btn primary" type="button" (click)="start()" [disabled]="disabled()">
+          {{ 'Use the camera' | t }}
+        </button>
+      }
+      <label class="btn" [class.primary]="!info().camera" [class.disabled]="disabled()">
+        {{ info().camera ? ('Upload an image' | t) : ('Choose scanner image' | t) }}
+        <input
+          type="file"
+          accept="image/jpeg,image/png,image/bmp,image/webp"
+          [multiple]="info().frames > 1"
+          (change)="upload($event)"
+          [disabled]="disabled()"
+          hidden
+        />
+      </label>
+      <button class="btn ghost" type="button" (click)="cancel()">{{ 'Cancel' | t }}</button>
+    </div>
+  }
+  @if (cameraError(); as e) {
+    <p class="small error-text">{{ e | t }}</p>
+  }
+</div>

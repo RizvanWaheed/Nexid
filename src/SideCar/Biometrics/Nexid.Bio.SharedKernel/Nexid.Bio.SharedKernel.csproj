@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Domain layer shared by the biometric services: modalities, positions, capture rules, templates and subject replicas. No framework dependencies. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\Authentication\Nexid.Auth.SharedKernel\Nexid.Auth.SharedKernel.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Nexid.Bio.Tests" />
+  </ItemGroup>
+</Project>

@@ -83,6 +83,11 @@ kerberos:
   # -- Secret with http.keytab (HTTP/<host>@REALM) and krb5.conf.
   secretName: nexid-kerberos
 
+biometrics:
+  # -- Secret with one AES-256 template key (base64) per biometric modality service, key = modality
+  #   (face, fingerprint, iris, palm-print, retina, finger-vein, palm-vein, hand-geometry, ear, gait). Used as key id k1.
+  keysSecret: nexid-biometric-keys
+
 cache:
   redis:
     # -- A single in-cluster Redis without persistence, for evaluation. Production: false, and set cache.settings.

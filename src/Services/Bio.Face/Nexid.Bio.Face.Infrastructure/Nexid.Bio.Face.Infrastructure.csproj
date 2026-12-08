@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- SCRFD face detection, ArcFace embedding and MiniFASNet passive liveness on ONNX Runtime. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\SideCar\Biometrics\Nexid.Bio.Infrastructure\Nexid.Bio.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Nexid.Bio.Tests" />
+  </ItemGroup>
+</Project>

@@ -14,6 +14,8 @@ CATALOG = ROOT / "src/SideCar/Common/Nexid.Common.Application/Deployment/ModuleC
 IGNORED = {"postgres", "sqlserver", "oracle", "mysql"}
 CORE_ONLY = "core"
 AUTHZ = "authz"
+BIOMETRICS = "biometrics"
+GROUPS = {AUTHZ: "Authorization", BIOMETRICS: "Biometrics"}
 
 
 def catalog() -> dict[str, dict]:
@@ -50,9 +52,9 @@ def resolve(selection: str, modules: dict[str, dict]) -> set[str] | None:
 
     unknown = []
     for n in names:
-        if n == AUTHZ:
+        if n in GROUPS:
             for m, d in modules.items():
-                if d["kind"] == "Authorization":
+                if d["kind"] == GROUPS[n]:
                     add(m)
         elif n in modules:
             add(n)

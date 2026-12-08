@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!-- xUnit.net v3: the test project is a self-hosted executable run by Microsoft.Testing.Platform (global.json). -->
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+  <!-- The biometric building blocks, the subject registry and the engines; service Api projects are checked as source. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SideCar\Biometrics\Nexid.Bio.Infrastructure\Nexid.Bio.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Services\Bio.Subjects\Nexid.Bio.Subjects.Infrastructure\Nexid.Bio.Subjects.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Services\Bio.Face\Nexid.Bio.Face.Infrastructure\Nexid.Bio.Face.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Services\Bio.Fingerprint\Nexid.Bio.Fingerprint.Infrastructure\Nexid.Bio.Fingerprint.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

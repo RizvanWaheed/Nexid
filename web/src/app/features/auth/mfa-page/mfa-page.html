@@ -71,6 +71,15 @@
           <button class="btn primary block" (click)="securityKey()" [disabled]="busy()">
             {{ 'Use your security key or passkey' | t }}
           </button>
+        } @else if (method().startsWith('biometric:')) {
+          @let m = method();
+          <nx-biometric-capture
+            [modality]="modalityOf(m)"
+            [action]="'Verify' | t"
+            [disabled]="busy()"
+            (captured)="biometric(m, $event)"
+            (cancelled)="error.set(null)"
+          />
         }
 
         @if (choices().length > 1) {
@@ -78,7 +87,11 @@
             <span class="muted">{{ 'Other options' | t }}</span>
             @for (m of choices(); track m) {
               @if (m !== method()) {
-                <a href="" (click)="$event.preventDefault(); choose(m)">{{ labels[m] | t }}</a>
+                <a href="" (click)="$event.preventDefault(); choose(m)">{{
+                  m.startsWith('biometric:')
+                    ? ('Use {modality}' | t: { modality: (modalityName(m) | t) })
+                    : (labels[m] | t)
+                }}</a>
               }
             }
           </div>

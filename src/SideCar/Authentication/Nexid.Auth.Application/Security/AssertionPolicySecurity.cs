@@ -6,6 +6,8 @@ namespace Nexid.Auth.Security;
 /// </summary>
 public static class AssertionPolicySecurity
 {
+    private static HashSet<AssertionStageSecurity> Biometric => [AssertionStageSecurity.First, AssertionStageSecurity.Second];
+
     private static readonly Dictionary<string, (HashSet<string> Amr, HashSet<AssertionStageSecurity> Stages)> Map = new(StringComparer.Ordinal)
     {
         [TokenIssuersSecurity.For(ServiceNames.Password)] = (["pwd"], [AssertionStageSecurity.First]),
@@ -15,6 +17,19 @@ public static class AssertionPolicySecurity
         [TokenIssuersSecurity.For(ServiceNames.Kerberos)] = (["kerberos"], [AssertionStageSecurity.First]),
         [TokenIssuersSecurity.For(ServiceNames.Totp)] = (["otp"], [AssertionStageSecurity.Second]),
         [TokenIssuersSecurity.For(ServiceNames.Passkey)] = (["hwk", "mfa"], [AssertionStageSecurity.Second, AssertionStageSecurity.Complete]),
+        // Biometrics are something-you-are: a first factor (primary 1:1 or identify-only 1:N) or a second factor, never a
+        // complete sign-in on their own (NIST SP 800-63B §5.2.3 requires them to be bound to another authenticator).
+        // Each modality service signs in with its own modality only: bio-face cannot assert a fingerprint.
+        [TokenIssuersSecurity.For(ServiceNames.BioFace)] = (["bio", "face"], Biometric),
+        [TokenIssuersSecurity.For(ServiceNames.BioFingerprint)] = (["bio", "fpt"], Biometric),
+        [TokenIssuersSecurity.For(ServiceNames.BioIris)] = (["bio", "iris"], Biometric),
+        [TokenIssuersSecurity.For(ServiceNames.BioRetina)] = (["bio", "retina"], Biometric),
+        [TokenIssuersSecurity.For(ServiceNames.BioPalmPrint)] = (["bio"], Biometric),
+        [TokenIssuersSecurity.For(ServiceNames.BioFingerVein)] = (["bio"], Biometric),
+        [TokenIssuersSecurity.For(ServiceNames.BioPalmVein)] = (["bio"], Biometric),
+        [TokenIssuersSecurity.For(ServiceNames.BioHandGeometry)] = (["bio"], Biometric),
+        [TokenIssuersSecurity.For(ServiceNames.BioEar)] = (["bio"], Biometric),
+        [TokenIssuersSecurity.For(ServiceNames.BioGait)] = (["bio"], Biometric),
     };
 
     public static IReadOnlyCollection<string> TrustedIssuers => Map.Keys;

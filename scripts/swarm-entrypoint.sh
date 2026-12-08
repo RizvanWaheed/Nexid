@@ -22,4 +22,20 @@ if [ -n "${NEXID_DB_PASSWORD_FILE:-}" ] && [ -f "$NEXID_DB_PASSWORD_FILE" ]; the
     fi
   done
 fi
+# Biometric modality services: the active template key (and retired keys still needed until templates are rewrapped).
+#   BIO_TEMPLATE_KEY_FILE + BIO_TEMPLATE_KEY_ID      the key new templates are encrypted with
+#   BIO_TEMPLATE_PREVIOUS_KEYS_FILE                  optional, lines "<id>=<base64 key>" of older keys
+if [ -n "${BIO_TEMPLATE_KEY_FILE:-}" ] && [ -f "$BIO_TEMPLATE_KEY_FILE" ]; then
+  id="${BIO_TEMPLATE_KEY_ID:?BIO_TEMPLATE_KEY_ID is required with BIO_TEMPLATE_KEY_FILE}"
+  Nexid__Biometrics__TemplateProtection__ActiveKeyId="$id"
+  export Nexid__Biometrics__TemplateProtection__ActiveKeyId
+  export "Nexid__Biometrics__TemplateProtection__Keys__$id=$(tr -d '\r\n' < "$BIO_TEMPLATE_KEY_FILE")"
+fi
+if [ -n "${BIO_TEMPLATE_PREVIOUS_KEYS_FILE:-}" ] && [ -f "$BIO_TEMPLATE_PREVIOUS_KEYS_FILE" ]; then
+  while IFS='=' read -r id key || [ -n "$id" ]; do
+    id="$(printf '%s' "$id" | tr -d '\r ')"; key="$(printf '%s' "$key" | tr -d '\r ')"
+    case "$id" in ''|\#*) continue ;; esac
+    export "Nexid__Biometrics__TemplateProtection__Keys__$id=$key"
+  done < "$BIO_TEMPLATE_PREVIOUS_KEYS_FILE"
+fi
 exec dotnet "$APP_DLL"

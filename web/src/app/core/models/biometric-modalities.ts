@@ -1,0 +1,86 @@
+import { tk } from '../i18n';
+import { BiometricModalityInfo } from './biometric-modality-info';
+
+/** The modality services, in display order. Unknown slugs fall back to an image upload. */
+export const BIOMETRIC_MODALITIES: readonly BiometricModalityInfo[] = [
+  {
+    slug: 'face',
+    label: tk('Face'),
+    camera: true,
+    facing: 'user',
+    frames: 3,
+    hint: tk('Look at the camera in good, even light. Remove sunglasses or a mask.'),
+  },
+  {
+    slug: 'fingerprint',
+    label: tk('Fingerprint'),
+    camera: false,
+    facing: 'environment',
+    frames: 1,
+    hint: tk('Scan your finger with the fingerprint reader, then choose the image it saved.'),
+  },
+  {
+    slug: 'iris',
+    label: tk('Iris'),
+    camera: true,
+    facing: 'user',
+    frames: 2,
+    hint: tk('Hold the iris camera close to one eye and keep it open.'),
+  },
+  {
+    slug: 'palm-print',
+    label: tk('Palm print'),
+    camera: true,
+    facing: 'environment',
+    frames: 1,
+    hint: tk('Show your open palm to the camera, fingers apart.'),
+  },
+  {
+    slug: 'retina',
+    label: tk('Retina'),
+    camera: false,
+    facing: 'environment',
+    frames: 1,
+    hint: tk('Use the retinal scanner, then choose the image it saved.'),
+  },
+  {
+    slug: 'finger-vein',
+    label: tk('Finger vein'),
+    camera: false,
+    facing: 'environment',
+    frames: 1,
+    hint: tk('Place your finger in the vein reader, then choose the image it saved.'),
+  },
+  {
+    slug: 'palm-vein',
+    label: tk('Palm vein'),
+    camera: false,
+    facing: 'environment',
+    frames: 1,
+    hint: tk('Hold your palm over the vein reader, then choose the image it saved.'),
+  },
+  {
+    slug: 'hand-geometry',
+    label: tk('Hand geometry'),
+    camera: true,
+    facing: 'environment',
+    frames: 1,
+    hint: tk('Place your hand flat, fingers apart, fully in view.'),
+  },
+  {
+    slug: 'ear',
+    label: tk('Ear'),
+    camera: true,
+    facing: 'environment',
+    frames: 2,
+    hint: tk('Turn your head so one ear fills the frame.'),
+  },
+  {
+    slug: 'gait',
+    label: tk('Gait'),
+    camera: true,
+    facing: 'environment',
+    frames: 16,
+    hint: tk('Walk across the camera view at a normal pace.'),
+  },
+];

@@ -17,7 +17,7 @@ public sealed partial class AspireAppHostTestsHosting
     private static readonly string AppHost = File.ReadAllText(Path.Combine(Root, "src", "Aspire", "Nexid.AppHost", "AppHost.cs"));
 
     // \b keeps AuthzService("rbac", …) out: those are matched by AuthzServiceCall.
-    [GeneratedRegex("""\bService\("(?<name>[a-z]+)", "(?<path>[^"]+\.csproj)"\)""")]
+    [GeneratedRegex("""\bService\("(?<name>[a-z-]+)", "(?<path>[^"]+\.csproj)"\)""")]
     private static partial Regex ServiceCall();
 
     private static Dictionary<string, string> Orchestrated() =>

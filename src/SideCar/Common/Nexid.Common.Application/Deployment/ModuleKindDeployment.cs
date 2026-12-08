@@ -17,4 +17,6 @@ public enum ModuleKindDeployment
 
     /// <summary>The authorization decision point or one of its access-control models.</summary>
     Authorization,
+    /// <summary>Biometrics: the subject registry, one service per modality (face, fingerprint, iris…) and biometric sign-in.</summary>
+    Biometrics,
 }

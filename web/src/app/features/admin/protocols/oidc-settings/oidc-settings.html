@@ -70,6 +70,56 @@
           </label>
         </div>
       </fieldset>
+      <fieldset class="stack-sm">
+        <legend class="small muted">{{ 'Biometric API (audience nexid-biometrics)' | t }}</legend>
+        <div class="row">
+          <label class="check small">
+            <input
+              type="checkbox"
+              name="bir"
+              [(ngModel)]="form.authz['biometrics.read']"
+              [disabled]="!store.isAdmin()"
+            />
+            <span>{{ 'biometrics.read — read subjects and template metadata' | t }}</span>
+          </label>
+          <label class="check small">
+            <input
+              type="checkbox"
+              name="bie"
+              [(ngModel)]="form.authz['biometrics.enroll']"
+              [disabled]="!store.isAdmin()"
+            />
+            <span>{{ 'biometrics.enroll — register subjects and enroll' | t }}</span>
+          </label>
+          <label class="check small">
+            <input
+              type="checkbox"
+              name="biv"
+              [(ngModel)]="form.authz['biometrics.verify']"
+              [disabled]="!store.isAdmin()"
+            />
+            <span>{{ 'biometrics.verify — verify a person (1:1)' | t }}</span>
+          </label>
+          <label class="check small">
+            <input
+              type="checkbox"
+              name="bii"
+              [(ngModel)]="form.authz['biometrics.identify']"
+              [disabled]="!store.isAdmin()"
+            />
+            <span>{{ 'biometrics.identify — identify people (1:N)' | t }}</span>
+          </label>
+          <label class="check small">
+            <input
+              type="checkbox"
+              name="bia"
+              [(ngModel)]="form.authz['biometrics.admin']"
+              [disabled]="!store.isAdmin()"
+            />
+            <span>{{ 'biometrics.admin — manage subjects and templates' | t }}</span>
+          </label>
+        </div>
+      </fieldset>
       <div class="small stack-sm">
         <div>
           <span class="muted">{{ 'Discovery:' | t }}</span>

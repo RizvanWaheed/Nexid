@@ -1,0 +1,23 @@
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1rem;
+  align-items: start;
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+.clickable {
+  cursor: pointer;
+}
+tr.selected td {
+  background: var(--gray-50, #f9fafb);
+}
+.wrap {
+  flex-wrap: wrap;
+}
+.field.inline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}

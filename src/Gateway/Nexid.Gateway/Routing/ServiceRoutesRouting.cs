@@ -103,6 +103,21 @@ public static class ServiceRoutesRouting
         new($"/v1/abac/{Rest}", ServiceNames.AuthzAbac),
         new("/v1/rebac/check", ServiceNames.AuthzRebac, Order: -10, RateLimit: RateLimitPoliciesSecurity.Check),
         new($"/v1/rebac/{Rest}", ServiceNames.AuthzRebac),
+
+        // Biometrics. Each modality service signs users in itself (/api/auth/biometric/<modality>/sign-in|mfa|identify);
+        // the biometric service owns the policy (/api/auth/biometric/options) and self-service enrollment, which it relays.
+        // The admin console talks to the registry and the modalities directly. /v1/biometrics/** is the machine API
+        // (bearer tokens with audience nexid-biometrics), like the authorization API above.
+        .. ServiceNames.BioModalities.Select(service => new RouteSpecRouting(
+            $"/api/auth/biometric/{service["bio-".Length..]}/{Rest}", service, Order: -10, RateLimit: RateLimitPoliciesSecurity.Auth)),
+        new($"/api/auth/biometric/{Rest}", ServiceNames.Biometric, RateLimit: RateLimitPoliciesSecurity.Auth),
+        new($"/api/account/biometrics/{Rest}", ServiceNames.Biometric, RateLimit: RateLimitPoliciesSecurity.Auth),
+        new($"/api/admin/biometrics/policy/{Rest}", ServiceNames.Biometric, Order: -10),
+        new($"/api/admin/biometrics/subjects/{Rest}", ServiceNames.BioSubjects, Order: -10),
+        new($"/v1/biometrics/subjects/{Rest}", ServiceNames.BioSubjects, Order: -10),
+        new($"/v1/biometrics/modalities/{Rest}", ServiceNames.BioSubjects, Order: -10),
+        .. ServiceNames.BioModalities.Select(service => new RouteSpecRouting($"/api/admin/biometrics/{service["bio-".Length..]}/{Rest}", service)),
+        .. ServiceNames.BioModalities.Select(service => new RouteSpecRouting($"/v1/biometrics/{service["bio-".Length..]}/{Rest}", service)),
     ];
 
     /// <summary>Routes of the deployed modules only; the others answer 404 "not deployed" (<see cref="NotDeployed"/>).</summary>
