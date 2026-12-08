@@ -1,7 +1,7 @@
 {{/*
 Module resolution, the same rules as DeployedModulesDeployment.Parse (src/SideCar/Common/…/Deployment):
 not set, "*" or "all" = everything; otherwise the core plus the named modules and what they require ("authz" = every
-authorization module; "core" and database names select nothing). Unknown names fail the render.
+authorization module, "biometrics" = every biometric module; "core" and database names select nothing). Unknown names fail the render.
 Returns JSON: {"everything": bool, "deployed": [names], "value": "<Nexid__Modules>"}.
 */}}
 {{- define "nexid.modules" -}}
@@ -29,11 +29,15 @@ Returns JSON: {"everything": bool, "deployed": [names], "value": "<Nexid__Module
       {{- range $n := $catalog.order -}}
         {{- if eq (get $catalog.modules $n).kind "Authorization" -}}{{- $_ := set $deployed $n true -}}{{- end -}}
       {{- end -}}
+    {{- else if eq $name "biometrics" -}}
+      {{- range $n := $catalog.order -}}
+        {{- if eq (get $catalog.modules $n).kind "Biometrics" -}}{{- $_ := set $deployed $n true -}}{{- end -}}
+      {{- end -}}
     {{- else if hasKey $catalog.modules $name -}}
       {{- $_ := set $deployed $name true -}}
       {{- range $r := (get $catalog.modules $name).requires -}}{{- $_ := set $deployed $r true -}}{{- end -}}
     {{- else -}}
-      {{- fail (printf "modules: unknown module %q. Known: %s; or authz, core, *." $name (join ", " $catalog.order)) -}}
+      {{- fail (printf "modules: unknown module %q. Known: %s; or authz, biometrics, core, *." $name (join ", " $catalog.order)) -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
@@ -70,10 +74,10 @@ app.kubernetes.io/name: {{ .name }}
 app.kubernetes.io/part-of: nexid
 {{- end -}}
 
-{{/* Secret name for a role of files/services.yaml: main, oidcSigning, ldapsCert, kerberos. Context: dict "root" $ "role" <role>. */}}
+{{/* Secret name for a role of files/services.yaml: main, oidcSigning, ldapsCert, kerberos, biometrics. Context: dict "root" $ "role" <role>. */}}
 {{- define "nexid.secretName" -}}
 {{- $v := .root.Values -}}
-{{- $names := dict "main" $v.secrets.existingSecret "oidcSigning" $v.oidcSigning.secretName "ldapsCert" $v.ldapServer.certificateSecret "kerberos" $v.kerberos.secretName -}}
+{{- $names := dict "main" $v.secrets.existingSecret "oidcSigning" $v.oidcSigning.secretName "ldapsCert" $v.ldapServer.certificateSecret "kerberos" $v.kerberos.secretName "biometrics" $v.biometrics.keysSecret -}}
 {{- required (printf "no secret name for %s" .role) (get $names .role) -}}
 {{- end -}}
 

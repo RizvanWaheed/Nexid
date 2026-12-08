@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexid 1.6.0 - Nexid 1.6.0</title>
+<meta name="description" content="Biometrics — face, fingerprint, iris, palm print, retina, finger vein, palm vein, hand geometry, ear and gait as twelve new deployable modules on the identity building blocks. Biometric sign-in (user name + biometric, biometric second factor, identify-only), self-service and supervised enrollment, admin console pages, OAuth scopes biometrics.* with audience nexid-biometrics for the /v1/biometrics API, biometric API clients for 13 platforms in examples/biometrics. Multi-tenancy review with platform-wide template re-encryption, tenant-isolation and routing tests, complete biometric clients. Fix — keyed read-side ports of every service.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/highlight.css">
+<script src="../assets/js/search-index.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="kind-release-notes" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../index.html">Documentation</a><a href="../guides/index.html">Guides</a><a href="../diagrams/index.html">Diagrams</a><a href="../reference/admin-rest-api.html">API</a><a href="../configuration/index.html">Configuration</a><a href="1.6.0.html" class="active">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.6.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="book-layout">
+  <aside class="booktoc" id="sidenav" aria-label="Table of contents">
+    <div class="booktoc-head"><div class="booktoc-product">Nexid 1.6.0</div><div class="booktoc-title">Nexid 1.6.0</div>
+      <input type="search" class="toc-filter" placeholder="Filter contents" aria-label="Filter table of contents"></div>
+    <ul class="toc-list numbered"><li><a href="#biometrics">Biometrics</a></li><li><a href="#biometric-sign-in">Biometric sign-in</a></li><li><a href="#multi-tenancy-review">Multi-tenancy review</a></li><li><a href="#tests">Tests</a></li><li><a href="#client-examples">Client examples</a></li><li><a href="#deployment">Deployment</a></li><li><a href="#fixes">Fixes</a></li></ul>
+  </aside>
+  <main id="main" class="book-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Documentation</a><span class="sep">›</span><span>Release notes</span></nav>
+    <header class="book-head"><div class="book-product">Nexid 1.6.0</div><h1>Nexid 1.6.0</h1><p class="lead">Biometrics — face, fingerprint, iris, palm print, retina, finger vein, palm vein, hand geometry, ear and gait as twelve new deployable modules on the identity building blocks. Biometric sign-in (user name + biometric, biometric second factor, identify-only), self-service and supervised enrollment, admin console pages, OAuth scopes biometrics.* with audience nexid-biometrics for the /v1/biometrics API, biometric API clients for 13 platforms in examples/biometrics. Multi-tenancy review with platform-wide template re-encryption, tenant-isolation and routing tests, complete biometric clients. Fix — keyed read-side ports of every service.</p></header>
+    <article class="content book"><h2 id="biometrics"><a class="anchor" href="#biometrics" aria-hidden="true">#</a>Biometrics</h2>
+<p>The Nexid Biometrics platform is merged into Nexid and re-platformed on its building blocks. Twelve modules, all optional (<code>Nexid:Modules</code>, Compose profiles, Helm, Kustomize, Swarm <code>select-modules.py</code>; <code>biometrics</code> selects them all):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Module</th>
+<th>Service</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>biometric</code></td>
+<td><code>src/Services/Auth.Biometric</code>: biometric sign-in, MFA, self-service enrollment, the organisation's biometric login policy.</td>
+</tr>
+<tr class="even">
+<td><code>bio-subjects</code></td>
+<td><code>src/Services/Bio.Subjects</code>: the subject registry.</td>
+</tr>
+<tr class="odd">
+<td><code>bio-face</code> … <code>bio-gait</code></td>
+<td><code>src/Services/Bio.&lt;Modality&gt;</code>: one service per modality (face with passive liveness, fingerprint with SourceAFIS, eight configurable ONNX modalities).</td>
+</tr>
+</tbody>
+</table></div>
+<p>Shared building blocks are in <code>src/SideCar/Biometrics</code> (<code>Nexid.Bio.SharedKernel</code>, <code>.Application</code>, <code>.Infrastructure</code>, <code>.Web</code>, <code>.Modality</code>), tested by the new <code>tests/Nexid.Bio.Tests</code>.</p>
+<p>What changed against the standalone Nexid Biometrics:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Standalone</th>
+<th>In Nexid</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>One database per service, migrations projects</td>
+<td>The Nexid database, schema <code>bio_&lt;modality&gt;</code> (table prefix on MySQL/Oracle), created like every Nexid schema</td>
+</tr>
+<tr class="even">
+<td>RabbitMQ (<code>SubjectRegistered</code>, …)</td>
+<td>The Nexid outbox bus: <code>BiometricSubjectRegisteredEvents</code>, <code>…StatusChangedEvents</code>, <code>…DeletedEvents</code>, <code>BiometricEnrolledEvents</code>, <code>BiometricRemovedEvents</code></td>
+</tr>
+<tr class="odd">
+<td>YARP gateway of its own, <code>/api/biometrics/**</code></td>
+<td>The Nexid gateway: <code>/v1/biometrics/**</code> (API), <code>/api/admin/biometrics/**</code> (console), <code>/api/auth/biometric/**</code>, <code>/api/account/biometrics/**</code></td>
+</tr>
+<tr class="even">
+<td>Single-tenant</td>
+<td>Every template, replica and operation belongs to an organisation; the template's AES-GCM associated data includes it; the 1:N gallery is per organisation</td>
+</tr>
+<tr class="odd">
+<td>Own JWT validation, audience <code>nexid-biometrics-api</code>, scopes <code>biometrics:*</code></td>
+<td>Nexid access tokens, audience <code>nexid-biometrics</code>, scopes <code>biometrics.read/enroll/verify/identify/admin</code> (registered by the OAuth service, selectable per client in the console)</td>
+</tr>
+<tr class="even">
+<td>Own audit table</td>
+<td>The Nexid audit trail (<code>biometric.&lt;operation&gt;</code>), plus a per-modality operation log for lockout and statistics</td>
+</tr>
+<tr class="odd">
+<td><code>Biometrics:*</code> settings</td>
+<td><code>Nexid:Biometrics:*</code> (<code>Policy</code>, <code>Engine</code>, <code>Imaging</code>, <code>Gallery</code>, <code>TemplateProtection</code>, <code>Api</code>)</td>
+</tr>
+<tr class="even">
+<td>Standalone mode (subjects created on first enrollment)</td>
+<td>Removed: subjects are registered first (<code>POST /v1/biometrics/subjects</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>API compatibility for the clients: subjects <code>lookup?externalId=</code>, <code>PATCH /subjects/{id}/status</code>, <code>GET /modalities</code> and <code>DELETE /v1/biometrics/&lt;modality&gt;/subjects/{id}</code> keep the shapes of the standalone API, so the 13 clients moved to <code>examples/biometrics</code> changed only their base path and scope names.</p>
+<h2 id="biometric-sign-in"><a class="anchor" href="#biometric-sign-in" aria-hidden="true">#</a>Biometric sign-in</h2>
+<ul>
+<li><strong>Primary (1:1):</strong> user name + biometric; <strong>MFA:</strong> any enrolled biometric after another first factor; <strong>identify-only (1:N):</strong> biometric alone, refused unless one user wins by the organisation's margin.</li>
+<li>Each modality service has its own sign-in endpoints next to its template CRUD: <code>/api/auth/biometric/&lt;modality&gt;/sign-in</code>, <code>/mfa</code>, <code>/identify</code>. It enforces the organisation's policy (read from the <code>biometric</code> service, failing closed) and issues the assertion itself.</li>
+<li>Each modality service may assert only <code>amr</code> <code>bio</code> plus its own value (<code>face</code>, <code>fpt</code>, <code>iris</code>, <code>retina</code>), at stage First or Second, never Complete. After a biometric first factor the session service asks for a second factor of another kind.</li>
+<li><code>LoginMethodsDomain.Biometric = 64</code>; <code>All</code> includes it. Applications stored with the previous <code>All</code> keep their list; tick <em>Biometric</em> to allow biometric sign-in to them.</li>
+<li>Session methods list enrolled biometrics as <code>biometric:&lt;modality&gt;</code>; MFA reset, user erasure and suspension propagate to the biometric subject.</li>
+<li>Web: biometric buttons and in-browser capture (camera or scanner image) on the login and MFA pages, a Biometrics card on Account → Security, Admin → Biometric sign-in (policy, modality status, key re-encryption) and Admin → Biometric subjects (register, link to a user, supervised enrollment, verification test, 1:N search).</li>
+</ul>
+<h2 id="multi-tenancy-review"><a class="anchor" href="#multi-tenancy-review" aria-hidden="true">#</a>Multi-tenancy review</h2>
+<p>Every service context was checked: each entity that carries a tenant id is tenant-owned, every tenant-owned entity is filtered by tenant in every query, and the write guard stamps new rows with the request's organisation, refuses rows without one and blocks cross-tenant writes outside the system scope. Biometric additions follow the same rules (the API takes the organisation from the token and refuses suspended organisations; the 1:N gallery is cached per organisation; template encryption binds each template to its organisation).</p>
+<ul>
+<li><strong>Platform-wide template re-encryption.</strong> Key rotation was only reachable per organisation from the console, so organisations whose administrators never pressed <em>Re-encrypt</em> stayed on the old key, which could then not be removed. Each modality now re-encrypts the templates of every organisation in the background after a rotation (<code>Nexid:Biometrics:TemplateProtection:RewrapInterval</code>, default 10 minutes, <code>0</code> = off; one replica at a time).</li>
+<li>The remaining <code>IgnoreQueryFilters</code> reads were reviewed: they are platform housekeeping run in the system scope (token pruning, bus consumer, lease table, bootstrap), look-ups by globally unique identifiers (assertion replay cache, pending tokens), or filter by the organisation explicitly (all biometric code).</li>
+</ul>
+<h2 id="tests"><a class="anchor" href="#tests" aria-hidden="true">#</a>Tests</h2>
+<ul>
+<li><code>TenantIsolationTestsTenancy</code>: for every service context, tenant query filters on every tenant-owned entity, no entity with a tenant id outside the filter, and the write guard (stamp, refuse, block, system scope).</li>
+<li>Gateway: every biometric sign-in, API and console route reaches the owning service; per-modality path segments equal the modality slugs; sign-in routes are rate-limited as authentication; nothing biometric is routed when the module is not deployed. Every biometric URL the web console calls is checked against the gateway table, and the console's login-method flags against the server's.</li>
+<li>Session: second-factor method selection (no second biometric after a biometric first factor), session tokens, device labels. Federation: provider validation and plan limits. Privacy: every biometric service answers data-subject requests.</li>
+<li>Biometrics: 1:N decision (margin, per-user grouping, subjects without a user), template re-encryption after rotation keeps the tenant binding.</li>
+<li>Web: <code>npm test</code> now runs (Angular's Vitest builder, <code>tsconfig.spec.json</code>) with specs for the capture form and the login-method flags.</li>
+</ul>
+<h2 id="client-examples"><a class="anchor" href="#client-examples" aria-hidden="true">#</a>Client examples</h2>
+<ul>
+<li>Every biometric client now covers the whole <code>/v1/biometrics</code> API: subject <strong>list</strong> (search, linked-to-user filter, paging) and <strong>update</strong> were added to all 13; the mobile and browser clients also gained the calls they lacked (status, templates, delete template, per-modality erase).</li>
+<li><code>displayName</code> and the new <code>userId</code> are optional in every client. The Rust, Swift and Kotlin models declared <code>displayName</code> as required and failed to decode subjects without a display name.</li>
+<li>The browser and mobile samples request <code>biometrics.read</code>; without it, look-ups and template lists were refused.</li>
+<li>The mock server implements list and update, returns <code>userId</code>, and enforces each route's scope for the scopes requested at its token endpoint (admin includes all), like the services.</li>
+<li>Verified here: Go (unit tests), Python, Node, Java, React Native (JSON calls) and the Android Java API layer run end-to-end against the mock; Rust, TypeScript and Java sources of every example parse cleanly. C#, Kotlin, Swift and Dart were not compiled (no toolchain in the build environment).</li>
+</ul>
+<h2 id="deployment"><a class="anchor" href="#deployment" aria-hidden="true">#</a>Deployment</h2>
+<p>Aspire (<code>Nexid:Biometrics=false</code> turns them off), Compose profiles, Swarm (per-modality template-key secrets loaded by <code>swarm-entrypoint.sh</code>: <code>BIO_TEMPLATE_KEY_FILE</code>, <code>BIO_TEMPLATE_KEY_ID</code>, <code>BIO_TEMPLATE_PREVIOUS_KEYS_FILE</code>), Helm (<code>biometrics.keysSecret</code>) and Kustomize (<code>nexid-biometric-keys</code>). Modality services get 512 Mi–1.5 Gi of memory on Kubernetes. ONNX models are not shipped; see <a href="../guides/server/biometrics.html">Configuring biometrics</a>.</p>
+<h2 id="fixes"><a class="anchor" href="#fixes" aria-hidden="true">#</a>Fixes</h2>
+<ul>
+<li><strong>Keyed read-side ports.</strong> <code>AddServiceDatabase</code> registered the keyed read-only context (<code>DataSourcesCqrs.Read</code>) only for ports named <code>I…DbContext</code>; ports named <code>I…DbContextAbstractions</code> — the convention every service uses — were missed, so a query handler taking <code>[FromKeyedServices(DataSourcesCqrs.Read)] I…DbContextAbstractions</code> failed to resolve. Both names are registered now.</li>
+</ul>
+</article>
+    <footer class="sitefoot"><span>Nexid 1.6.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../release-notes/1.6.0.md">View source</a></span></footer>
+  </main>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

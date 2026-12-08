@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Use cases shared by the ten modality services: capture pipeline, enroll / verify / identify, templates, subject replicas, operation log. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Nexid.Bio.SharedKernel\Nexid.Bio.SharedKernel.csproj" />
+    <ProjectReference Include="..\..\Authentication\Nexid.Auth.Application\Nexid.Auth.Application.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Nexid.Bio.Tests" />
+  </ItemGroup>
+</Project>

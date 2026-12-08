@@ -1,0 +1,205 @@
+<div class="page-header">
+  <div>
+    <h1>{{ 'Biometric subjects' | t }}</h1>
+    <p>
+      {{
+        "People whose biometrics are enrolled. A subject linked to a user is that user's biometric identity for sign-in; others are registered by applications through the biometric API."
+          | t
+      }}
+    </p>
+  </div>
+</div>
+<nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
+
+<div class="card stack-sm">
+  <div class="row wrap">
+    <label class="field inline">
+      <span class="small">{{ 'Modality' | t }}</span>
+      <select name="mod" [(ngModel)]="modality">
+        @for (m of modalities; track m.slug) {
+          <option [value]="m.slug">{{ m.label | t }}</option>
+        }
+      </select>
+    </label>
+    <label class="field inline">
+      <span class="small">{{ 'Position' | t }}</span>
+      <input type="text" name="pos" [(ngModel)]="position" [placeholder]="'e.g. RightIndex, LeftEye' | t" />
+    </label>
+    <button class="btn" (click)="task.set({ kind: 'identify' }); result.set(null)" [disabled]="busy()">
+      {{ 'Search by biometric (1:N)' | t }}
+    </button>
+  </div>
+  @if (task(); as job) {
+    <nx-biometric-capture
+      [modality]="modality"
+      [action]="job.kind === 'enroll' ? ('Enroll' | t) : ('Match' | t)"
+      [disabled]="busy()"
+      (captured)="captured($event)"
+      (cancelled)="task.set(null)"
+    />
+  }
+  @if (result(); as r) {
+    <div class="alert" [class.success]="r.decision === 'Match'" [class.info]="r.decision !== 'Match'">
+      <strong>{{ r.decision }}</strong>
+      @if (r.score !== undefined && r.score !== null) {
+        · {{ 'score {score} (threshold {threshold})' | t: { score: r.score, threshold: r.threshold } }}
+      }
+      · {{ 'quality {quality}' | t: { quality: r.quality } }}
+      @if (r.liveness !== undefined && r.liveness !== null) {
+        · {{ 'liveness {liveness}' | t: { liveness: r.liveness } }}
+      }
+      @if (r.reason) {
+        <div class="small">{{ r.reason }}</div>
+      }
+      @if (r.candidates?.length) {
+        <ul class="small">
+          @for (c of r.candidates; track c.subjectId) {
+            <li>
+              <span class="mono">{{ c.externalId }}</span> — {{ c.score }}
+              @if (c.userId) {
+                <span class="badge info">{{ 'user' | t }}</span>
+              }
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  }
+</div>
+
+<div class="row between mt">
+  <form class="row" (ngSubmit)="load()">
+    <input type="search" name="q" [(ngModel)]="search" [placeholder]="'External id or name…' | t" />
+    <button class="btn" type="submit">{{ 'Search' | t }}</button>
+  </form>
+  @if (page(); as p) {
+    <span class="small muted">{{ '{total} subjects' | t: { total: p.total } }}</span>
+  }
+</div>
+
+<div class="split mt">
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{{ 'External id' | t }}</th>
+          <th>{{ 'Name' | t }}</th>
+          <th>{{ 'Status' | t }}</th>
+          <th>{{ 'Created' | t }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (s of page()?.items ?? []; track s.id) {
+          <tr class="clickable" [class.selected]="selected()?.id === s.id" (click)="open(s)">
+            <td class="mono small">{{ s.externalId }}</td>
+            <td>
+              {{ s.displayName }}
+              @if (s.userId) {
+                <span class="badge info">{{ 'user' | t }}</span>
+              }
+            </td>
+            <td>
+              <span class="badge" [class.ok]="s.status === 'Active'" [class.bad]="s.status !== 'Active'">{{
+                s.status | t
+              }}</span>
+            </td>
+            <td class="small">{{ s.createdAt | nxDate: ('mediumDate' | t) }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="4" class="empty">{{ 'No subjects.' | t }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (selected(); as s) {
+    <section class="card stack-sm">
+      <h2>{{ s.displayName || s.externalId }}</h2>
+      <p class="small muted mono">{{ s.id }}</p>
+      @if (store.isAdmin()) {
+        <div class="row wrap">
+          <button
+            class="btn sm"
+            (click)="task.set({ kind: 'enroll', subject: s }); result.set(null)"
+            [disabled]="busy() || s.status !== 'Active'"
+          >
+            {{ 'Enroll {modality}' | t: { modality: (label(modality) | t) } }}
+          </button>
+          <button
+            class="btn sm"
+            (click)="task.set({ kind: 'verify', subject: s }); result.set(null)"
+            [disabled]="busy()"
+          >
+            {{ 'Test verification' | t }}
+          </button>
+          @if (s.status === 'Active') {
+            <button class="btn sm" (click)="setStatus(s, 'Suspended')" [disabled]="busy()">{{ 'Suspend' | t }}</button>
+          } @else {
+            <button class="btn sm" (click)="setStatus(s, 'Active')" [disabled]="busy()">{{ 'Reactivate' | t }}</button>
+          }
+          <button class="btn sm danger" (click)="remove(s)" [disabled]="busy()">{{ 'Delete' | t }}</button>
+        </div>
+      }
+      @for (m of templates() ?? []; track m.modality) {
+        @if (!m.available || m.templates?.length) {
+          <div class="stack-sm">
+            <strong class="small">{{ label(m.modality) | t }}</strong>
+            @if (!m.available) {
+              <span class="small muted">{{ 'not available' | t }}</span>
+            }
+            @for (tpl of m.templates ?? []; track tpl.id) {
+              <div class="row between small">
+                <span>
+                  {{ tpl.position }} · {{ tpl.source }} · {{ 'quality {quality}' | t: { quality: tpl.qualityScore } }} ·
+                  {{ tpl.createdAt | nxDate: ('mediumDate' | t) }}
+                </span>
+                @if (store.isAdmin()) {
+                  <button class="btn sm ghost" (click)="deleteTemplate(m.modality, tpl.id)">{{ 'Delete' | t }}</button>
+                }
+              </div>
+            }
+          </div>
+        }
+      }
+    </section>
+  }
+</div>
+
+@if (store.isAdmin()) {
+  <form class="card stack mt" (ngSubmit)="create()">
+    <h2>{{ 'Register a subject' | t }}</h2>
+    <div class="grid two">
+      <label class="field">
+        <span>{{ 'External id' | t }}</span>
+        <input
+          type="text"
+          name="ext"
+          [(ngModel)]="form.externalId"
+          maxlength="128"
+          required
+          [placeholder]="'Employee or citizen number' | t"
+        />
+      </label>
+      <label class="field">
+        <span>{{ 'Display name' | t }}</span>
+        <input type="text" name="dn" [(ngModel)]="form.displayName" maxlength="200" />
+      </label>
+    </div>
+    <div class="stack-sm">
+      <span class="small muted">{{ 'Link to a user (for biometric sign-in)' | t }}</span>
+      @if (form.user; as u) {
+        <div class="row">
+          <span>{{ u.displayName ?? u.userName }}</span>
+          <button class="btn sm ghost" type="button" (click)="form.user = null">{{ 'Remove' | t }}</button>
+        </div>
+      } @else {
+        <nx-user-picker (picked)="linkUser($event)" />
+      }
+    </div>
+    <div class="row">
+      <button class="btn primary" type="submit" [disabled]="busy() || !form.externalId">{{ 'Register' | t }}</button>
+    </div>
+  </form>
+}

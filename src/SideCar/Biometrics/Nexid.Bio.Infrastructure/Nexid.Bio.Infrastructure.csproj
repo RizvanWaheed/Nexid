@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Adapters of the biometric services: EF Core persistence (schema bio_{modality}), AES-256-GCM template protection, SkiaSharp imaging, ONNX engines, the 1:N gallery cache. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Nexid.Bio.Application\Nexid.Bio.Application.csproj" />
+    <ProjectReference Include="..\..\Authentication\Nexid.Auth.Infrastructure\Nexid.Auth.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" />
+    <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" />
+  </ItemGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Nexid.Bio.Tests" />
+  </ItemGroup>
+</Project>

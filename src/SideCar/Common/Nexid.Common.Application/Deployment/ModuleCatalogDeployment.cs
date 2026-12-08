@@ -10,6 +10,9 @@ public static class ModuleCatalogDeployment
     /// <summary>Selects every authorization module at once (<c>Nexid:Modules=authz</c>, <c>--profile authz</c>).</summary>
     public const string AuthorizationGroup = "authz";
 
+    /// <summary>Selects every biometric module at once (<c>Nexid:Modules=biometrics</c>, <c>--profile biometrics</c>).</summary>
+    public const string BiometricsGroup = "biometrics";
+
     /// <summary>The core alone, no optional module (<c>Nexid:Modules=core</c>).</summary>
     public const string CoreOnly = "core";
 
@@ -18,6 +21,11 @@ public static class ModuleCatalogDeployment
 
     private static readonly string[] None = [];
     private static readonly string[] Decision = [AuthorizationDecision];
+
+    /// <summary>The registry of biometric subjects that every modality and biometric sign-in needs.</summary>
+    public const string BiometricSubjects = "bio-subjects";
+
+    private static readonly string[] Subjects = [BiometricSubjects];
 
     public static readonly IReadOnlyList<ModuleDeployment> All =
     [
@@ -51,6 +59,18 @@ public static class ModuleCatalogDeployment
         new("authz-groups", ModuleKindDeployment.Authorization, "Groups: static, rule-based, permit/deny grants", Decision),
         new("authz-abac", ModuleKindDeployment.Authorization, "Attribute-based access control (ABAC, NAEL)", Decision),
         new("authz-rebac", ModuleKindDeployment.Authorization, "Relationship-based access control (ReBAC, Zanzibar)", Decision),
+        new(BiometricSubjects, ModuleKindDeployment.Biometrics, "Biometric subjects: the people whose biometrics are enrolled", None),
+        new("biometric", ModuleKindDeployment.Biometrics, "Biometric sign-in (1:1, MFA, identify-only) and self-service enrollment", Subjects),
+        new("bio-face", ModuleKindDeployment.Biometrics, "Face recognition with passive liveness", Subjects),
+        new("bio-fingerprint", ModuleKindDeployment.Biometrics, "Fingerprint matching (minutiae)", Subjects),
+        new("bio-iris", ModuleKindDeployment.Biometrics, "Iris recognition", Subjects),
+        new("bio-palm-print", ModuleKindDeployment.Biometrics, "Palm print recognition", Subjects),
+        new("bio-retina", ModuleKindDeployment.Biometrics, "Retina recognition", Subjects),
+        new("bio-finger-vein", ModuleKindDeployment.Biometrics, "Finger vein recognition", Subjects),
+        new("bio-palm-vein", ModuleKindDeployment.Biometrics, "Palm vein recognition", Subjects),
+        new("bio-hand-geometry", ModuleKindDeployment.Biometrics, "Hand geometry recognition", Subjects),
+        new("bio-ear", ModuleKindDeployment.Biometrics, "Ear recognition", Subjects),
+        new("bio-gait", ModuleKindDeployment.Biometrics, "Gait recognition (video)", Subjects),
     ];
 
     /// <summary>

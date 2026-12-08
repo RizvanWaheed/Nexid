@@ -33,10 +33,12 @@ configMapGenerator:
   - KRB5_KTNAME=/run/secrets/kerberos/http.keytab
   - KRB5_CONFIG=/run/secrets/kerberos/krb5.conf
   - Nexid__Signing__SigningCertificatePath=/run/secrets/oidc/signing.pfx
-  - Nexid__Signing__SigningCertificatePath=/run/secrets/oidc/signing.pfx
   - Nexid__LdapServer__CertificatePath=/run/secrets/ldaps/tls.pfx
   - Nexid__LdapServer__PublicHost=ldap.example.com
   - Nexid__Radius__PublicHost=radius.example.com
+  - Nexid__Biometrics__Api__Authority=https://id.example.com
+  - Nexid__Biometrics__Api__BackchannelAddress=http://gateway:8080
+  - Nexid__Biometrics__TemplateProtection__ActiveKeyId=k1
 - name: nexid-authz-config
   literals:
   - ASPNETCORE_ENVIRONMENT=Production

@@ -6,7 +6,7 @@ namespace Nexid.Common.Deployment;
 /// The modules this installation runs, from <c>Nexid:Modules</c>: a list of optional module names separated by commas,
 /// spaces or semicolons (or a configuration array). The core modules are always included, and every module brings the
 /// modules it requires (OIDC brings OAuth; an access-control model brings the decision point). <c>authz</c> selects all
-/// authorization modules. Empty, <c>*</c> or <c>all</c> means everything is deployed, which is the default.
+/// authorization modules, <c>biometrics</c> all biometric modules. Empty, <c>*</c> or <c>all</c> means everything is deployed, which is the default.
 /// <para>
 /// Every service gets the same value. A call to a module that is not deployed then fails at once
 /// (<c>ModuleNotDeployedExceptionDeployment</c>) instead of after timeouts and retries, and features that need it
@@ -69,6 +69,10 @@ public sealed class DeployedModulesDeployment
             if (name == ModuleCatalogDeployment.AuthorizationGroup)
             {
                 foreach (var m in ModuleCatalogDeployment.All.Where(m => m.Kind == ModuleKindDeployment.Authorization)) Add(m.Name);
+            }
+            else if (name == ModuleCatalogDeployment.BiometricsGroup)
+            {
+                foreach (var m in ModuleCatalogDeployment.All.Where(m => m.Kind == ModuleKindDeployment.Biometrics)) Add(m.Name);
             }
             else if (ModuleCatalogDeployment.Find(name) is null)
             {

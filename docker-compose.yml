@@ -1,4 +1,5 @@
-# Local evaluation stack: database + Redis + gateway + 20 identity microservices + 5 authorization microservices on http://localhost:8080
+# Local evaluation stack: database + Redis + gateway + 20 identity microservices + 5 authorization microservices
+# + 12 biometric microservices on http://localhost:8080
 # (LDAP server on localhost:389, RADIUS on localhost:1812/udp).
 # Database engine (default PostgreSQL, from .env). Pick another one with its preset:
 #   docker compose up                                         # PostgreSQL 17
@@ -13,7 +14,8 @@
 #   COMPOSE_PROFILES=postgres,all docker compose up                                   # everything (default)
 #   COMPOSE_PROFILES=postgres,oidc,totp docker compose up                             # OIDC/OAuth + MFA only
 #   COMPOSE_PROFILES=postgres,saml,ldap,authz-rbac docker compose up                  # SAML, AD sign-in, RBAC (+ decision)
-# A module starts what it requires (oidc → oauth, authz-* → authz-decision); "authz" = every authorization module.
+# A module starts what it requires (oidc → oauth, authz-* → authz-decision, bio-* → bio-subjects); "authz" = every
+# authorization module, "biometrics" = every biometric module (COMPOSE_PROFILES=postgres,biometric,bio-face for face sign-in only).
 # See docs/guides/server/deployment-profiles.md.
 x-build: &build
   context: .
@@ -268,6 +270,87 @@ services:
     <<: *service
     profiles: [ privacy, all ]
     build: { <<: *build, args: { PROJECT: src/Services/Privacy/Nexid.Privacy.Api/Nexid.Privacy.Api.csproj, APP_DLL: Nexid.Privacy.Api.dll } }
+
+  # ── Biometrics (src/Services/Auth.Biometric and Bio.*): sign-in, subject registry, one service per modality ──
+  # Same database (schemas biometric, bio_subjects, bio_<modality>), same bus and context tokens as the identity services.
+  # /v1/biometrics/** takes Nexid access tokens (audience nexid-biometrics), fetched from the gateway on this network.
+  # The ONNX models are not in the images: mount them read-only, e.g.  volumes: [ "./models/face:/app/models:ro" ]
+  # (see src/Services/Bio.<Modality>/Nexid.Bio.<Modality>.Api/models/README.md). Development template keys come from
+  # each service's appsettings.Development.json.
+  biometric:
+    <<: *service
+    profiles: [ biometric, biometrics, all ]
+    build: { <<: *build, args: { PROJECT: src/Services/Auth.Biometric/Nexid.Auth.Biometric.Api/Nexid.Auth.Biometric.Api.csproj, APP_DLL: Nexid.Auth.Biometric.Api.dll } }
+
+  bio-subjects:
+    <<: *service
+    profiles: [ bio-subjects, biometric, bio-face, bio-fingerprint, bio-iris, bio-palm-print, bio-retina, bio-finger-vein, bio-palm-vein, bio-hand-geometry, bio-ear, bio-gait, biometrics, all ]
+    build: { <<: *build, args: { PROJECT: src/Services/Bio.Subjects/Nexid.Bio.Subjects.Api/Nexid.Bio.Subjects.Api.csproj, APP_DLL: Nexid.Bio.Subjects.Api.dll } }
+    environment: &bioenv
+      <<: *env
+      Nexid__Biometrics__Api__Authority: "http://localhost:8080"
+      Nexid__Biometrics__Api__BackchannelAddress: "http://gateway:8080"
+      Nexid__Biometrics__Api__RequireHttpsMetadata: "false"
+
+  bio-face:
+    <<: *service
+    profiles: [ bio-face, biometrics, all ]
+    build: { <<: *build, args: { PROJECT: src/Services/Bio.Face/Nexid.Bio.Face.Api/Nexid.Bio.Face.Api.csproj, APP_DLL: Nexid.Bio.Face.Api.dll } }
+    environment: *bioenv
+
+  bio-fingerprint:
+    <<: *service
+    profiles: [ bio-fingerprint, biometrics, all ]
+    build: { <<: *build, args: { PROJECT: src/Services/Bio.Fingerprint/Nexid.Bio.Fingerprint.Api/Nexid.Bio.Fingerprint.Api.csproj, APP_DLL: Nexid.Bio.Fingerprint.Api.dll } }
+    environment: *bioenv
+
+  bio-iris:
+    <<: *service
+    profiles: [ bio-iris, biometrics, all ]
+    build: { <<: *build, args: { PROJECT: src/Services/Bio.Iris/Nexid.Bio.Iris.Api/Nexid.Bio.Iris.Api.csproj, APP_DLL: Nexid.Bio.Iris.Api.dll } }
+    environment: *bioenv
+
+  bio-palm-print:
+    <<: *service
+    profiles: [ bio-palm-print, biometrics, all ]
+    build: { <<: *build, args: { PROJECT: src/Services/Bio.PalmPrint/Nexid.Bio.PalmPrint.Api/Nexid.Bio.PalmPrint.Api.csproj, APP_DLL: Nexid.Bio.PalmPrint.Api.dll } }
+    environment: *bioenv
+
+  bio-retina:
+    <<: *service
+    profiles: [ bio-retina, biometrics, all ]
+    build: { <<: *build, args: { PROJECT: src/Services/Bio.Retina/Nexid.Bio.Retina.Api/Nexid.Bio.Retina.Api.csproj, APP_DLL: Nexid.Bio.Retina.Api.dll } }
+    environment: *bioenv
+
+  bio-finger-vein:
+    <<: *service
+    profiles: [ bio-finger-vein, biometrics, all ]
+    build: { <<: *build, args: { PROJECT: src/Services/Bio.FingerVein/Nexid.Bio.FingerVein.Api/Nexid.Bio.FingerVein.Api.csproj, APP_DLL: Nexid.Bio.FingerVein.Api.dll } }
+    environment: *bioenv
+
+  bio-palm-vein:
+    <<: *service
+    profiles: [ bio-palm-vein, biometrics, all ]
+    build: { <<: *build, args: { PROJECT: src/Services/Bio.PalmVein/Nexid.Bio.PalmVein.Api/Nexid.Bio.PalmVein.Api.csproj, APP_DLL: Nexid.Bio.PalmVein.Api.dll } }
+    environment: *bioenv
+
+  bio-hand-geometry:
+    <<: *service
+    profiles: [ bio-hand-geometry, biometrics, all ]
+    build: { <<: *build, args: { PROJECT: src/Services/Bio.HandGeometry/Nexid.Bio.HandGeometry.Api/Nexid.Bio.HandGeometry.Api.csproj, APP_DLL: Nexid.Bio.HandGeometry.Api.dll } }
+    environment: *bioenv
+
+  bio-ear:
+    <<: *service
+    profiles: [ bio-ear, biometrics, all ]
+    build: { <<: *build, args: { PROJECT: src/Services/Bio.Ear/Nexid.Bio.Ear.Api/Nexid.Bio.Ear.Api.csproj, APP_DLL: Nexid.Bio.Ear.Api.dll } }
+    environment: *bioenv
+
+  bio-gait:
+    <<: *service
+    profiles: [ bio-gait, biometrics, all ]
+    build: { <<: *build, args: { PROJECT: src/Services/Bio.Gait/Nexid.Bio.Gait.Api/Nexid.Bio.Gait.Api.csproj, APP_DLL: Nexid.Bio.Gait.Api.dll } }
+    environment: *bioenv
 
   # ── Authorization (src/Services/Authz.*): decision point + RBAC, Groups, ABAC, ReBAC; public through the gateway ──
   # Same database (schemas authz_*). Tokens: Nexid access tokens with audience nexid-authz; the issuer is the public

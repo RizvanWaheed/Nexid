@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Nexid.Bio.Subjects.Application\Nexid.Bio.Subjects.Application.csproj" />
+    <ProjectReference Include="..\..\..\SideCar\Authentication\Nexid.Auth.Infrastructure\Nexid.Auth.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Nexid.Bio.Tests" />
+  </ItemGroup>
+</Project>

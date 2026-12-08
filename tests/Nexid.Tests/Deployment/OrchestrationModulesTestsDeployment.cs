@@ -46,6 +46,7 @@ public sealed partial class OrchestrationModulesTestsDeployment
             foreach (var dependant in ModuleCatalogDeployment.All.Where(m => m.Requires.Contains(module.Name)))
                 Assert.Contains(dependant.Name, profiles); // starting oidc starts oauth
             if (module.Kind == ModuleKindDeployment.Authorization) Assert.Contains(ModuleCatalogDeployment.AuthorizationGroup, profiles);
+            if (module.Kind == ModuleKindDeployment.Biometrics) Assert.Contains(ModuleCatalogDeployment.BiometricsGroup, profiles);
         }
     }
 
@@ -117,6 +118,7 @@ public sealed partial class OrchestrationModulesTestsDeployment
         foreach (var ignored in ModuleCatalogDeployment.IgnoredNames.Append(ModuleCatalogDeployment.CoreOnly))
             Assert.Contains($"\"{ignored}\"", helpers);
         Assert.Contains($"eq $name \"{ModuleCatalogDeployment.AuthorizationGroup}\"", helpers);
+        Assert.Contains($"eq $name \"{ModuleCatalogDeployment.BiometricsGroup}\"", helpers);
     }
 
     private static string FindRoot()

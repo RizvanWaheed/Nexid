@@ -40,7 +40,8 @@ public static class OpenIddictServerSetup
                 o.RequireProofKeyForCodeExchange();
 
                 o.RegisterScopes(Scopes.OpenId, Scopes.Profile, Scopes.Email, Scopes.Roles, Scopes.OfflineAccess, NexidScopes.Groups, NexidScopes.Tenant,
-                    NexidScopes.AuthzCheck, NexidScopes.AuthzRead, NexidScopes.AuthzAdmin, NexidScopes.AuthzEntitlements);
+                    NexidScopes.AuthzCheck, NexidScopes.AuthzRead, NexidScopes.AuthzAdmin, NexidScopes.AuthzEntitlements,
+                    NexidScopes.BiometricsRead, NexidScopes.BiometricsEnroll, NexidScopes.BiometricsVerify, NexidScopes.BiometricsIdentify, NexidScopes.BiometricsAdmin);
                 o.RegisterClaims(Claims.Subject, Claims.Name, Claims.PreferredUsername, Claims.GivenName, Claims.FamilyName, Claims.Locale, Claims.Email,
                     Claims.EmailVerified, Claims.Role, Claims.AuthenticationTime, "groups", "tenant", "tenant_id", "sid", "amr");
 

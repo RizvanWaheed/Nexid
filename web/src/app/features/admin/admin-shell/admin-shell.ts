@@ -37,6 +37,8 @@ export class AdminShell {
         { path: '/admin/ldap', label: tk('LDAP / Active Directory'), module: 'ldap' },
         { path: '/admin/kerberos', label: tk('Windows sign-in (Kerberos)'), module: 'kerberos' },
         { path: '/admin/scim', label: tk('SCIM provisioning'), module: 'scim' },
+        { path: '/admin/biometrics', label: tk('Biometric sign-in'), module: 'biometric' },
+        { path: '/admin/biometric-subjects', label: tk('Biometric subjects'), module: 'bio-subjects' },
         { path: '/admin/sessions', label: tk('Sessions') },
       ],
     },

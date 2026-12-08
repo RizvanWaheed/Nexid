@@ -54,7 +54,8 @@ public sealed class SignInOrchestratorServices(
         {
             case AssertionStageSecurity.First:
             {
-                var methods = await GetMethodsAsync(user.Id, ct);
+                // A biometric first factor is never followed by another biometric: the second factor must be of another kind.
+                var methods = await GetMethodsAsync(user.Id, ct, excludeBiometric: assertion.Amr.Contains("bio", StringComparer.Ordinal));
                 if (methods.Count == 0) return await CreateSessionAsync(user, assertion.Amr, rememberMe, ct);
                 var pending = await CreatePendingAsync(user.Id, assertion.Amr, rememberMe, null, ct);
                 await audit.RecordAsync(new AuditEntryAuditing("user.login.first_factor")
@@ -151,13 +152,10 @@ public sealed class SignInOrchestratorServices(
         return pending;
     }
 
-    private async Task<IReadOnlyList<string>> GetMethodsAsync(Guid userId, CancellationToken ct)
+    private async Task<IReadOnlyList<string>> GetMethodsAsync(Guid userId, CancellationToken ct, bool excludeBiometric = false)
     {
         var factors = await db.UserFactors.Where(f => f.UserId == userId).Select(f => f.Method).ToListAsync(ct);
-        var methods = new List<string>();
-        if (factors.Contains("webauthn")) methods.Add("webauthn");
-        if (factors.Contains("totp")) methods.AddRange(["totp", "recovery"]);
-        return methods;
+        return SecondFactorMethodsServices.From(factors, excludeBiometric);
     }
 
     private async Task ConsumeAsync(FactorAssertionSecurity assertion, CancellationToken ct)

@@ -1,17 +1,12 @@
 # Nexid — microservice identity platform (.NET 10 + Angular 22)
 
-* **Authentication Services:** OCID, SAML, LDAP, etc. You don't need to deploy all authentication services together. Select and deploy only the authentication mechanism you require.
-
-* **Authorization Services:** RBAC, ReBAC, ABAC, etc. Similarly, you don't need to implement all authorization models together. Choose and deploy only the authorization service that meets your requirements.
-
-* **The principle is simple:** Deploy what you need, when you need it. Keep the architecture modular, flexible, and scalable.
-
 Nexid is a multi-tenant identity platform. It covers these areas:
 
 * **Single sign-on:** OIDC, OAuth 2.0, SAML 2.0 and WS-Federation.
 * **Legacy and network access:** an LDAP server for legacy apps and RADIUS for VPN, Wi-Fi and network devices.
 * **Provisioning and enterprise sign-in:** SCIM 2.0 provisioning and Kerberos (Windows) sign-in.
-* **Sign-in methods:** passkeys, TOTP, per-app MFA, social and enterprise federation (OIDC and SAML), and LDAP/AD.
+* **Sign-in methods:** passkeys, TOTP, per-app MFA, social and enterprise federation (OIDC and SAML), LDAP/AD and biometrics.
+* **Biometrics:** face (with passive liveness), fingerprint, iris, palm print, retina, finger vein, palm vein, hand geometry, ear and gait, one microservice per modality. Biometric sign-in (user name + biometric, second factor, or identify-only), self-service and supervised enrollment, per-organisation encrypted templates, and a `/v1/biometrics` API with clients for 13 platforms ([Configuring biometrics](docs/guides/server/biometrics.md)).
 * **Operations and compliance:** tenant hierarchies, a hash-chained audit trail, SIEM streaming, LGPD data-subject requests and identity governance.
 * **Authorization:** separate microservices for role-based (RBAC), group-based, attribute-based (ABAC) and relationship-based (ReBAC, Zanzibar-style) access control, combined by an OpenID AuthZEN decision point. Each organisation chooses its models and how entitlements reach applications: as token claims, in Redis or through an API after authentication. A .NET SDK enforces both ([Authorization Guide](docs/books/authorization.md)).
 * **Languages:** English (default) plus the 25 Keycloak community languages on the sign-in pages, consoles and e-mails, chosen per organisation, with right-to-left layout for Persian ([Configuring languages](docs/guides/server/localization.md)).
@@ -37,6 +32,9 @@ src/SideCar/
   Authorization/Nexid.Authz.SharedKernel     Authorization building blocks (used only by the Authz.* services): Effect, CombiningAlgorithm, SubjectKey
   Authorization/Nexid.Authz.Expressions      NAEL, the expression language of ABAC rules and dynamic groups
   Authorization/Nexid.Authz.Application · .Infrastructure · .Web   revisions, meta tables, service tokens, policies
+  Biometrics/Nexid.Bio.SharedKernel          Biometric building blocks (on Nexid.Auth.*): modalities, positions, templates, replicas, routes
+  Biometrics/Nexid.Bio.Application · .Infrastructure · .Web · .Modality   capture pipeline, CQRS features, AES-GCM templates,
+                                             ONNX/SkiaSharp engines, 1:N gallery, API scheme (audience nexid-biometrics), modality host
 src/Gateway/Nexid.Gateway               YARP edge: cookie → context token, tenant resolution, CSRF, rate limits, SPA
 src/Services/
   Protocol.Shared/Nexid.Protocols.OpenIddict   OpenIddict server setup + token principal factory (shared by OIDC and OAuth)
@@ -58,9 +56,15 @@ src/Services/
   Authz.Groups           Static and rule-based groups, nesting, permit/deny grants, directory sync
   Authz.Abac             Attribute policies (NAEL), obligations, attribute catalogue
   Authz.Rebac            Zanzibar: schema DSL, MVCC tuples, check / expand / lookup / watch
+  Auth.Biometric         The organisation's biometric policy and options, self-service enrollment, biometric factor projection
+  Bio.Subjects           Biometric subject registry (schema bio_subjects); replicated to the modalities through events
+  Bio.Face · Bio.Fingerprint · Bio.Iris · Bio.PalmPrint · Bio.Retina · Bio.FingerVein · Bio.PalmVein · Bio.HandGeometry · Bio.Ear · Bio.Gait
+                         One service per modality (schema bio_<modality>): quality, liveness, template CRUD, 1:1 and 1:N
+                         matching, and its own biometric sign-in endpoints (1:1, MFA, identify-only)
 src/Sdk/Nexid.Authz.Client              AuthZEN client + ASP.NET Core RequireAccess (fail closed), cache delivery of entitlements
 tests/Nexid.Tests        xUnit: architecture rules, protocol codecs and validation, RFC vectors, routes
 tests/Nexid.Authz.Tests  xUnit: NAEL, RBAC, groups, ABAC, ReBAC checker, combining, bindings, SDK, layering
+tests/Nexid.Bio.Tests    xUnit: template protection, replicas, retention, embeddings, face geometry, models on 4 engines, layering
 web/                     Angular 22 (standalone, zoneless, signals)
 deploy/                  NGINX front end, Docker Swarm stack
 ```
@@ -157,6 +161,10 @@ LDAP clients ──389/636──▶ ldapserver      NAS ──1812/udp──▶ 
 | `/api/session/*`, `/api/auth/{password,totp,passkey,external}/*`, `/api/admin/ldap/*`, … | Session and the factor services (unchanged) |
 | `/access/v1/*`, `/.well-known/authzen-configuration`, `/v1/decision/*` | authz-decision |
 | `/v1/rbac/*` · `/v1/groups/*` · `/v1/abac/*` · `/v1/rebac/*` | authz-rbac · authz-groups · authz-abac · authz-rebac |
+| `/api/auth/biometric/<modality>/{sign-in,mfa,identify}` | bio-&lt;modality&gt; |
+| `/api/auth/biometric/options`, `/api/account/biometrics/*`, `/api/admin/biometrics/policy` | biometric |
+| `/v1/biometrics/subjects/*`, `/v1/biometrics/modalities`, `/api/admin/biometrics/subjects/*` | bio-subjects |
+| `/v1/biometrics/<modality>/*`, `/api/admin/biometrics/<modality>/*` | bio-&lt;modality&gt; |
 
 ## Run locally
 
@@ -241,6 +249,7 @@ SCIM and Nexid Authorization. `python3 examples/seed/seed.py` registers everythi
 * **OAuth and OIDC:** redirect-URI policy, `max_age`, `acr_values` and protocol-key scope.
 * **Localization:** language codes and aliases, `ui_locales`/profile/default resolution, admin validation, complete e-mail catalogs for every language, and the additive schema upgrade on all four engines.
 * **Authorization** (`tests/Nexid.Authz.Tests`): NAEL semantics (errors are not false), RBAC scopes and inheritance, group nesting and deny-overrides, ABAC Indeterminate, ReBAC union/intersection/exclusion/arrows/wildcards/cycles, every combining algorithm, binding resolution, AuthZEN batch merging, SDK subjects, layering and one endpoint per file.
+* **Biometrics** (`tests/Nexid.Bio.Tests`, and `Biometric/` in Nexid.Tests): AES-GCM template binding to tenant, subject and position, key rotation, replica ordering and tombstones, retention, embedding codec and scoring, face alignment, every modality's model on all four engines, layering; login policy validation, RFC 8176 amr, relay result parsing, assertion policy (never a complete sign-in).
 * **Earlier suites:** TOTP vectors, assertion policy, internal tokens, audit chain, webhooks, HIBP, LDAP connector, plan limits and gateway routes.
 
 ## Documentation

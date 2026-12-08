@@ -5,7 +5,8 @@ import { Router } from '@angular/router';
 import { Api } from '../../../core/api';
 import { problemMessage } from '../../../core/problem-message';
 import { TenantService } from '../../../core/tenant.service';
-import { AssertionResult, CeremonyOptions } from '../../../core/models';
+import { AssertionResult, CeremonyOptions, biometricModality } from '../../../core/models';
+import { captureForm } from '../../../core/capture-form';
 import { SignInFlow } from '../../../core/signin';
 import { createCredential } from '../../../core/create-credential';
 import { getAssertion } from '../../../core/get-assertion';
@@ -14,6 +15,8 @@ import { RecoveryCodes } from '../../../shared/recovery-codes/recovery-codes';
 import { TotpEnroll } from '../../../shared/totp-enroll/totp-enroll';
 import { TotpEnrolled } from '../../../shared/totp-enrolled';
 import { AlertBox } from '../../../shared/ui';
+import { BiometricCapture } from '../../../shared/biometric-capture/biometric-capture';
+import { BiometricCaptured } from '../../../shared/biometric-captured';
 import { AuthContextService } from '../auth-context.service';
 import { AuthLayout } from '../auth-layout/auth-layout';
 import { PendingStatus } from '../models/mfa.pending-status';
@@ -29,7 +32,7 @@ import { API } from '../../../core/api-endpoints';
  */
 @Component({
   selector: 'nx-mfa',
-  imports: [FormsModule, AuthLayout, AlertBox, TotpEnroll, RecoveryCodes, TranslatePipe],
+  imports: [FormsModule, AuthLayout, AlertBox, TotpEnroll, RecoveryCodes, BiometricCapture, TranslatePipe],
   templateUrl: './mfa-page.html',
   styleUrl: './mfa-page.scss',
 })
@@ -73,8 +76,8 @@ export class MfaPage implements OnInit {
       this.pendingToken.set(token);
       const status = await this.api.post<PendingStatus>(API.session.pending, { pendingToken: token });
       this.status.set(status);
-      const choices = [...status.methods];
-      if (choices.includes('totp')) choices.push('recovery');
+      const choices = [...new Set(status.methods)];
+      if (choices.includes('totp') && !choices.includes('recovery')) choices.push('recovery');
       this.choices.set(choices);
       this.method.set(choices.includes('webauthn') ? 'webauthn' : (choices[0] ?? 'totp'));
     } catch (err) {
@@ -87,6 +90,24 @@ export class MfaPage implements OnInit {
         this.error.set(problemMessage(err));
       }
     }
+  }
+
+  /** Name of the modality of a biometric method ("biometric:{modality}"). */
+  protected modalityName(m: string): string {
+    return biometricModality(this.modalityOf(m)).label;
+  }
+
+  protected modalityOf(m: string): string {
+    return m.slice('biometric:'.length);
+  }
+
+  protected biometric(m: string, sample: BiometricCaptured): Promise<void> {
+    return this.run(() =>
+      this.api.post<AssertionResult>(
+        API.auth.biometricMfa(this.modalityOf(m)),
+        captureForm(sample.images, { pendingToken: this.pendingToken() }, sample.source),
+      ),
+    );
   }
 
   protected choose(m: string): void {

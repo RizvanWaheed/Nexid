@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Host of a modality microservice (bio-face, bio-iris, ...): endpoints of the API, admin console and internal surfaces, capture form reader, engine builder. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Nexid.Bio.Infrastructure\Nexid.Bio.Infrastructure.csproj" />
+    <ProjectReference Include="..\Nexid.Bio.Web\Nexid.Bio.Web.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Nexid.Bio.Tests" />
+  </ItemGroup>
+</Project>

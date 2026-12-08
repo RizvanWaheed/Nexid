@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Web building blocks shared by every biometric service: the API bearer scheme (audience nexid-biometrics), scopes, policies, tenant-from-token filter, caller identity. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Nexid.Bio.SharedKernel\Nexid.Bio.SharedKernel.csproj" />
+    <ProjectReference Include="..\..\Authentication\Nexid.Auth.Web\Nexid.Auth.Web.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Nexid.Bio.Tests" />
+  </ItemGroup>
+</Project>

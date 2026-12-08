@@ -85,6 +85,12 @@
   "{appsRequiringMfa} enforce MFA": [
     "features/admin/dashboard-page/dashboard-page.html"
   ],
+  "{count} samples": [
+    "features/account/biometrics-card/biometrics-card.html"
+  ],
+  "{count} templates re-encrypted; {remaining} left.": [
+    "features/admin/biometrics-page/biometrics-page.ts"
+  ],
   "{daysLeft} days left": [
     "features/admin/privacy-page/privacy-page.html"
   ],
@@ -157,6 +163,9 @@
   "{total} identities": [
     "features/admin/users-page/users-page.html"
   ],
+  "{total} subjects": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html"
+  ],
   "{type} request · {subjectEmail}": [
     "features/admin/privacy-page/privacy-page.html"
   ],
@@ -183,6 +192,9 @@
   ],
   "6-digit code": [
     "shared/totp-enroll/totp-enroll.html"
+  ],
+  "A biometric sign-in is followed by a second factor of another kind when the user has one. Applications choose whether to accept biometric sign-in in their login methods.": [
+    "features/admin/biometrics-page/biometrics-page.html"
   ],
   "a lowercase letter": [
     "features/auth/register-page/register-page.ts"
@@ -283,6 +295,9 @@
   "Add": [
     "features/admin/kerberos-page/kerberos-page.html",
     "features/admin/protocols/radius-settings/radius-settings.html"
+  ],
+  "Add a sample": [
+    "features/account/biometrics-card/biometrics-card.html"
   ],
   "Add claim": [
     "features/admin/app-detail-page/app-detail-page.html"
@@ -595,6 +610,56 @@
   "Binding": [
     "features/admin/saml-idps-page/saml-idps-page.html"
   ],
+  "Biometric": [
+    "features/account/biometrics-card/biometrics-card.html"
+  ],
+  "Biometric (face, fingerprint, …)": [
+    "features/admin/app-detail-page/app-detail-page.ts"
+  ],
+  "Biometric alone, without a user name (1:N search)": [
+    "features/admin/biometrics-page/biometrics-page.html"
+  ],
+  "Biometric API (audience nexid-biometrics)": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "Biometric as the second factor (after a password or federation)": [
+    "features/admin/biometrics-page/biometrics-page.html"
+  ],
+  "Biometric policy saved.": [
+    "features/admin/biometrics-page/biometrics-page.ts"
+  ],
+  "Biometric removed.": [
+    "features/account/biometrics-card/biometrics-card.ts"
+  ],
+  "Biometric saved. It can be used to sign in in a moment.": [
+    "features/account/biometrics-card/biometrics-card.ts"
+  ],
+  "Biometric sign-in": [
+    "features/admin/admin-shell/admin-shell.ts"
+  ],
+  "Biometric subjects": [
+    "features/admin/admin-shell/admin-shell.ts",
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html"
+  ],
+  "Biometrics": [
+    "features/account/biometrics-card/biometrics-card.html",
+    "features/admin/biometrics-page/biometrics-page.html"
+  ],
+  "biometrics.admin — manage subjects and templates": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "biometrics.enroll — register subjects and enroll": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "biometrics.identify — identify people (1:N)": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "biometrics.read — read subjects and template metadata": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "biometrics.verify — verify a person (1:1)": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
   "Block compromised passwords (Have I Been Pwned, k-anonymity — passwords never leave the server)": [
     "features/admin/settings-page/settings-page.html"
   ],
@@ -614,6 +679,9 @@
   ],
   "Cache lifetime (seconds; match the access-token lifetime)": [
     "features/admin/authorization-settings/authorization-settings.html"
+  ],
+  "Camera access was denied. Allow it in the browser, or upload an image instead.": [
+    "shared/biometric-capture/biometric-capture.ts"
   ],
   "Campaign": [
     "features/account/access-page/access-page.html",
@@ -635,7 +703,11 @@
     "features/admin/protocols/radius-settings/radius-settings.html",
     "features/admin/providers-page/providers-page.html",
     "features/admin/saml-idps-page/saml-idps-page.html",
-    "features/admin/webhooks-page/webhooks-page.html"
+    "features/admin/webhooks-page/webhooks-page.html",
+    "shared/biometric-capture/biometric-capture.html"
+  ],
+  "Capture": [
+    "shared/biometric-capture/biometric-capture.ts"
   ],
   "Card": [
     "features/admin/settings-page/settings-page.ts"
@@ -672,6 +744,9 @@
   ],
   "Choose a new password": [
     "features/auth/reset-password-page/reset-password-page.html"
+  ],
+  "Choose scanner image": [
+    "shared/biometric-capture/biometric-capture.html"
   ],
   "Claim": [
     "features/admin/app-detail-page/app-detail-page.html"
@@ -786,6 +861,9 @@
   "Confirm and access the data you hold about me": [
     "features/account/privacy-page/privacy-page.html"
   ],
+  "Confirm it is you with your face, fingerprint or another biometric after your password.": [
+    "features/account/biometrics-card/biometrics-card.html"
+  ],
   "Confirm password": [
     "features/auth/reset-password-page/reset-password-page.html"
   ],
@@ -870,6 +948,7 @@
     "features/onboarding/signup-page/signup-page.html"
   ],
   "Created": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html",
     "features/admin/reports-page/reports-page.html",
     "features/admin/settings-page/settings-page.html",
     "features/admin/user-detail-page/user-detail-page.html"
@@ -915,6 +994,7 @@
   ],
   "Delete": [
     "features/admin/app-detail-page/app-detail-page.html",
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html",
     "features/admin/kerberos-page/kerberos-page.html",
     "features/admin/ldap-page/ldap-page.html",
     "features/admin/protocols/ldap-app-settings/ldap-app-settings.html",
@@ -959,6 +1039,12 @@
   ],
   "Delete this service account? Applications using it can no longer bind.": [
     "features/admin/protocols/ldap-app-settings/ldap-app-settings.ts"
+  ],
+  "Delete this subject and every template in every modality?": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.ts"
+  ],
+  "Delete this template?": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.ts"
   ],
   "Delivered content": [
     "features/admin/authorization-settings/authorization-settings.html"
@@ -1047,6 +1133,7 @@
   ],
   "Display name": [
     "features/account/profile-page/profile-page.html",
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html",
     "features/admin/settings-page/settings-page.html",
     "features/admin/user-detail-page/user-detail-page.html",
     "features/admin/users-page/users-page.html"
@@ -1110,11 +1197,17 @@
   "e.g. acme": [
     "features/auth/login-page/login-page.html"
   ],
+  "e.g. RightIndex, LeftEye": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html"
+  ],
   "Each can be used once if you lose your authenticator. They will not be shown again.": [
     "shared/recovery-codes/recovery-codes.html"
   ],
   "Each model is a separate authorization service. Disabled models are never asked for decisions and their APIs refuse requests.": [
     "features/admin/authorization-settings/authorization-settings.html"
+  ],
+  "Ear": [
+    "core/models/biometric-modalities.ts"
   ],
   "Edit": [
     "features/admin/kerberos-page/kerberos-page.html",
@@ -1126,6 +1219,9 @@
   ],
   "email": [
     "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "Employee or citizen number": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html"
   ],
   "enabled": [
     "features/admin/apps-page/apps-page.html",
@@ -1150,7 +1246,17 @@
   "Enforce": [
     "features/admin/dashboard-page/dashboard-page.html"
   ],
+  "Engine": [
+    "features/admin/biometrics-page/biometrics-page.html"
+  ],
+  "Enroll": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html"
+  ],
+  "Enroll {modality}": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html"
+  ],
   "Enrolled": [
+    "features/account/biometrics-card/biometrics-card.html",
     "features/admin/reports-page/reports-page.html",
     "features/admin/user-detail-page/user-detail-page.html",
     "features/admin/users-page/users-page.html"
@@ -1160,6 +1266,9 @@
   ],
   "Enter your organisation's identifier.": [
     "features/auth/login-page/login-page.html"
+  ],
+  "Enter your user name or e-mail first.": [
+    "features/auth/login-page/login-page.ts"
   ],
   "Enterprise federation (OIDC/SAML)": [
     "features/admin/app-detail-page/app-detail-page.ts"
@@ -1254,8 +1363,17 @@
   "Export generated and request completed.": [
     "features/admin/privacy-page/privacy-page.ts"
   ],
+  "External id": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html"
+  ],
   "External ID": [
     "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "External id or name…": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html"
+  ],
+  "Face": [
+    "core/models/biometric-modalities.ts"
   ],
   "failed": [
     "features/admin/ldap-page/ldap-page.html"
@@ -1288,6 +1406,12 @@
   "Filter…": [
     "features/admin/groups-page/groups-page.html"
   ],
+  "Finger vein": [
+    "core/models/biometric-modalities.ts"
+  ],
+  "Fingerprint": [
+    "core/models/biometric-modalities.ts"
+  ],
   "for {durationDays} days": [
     "features/account/access-page/access-page.html"
   ],
@@ -1308,6 +1432,9 @@
   ],
   "Full name": [
     "features/auth/register-page/register-page.html"
+  ],
+  "Gait": [
+    "core/models/biometric-modalities.ts"
   ],
   "Generate a new shared secret? The NAS must be updated at the same time.": [
     "features/admin/protocols/radius-settings/radius-settings.ts"
@@ -1378,14 +1505,29 @@
   "Groups:": [
     "features/admin/protocols/ldap-app-settings/ldap-app-settings.html"
   ],
+  "Hand geometry": [
+    "core/models/biometric-modalities.ts"
+  ],
   "hash {hash}": [
     "features/admin/audit-page/audit-page.html"
   ],
   "Help": [
     "features/auth/auth-layout/auth-layout.html"
   ],
+  "Hold still…": [
+    "shared/biometric-capture/biometric-capture.html"
+  ],
+  "Hold the iris camera close to one eye and keep it open.": [
+    "core/models/biometric-modalities.ts"
+  ],
+  "Hold your palm over the vein reader, then choose the image it saved.": [
+    "core/models/biometric-modalities.ts"
+  ],
   "Host": [
     "features/admin/ldap-page/ldap-page.html"
+  ],
+  "How biometrics can be used": [
+    "features/admin/biometrics-page/biometrics-page.html"
   ],
   "HTTP": [
     "features/admin/webhooks-page/webhooks-page.html"
@@ -1419,6 +1561,9 @@
   "Identifier": [
     "features/admin/apps-page/apps-page.html",
     "features/admin/settings-page/settings-page.html"
+  ],
+  "Identify-only sign-in is refused when two people score within the margin. Use it on shared, supervised devices.": [
+    "features/admin/biometrics-page/biometrics-page.html"
   ],
   "Identity posture for this organisation.": [
     "features/admin/dashboard-page/dashboard-page.html"
@@ -1482,6 +1627,9 @@
   "IP address": [
     "features/account/sessions-page/sessions-page.html"
   ],
+  "Iris": [
+    "core/models/biometric-modalities.ts"
+  ],
   "is asking to access your account.": [
     "features/device/device-page/device-page.html"
   ],
@@ -1539,6 +1687,7 @@
     "features/admin/ldap-page/ldap-page.html"
   ],
   "Last used": [
+    "features/account/biometrics-card/biometrics-card.html",
     "features/account/security-page/security-page.html",
     "features/admin/scim-page/scim-page.html"
   ],
@@ -1583,6 +1732,9 @@
   "Link {displayName}": [
     "features/account/security-page/security-page.html"
   ],
+  "Link to a user (for biometric sign-in)": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html"
+  ],
   "Link to an existing account with the same e-mail (trust the IdP's e-mail)": [
     "features/admin/saml-idps-page/saml-idps-page.html"
   ],
@@ -1597,6 +1749,12 @@
   ],
   "Linked users": [
     "features/admin/providers-page/providers-page.html"
+  ],
+  "Liveness": [
+    "features/admin/biometrics-page/biometrics-page.html"
+  ],
+  "liveness {liveness}": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html"
   ],
   "Load configuration": [
     "features/reference/reference-page/reference-page.html"
@@ -1634,6 +1792,9 @@
   "Logout binding": [
     "features/admin/protocols/saml-settings/saml-settings.html"
   ],
+  "Look at the camera in good, even light. Remove sunglasses or a mask.": [
+    "core/models/biometric-modalities.ts"
+  ],
   "Lowercase": [
     "features/admin/settings-page/settings-page.html"
   ],
@@ -1646,8 +1807,17 @@
   "Managing": [
     "features/admin/admin-shell/admin-shell.html"
   ],
+  "Margin over the next candidate": [
+    "features/admin/biometrics-page/biometrics-page.html"
+  ],
   "Mark completed…": [
     "features/admin/privacy-page/privacy-page.html"
+  ],
+  "Match": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html"
+  ],
+  "Match rate (30 days)": [
+    "features/admin/biometrics-page/biometrics-page.html"
   ],
   "Match users by": [
     "features/admin/kerberos-page/kerberos-page.html"
@@ -1663,10 +1833,12 @@
   ],
   "mediumDate": [
     "features/account/access-page/access-page.html",
+    "features/account/biometrics-card/biometrics-card.html",
     "features/account/privacy-page/privacy-page.html",
     "features/account/profile-page/profile-page.html",
     "features/account/security-page/security-page.html",
     "features/admin/app-detail-page/app-detail-page.html",
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html",
     "features/admin/group-detail-page/group-detail-page.html",
     "features/admin/privacy-page/privacy-page.html",
     "features/admin/reports-page/reports-page.html",
@@ -1722,6 +1894,19 @@
   "Minimum length": [
     "features/admin/settings-page/settings-page.html"
   ],
+  "Modalities users may enroll and use": [
+    "features/admin/biometrics-page/biometrics-page.html"
+  ],
+  "Modality": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html",
+    "features/admin/biometrics-page/biometrics-page.html"
+  ],
+  "Modality services": [
+    "features/admin/biometrics-page/biometrics-page.html"
+  ],
+  "model missing": [
+    "features/admin/biometrics-page/biometrics-page.html"
+  ],
   "Multi-factor authentication": [
     "features/admin/app-detail-page/app-detail-page.html"
   ],
@@ -1738,6 +1923,7 @@
     "features/account/security-page/security-page.html",
     "features/admin/app-detail-page/app-detail-page.html",
     "features/admin/apps-page/apps-page.html",
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html",
     "features/admin/group-detail-page/group-detail-page.html",
     "features/admin/groups-page/groups-page.html",
     "features/admin/ldap-page/ldap-page.html",
@@ -1821,6 +2007,9 @@
   "NIST SP 800-63B recommends ≥ 8; 12+ is a good default.": [
     "features/admin/settings-page/settings-page.html"
   ],
+  "no": [
+    "features/admin/biometrics-page/biometrics-page.html"
+  ],
   "No": [
     "features/admin/user-detail-page/user-detail-page.html"
   ],
@@ -1839,6 +2028,9 @@
   ],
   "No applications.": [
     "features/admin/apps-page/apps-page.html"
+  ],
+  "No camera is available. Upload an image instead.": [
+    "shared/biometric-capture/biometric-capture.ts"
   ],
   "No campaigns yet.": [
     "features/admin/reviews-page/reviews-page.html"
@@ -1876,6 +2068,9 @@
   ],
   "No members.": [
     "features/admin/group-detail-page/group-detail-page.html"
+  ],
+  "No modality service is deployed.": [
+    "features/admin/biometrics-page/biometrics-page.html"
   ],
   "No NAS clients yet.": [
     "features/admin/protocols/radius-settings/radius-settings.html"
@@ -1917,6 +2112,9 @@
   "No sign-in protocol module is deployed (Nexid:Modules). Deploy oidc, oauth, saml, wsfed, ldapserver or radius to register applications.": [
     "features/admin/apps-page/apps-page.html"
   ],
+  "No subjects.": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html"
+  ],
   "No users in this report.": [
     "features/admin/reports-page/reports-page.html"
   ],
@@ -1936,11 +2134,20 @@
     "core/i18n/t.pipe.ts",
     "features/auth/login-page/login-page.html"
   ],
+  "not available": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html"
+  ],
+  "Not available": [
+    "features/account/biometrics-card/biometrics-card.html"
+  ],
   "not configured": [
     "features/admin/apps-page/apps-page.html"
   ],
   "Not deployed": [
     "features/admin/authorization-settings/authorization-settings.html"
+  ],
+  "Not set up": [
+    "features/account/biometrics-card/biometrics-card.html"
   ],
   "Not signed in": [
     "features/reference/reference-page/reference-page.html"
@@ -1963,6 +2170,9 @@
   "of ": [
     "features/admin/dashboard-page/dashboard-page.html"
   ],
+  "Offer biometric sign-in": [
+    "features/admin/biometrics-page/biometrics-page.html"
+  ],
   "Offer every available language": [
     "features/admin/settings-page/settings-page.html"
   ],
@@ -1977,6 +2187,9 @@
   ],
   "One key signs SAML assertions, AuthnRequests and metadata for this organisation. It rotates automatically 30 days before expiry; the previous key stays in metadata until it expires.": [
     "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "Only an encrypted template is kept, never the image.": [
+    "features/account/biometrics-card/biometrics-card.html"
   ],
   "Only continue if this code is shown on the device you are signing in to.": [
     "features/device/device-page/device-page.html"
@@ -2097,6 +2310,12 @@
   "Page {page} of {pages}": [
     "features/admin/users-page/users-page.html"
   ],
+  "Palm print": [
+    "core/models/biometric-modalities.ts"
+  ],
+  "Palm vein": [
+    "core/models/biometric-modalities.ts"
+  ],
   "Pass-through authentication, just-in-time provisioning and scheduled sync for on-premises and hybrid directories.": [
     "features/admin/ldap-page/ldap-page.html"
   ],
@@ -2147,6 +2366,9 @@
   "Pending requests": [
     "features/admin/dashboard-page/dashboard-page.html"
   ],
+  "People whose biometrics are enrolled. A subject linked to a user is that user's biometric identity for sign-in; others are registered by applications through the biometric API.": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html"
+  ],
   "per-app MFA": [
     "features/admin/dashboard-page/dashboard-page.html"
   ],
@@ -2172,6 +2394,12 @@
     "features/account/profile-page/profile-page.html",
     "features/admin/user-detail-page/user-detail-page.html"
   ],
+  "Place your finger in the vein reader, then choose the image it saved.": [
+    "core/models/biometric-modalities.ts"
+  ],
+  "Place your hand flat, fingers apart, fully in view.": [
+    "core/models/biometric-modalities.ts"
+  ],
   "Plan: {plan}": [
     "features/admin/settings-page/settings-page.html"
   ],
@@ -2190,6 +2418,9 @@
   "Portal role": [
     "features/admin/user-detail-page/user-detail-page.html",
     "features/admin/users-page/users-page.html"
+  ],
+  "Position": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html"
   ],
   "Post-logout redirect URIs": [
     "features/admin/apps-page/apps-page.html",
@@ -2273,10 +2504,20 @@
   "QR code for your authenticator app": [
     "shared/totp-enroll/totp-enroll.html"
   ],
+  "quality {quality}": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html"
+  ],
   "RADIUS server:": [
     "features/admin/protocols/radius-settings/radius-settings.html"
   ],
+  "Re-encrypt": [
+    "features/admin/biometrics-page/biometrics-page.html"
+  ],
+  "Re-encrypt every template of this modality with the active key?": [
+    "features/admin/biometrics-page/biometrics-page.ts"
+  ],
   "Reactivate": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html",
     "features/admin/user-detail-page/user-detail-page.html"
   ],
   "Realm": [
@@ -2336,10 +2577,14 @@
   ],
   "Register": [
     "features/admin/apps-page/apps-page.html",
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html",
     "features/admin/privacy-page/privacy-page.html"
   ],
   "Register a request received by e-mail or letter:": [
     "features/admin/privacy-page/privacy-page.html"
+  ],
+  "Register a subject": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html"
   ],
   "Register an OIDC application": [
     "features/admin/dashboard-page/dashboard-page.html"
@@ -2386,9 +2631,14 @@
     "features/admin/protocols/wsfed-settings/wsfed-settings.html"
   ],
   "Remove": [
+    "features/account/biometrics-card/biometrics-card.html",
     "features/account/security-page/security-page.html",
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html",
     "features/admin/group-detail-page/group-detail-page.html",
     "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Remove this biometric? Its samples are deleted.": [
+    "features/account/biometrics-card/biometrics-card.ts"
   ],
   "Remove this passkey? You will no longer be able to sign in with it.": [
     "features/account/security-page/security-page.ts"
@@ -2460,6 +2710,9 @@
   "Requests are answered within 15 days, as required by LGPD art. 19.": [
     "features/account/privacy-page/privacy-page.html"
   ],
+  "Require a liveness (anti-spoofing) check where the modality supports it": [
+    "features/admin/biometrics-page/biometrics-page.html"
+  ],
   "Require e-mail confirmation before first sign-in": [
     "features/admin/settings-page/settings-page.html"
   ],
@@ -2489,6 +2742,9 @@
   ],
   "Restrict to e-mail domains (comma-separated, empty = any)": [
     "features/admin/settings-page/settings-page.html"
+  ],
+  "Retina": [
+    "core/models/biometric-modalities.ts"
   ],
   "Retry": [
     "features/admin/webhooks-page/webhooks-page.html"
@@ -2604,7 +2860,9 @@
     "features/reference/reference-page/reference-page.html"
   ],
   "Save": [
+    "features/account/biometrics-card/biometrics-card.html",
     "features/admin/authorization-settings/authorization-settings.html",
+    "features/admin/biometrics-page/biometrics-page.html",
     "features/admin/group-detail-page/group-detail-page.html",
     "features/admin/kerberos-page/kerberos-page.html",
     "features/admin/ldap-page/ldap-page.html",
@@ -2647,6 +2905,9 @@
   "Scan with Google Authenticator, Microsoft Authenticator, 1Password, Authy or any TOTP app.": [
     "shared/totp-enroll/totp-enroll.html"
   ],
+  "Scan your finger with the fingerprint reader, then choose the image it saved.": [
+    "core/models/biometric-modalities.ts"
+  ],
   "SCIM provisioning": [
     "features/admin/admin-shell/admin-shell.ts",
     "features/admin/scim-page/scim-page.html"
@@ -2663,8 +2924,15 @@
   "Scopes:": [
     "features/admin/protocols/oidc-settings/oidc-settings.html"
   ],
+  "score {score} (threshold {threshold})": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html"
+  ],
   "Search": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html",
     "features/admin/users-page/users-page.html"
+  ],
+  "Search by biometric (1:N)": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html"
   ],
   "Search data / IP": [
     "features/admin/audit-page/audit-page.html"
@@ -2760,7 +3028,11 @@
     "features/auth/reset-password-page/reset-password-page.html"
   ],
   "Set up": [
+    "features/account/biometrics-card/biometrics-card.html",
     "features/account/security-page/security-page.html"
+  ],
+  "Set up {modality}": [
+    "features/account/biometrics-card/biometrics-card.html"
   ],
   "Settings": [
     "features/admin/group-detail-page/group-detail-page.html",
@@ -2780,6 +3052,9 @@
   ],
   "Show on the login page": [
     "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "Show your open palm to the camera, fingers apart.": [
+    "core/models/biometric-modalities.ts"
   ],
   "SIEM": [
     "features/admin/dashboard-page/dashboard-page.html"
@@ -2803,11 +3078,20 @@
   "Sign in · {name}": [
     "features/auth/auth-context.service.ts"
   ],
+  "Sign in as {user} with {modality}": [
+    "features/auth/login-page/login-page.html"
+  ],
   "Sign in requiring MFA (acr_values=mfa)": [
     "features/reference/reference-page/reference-page.html"
   ],
   "Sign in to the portal to customise login branding and register OIDC apps.": [
     "features/onboarding/signup-page/signup-page.html"
+  ],
+  "Sign in with {modality}": [
+    "features/auth/login-page/login-page.html"
+  ],
+  "Sign in with {modality} — no user name": [
+    "features/auth/login-page/login-page.html"
   ],
   "Sign in with {tenant}": [
     "features/reference/reference-page/reference-page.html"
@@ -2818,6 +3102,12 @@
   ],
   "Sign in with Windows (Kerberos)": [
     "features/auth/login-page/login-page.html"
+  ],
+  "Sign in with your face, fingerprint or another biometric.": [
+    "features/account/biometrics-card/biometrics-card.html"
+  ],
+  "Sign in, or confirm it is you, with your face, fingerprint or another biometric.": [
+    "features/account/biometrics-card/biometrics-card.html"
   ],
   "Sign out": [
     "features/account/account-shell/account-shell.html",
@@ -2846,13 +3136,17 @@
     "features/auth/complete-page/complete-page.html"
   ],
   "Sign-in policy": [
-    "features/admin/app-detail-page/app-detail-page.ts"
+    "features/admin/app-detail-page/app-detail-page.ts",
+    "features/admin/biometrics-page/biometrics-page.html"
   ],
   "Sign-in policy saved.": [
     "features/admin/app-detail-page/app-detail-page.ts"
   ],
   "Sign-in was cancelled at the identity provider.": [
     "features/auth/login-page/login-page.ts"
+  ],
+  "Sign-in with face, fingerprint, iris and other biometrics. Templates are encrypted per organisation and per service; images are never stored.": [
+    "features/admin/biometrics-page/biometrics-page.html"
   ],
   "Signed in": [
     "features/account/sessions-page/sessions-page.html"
@@ -2956,9 +3250,11 @@
   ],
   "Status": [
     "features/account/access-page/access-page.html",
+    "features/account/biometrics-card/biometrics-card.html",
     "features/account/privacy-page/privacy-page.html",
     "features/admin/access-requests-page/access-requests-page.html",
     "features/admin/apps-page/apps-page.html",
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html",
     "features/admin/group-detail-page/group-detail-page.html",
     "features/admin/kerberos-page/kerberos-page.html",
     "features/admin/privacy-page/privacy-page.html",
@@ -2980,8 +3276,23 @@
   "Subject": [
     "features/admin/privacy-page/privacy-page.html"
   ],
+  "Subject deleted. Its templates are being erased.": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.ts"
+  ],
   "Subject e-mail": [
     "features/admin/privacy-page/privacy-page.html"
+  ],
+  "Subject reactivated.": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.ts"
+  ],
+  "Subject registered.": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.ts"
+  ],
+  "Subject suspended.": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.ts"
+  ],
+  "Subjects": [
+    "features/admin/biometrics-page/biometrics-page.html"
   ],
   "Submit request": [
     "features/account/access-page/access-page.html",
@@ -2998,6 +3309,7 @@
     "features/admin/settings-page/settings-page.html"
   ],
   "Suspend": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html",
     "features/admin/user-detail-page/user-detail-page.html"
   ],
   "Suspended": [
@@ -3036,6 +3348,15 @@
   "Team ID": [
     "features/admin/providers-page/providers-page.html"
   ],
+  "Template deleted.": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.ts"
+  ],
+  "Template enrolled.": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.ts"
+  ],
+  "Templates": [
+    "features/admin/biometrics-page/biometrics-page.html"
+  ],
   "Tenant administrator": [
     "features/admin/user-detail-page/user-detail-page.html",
     "features/admin/users-page/users-page.html"
@@ -3060,6 +3381,9 @@
   ],
   "Test event queued; it will be delivered within a few seconds.": [
     "features/admin/webhooks-page/webhooks-page.ts"
+  ],
+  "Test verification": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html"
   ],
   "Text": [
     "features/admin/settings-page/settings-page.ts"
@@ -3127,6 +3451,9 @@
   "This sign-in": [
     "features/account/profile-page/profile-page.html"
   ],
+  "Threshold": [
+    "features/admin/biometrics-page/biometrics-page.html"
+  ],
   "Time": [
     "features/admin/audit-page/audit-page.html"
   ],
@@ -3170,6 +3497,9 @@
   "Try the Reference App": [
     "features/onboarding/signup-page/signup-page.html"
   ],
+  "Turn your head so one ear fills the frame.": [
+    "core/models/biometric-modalities.ts"
+  ],
   "Type": [
     "features/account/access-page/access-page.html",
     "features/account/privacy-page/privacy-page.html",
@@ -3193,6 +3523,9 @@
   "Unlock": [
     "features/admin/user-detail-page/user-detail-page.html"
   ],
+  "unreachable": [
+    "features/admin/biometrics-page/biometrics-page.html"
+  ],
   "Unspecified (claim below)": [
     "features/admin/protocols/saml-settings/saml-settings.html"
   ],
@@ -3205,11 +3538,17 @@
   "Update password": [
     "features/account/security-page/security-page.html"
   ],
+  "Upload an image": [
+    "shared/biometric-capture/biometric-capture.html"
+  ],
   "Uppercase": [
     "features/admin/settings-page/settings-page.html"
   ],
   "urn:sharepoint:portal": [
     "features/admin/protocols/wsfed-settings/wsfed-settings.html"
+  ],
+  "Use {modality}": [
+    "features/auth/mfa-page/mfa-page.html"
   ],
   "Use a passkey or security key": [
     "features/auth/mfa-page/mfa-page.html"
@@ -3229,8 +3568,17 @@
   "Use security key / passkey": [
     "features/auth/mfa-page/mfa-page.ts"
   ],
+  "Use the camera": [
+    "shared/biometric-capture/biometric-capture.html"
+  ],
+  "Use the retinal scanner, then choose the image it saved.": [
+    "core/models/biometric-modalities.ts"
+  ],
   "Use your security key or passkey": [
     "features/auth/mfa-page/mfa-page.html"
+  ],
+  "user": [
+    "features/admin/biometric-subjects-page/biometric-subjects-page.html"
   ],
   "User": [
     "features/account/access-page/access-page.html",
@@ -3265,6 +3613,9 @@
     "features/account/profile-page/profile-page.html",
     "features/admin/protocols/wsfed-settings/wsfed-settings.html"
   ],
+  "User name + biometric as the first factor (1:1)": [
+    "features/admin/biometrics-page/biometrics-page.html"
+  ],
   "User name or e-mail": [
     "features/auth/login-page/login-page.html"
   ],
@@ -3280,6 +3631,9 @@
   "Users": [
     "features/admin/admin-shell/admin-shell.ts",
     "features/admin/users-page/users-page.html"
+  ],
+  "Users enroll themselves from their account page": [
+    "features/admin/biometrics-page/biometrics-page.html"
   ],
   "Users may request membership": [
     "features/admin/group-detail-page/group-detail-page.html"
@@ -3301,6 +3655,7 @@
   ],
   "Verify": [
     "features/admin/webhooks-page/webhooks-page.html",
+    "features/auth/login-page/login-page.html",
     "features/auth/mfa-page/mfa-page.html"
   ],
   "Verify & enable": [
@@ -3311,6 +3666,9 @@
   ],
   "Verify it's you": [
     "features/auth/mfa-page/mfa-page.html"
+  ],
+  "Verify with a second factor": [
+    "features/account/biometrics-card/biometrics-card.html"
   ],
   "Via": [
     "features/admin/user-detail-page/user-detail-page.html"
@@ -3326,6 +3684,9 @@
   ],
   "Waiting for your approval": [
     "features/account/access-page/access-page.html"
+  ],
+  "Walk across the camera view at a normal pace.": [
+    "core/models/biometric-modalities.ts"
   ],
   "Web (confidential)": [
     "features/admin/protocols/oidc-settings/oidc-settings.html"
@@ -3376,6 +3737,9 @@
   "XXXX-XXXX": [
     "features/device/device-page/device-page.html"
   ],
+  "yes": [
+    "features/admin/biometrics-page/biometrics-page.html"
+  ],
   "you": [
     "features/admin/sessions-page/sessions-page.html"
   ],
@@ -3384,6 +3748,9 @@
   ],
   "You have been signed out.": [
     "features/auth/login-page/login-page.html"
+  ],
+  "Your administrator enrolls biometrics at a supervised station.": [
+    "features/account/biometrics-card/biometrics-card.html"
   ],
   "Your e-mail address is confirmed.": [
     "features/auth/confirm-email-page/confirm-email-page.ts"

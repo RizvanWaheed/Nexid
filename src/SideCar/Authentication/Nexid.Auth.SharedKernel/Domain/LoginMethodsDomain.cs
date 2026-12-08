@@ -13,5 +13,7 @@ public enum LoginMethodsDomain
     Ldap = 8,
     Federation = 16,
     Kerberos = 32,
-    All = Password | Passkey | Social | Ldap | Federation | Kerberos,
+    /// <summary>Biometric sign-in (face, fingerprint, iris…) as a first factor, by login (1:1) or identify-only (1:N).</summary>
+    Biometric = 64,
+    All = Password | Passkey | Social | Ldap | Federation | Kerberos | Biometric,
 }
