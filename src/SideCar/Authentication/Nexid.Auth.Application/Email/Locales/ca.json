@@ -10,5 +10,13 @@
   "invite.subject": "T’han convidat a {tenant}",
   "invite.intro": "Un administrador t’ha creat un compte a {tenant}.",
   "invite.action": "Defineix la contrasenya",
+  "code.subject": "El teu codi d'inici de sessió de {tenant}",
+  "code.intro": "Introdueix aquest codi per continuar iniciant la sessió a {tenant}:",
+  "code.note": "El codi caduca en pocs minuts i només es pot fer servir una vegada. Si no has intentat iniciar la sessió, ignora aquest correu.",
+  "link.subject": "Inicia la sessió a {tenant}",
+  "link.intro": "Fes servir aquest enllaç per iniciar la sessió a {tenant}.",
+  "link.action": "Inicia la sessió",
+  "link.note": "L'enllaç caduca en pocs minuts i només es pot fer servir una vegada. Si no l'has demanat, ignora aquest correu.",
+  "sms.code": "{code} és el teu codi de verificació de {tenant}. No el comparteixis.",
   "footer": "Enviat per {product}"
 }

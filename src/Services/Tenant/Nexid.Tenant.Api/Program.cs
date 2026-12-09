@@ -32,6 +32,10 @@ services.AddScoped<ITenantDbContextAbstractions>(sp => sp.GetRequiredService<Ten
 services.AddScoped<LicenseService>();
 services.AddScoped<TenantProvisioningService>();
 services.AddScoped<MutationContextCommon>();
+// Home-realm discovery: e-mail domains routed to identity providers, proven with DNS TXT records.
+services.Configure<DomainRoutingOptions>(builder.Configuration.GetSection(DomainRoutingOptions.Section));
+services.AddScoped<DomainRouteService>();
+services.AddSingleton<IDomainVerifierAbstractions, DnsDomainVerifierAdapters>();
 services.AddHostedService<TenantBootstrapWorker>();
 // The organisation's access-control profile lives in the authorization services (src/Services/Authz.*).
 services.AddAuthorizationPlatform(builder.Configuration);

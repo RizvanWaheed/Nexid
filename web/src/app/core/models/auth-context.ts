@@ -1,10 +1,23 @@
+import { BiometricLogin } from './biometric-login';
 import { Branding } from './branding';
 import { LoginProvider } from './login-provider';
 
 export interface AuthContext {
   tenant: { id: string; slug: string; name: string };
   branding: Branding;
-  methods: { password: boolean; passkey: boolean; ldap: boolean; kerberos: boolean; providers: LoginProvider[] };
+  methods: {
+    password: boolean;
+    passkey: boolean;
+    ldap: boolean;
+    kerberos: boolean;
+    providers: LoginProvider[];
+    /** Absent or null when biometric sign-in is not offered. */
+    biometric?: BiometricLogin | null;
+    /** Passwordless e-mail sign-in (magic link and/or one-time code); absent or null when not offered. */
+    email?: { magicLink: boolean; code: boolean } | null;
+    /** E-mail domains are routed to identity providers: ask for the address first. */
+    domainRouting?: boolean;
+  };
   selfRegistration: boolean;
   passwordPolicy: {
     minLength: number;

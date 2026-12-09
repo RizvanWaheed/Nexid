@@ -10,5 +10,13 @@
   "invite.subject": "Du har bjudits in till {tenant}",
   "invite.intro": "En administratör har skapat ett konto åt dig i {tenant}.",
   "invite.action": "Ange ditt lösenord",
+  "code.subject": "Din inloggningskod för {tenant}",
+  "code.intro": "Ange den här koden för att fortsätta logga in på {tenant}:",
+  "code.note": "Koden går ut om några minuter och fungerar en gång. Om du inte försökte logga in kan du bortse från det här mejlet.",
+  "link.subject": "Logga in på {tenant}",
+  "link.intro": "Använd den här länken för att logga in på {tenant}.",
+  "link.action": "Logga in",
+  "link.note": "Länken går ut om några minuter och fungerar en gång. Om du inte bad om den kan du bortse från det här mejlet.",
+  "sms.code": "{code} är din verifieringskod för {tenant}. Dela den inte.",
   "footer": "Skickat av {product}"
 }

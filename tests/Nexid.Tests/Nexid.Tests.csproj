@@ -11,15 +11,18 @@
   <!-- Inner layers only (no service Api projects): use cases, domain rules, protocol codecs and the persistence models
        (every service DbContext is built for each database provider) are tested without hosting. -->
   <ItemGroup>
+    <ProjectReference Include="..\..\src\SideCar\Biometrics\Nexid.Bio.SharedKernel\Nexid.Bio.SharedKernel.csproj" />
     <ProjectReference Include="..\..\src\Gateway\Nexid.Gateway\Nexid.Gateway.csproj" />
     <ProjectReference Include="..\..\src\Services\AppRegistry\Nexid.AppRegistry.Infrastructure\Nexid.AppRegistry.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\Services\Audit\Nexid.Audit.Infrastructure\Nexid.Audit.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Services\Auth.Biometric\Nexid.Auth.Biometric.Infrastructure\Nexid.Auth.Biometric.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\Services\Auth.Federation\Nexid.Auth.Federation.Infrastructure\Nexid.Auth.Federation.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\Services\Auth.Kerberos\Nexid.Auth.Kerberos.Infrastructure\Nexid.Auth.Kerberos.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\Services\Auth.Ldap\Nexid.Auth.Ldap.Infrastructure\Nexid.Auth.Ldap.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\Services\Auth.Passkey\Nexid.Auth.Passkey.Infrastructure\Nexid.Auth.Passkey.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\Services\Auth.Password\Nexid.Auth.Password.Infrastructure\Nexid.Auth.Password.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\Services\Auth.Totp\Nexid.Auth.Totp.Infrastructure\Nexid.Auth.Totp.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Services\Auth.Otp\Nexid.Auth.Otp.Infrastructure\Nexid.Auth.Otp.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\Services\Directory\Nexid.Directory.Infrastructure\Nexid.Directory.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\Services\Governance\Nexid.Governance.Infrastructure\Nexid.Governance.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\Services\Privacy\Nexid.Privacy.Infrastructure\Nexid.Privacy.Infrastructure.csproj" />

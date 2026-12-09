@@ -58,7 +58,10 @@ public static class TenantDatabaseExtensionsPersistence
 
     /// <summary>The service's persistence port (e.g. IDirectoryDbContext), as opposed to EF/Data Protection interfaces.</summary>
     private static bool IsPersistencePort(Type type) =>
-        type.Name.StartsWith('I') && type.Name.EndsWith("DbContext", StringComparison.Ordinal) && type.Namespace?.StartsWith("Nexid.", StringComparison.Ordinal) == true;
+        type.Name.StartsWith('I')
+        // Ports are named after their folder (IPasskeyDbContextAbstractions); the bare IXDbContext form is still accepted.
+        && (type.Name.EndsWith("DbContext", StringComparison.Ordinal) || type.Name.EndsWith("DbContextAbstractions", StringComparison.Ordinal))
+        && type.Namespace?.StartsWith("Nexid.", StringComparison.Ordinal) == true;
 
     /// <summary>
     /// "Directory" for Nexid.Directory.Infrastructure.Persistence.DirectoryDbContext, "Rbac" for

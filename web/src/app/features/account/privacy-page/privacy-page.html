@@ -1,4 +1,33 @@
 <div class="stack">
+  @if (consents(); as list) {
+    <section class="card stack">
+      <h2>{{ 'Your choices' | t }}</h2>
+      <p class="muted small">{{ 'What this organisation uses your data for, and what you agreed to.' | t }}</p>
+      @for (c of list; track c.purpose.key) {
+        <div class="row between">
+          <span>
+            <strong>{{ c.purpose.name }}</strong
+            ><br />
+            <small class="muted">{{ c.purpose.description }}</small>
+            @if (c.purpose.legalBasis !== 'Consent') {
+              <br /><small class="muted">{{ 'Needed to provide the service; not based on consent.' | t }}</small>
+            } @else if (c.granted !== null && !c.upToDate) {
+              <br /><small class="muted">{{
+                'This purpose changed since you answered. Please choose again.' | t
+              }}</small>
+            }
+          </span>
+          @if (c.purpose.legalBasis === 'Consent') {
+            @if (c.granted && c.upToDate) {
+              <button class="btn" type="button" (click)="setConsent(c, false)">{{ 'Withdraw' | t }}</button>
+            } @else {
+              <button class="btn" type="button" (click)="setConsent(c, true)">{{ 'Agree' | t }}</button>
+            }
+          }
+        </div>
+      }
+    </section>
+  }
   <section class="card stack">
     <div class="row between">
       <div>

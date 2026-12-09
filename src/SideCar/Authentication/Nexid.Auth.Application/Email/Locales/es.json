@@ -10,5 +10,13 @@
   "invite.subject": "Te invitaron a {tenant}",
   "invite.intro": "Un administrador creó una cuenta para ti en {tenant}.",
   "invite.action": "Establecer tu contraseña",
+  "code.subject": "Tu código de inicio de sesión de {tenant}",
+  "code.intro": "Introduce este código para seguir iniciando sesión en {tenant}:",
+  "code.note": "El código caduca en unos minutos y solo se puede usar una vez. Si no has intentado iniciar sesión, ignora este correo.",
+  "link.subject": "Inicia sesión en {tenant}",
+  "link.intro": "Usa este enlace para iniciar sesión en {tenant}.",
+  "link.action": "Iniciar sesión",
+  "link.note": "El enlace caduca en unos minutos y solo se puede usar una vez. Si no lo has pedido, ignora este correo.",
+  "sms.code": "{code} es tu código de verificación de {tenant}. No lo compartas.",
   "footer": "Enviado por {product}"
 }

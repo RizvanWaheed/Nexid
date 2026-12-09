@@ -10,5 +10,13 @@
   "invite.subject": "Bạn được mời tham gia {tenant}",
   "invite.intro": "Một quản trị viên đã tạo tài khoản cho bạn trong {tenant}.",
   "invite.action": "Đặt mật khẩu của bạn",
+  "code.subject": "Mã đăng nhập {tenant} của bạn",
+  "code.intro": "Nhập mã này để tiếp tục đăng nhập vào {tenant}:",
+  "code.note": "Mã hết hạn sau vài phút và chỉ dùng được một lần. Nếu bạn không thử đăng nhập, hãy bỏ qua email này.",
+  "link.subject": "Đăng nhập vào {tenant}",
+  "link.intro": "Dùng liên kết này để đăng nhập vào {tenant}.",
+  "link.action": "Đăng nhập",
+  "link.note": "Liên kết hết hạn sau vài phút và chỉ dùng được một lần. Nếu bạn không yêu cầu, hãy bỏ qua email này.",
+  "sms.code": "{code} là mã xác minh {tenant} của bạn. Không chia sẻ mã này.",
   "footer": "Được gửi bởi {product}"
 }

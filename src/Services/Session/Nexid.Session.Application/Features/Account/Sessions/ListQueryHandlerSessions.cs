@@ -1,6 +1,7 @@
-using Nexid.Common.Cqrs;
 using Nexid.Auth.Security;
+using Nexid.Common.Cqrs;
 using Nexid.Session.Application.Contracts;
+using Nexid.Session.Application.Features.Common;
 using Nexid.Session.Application.Services;
 using static Nexid.Session.Application.Features.Common.SessionViewsCommon;
 

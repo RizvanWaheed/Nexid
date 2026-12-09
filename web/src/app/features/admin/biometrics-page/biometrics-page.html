@@ -1,0 +1,161 @@
+<div class="page-header">
+  <div>
+    <h1>{{ 'Biometrics' | t }}</h1>
+    <p>
+      {{
+        'Sign-in with face, fingerprint, iris and other biometrics. Templates are encrypted per organisation and per service; images are never stored.'
+          | t
+      }}
+    </p>
+  </div>
+</div>
+<nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
+
+@if (policy(); as p) {
+  <form class="card stack" (ngSubmit)="save()">
+    <h2>{{ 'Sign-in policy' | t }}</h2>
+    <label class="check">
+      <input type="checkbox" name="en" [(ngModel)]="p.enabled" [disabled]="!store.isAdmin()" />
+      <span>{{ 'Offer biometric sign-in' | t }}</span>
+    </label>
+    <fieldset class="stack-sm">
+      <legend class="small muted">{{ 'Modalities users may enroll and use' | t }}</legend>
+      <div class="row wrap">
+        @for (m of deployed(); track m) {
+          <label class="check small">
+            <input
+              type="checkbox"
+              [name]="'m-' + m"
+              [ngModel]="p.modalities.includes(m)"
+              (ngModelChange)="toggle('modalities', m, $event)"
+              [disabled]="!store.isAdmin()"
+            />
+            <span>{{ label(m) | t }}</span>
+          </label>
+        }
+      </div>
+    </fieldset>
+    <fieldset class="stack-sm">
+      <legend class="small muted">{{ 'How biometrics can be used' | t }}</legend>
+      <label class="check small">
+        <input type="checkbox" name="pr" [(ngModel)]="p.allowPrimary" [disabled]="!store.isAdmin()" />
+        <span>{{ 'User name + biometric as the first factor (1:1)' | t }}</span>
+      </label>
+      <label class="check small">
+        <input type="checkbox" name="mf" [(ngModel)]="p.allowMfa" [disabled]="!store.isAdmin()" />
+        <span>{{ 'Biometric as the second factor (after a password or federation)' | t }}</span>
+      </label>
+      <label class="check small">
+        <input type="checkbox" name="id" [(ngModel)]="p.allowIdentify" [disabled]="!store.isAdmin()" />
+        <span>{{ 'Biometric alone, without a user name (1:N search)' | t }}</span>
+      </label>
+      @if (p.allowIdentify) {
+        <div class="row wrap indent">
+          @for (m of p.modalities; track m) {
+            <label class="check small">
+              <input
+                type="checkbox"
+                [name]="'i-' + m"
+                [ngModel]="p.identifyModalities.includes(m)"
+                (ngModelChange)="toggle('identifyModalities', m, $event)"
+                [disabled]="!store.isAdmin()"
+              />
+              <span>{{ label(m) | t }}</span>
+            </label>
+          }
+          <label class="field inline">
+            <span class="small">{{ 'Margin over the next candidate' | t }}</span>
+            <input
+              type="number"
+              name="mg"
+              min="0"
+              max="0.5"
+              step="0.01"
+              [(ngModel)]="p.identifyMargin"
+              [disabled]="!store.isAdmin()"
+            />
+          </label>
+        </div>
+        <p class="small muted indent">
+          {{
+            'Identify-only sign-in is refused when two people score within the margin. Use it on shared, supervised devices.'
+              | t
+          }}
+        </p>
+      }
+    </fieldset>
+    <label class="check small">
+      <input type="checkbox" name="lv" [(ngModel)]="p.requireLiveness" [disabled]="!store.isAdmin()" />
+      <span>{{ 'Require a liveness (anti-spoofing) check where the modality supports it' | t }}</span>
+    </label>
+    <label class="check small">
+      <input type="checkbox" name="se" [(ngModel)]="p.allowSelfEnrollment" [disabled]="!store.isAdmin()" />
+      <span>{{ 'Users enroll themselves from their account page' | t }}</span>
+    </label>
+    <p class="small muted">
+      {{
+        'A biometric sign-in is followed by a second factor of another kind when the user has one. Applications choose whether to accept biometric sign-in in their login methods.'
+          | t
+      }}
+    </p>
+    @if (store.isAdmin()) {
+      <div class="row">
+        <button class="btn primary" type="submit" [disabled]="busy()">{{ 'Save' | t }}</button>
+      </div>
+    }
+  </form>
+}
+
+<h2 class="mt">{{ 'Modality services' | t }}</h2>
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>{{ 'Modality' | t }}</th>
+        <th>{{ 'Engine' | t }}</th>
+        <th>{{ 'Threshold' | t }}</th>
+        <th>{{ 'Liveness' | t }}</th>
+        <th>{{ 'Subjects' | t }}</th>
+        <th>{{ 'Templates' | t }}</th>
+        <th>{{ 'Match rate (30 days)' | t }}</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (r of rows(); track r.slug) {
+        <tr>
+          <td>{{ label(r.slug) | t }}</td>
+          <td>
+            @if (r.capabilities?.available) {
+              <span class="mono small">{{ r.capabilities?.algorithm }}</span>
+            } @else if (r.capabilities) {
+              <span class="badge warn">{{ 'model missing' | t }}</span>
+            } @else {
+              <span class="badge bad">{{ 'unreachable' | t }}</span>
+            }
+          </td>
+          <td class="mono small">{{ r.capabilities?.threshold ?? '—' }}</td>
+          <td>
+            @if (r.capabilities?.livenessAvailable) {
+              <span class="badge ok">{{ 'yes' | t }}</span>
+            } @else {
+              <span class="muted small">{{ 'no' | t }}</span>
+            }
+          </td>
+          <td>{{ r.stats?.subjects ?? '—' }}</td>
+          <td>{{ r.stats?.templates ?? '—' }}</td>
+          <td>{{ matchRate(r.stats) }}</td>
+          <td class="right">
+            @if (store.isAdmin() && r.stats) {
+              <button class="btn sm" (click)="rewrap(r.slug)" [disabled]="busy()">{{ 'Re-encrypt' | t }}</button>
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="8" class="empty">{{ 'No modality service is deployed.' | t }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

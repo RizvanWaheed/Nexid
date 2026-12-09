@@ -10,5 +10,13 @@
   "invite.subject": "Ai fost invitat în {tenant}",
   "invite.intro": "Un administrator ți-a creat un cont în {tenant}.",
   "invite.action": "Setează-ți parola",
+  "code.subject": "Codul tău de conectare la {tenant}",
+  "code.intro": "Introdu acest cod pentru a continua conectarea la {tenant}:",
+  "code.note": "Codul expiră în câteva minute și funcționează o singură dată. Dacă nu ai încercat să te conectezi, ignoră acest e-mail.",
+  "link.subject": "Conectare la {tenant}",
+  "link.intro": "Folosește acest link pentru a te conecta la {tenant}.",
+  "link.action": "Conectare",
+  "link.note": "Linkul expiră în câteva minute și funcționează o singură dată. Dacă nu l-ai cerut, ignoră acest e-mail.",
+  "sms.code": "{code} este codul tău de verificare pentru {tenant}. Nu îl partaja.",
   "footer": "Trimis de {product}"
 }

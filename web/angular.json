@@ -2,7 +2,10 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "newProjectRoot": "projects",
-  "cli": { "analytics": false, "packageManager": "npm" },
+  "cli": {
+    "analytics": false,
+    "packageManager": "npm"
+  },
   "projects": {
     "nexid-web": {
       "projectType": "application",
@@ -10,7 +13,11 @@
       "sourceRoot": "src",
       "prefix": "nx",
       "schematics": {
-        "@schematics/angular:component": { "style": "scss", "inlineTemplate": false, "inlineStyle": false }
+        "@schematics/angular:component": {
+          "style": "scss",
+          "inlineTemplate": false,
+          "inlineStyle": false
+        }
       },
       "architect": {
         "build": {
@@ -19,22 +26,41 @@
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
-            "assets": [{ "glob": "**/*", "input": "public" }],
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              }
+            ],
             "styles": ["src/styles.scss"],
-            "outputPath": { "base": "dist/nexid-web", "browser": "" }
+            "outputPath": {
+              "base": "dist/nexid-web",
+              "browser": ""
+            }
           },
           "configurations": {
             "production": {
               "budgets": [
-                { "type": "initial", "maximumWarning": "600kB", "maximumError": "1.2MB" },
-                { "type": "anyComponentStyle", "maximumWarning": "8kB", "maximumError": "16kB" }
+                {
+                  "type": "initial",
+                  "maximumWarning": "600kB",
+                  "maximumError": "1.2MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "8kB",
+                  "maximumError": "16kB"
+                }
               ],
               "outputHashing": "all",
               "subresourceIntegrity": true
             },
             "development": {
               "fileReplacements": [
-                { "replace": "src/environments/environment.ts", "with": "src/environments/environment.development.ts" }
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.development.ts"
+                }
               ],
               "optimization": false,
               "extractLicenses": false,
@@ -45,12 +71,25 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
-          "options": { "proxyConfig": "proxy.conf.json" },
+          "options": {
+            "proxyConfig": "proxy.conf.json"
+          },
           "configurations": {
-            "production": { "buildTarget": "nexid-web:build:production" },
-            "development": { "buildTarget": "nexid-web:build:development" }
+            "production": {
+              "buildTarget": "nexid-web:build:production"
+            },
+            "development": {
+              "buildTarget": "nexid-web:build:development"
+            }
           },
           "defaultConfiguration": "development"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "tsconfig.spec.json",
+            "runner": "vitest"
+          }
         }
       }
     }

@@ -10,5 +10,13 @@
   "invite.subject": "Vous avez été invité à rejoindre {tenant}",
   "invite.intro": "Un administrateur vous a créé un compte dans {tenant}.",
   "invite.action": "Définir votre mot de passe",
+  "code.subject": "Votre code de connexion {tenant}",
+  "code.intro": "Saisissez ce code pour poursuivre la connexion à {tenant} :",
+  "code.note": "Le code expire dans quelques minutes et ne fonctionne qu'une fois. Si vous n'avez pas tenté de vous connecter, ignorez cet e-mail.",
+  "link.subject": "Connexion à {tenant}",
+  "link.intro": "Utilisez ce lien pour vous connecter à {tenant}.",
+  "link.action": "Se connecter",
+  "link.note": "Le lien expire dans quelques minutes et ne fonctionne qu'une fois. Si vous ne l'avez pas demandé, ignorez cet e-mail.",
+  "sms.code": "{code} est votre code de vérification {tenant}. Ne le communiquez à personne.",
   "footer": "Envoyé par {product}"
 }

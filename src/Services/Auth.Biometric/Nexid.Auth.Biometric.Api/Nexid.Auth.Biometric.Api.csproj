@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- biometric: the tenant's biometric login policy and options, self-service enrollment (relayed to the bio-* services) and the biometric factor projection. Each bio-* service signs users in itself. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Nexid.Auth.Biometric.Infrastructure\Nexid.Auth.Biometric.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\SideCar\Authentication\Nexid.Auth.Web\Nexid.Auth.Web.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Nexid.Tests" />
+  </ItemGroup>
+</Project>

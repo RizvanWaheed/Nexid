@@ -1,0 +1,85 @@
+@if (view(); as v) {
+  @if (v.enabled || v.modalities.length) {
+    <section class="card stack">
+      <div>
+        <h2>{{ 'Biometrics' | t }}</h2>
+        <p class="muted small">
+          @if (v.usableForSignIn && v.usableForMfa) {
+            {{ 'Sign in, or confirm it is you, with your face, fingerprint or another biometric.' | t }}
+          } @else if (v.usableForMfa) {
+            {{ 'Confirm it is you with your face, fingerprint or another biometric after your password.' | t }}
+          } @else {
+            {{ 'Sign in with your face, fingerprint or another biometric.' | t }}
+          }
+          {{ 'Only an encrypted template is kept, never the image.' | t }}
+        </p>
+      </div>
+      <nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
+      @if (stepUp()) {
+        <button class="btn sm" (click)="verify()">{{ 'Verify with a second factor' | t }}</button>
+      }
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>{{ 'Biometric' | t }}</th>
+              <th>{{ 'Status' | t }}</th>
+              <th>{{ 'Last used' | t }}</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (m of v.modalities; track m.modality) {
+              <tr>
+                <td>{{ label(m.modality) | t }}</td>
+                <td>
+                  @if (m.enrolled) {
+                    <span class="badge ok">{{ 'Enrolled' | t }}</span>
+                    <span class="small muted">
+                      {{ m.enrolledAt | nxDate: ('mediumDate' | t) }}
+                      @if (m.templates > 1) {
+                        · {{ '{count} samples' | t: { count: m.templates } }}
+                      }
+                    </span>
+                  } @else if (!m.available) {
+                    <span class="badge">{{ 'Not available' | t }}</span>
+                  } @else {
+                    <span class="muted small">{{ 'Not set up' | t }}</span>
+                  }
+                </td>
+                <td>{{ m.lastUsedAt | ago }}</td>
+                <td class="right nowrap">
+                  @if (m.available && v.selfEnrollment) {
+                    <button class="btn sm" (click)="enrolling.set(m.modality)" [disabled]="busy()">
+                      {{ m.enrolled ? ('Add a sample' | t) : ('Set up' | t) }}
+                    </button>
+                  }
+                  @if (m.enrolled) {
+                    <button class="btn sm danger" (click)="remove(m.modality)" [disabled]="busy()">
+                      {{ 'Remove' | t }}
+                    </button>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      @if (enrolling(); as e) {
+        <div class="card inset stack-sm">
+          <strong>{{ 'Set up {modality}' | t: { modality: (label(e) | t) } }}</strong>
+          <nx-biometric-capture
+            [modality]="e"
+            [action]="'Save' | t"
+            [disabled]="busy()"
+            (captured)="enroll(e, $event)"
+            (cancelled)="enrolling.set(null)"
+          />
+        </div>
+      }
+      @if (!v.selfEnrollment && v.enabled) {
+        <p class="small muted">{{ 'Your administrator enrolls biometrics at a supervised station.' | t }}</p>
+      }
+    </section>
+  }
+}

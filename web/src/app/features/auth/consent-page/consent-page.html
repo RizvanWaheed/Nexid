@@ -1,0 +1,43 @@
+<nx-auth-layout [ctx]="ctxService.context()" [loading]="busy()">
+  <div class="stack">
+    <nx-alert [message]="error()" />
+    @if (request(); as r) {
+      <div class="row">
+        @if (r.logoUrl) {
+          <img [src]="r.logoUrl" alt="" width="40" height="40" />
+        }
+        <h1>{{ '{app} wants to access your account' | t: { app: r.application } }}</h1>
+      </div>
+      <p class="muted">{{ 'It will be able to:' | t }}</p>
+      <ul class="stack-sm">
+        @for (s of r.scopes; track s.name) {
+          <li>
+            <strong>{{ s.displayName || (standard[s.name] ? (standard[s.name] | t) : s.name) }}</strong>
+            @if (s.description) {
+              <br /><small class="muted">{{ s.description }}</small>
+            }
+            @if (r.alreadyGranted.includes(s.name)) {
+              <small class="muted"> · {{ 'already allowed' | t }}</small>
+            }
+          </li>
+        }
+      </ul>
+      @if (r.privacyPolicyUrl || r.termsUrl) {
+        <p class="small muted">
+          {{ 'Before you allow it, read how {app} uses your data:' | t: { app: r.application } }}
+          @if (r.privacyPolicyUrl) {
+            <a [href]="r.privacyPolicyUrl" target="_blank" rel="noopener">{{ 'privacy policy' | t }}</a>
+          }
+          @if (r.termsUrl) {
+            · <a [href]="r.termsUrl" target="_blank" rel="noopener">{{ 'terms' | t }}</a>
+          }
+        </p>
+      }
+      <p class="small muted">{{ 'You can revoke access at any time under Account → Connected apps.' | t }}</p>
+      <div class="row between">
+        <button class="btn" type="button" (click)="decide(false)" [disabled]="busy()">{{ 'Deny' | t }}</button>
+        <button class="btn primary" type="button" (click)="decide(true)" [disabled]="busy()">{{ 'Allow' | t }}</button>
+      </div>
+    }
+  </div>
+</nx-auth-layout>

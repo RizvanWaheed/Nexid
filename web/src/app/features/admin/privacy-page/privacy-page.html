@@ -16,6 +16,8 @@
     <option value="Rejected">{{ 'Rejected' | t }}</option>
   </select>
 </div>
+
+<nx-consent-purposes />
 <nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
 
 @if (store.isAdmin()) {

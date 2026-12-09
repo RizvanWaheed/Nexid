@@ -47,6 +47,7 @@ SECRETS = {
     "oidcSigning": "nexid-oidc-signing",  # signing.pfx, password
     "ldapsCert": "nexid-ldaps-cert",      # tls.pfx, password
     "kerberos": "nexid-kerberos",         # http.keytab, krb5.conf
+    "biometrics": "nexid-biometric-keys", # one template key per modality service, key = modality (face, iris…)
 }
 
 AUTHZ_KEY = {"name": "Authz__Internal__SigningKey", "secret": "main", "key": "authz-internal-key"}
@@ -56,10 +57,21 @@ SIGNING_CERT = {
     "mounts": [{"secret": "oidcSigning", "path": "/run/secrets/oidc"}],
 }
 
+# Biometric services: the API accepts Nexid access tokens (audience nexid-biometrics) whose keys come from the gateway.
+BIO_API = {"Nexid__Biometrics__Api__Authority": "${PUBLIC_ORIGIN}", "Nexid__Biometrics__Api__BackchannelAddress": "http://gateway:8080"}
+BIO_MODALITIES = ["face", "fingerprint", "iris", "palm-print", "retina", "finger-vein", "palm-vein", "hand-geometry", "ear", "gait"]
+# Template key "k1" from nexid-biometric-keys/<modality>. Rotation: add Keys__<new id> and switch ActiveKeyId with extraEnv,
+# rewrap (POST /api/admin/biometrics/<modality>/keys/rewrap), then drop k1. ONNX models are baked into the image.
+BIO_MODALITY = lambda m: {  # noqa: E731
+    "config": {**BIO_API, "Nexid__Biometrics__TemplateProtection__ActiveKeyId": "k1"},
+    "secretEnv": [{"name": "Nexid__Biometrics__TemplateProtection__Keys__k1", "secret": "biometrics", "key": m}],
+    "resources": {"requests": {"cpu": "250m", "memory": "512Mi"}, "limits": {"memory": "1536Mi"}},
+}
+
 # Per service: what deploy/docker-stack.yml sets beyond the common environment.
 SERVICES: dict[str, dict] = {
     "gateway": {"preStopSleep": 5},
-    "session": {}, "password": {}, "totp": {}, "federation": {}, "ldap": {}, "appregistry": {},
+    "session": {}, "password": {}, "totp": {}, "otp": {}, "federation": {}, "ldap": {}, "appregistry": {},
     "saml": {}, "wsfed": {}, "scim": {}, "directory": {}, "governance": {}, "audit": {}, "privacy": {},
     "passkey": {"config": {"Nexid__WebAuthn__RelyingPartyId": "${BASE_DOMAIN}", "Nexid__WebAuthn__Origins__0": "${PUBLIC_ORIGIN}"}},
     # OIDC and OAuth 2.0 sign tokens with the same certificate; OAuth also asks the authorization services for claims.
@@ -87,6 +99,9 @@ SERVICES: dict[str, dict] = {
     # The console edits the organisation's access profile through the tenant service (bridge to authz-decision).
     "tenant": {"config": {"Nexid__AllowPublicSignup": "${ALLOW_PUBLIC_SIGNUP}"}, "secretEnv": [AUTHZ_KEY]},
     "authz-decision": {}, "authz-rbac": {}, "authz-groups": {}, "authz-abac": {}, "authz-rebac": {},
+    "biometric": {},
+    "bio-subjects": {"config": BIO_API},
+    **{f"bio-{m}": BIO_MODALITY(m) for m in BIO_MODALITIES},
 }
 
 LABEL_PART_OF = {"app.kubernetes.io/part-of": "nexid"}
@@ -128,6 +143,7 @@ def helm_files(modules: dict[str, dict]) -> dict[Path, str]:
             "secretEnv": spec.get("secretEnv", []),
             "mounts": spec.get("mounts", []),
             "ports": spec.get("ports", []),
+            **({"resources": spec["resources"]} if "resources" in spec else {}),
             **({"public": spec["public"]} if "public" in spec else {}),
             **({"preStopSleep": spec["preStopSleep"]} if "preStopSleep" in spec else {}),
         })
@@ -172,7 +188,7 @@ def service_docs(name: str, core: bool) -> list[dict]:
         "startupProbe": {"httpGet": {"path": "/health/live", "port": "http"}, "periodSeconds": 5, "failureThreshold": 60},
         "livenessProbe": {"httpGet": {"path": "/health/live", "port": "http"}, "periodSeconds": 10, "failureThreshold": 3},
         "readinessProbe": {"httpGet": {"path": "/health/ready", "port": "http"}, "periodSeconds": 10, "failureThreshold": 3},
-        "resources": {"requests": {"cpu": "100m", "memory": "192Mi"}, "limits": {"memory": "512Mi"}},
+        "resources": spec.get("resources", {"requests": {"cpu": "100m", "memory": "192Mi"}, "limits": {"memory": "512Mi"}}),
         "securityContext": {"allowPrivilegeEscalation": False, "readOnlyRootFilesystem": True, "capabilities": {"drop": ["ALL"]}},
         "volumeMounts": mounts,
     }
@@ -227,7 +243,8 @@ def common_config(modules: dict[str, dict]) -> tuple[list[str], list[str]]:
     # Settings of single services (passkey, ldapserver, …) live in the same ConfigMap: one place for an overlay to edit.
     for name in modules:
         for k, v in SERVICES[name].get("config", {}).items():
-            if platform(name) == "identity":
+            # Shared by several services (the biometric ones): one literal, the same value for all.
+            if platform(name) == "identity" and f"{k}={sub(v, False)}" not in identity:
                 identity.append(f"{k}={sub(v, False)}")
     authz = shared + [f"Authz__Authentication__Authority={TOKENS['PUBLIC_ORIGIN'][1]}", "Authz__Authentication__BackchannelAddress=http://gateway:8080"]
     return identity, authz
@@ -301,7 +318,7 @@ def kustomization(**fields) -> str:
     return HEADER + to_yaml({"apiVersion": "kustomize.config.k8s.io/v1beta1", "kind": "Kustomization", **fields})
 
 
-def overlay(modules: dict[str, dict], selection: str, comment: str, registry: str = "registry.example.com", tag: str = "1.5.0",
+def overlay(modules: dict[str, dict], selection: str, comment: str, registry: str = "registry.example.com", tag: str = "1.7.0",
             namespace: str = "nexid") -> str:
     """An overlay of base/ with the components of a selection and the Nexid__Modules every service needs."""
     deployed = resolve(selection, modules)

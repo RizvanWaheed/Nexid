@@ -14,7 +14,7 @@ namespace Nexid.Privacy.Application.Services;
 /// Holders whose module is not deployed (Nexid:Modules) hold no data here and are listed under <c>notDeployed</c>.
 /// </summary>
 public sealed class PersonalDataExporterServices(IInternalJsonClientClientContracts fanout, IPrivacyDbContextAbstractions db, DeployedModulesDeployment modules,
-    TimeProvider time)
+    TimeProvider time, Nexid.Auth.Tenancy.ITenantContextTenancy tenantContext)
 {
     private static readonly JsonSerializerOptions Indented = new(JsonSerializerDefaults.Web) { WriteIndented = true };
 
@@ -38,6 +38,8 @@ public sealed class PersonalDataExporterServices(IInternalJsonClientClientContra
             ["generatedAt"] = time.GetUtcNow(),
             ["legalBasis"] = "LGPD art. 18, II and V (access and portability)",
             ["subjectId"] = userId,
+            // Data residency: where the organisation's personal data is stored and processed (null: no region configured).
+            ["dataRegion"] = tenantContext.Tenant?.DataResidency.Region,
             ["notDeployed"] = new JsonArray(ServiceNames.PersonalDataHolders.Except(holders).Select(s => (JsonNode?)JsonValue.Create(s)).ToArray()),
         };
         foreach (var (service, task) in tasks)
@@ -47,6 +49,8 @@ public sealed class PersonalDataExporterServices(IInternalJsonClientClientContra
         {
             privacyRequests = await db.Requests.AsNoTracking().Where(r => r.UserId == userId).OrderByDescending(r => r.ReceivedAt)
                 .Select(r => new { type = r.Type.ToString(), status = r.Status.ToString(), r.Channel, r.ReceivedAt, r.CompletedAt }).ToListAsync(ct),
+            consents = await db.Records.AsNoTracking().Where(r => r.UserId == userId).OrderByDescending(r => r.RecordedAt)
+                .Select(r => new { purpose = r.PurposeKey, version = r.PurposeVersion, r.Granted, r.Source, r.RecordedAt, r.IpAddress }).ToListAsync(ct),
         }, Indented);
         return root.ToJsonString(Indented);
     }

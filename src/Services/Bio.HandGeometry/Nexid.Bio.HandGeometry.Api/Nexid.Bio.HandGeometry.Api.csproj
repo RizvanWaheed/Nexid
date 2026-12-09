@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- bio-hand-geometry: HandGeometry modality microservice (enrollment, 1:1 verification, 1:N identification) on the Nexid platform. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\SideCar\Biometrics\Nexid.Bio.Modality\Nexid.Bio.Modality.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="models\**" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Nexid.Bio.Tests" />
+  </ItemGroup>
+</Project>

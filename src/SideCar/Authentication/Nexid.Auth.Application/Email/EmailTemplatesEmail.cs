@@ -39,6 +39,32 @@ public static class EmailTemplatesEmail
             """));
     }
 
+    /// <summary>A one-time sign-in or verification code.</summary>
+    public static (string Subject, string Html) Code(string product, string tenantName, string code, string? locale = null)
+    {
+        var x = EmailTextEmail.For(locale);
+        return (Plain(x["code.subject"], tenantName), Layout(x, product, $"""
+            <p>{Rich(x["code.intro"], tenantName)}</p>
+            <p style="font-size:28px;font-weight:700;letter-spacing:6px;font-family:ui-monospace,Consolas,monospace">{Enc(code)}</p>
+            <p>{Enc(x["code.note"])}</p>
+            """));
+    }
+
+    /// <summary>A single-use sign-in link (passwordless).</summary>
+    public static (string Subject, string Html) MagicLink(string product, string tenantName, string link, string? locale = null)
+    {
+        var x = EmailTextEmail.For(locale);
+        return (Plain(x["link.subject"], tenantName), Layout(x, product, $"""
+            <p>{Rich(x["link.intro"], tenantName)}</p>
+            <p><a href="{Enc(link)}">{Enc(x["link.action"])}</a></p>
+            <p>{Enc(x["link.note"])}</p>
+            """));
+    }
+
+    /// <summary>Plain-text SMS with a verification code.</summary>
+    public static string SmsCode(string tenantName, string code, string? locale = null) =>
+        EmailTextEmail.For(locale)["sms.code"].Replace("{tenant}", tenantName, StringComparison.Ordinal).Replace("{code}", code, StringComparison.Ordinal);
+
     private static string Enc(string s) => HtmlEncoder.Default.Encode(s);
     private static string Plain(string template, string tenant) => template.Replace("{tenant}", tenant, StringComparison.Ordinal);
     private static string Rich(string template, string tenant) =>

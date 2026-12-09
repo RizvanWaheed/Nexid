@@ -67,6 +67,17 @@ public sealed class AuthorizationController(
         object? authorization = null;
         await foreach (var existing in authorizationManager.FindAsync(subject, clientStoreId, Statuses.Valid, AuthorizationTypes.Permanent, principal.GetScopes(), ct))
             authorization = existing;
+
+        // Third-party applications need the user's approval of the scopes they ask for. A stored grant covering every scope
+        // counts (until the user revokes it under Account → Connected apps); prompt=consent asks again.
+        if (result.Application!.RequireConsent && (authorization is null || request.HasPromptValue(PromptValues.Consent)))
+        {
+            if (string.Equals(Request.Query["nexid_consent"], "denied", StringComparison.Ordinal) || (Request.HasFormContentType && Request.Form["nexid_consent"] == "denied"))
+                return Deny(Errors.AccessDenied, "The user did not allow the application to access the account.");
+            if (request.HasPromptValue(PromptValues.None)) return Deny(Errors.ConsentRequired, "The user has not approved this application yet.");
+            if (authorization is null || !string.Equals(Request.Query["nexid_consent"], "granted", StringComparison.Ordinal))
+                return RedirectToUi("/consent", result.Tenant!.Slug, false);
+        }
         authorization ??= await authorizationManager.CreateAsync(principal, subject, clientStoreId!, AuthorizationTypes.Permanent, principal.GetScopes(), ct);
         principal.SetAuthorizationId(await authorizationManager.GetIdAsync(authorization, ct));
 
@@ -112,7 +123,7 @@ public sealed class AuthorizationController(
     private IActionResult RedirectToUi(string page, string tenantSlug, bool force)
     {
         var parameters = (Request.HasFormContentType ? Request.Form.ToList() : Request.Query.ToList())
-            .Where(p => p.Key is not (Parameters.Prompt or Parameters.MaxAge)).ToList();
+            .Where(p => p.Key is not (Parameters.Prompt or Parameters.MaxAge or "nexid_consent")).ToList();
         var returnUrl = Request.PathBase + Request.Path + QueryString.Create(parameters);
         var url = $"{page}?tenant={Uri.EscapeDataString(tenantSlug)}&returnUrl={Uri.EscapeDataString(returnUrl)}";
         return Redirect(force ? url + "&force=1" : url);

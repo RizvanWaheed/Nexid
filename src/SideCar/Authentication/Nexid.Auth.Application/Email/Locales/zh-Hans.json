@@ -10,5 +10,13 @@
   "invite.subject": "您已被邀请加入 {tenant}",
   "invite.intro": "管理员已在 {tenant} 中为您创建了账户。",
   "invite.action": "设置密码",
+  "code.subject": "您的 {tenant} 登录验证码",
+  "code.intro": "输入此验证码以继续登录 {tenant}：",
+  "code.note": "验证码将在几分钟后过期，且只能使用一次。如果您没有尝试登录，请忽略此邮件。",
+  "link.subject": "登录 {tenant}",
+  "link.intro": "使用此链接登录 {tenant}。",
+  "link.action": "登录",
+  "link.note": "链接将在几分钟后过期，且只能使用一次。如果您没有请求，请忽略此邮件。",
+  "sms.code": "{code} 是您的 {tenant} 验证码。请勿泄露给他人。",
   "footer": "由 {product} 发送"
 }

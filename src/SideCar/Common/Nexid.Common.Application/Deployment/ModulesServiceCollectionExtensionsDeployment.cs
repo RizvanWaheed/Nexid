@@ -18,7 +18,7 @@ public static class ModulesServiceCollectionExtensionsDeployment
             throw new InvalidOperationException(
                 $"{DeployedModulesDeployment.ConfigurationKey}: unknown module(s) {string.Join(", ", modules.Unknown)}. Known: "
                 + string.Join(", ", ModuleCatalogDeployment.All.Where(m => !m.IsCore).Select(m => m.Name))
-                + $", {ModuleCatalogDeployment.AuthorizationGroup} (all authorization modules), {ModuleCatalogDeployment.CoreOnly} (the core only), or * for everything.");
+                + $", {ModuleCatalogDeployment.AuthorizationGroup} (all authorization modules), {ModuleCatalogDeployment.BiometricsGroup} (all biometric modules), {ModuleCatalogDeployment.CoreOnly} (the core only), or * for everything.");
         }
         services.TryAddSingleton(modules);
         return modules;

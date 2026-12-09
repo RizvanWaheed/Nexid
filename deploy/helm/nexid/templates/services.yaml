@@ -7,7 +7,8 @@ LoadBalancer services of the LDAP server and RADIUS. The service list is files/s
 {{- $checksum := include (print $.Template.BasePath "/configmap.yaml") . | sha256sum -}}
 {{- range $svc := (include "nexid.services" . | fromYaml).services }}
 {{- if has $svc.name $modules.deployed }}
-{{- $o := mergeOverwrite (deepCopy $root.Values.defaults) (deepCopy (get $root.Values.services $svc.name | default dict)) -}}
+{{- $svcDefaults := ternary (dict "resources" $svc.resources) dict (hasKey $svc "resources") -}}
+{{- $o := mergeOverwrite (deepCopy $root.Values.defaults) (deepCopy $svcDefaults) (deepCopy (get $root.Values.services $svc.name | default dict)) -}}
 {{- $component := ternary "core" "module" $svc.core -}}
 {{- $labels := dict "root" $root "name" $svc.name "component" $component -}}
 {{- $configMap := ternary "nexid-authz-config" "nexid-config" (eq $svc.platform "authorization") }}

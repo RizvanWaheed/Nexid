@@ -10,5 +10,13 @@
   "invite.subject": "Byli jste pozváni do {tenant}",
   "invite.intro": "Správce pro vás vytvořil účet v {tenant}.",
   "invite.action": "Nastavit heslo",
+  "code.subject": "Váš přihlašovací kód pro {tenant}",
+  "code.intro": "Zadejte tento kód a pokračujte v přihlášení do {tenant}:",
+  "code.note": "Kód vyprší za několik minut a lze jej použít jen jednou. Pokud jste se nepokoušeli přihlásit, tento e-mail ignorujte.",
+  "link.subject": "Přihlášení do {tenant}",
+  "link.intro": "Pomocí tohoto odkazu se přihlásíte do {tenant}.",
+  "link.action": "Přihlásit se",
+  "link.note": "Odkaz vyprší za několik minut a lze jej použít jen jednou. Pokud jste o něj nežádali, tento e-mail ignorujte.",
+  "sms.code": "{code} je váš ověřovací kód pro {tenant}. Nikomu jej nesdělujte.",
   "footer": "Odesláno službou {product}"
 }

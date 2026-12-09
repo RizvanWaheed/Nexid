@@ -25,6 +25,17 @@
         <h1>{{ 'Create your organisation' | t }}</h1>
         <p class="muted small">{{ 'Free forever for up to 5 active identities. No credit card required.' | t }}</p>
       </div>
+      @if (regions().length) {
+        <label class="field">
+          <span>{{ 'Where your data is stored' | t }}</span>
+          <select name="region" [(ngModel)]="region" (ngModelChange)="changeRegion($event)">
+            @for (r of regions(); track r.code) {
+              <option [value]="r.code" [disabled]="!r.current && !r.publicOrigin">{{ r.name }}</option>
+            }
+          </select>
+          <small class="muted">{{ 'It cannot be changed later.' | t }}</small>
+        </label>
+      }
       <label class="field">
         <span>{{ 'Organisation name' | t }}</span>
         <input type="text" name="org" [(ngModel)]="org" (ngModelChange)="suggestSlug($event)" required autofocus />

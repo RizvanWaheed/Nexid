@@ -6,6 +6,7 @@ import { problemMessage } from '../../../core/problem-message';
 import { DsarType } from '../../../core/models';
 import { AlertBox, StatusBadge } from '../../../shared/ui';
 import { PrivacyRequest } from '../models/privacy.privacy-request';
+import { MyConsent } from '../models/consents.my-consent';
 import { NxDatePipe, TranslatePipe, t, tk } from '../../../core/i18n';
 import { API } from '../../../core/api-endpoints';
 
@@ -19,12 +20,38 @@ import { API } from '../../../core/api-endpoints';
 export class PrivacyPage implements OnInit {
   private readonly api = inject(Api);
   protected readonly requests = signal<PrivacyRequest[]>([]);
+  /** Per-purpose consent (null: no purposes, or the privacy module is not deployed). */
+  protected readonly consents = signal<MyConsent[] | null>(null);
   protected readonly message = signal<string | null>(null);
   protected readonly ok = signal(true);
   protected type: DsarType = 'Access';
   protected details = '';
 
+  private async loadConsents(): Promise<void> {
+    try {
+      const list = await this.api.get<MyConsent[]>(API.account.consents);
+      this.consents.set(list.length ? list : null);
+    } catch {
+      this.consents.set(null);
+    }
+  }
+
+  /** Grants or withdraws consent for one purpose (withdrawing is as easy as granting). */
+  protected async setConsent(c: MyConsent, granted: boolean): Promise<void> {
+    this.message.set(null);
+    try {
+      await this.api.put(API.account.consents, { choices: [{ key: c.purpose.key, granted }], source: 'account' });
+      this.ok.set(true);
+      this.message.set(granted ? tk('Consent given.') : tk('Consent withdrawn.'));
+      await this.loadConsents();
+    } catch (err) {
+      this.ok.set(false);
+      this.message.set(problemMessage(err));
+    }
+  }
+
   async ngOnInit(): Promise<void> {
+    void this.loadConsents();
     this.requests.set(await this.api.get<PrivacyRequest[]>(API.account.privacyRequests));
   }
 

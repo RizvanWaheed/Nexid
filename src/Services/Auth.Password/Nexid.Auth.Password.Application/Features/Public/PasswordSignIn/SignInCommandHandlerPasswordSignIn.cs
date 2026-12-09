@@ -1,3 +1,4 @@
+using Nexid.Auth;
 using Nexid.Auth.Password.Application.Services;
 using Nexid.Auth.Auditing;
 using Nexid.Auth.Clients;
@@ -11,7 +12,7 @@ using static Nexid.Auth.Password.Application.Features.Public.PasswordAuthSupport
 namespace Nexid.Auth.Password.Application.Features.Public.PasswordSignIn;
 
 /// <summary>Handles <see cref="SignInCommandPasswordSignIn"/> (POST <c>/api/auth/password/verify</c>: Sign in with password).</summary>
-public sealed class SignInCommandHandlerPasswordSignIn(ITenantContextTenancy tc, IDirectoryClientClientContracts directory, ILdapClientClientContracts ldap, PasswordService passwords, IAssertionIssuerSecurity assertions, IAuditPublisherAuditing audit) : ICommandHandlerCqrs<SignInCommandPasswordSignIn, OutcomeCqrs>
+public sealed class SignInCommandHandlerPasswordSignIn(ITenantContextTenancy tc, IDirectoryClientClientContracts directory, ILdapClientClientContracts ldap, IInternalJsonClientClientContracts internalApi, PasswordService passwords, IAssertionIssuerSecurity assertions, IAuditPublisherAuditing audit) : ICommandHandlerCqrs<SignInCommandPasswordSignIn, OutcomeCqrs>
 {
     public async Task<OutcomeCqrs> HandleAsync(SignInCommandPasswordSignIn command, CancellationToken ct)
     {
@@ -46,6 +47,17 @@ public sealed class SignInCommandHandlerPasswordSignIn(ITenantContextTenancy tc,
             case PasswordCheckServices.Invalid or PasswordCheckServices.NoPassword:
                 await Failed(audit, user, login, "bad_password", ct);
                 return InvalidCredentials();
+        }
+
+        // Home-realm discovery: users of an "SSO only" e-mail domain sign in at their company's identity provider. Checked
+        // after the password so it reveals nothing to someone without it; administrators keep password sign-in (break-glass).
+        if (user.AdminRole == AdminRoleDomain.None && user.Email is { } email
+            && await internalApi.GetAsync(ServiceNames.Tenant, $"internal/domain-routes/match?email={Uri.EscapeDataString(email)}", ct) is
+                { ValueKind: System.Text.Json.JsonValueKind.Object } route
+            && route.TryGetProperty("forceSso", out var force) && force.GetBoolean())
+        {
+            await Failed(audit, user, login, "sso_required", ct);
+            return OutcomeCqrs.Problem(403, "sso_required", "Sign in with your organisation's identity provider.");
         }
 
         if (tenant.Registration.RequireEmailConfirmation && !user.EmailConfirmed && user.AdminRole == AdminRoleDomain.None)

@@ -1,0 +1,92 @@
+<section class="card stack">
+  <div class="row between">
+    <h2>{{ 'Processing purposes' | t }}</h2>
+    @if (store.isAdmin() && !editing()) {
+      <button class="btn" type="button" (click)="edit(null)">{{ 'Add purpose' | t }}</button>
+    }
+  </div>
+  <nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
+  @if (editing()) {
+    <form class="card stack" (ngSubmit)="save()">
+      <div class="grid-2">
+        <label class="field">
+          <span>{{ 'Key' | t }}</span>
+          <input
+            name="key"
+            [(ngModel)]="draft.key"
+            placeholder="marketing-email"
+            [readonly]="editing() !== 'new'"
+            required
+          />
+        </label>
+        <label class="field">
+          <span>{{ 'Name' | t }}</span>
+          <input name="name" [(ngModel)]="draft.name" required />
+        </label>
+      </div>
+      <label class="field">
+        <span>{{ 'What the data is used for (shown to users)' | t }}</span>
+        <textarea name="description" rows="3" [(ngModel)]="draft.description" required></textarea>
+      </label>
+      <label class="field">
+        <span>{{ 'Legal basis' | t }}</span>
+        <select name="basis" [(ngModel)]="draft.legalBasis">
+          @for (b of bases; track b.value) {
+            <option [value]="b.value">{{ b.label | t }}</option>
+          }
+        </select>
+      </label>
+      <label class="check">
+        <input type="checkbox" name="ask" [(ngModel)]="draft.askAtSignIn" [disabled]="draft.legalBasis !== 'Consent'" />
+        <span>{{ 'Ask users after they sign in' | t }}</span>
+      </label>
+      @if (editing() !== 'new') {
+        <label class="check">
+          <input type="checkbox" name="renew" [(ngModel)]="draft.requireNewConsent" />
+          <span>{{ 'Material change: ask everyone again (new version)' | t }}</span>
+        </label>
+      }
+      <div class="row">
+        <button class="btn primary" type="submit">{{ 'Save' | t }}</button>
+        <button class="btn" type="button" (click)="editing.set(null)">{{ 'Cancel' | t }}</button>
+      </div>
+    </form>
+  }
+  <table class="table">
+    <thead>
+      <tr>
+        <th>{{ 'Purpose' | t }}</th>
+        <th>{{ 'Legal basis' | t }}</th>
+        <th>{{ 'Version' | t }}</th>
+        <th>{{ 'Agreed' | t }}</th>
+        <th>{{ 'Withdrawn or refused' | t }}</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (p of purposes(); track p.id) {
+        <tr [class.muted]="!p.active">
+          <td>
+            <strong>{{ p.name }}</strong> <code class="small">{{ p.key }}</code
+            ><br />
+            <small class="muted">{{ p.description }}</small>
+          </td>
+          <td>{{ basisLabel(p.legalBasis) | t }}</td>
+          <td>v{{ p.version }} · {{ p.updatedAt | nxDate }}</td>
+          <td>{{ summary()[p.key]?.granted ?? 0 }}</td>
+          <td>{{ summary()[p.key]?.withdrawn ?? 0 }}</td>
+          <td>
+            @if (store.isAdmin() && p.active) {
+              <button class="btn small" type="button" (click)="edit(p)">{{ 'Edit' | t }}</button>
+              <button class="btn small" type="button" (click)="retire(p)">{{ 'Retire' | t }}</button>
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6" class="muted">{{ 'No purpose is defined. Users are not asked for consent.' | t }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

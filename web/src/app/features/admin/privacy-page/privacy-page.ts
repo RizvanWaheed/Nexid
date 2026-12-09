@@ -11,11 +11,12 @@ import { DsarRow } from '../models/privacy.dsar-row';
 import { DsarDetail } from '../models/privacy.dsar-detail';
 import { NxDatePipe, TranslatePipe, t, tk } from '../../../core/i18n';
 import { API } from '../../../core/api-endpoints';
+import { ConsentPurposes } from '../consent-purposes/consent-purposes';
 
 /** DSAR panel — LGPD data-subject requests with the 15-day statutory deadline. */
 @Component({
   selector: 'nx-dsar',
-  imports: [FormsModule, RouterLink, AlertBox, StatusBadge, TranslatePipe, NxDatePipe],
+  imports: [FormsModule, RouterLink, AlertBox, StatusBadge, TranslatePipe, NxDatePipe, ConsentPurposes],
   templateUrl: './privacy-page.html',
   styleUrl: './privacy-page.scss',
 })

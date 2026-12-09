@@ -21,6 +21,14 @@ public static class WebhookUrlPolicyServices
             throw new DomainValidationExceptionDomain("Internal addresses are not allowed for webhooks.");
     }
 
+    /// <summary>Data residency: an organisation that restricts transfers sends audit events only to the hosts it allows.</summary>
+    public static void ValidateTransfer(string? url, DataResidencyPolicyDomain residency)
+    {
+        if (!residency.RestrictTransfers || !Uri.TryCreate(url, UriKind.Absolute, out var uri)) return;
+        if (!residency.AllowsHost(uri.IdnHost))
+            throw new TransferRestrictedExceptionDomain($"{uri.IdnHost} is not among the hosts this organisation allows personal data to be sent to (Settings → Privacy).");
+    }
+
     public static bool IsPrivate(IPAddress ip)
     {
         if (IPAddress.IsLoopback(ip) || ip.IsIPv6LinkLocal || ip.IsIPv6SiteLocal || ip.IsIPv6UniqueLocal) return true;

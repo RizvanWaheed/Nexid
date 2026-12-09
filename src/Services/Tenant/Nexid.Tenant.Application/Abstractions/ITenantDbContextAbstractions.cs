@@ -9,6 +9,7 @@ namespace Nexid.Tenant.Application.Abstractions;
 public interface ITenantDbContextAbstractions
 {
     DbSet<TenantEntity> Tenants { get; }
+    DbSet<Nexid.Tenant.Domain.DomainRoute> DomainRoutes { get; }
     DatabaseFacade Database { get; }
     ChangeTracker ChangeTracker { get; }
     EntityEntry<TEntity> Entry<TEntity>(TEntity entity) where TEntity : class;

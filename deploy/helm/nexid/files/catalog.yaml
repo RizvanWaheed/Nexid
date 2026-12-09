@@ -8,6 +8,7 @@ order:
 - password
 - audit
 - totp
+- otp
 - passkey
 - federation
 - ldap
@@ -26,6 +27,18 @@ order:
 - authz-groups
 - authz-abac
 - authz-rebac
+- bio-subjects
+- biometric
+- bio-face
+- bio-fingerprint
+- bio-iris
+- bio-palm-print
+- bio-retina
+- bio-finger-vein
+- bio-palm-vein
+- bio-hand-geometry
+- bio-ear
+- bio-gait
 modules:
   gateway:
     kind: Core
@@ -58,6 +71,10 @@ modules:
   totp:
     kind: SignIn
     title: 'Authenticator apps (TOTP) and recovery codes: MFA'
+    requires: []
+  otp:
+    kind: SignIn
+    title: E-mail and SMS codes and push approval (MFA); e-mail magic links and codes (passwordless)
     requires: []
   passkey:
     kind: SignIn
@@ -136,3 +153,62 @@ modules:
     title: Relationship-based access control (ReBAC, Zanzibar)
     requires:
     - authz-decision
+  bio-subjects:
+    kind: Biometrics
+    title: 'Biometric subjects: the people whose biometrics are enrolled'
+    requires: []
+  biometric:
+    kind: Biometrics
+    title: Biometric sign-in (1:1, MFA, identify-only) and self-service enrollment
+    requires:
+    - bio-subjects
+  bio-face:
+    kind: Biometrics
+    title: Face recognition with passive liveness
+    requires:
+    - bio-subjects
+  bio-fingerprint:
+    kind: Biometrics
+    title: Fingerprint matching (minutiae)
+    requires:
+    - bio-subjects
+  bio-iris:
+    kind: Biometrics
+    title: Iris recognition
+    requires:
+    - bio-subjects
+  bio-palm-print:
+    kind: Biometrics
+    title: Palm print recognition
+    requires:
+    - bio-subjects
+  bio-retina:
+    kind: Biometrics
+    title: Retina recognition
+    requires:
+    - bio-subjects
+  bio-finger-vein:
+    kind: Biometrics
+    title: Finger vein recognition
+    requires:
+    - bio-subjects
+  bio-palm-vein:
+    kind: Biometrics
+    title: Palm vein recognition
+    requires:
+    - bio-subjects
+  bio-hand-geometry:
+    kind: Biometrics
+    title: Hand geometry recognition
+    requires:
+    - bio-subjects
+  bio-ear:
+    kind: Biometrics
+    title: Ear recognition
+    requires:
+    - bio-subjects
+  bio-gait:
+    kind: Biometrics
+    title: Gait recognition (video)
+    requires:
+    - bio-subjects

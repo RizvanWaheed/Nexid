@@ -14,6 +14,7 @@ public sealed class GetByIdQueryHandlerApps([FromKeyedServices(DataSourcesCqrs.R
         var id = query.Id;
         var a = await Load(db, id, ct, tracking: false);
         return new AppDetailViewContracts(a.Id, a.DisplayName, a.Description, a.LogoUrl, a.Protocol, a.ProtocolKey, a.OwnerUserId, a.MfaPolicy, a.MfaGroupIds,
-            a.AllowedLoginMethods, a.RequireAssignment, a.ClaimMappings, a.IsReferenceApp, a.Enabled, a.CreatedAt);
+            a.AllowedLoginMethods, a.RequireAssignment, a.ClaimMappings, a.IsReferenceApp, a.Enabled, a.CreatedAt,
+            a.RequireConsent, a.PrivacyPolicyUrl, a.TermsUrl);
     }
 }

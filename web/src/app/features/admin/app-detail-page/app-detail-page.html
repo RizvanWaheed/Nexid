@@ -82,6 +82,24 @@
           <input type="checkbox" name="en" [(ngModel)]="policy.enabled" />
           <span>{{ 'Application enabled' | t }}</span>
         </label>
+        @if (a.protocol === 'Oidc') {
+          <label class="check">
+            <input type="checkbox" name="consent" [(ngModel)]="policy.requireConsent" />
+            <span>{{ 'Third-party application: ask users for consent to the scopes it requests' | t }}</span>
+          </label>
+          @if (policy.requireConsent) {
+            <div class="grid-2">
+              <label class="field">
+                <span>{{ 'Privacy policy URL (shown on the consent screen)' | t }}</span>
+                <input type="url" name="pp" [(ngModel)]="policy.privacyPolicyUrl" placeholder="https://" />
+              </label>
+              <label class="field">
+                <span>{{ 'Terms of service URL' | t }}</span>
+                <input type="url" name="tos" [(ngModel)]="policy.termsUrl" placeholder="https://" />
+              </label>
+            </div>
+          }
+        }
         <div class="grid-2">
           <div class="field">
             <span>{{ 'Owner (approves role requests)' | t }}</span>

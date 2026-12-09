@@ -9,6 +9,11 @@
 #   docker secret create nexid_krb5_keytab <keytab>; docker secret create nexid_krb5_conf <krb5.conf>   # Kerberos SPNEGO
 #   openssl rand -base64 48 | docker secret create nexid_authz_internal_key -   # service tokens between the authorization services
 #   docker secret create nexid_db_password <file>          # use [A-Za-z0-9] characters (substituted into the connection string)
+#   Biometrics: one template key per modality service (AES-256, base64), never shared and never rotated by replacement:
+#   for m in face fingerprint iris palm-print retina finger-vein palm-vein hand-geometry ear gait; do
+#     openssl rand -base64 32 | docker secret create nexid_bio_${m}_key_2026a -; done
+#   (rotation: add the new key as BIO_TEMPLATE_KEY, keep the old ones in BIO_TEMPLATE_PREVIOUS_KEYS, then
+#    POST /api/admin/biometrics/<modality>/keys/rewrap until remaining is 0; see docs/guides/server/biometrics.md)
 # Images are built and pushed from the Dockerfile (see its header) as ${REGISTRY}/nexid-<service>:${TAG}.
 # Published (mode=host so client addresses are preserved): gateway 8080/tcp (NGINX + Keepalived in front, deploy/nginx.conf),
 # LDAP server 389/636 tcp and RADIUS 1812/udp (NAS clients are identified by source address: routing-mesh SNAT would break that).
@@ -64,6 +69,17 @@ x-authz: &authz
   entrypoint: ["/bin/sh", "/app/swarm-entrypoint.sh"]
   deploy: *deploy
 
+# Biometric services: identity building blocks (same secrets and database). Modality services also get their template
+# key (BIO_TEMPLATE_KEY_FILE / _ID, loaded by swarm-entrypoint.sh). ONNX models are part of the image: put the .onnx files
+# in src/Services/Bio.<Modality>/Nexid.Bio.<Modality>.Api/models/ before building (or bind-mount a host directory at
+# /app/models on every node).
+x-bio: &bio
+  <<: *service
+  environment: &bioenv
+    <<: *env
+    Nexid__Biometrics__Api__Authority: "${PUBLIC_ORIGIN}"
+    Nexid__Biometrics__Api__BackchannelAddress: "http://gateway:8080"
+
 services:
   redis:
     image: redis:7-alpine
@@ -84,6 +100,7 @@ services:
   session:      { <<: *service, image: "${REGISTRY}/nexid-session:${TAG}" }
   password:     { <<: *service, image: "${REGISTRY}/nexid-password:${TAG}" }
   totp:         { <<: *service, image: "${REGISTRY}/nexid-totp:${TAG}" }
+  otp:          { <<: *service, image: "${REGISTRY}/nexid-otp:${TAG}" }
   federation:   { <<: *service, image: "${REGISTRY}/nexid-federation:${TAG}" }
   ldap:         { <<: *service, image: "${REGISTRY}/nexid-ldap:${TAG}" }
   appregistry:  { <<: *service, image: "${REGISTRY}/nexid-appregistry:${TAG}" }
@@ -181,6 +198,90 @@ services:
   authz-abac:     { <<: *authz, image: "${REGISTRY}/nexid-authz-abac:${TAG}" }
   authz-rebac:    { <<: *authz, image: "${REGISTRY}/nexid-authz-rebac:${TAG}" }
 
+  # ── Biometrics ──
+  biometric:     { <<: *service, image: "${REGISTRY}/nexid-biometric:${TAG}" }
+  bio-subjects:  { <<: *bio, image: "${REGISTRY}/nexid-bio-subjects:${TAG}" }
+  bio-face:
+    <<: *bio
+    image: "${REGISTRY}/nexid-bio-face:${TAG}"
+    secrets: [ nexid_internal_key, nexid_db_password, nexid_bio_face_key ]
+    environment:
+      <<: *bioenv
+      BIO_TEMPLATE_KEY_FILE: /run/secrets/nexid_bio_face_key
+      BIO_TEMPLATE_KEY_ID: "${BIO_FACE_KEY_ID:-2026a}"
+  bio-fingerprint:
+    <<: *bio
+    image: "${REGISTRY}/nexid-bio-fingerprint:${TAG}"
+    secrets: [ nexid_internal_key, nexid_db_password, nexid_bio_fingerprint_key ]
+    environment:
+      <<: *bioenv
+      BIO_TEMPLATE_KEY_FILE: /run/secrets/nexid_bio_fingerprint_key
+      BIO_TEMPLATE_KEY_ID: "${BIO_FINGERPRINT_KEY_ID:-2026a}"
+  bio-iris:
+    <<: *bio
+    image: "${REGISTRY}/nexid-bio-iris:${TAG}"
+    secrets: [ nexid_internal_key, nexid_db_password, nexid_bio_iris_key ]
+    environment:
+      <<: *bioenv
+      BIO_TEMPLATE_KEY_FILE: /run/secrets/nexid_bio_iris_key
+      BIO_TEMPLATE_KEY_ID: "${BIO_IRIS_KEY_ID:-2026a}"
+  bio-palm-print:
+    <<: *bio
+    image: "${REGISTRY}/nexid-bio-palm-print:${TAG}"
+    secrets: [ nexid_internal_key, nexid_db_password, nexid_bio_palm_print_key ]
+    environment:
+      <<: *bioenv
+      BIO_TEMPLATE_KEY_FILE: /run/secrets/nexid_bio_palm_print_key
+      BIO_TEMPLATE_KEY_ID: "${BIO_PALM_PRINT_KEY_ID:-2026a}"
+  bio-retina:
+    <<: *bio
+    image: "${REGISTRY}/nexid-bio-retina:${TAG}"
+    secrets: [ nexid_internal_key, nexid_db_password, nexid_bio_retina_key ]
+    environment:
+      <<: *bioenv
+      BIO_TEMPLATE_KEY_FILE: /run/secrets/nexid_bio_retina_key
+      BIO_TEMPLATE_KEY_ID: "${BIO_RETINA_KEY_ID:-2026a}"
+  bio-finger-vein:
+    <<: *bio
+    image: "${REGISTRY}/nexid-bio-finger-vein:${TAG}"
+    secrets: [ nexid_internal_key, nexid_db_password, nexid_bio_finger_vein_key ]
+    environment:
+      <<: *bioenv
+      BIO_TEMPLATE_KEY_FILE: /run/secrets/nexid_bio_finger_vein_key
+      BIO_TEMPLATE_KEY_ID: "${BIO_FINGER_VEIN_KEY_ID:-2026a}"
+  bio-palm-vein:
+    <<: *bio
+    image: "${REGISTRY}/nexid-bio-palm-vein:${TAG}"
+    secrets: [ nexid_internal_key, nexid_db_password, nexid_bio_palm_vein_key ]
+    environment:
+      <<: *bioenv
+      BIO_TEMPLATE_KEY_FILE: /run/secrets/nexid_bio_palm_vein_key
+      BIO_TEMPLATE_KEY_ID: "${BIO_PALM_VEIN_KEY_ID:-2026a}"
+  bio-hand-geometry:
+    <<: *bio
+    image: "${REGISTRY}/nexid-bio-hand-geometry:${TAG}"
+    secrets: [ nexid_internal_key, nexid_db_password, nexid_bio_hand_geometry_key ]
+    environment:
+      <<: *bioenv
+      BIO_TEMPLATE_KEY_FILE: /run/secrets/nexid_bio_hand_geometry_key
+      BIO_TEMPLATE_KEY_ID: "${BIO_HAND_GEOMETRY_KEY_ID:-2026a}"
+  bio-ear:
+    <<: *bio
+    image: "${REGISTRY}/nexid-bio-ear:${TAG}"
+    secrets: [ nexid_internal_key, nexid_db_password, nexid_bio_ear_key ]
+    environment:
+      <<: *bioenv
+      BIO_TEMPLATE_KEY_FILE: /run/secrets/nexid_bio_ear_key
+      BIO_TEMPLATE_KEY_ID: "${BIO_EAR_KEY_ID:-2026a}"
+  bio-gait:
+    <<: *bio
+    image: "${REGISTRY}/nexid-bio-gait:${TAG}"
+    secrets: [ nexid_internal_key, nexid_db_password, nexid_bio_gait_key ]
+    environment:
+      <<: *bioenv
+      BIO_TEMPLATE_KEY_FILE: /run/secrets/nexid_bio_gait_key
+      BIO_TEMPLATE_KEY_ID: "${BIO_GAIT_KEY_ID:-2026a}"
+
 networks:
   backend:
     driver: overlay
@@ -194,3 +295,13 @@ secrets:
   nexid_ldaps_cert: { external: true }
   nexid_krb5_keytab: { external: true }
   nexid_krb5_conf: { external: true }
+  nexid_bio_face_key: { external: true, name: "nexid_bio_face_key_${BIO_FACE_KEY_ID:-2026a}" }
+  nexid_bio_fingerprint_key: { external: true, name: "nexid_bio_fingerprint_key_${BIO_FINGERPRINT_KEY_ID:-2026a}" }
+  nexid_bio_iris_key: { external: true, name: "nexid_bio_iris_key_${BIO_IRIS_KEY_ID:-2026a}" }
+  nexid_bio_palm_print_key: { external: true, name: "nexid_bio_palm-print_key_${BIO_PALM_PRINT_KEY_ID:-2026a}" }
+  nexid_bio_retina_key: { external: true, name: "nexid_bio_retina_key_${BIO_RETINA_KEY_ID:-2026a}" }
+  nexid_bio_finger_vein_key: { external: true, name: "nexid_bio_finger-vein_key_${BIO_FINGER_VEIN_KEY_ID:-2026a}" }
+  nexid_bio_palm_vein_key: { external: true, name: "nexid_bio_palm-vein_key_${BIO_PALM_VEIN_KEY_ID:-2026a}" }
+  nexid_bio_hand_geometry_key: { external: true, name: "nexid_bio_hand-geometry_key_${BIO_HAND_GEOMETRY_KEY_ID:-2026a}" }
+  nexid_bio_ear_key: { external: true, name: "nexid_bio_ear_key_${BIO_EAR_KEY_ID:-2026a}" }
+  nexid_bio_gait_key: { external: true, name: "nexid_bio_gait_key_${BIO_GAIT_KEY_ID:-2026a}" }

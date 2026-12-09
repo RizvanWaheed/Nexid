@@ -59,13 +59,24 @@ public sealed class ApplicationCatalogServices(IAppRegistryDbContextAbstractions
         app.OwnerUserId = input.OwnerUserId;
         app.Enabled = input.Enabled;
         app.LogoUrl = string.IsNullOrWhiteSpace(input.LogoUrl) ? null : input.LogoUrl.Trim();
+        app.RequireConsent = input.RequireConsent;
+        app.PrivacyPolicyUrl = HttpsUrl(input.PrivacyPolicyUrl, "privacy policy");
+        app.TermsUrl = HttpsUrl(input.TermsUrl, "terms");
         Changed(app);
         audit.Enqueue(new AuditEntryAuditing("admin.app.policy_updated")
         {
             TargetType = "application", TargetId = app.Id.ToString(),
-            Data = new { mfa = input.MfaPolicy.ToString(), groups = valid, methods = input.AllowedLoginMethods.ToString(), input.RequireAssignment, input.Enabled },
+            Data = new { mfa = input.MfaPolicy.ToString(), groups = valid, methods = input.AllowedLoginMethods.ToString(), input.RequireAssignment, input.Enabled, input.RequireConsent },
         });
         await db.SaveChangesAsync(ct);
+    }
+
+    private static string? HttpsUrl(string? url, string what)
+    {
+        if (string.IsNullOrWhiteSpace(url)) return null;
+        if (!Uri.TryCreate(url.Trim(), UriKind.Absolute, out var u) || u.Scheme != Uri.UriSchemeHttps || url.Length > 2048)
+            throw new DomainValidationExceptionDomain($"The {what} link must be an https:// URL.");
+        return u.ToString();
     }
 
     public async Task UpdateClaimsAsync(RegisteredApp app, List<ClaimMapping> mappings, CancellationToken ct)

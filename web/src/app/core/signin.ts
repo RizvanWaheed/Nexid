@@ -71,7 +71,22 @@ export class SignInFlow {
       return;
     }
     this.pendingToken = null;
+    // The organisation's processing purposes the user has not answered yet are asked for before continuing.
+    if (await this.hasPendingConsents()) {
+      await this.router.navigate(['/privacy-consent'], {
+        queryParams: { tenant: this.tenants.slug(), returnUrl: this.target(returnUrl) },
+      });
+      return;
+    }
     this.continue(returnUrl);
+  }
+
+  private async hasPendingConsents(): Promise<boolean> {
+    try {
+      return (await this.api.get<unknown[]>(API.account.consentsPending)).length > 0;
+    } catch {
+      return false; // privacy module not deployed, or unavailable: never block the sign-in
+    }
   }
 
   target(returnUrl: string | null | undefined): string {

@@ -14,6 +14,8 @@ public sealed class NexidOptions
     public bool HibpFailClosed { get; set; }
     public bool AllowInsecureWebhooks { get; set; }
     public string SessionCookieName { get; set; } = "nexid_session";
+    /// <summary>Data residency of this installation (section <c>Nexid:Residency</c>); off while <c>Region</c> is empty.</summary>
+    public ResidencyOptions Residency { get; set; } = new();
 
     public Uri PublicOriginUri => new(PublicOrigin.TrimEnd('/') + "/");
 }

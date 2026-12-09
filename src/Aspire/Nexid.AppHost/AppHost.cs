@@ -1,6 +1,7 @@
 // Nexid local orchestration with Aspire 17: one database engine (PostgreSQL, SQL Server, Oracle or MySQL), Redis,
 // the gateway, the 20 identity microservices, the 5 authorization services (src/Services/Authz.*: decision, rbac, groups,
-// abac, rebac) and the Angular dev server, with the Aspire dashboard for logs, traces and metrics.
+// abac, rebac), the 12 biometric services (src/Services/Auth.Biometric and Bio.*: sign-in, subject registry and one
+// service per modality) and the Angular dev server, with the Aspire dashboard for logs, traces and metrics.
 //
 // Static check (no SDK or Docker needed): python3 scripts/verify-orchestration.py
 //
@@ -13,11 +14,13 @@
 //   Nexid:GatewayPort    host port of the gateway (default 8080; the Angular proxy and WebAuthn origins expect 8080)
 //   Nexid:Modules        the optional modules to run, e.g. "oidc,saml,totp,authz-rbac" (default * = all). The core
 //                        (gateway, session, directory, tenant, appregistry, password, audit) always runs; a module brings
-//                        what it requires (oidc → oauth, authz-* → authz-decision); "authz" = every authorization module.
+//                        what it requires (oidc → oauth, authz-* → authz-decision, bio-* → bio-subjects); "authz" = every
+//                        authorization module, "biometrics" = every biometric module.
 //                        Every service is told the same list. See docs/guides/server/deployment-profiles.md.
 //   Nexid:Authorization  false = none of the authorization services, whatever Nexid:Modules says (default true)
 //   Nexid:AuthzDevelopmentAuthentication  true = authorization APIs accept calls without a token (X-Authz-Tenant header);
 //                        default false: they require Nexid access tokens for the audience nexid-authz
+//   Nexid:Biometrics     false = none of the biometric services, whatever Nexid:Modules says (default true)
 // Parameters (prompted by the dashboard or set under Parameters:…): admin-password, oracle-password.
 
 using System.Net.Sockets;
@@ -39,8 +42,11 @@ var selected = DeployedModulesDeployment.From(builder.Configuration);
 if (selected.Unknown.Count > 0)
     throw new InvalidOperationException($"Nexid:Modules: unknown module(s) {string.Join(", ", selected.Unknown)}.");
 var authorizationOn = builder.Configuration.GetValue("Nexid:Authorization", true);
+var biometricsOn = builder.Configuration.GetValue("Nexid:Biometrics", true);
 bool Deployed(string module) =>
-    selected.IsDeployed(module) && (authorizationOn || ModuleCatalogDeployment.Find(module)?.Kind != ModuleKindDeployment.Authorization);
+    selected.IsDeployed(module)
+    && (authorizationOn || ModuleCatalogDeployment.Find(module)?.Kind != ModuleKindDeployment.Authorization)
+    && (biometricsOn || ModuleCatalogDeployment.Find(module)?.Kind != ModuleKindDeployment.Biometrics);
 var optional = ModuleCatalogDeployment.All.Where(m => !m.IsCore).ToList();
 // The list every service gets, so calls to modules that do not run fail at once and the console hides them.
 var modulesValue = optional.All(m => Deployed(m.Name)) ? "*"
@@ -80,6 +86,10 @@ IResourceBuilder<DotnetProjectResource>? Service(string name, string relativePat
 Service("session", "Services/Session/Nexid.Session.Api/Nexid.Session.Api.csproj");
 Service("password", "Services/Auth.Password/Nexid.Auth.Password.Api/Nexid.Auth.Password.Api.csproj");
 Service("totp", "Services/Auth.Totp/Nexid.Auth.Totp.Api/Nexid.Auth.Totp.Api.csproj");
+// Development: SMS codes go to the log and the phone app polls (no gateway or push credentials needed to try them).
+Service("otp", "Services/Auth.Otp/Nexid.Auth.Otp.Api/Nexid.Auth.Otp.Api.csproj")
+    ?.WithEnvironment("Nexid__Otp__Sms__Provider", "Log")
+    .WithEnvironment("Nexid__Otp__Push__Provider", "Polling");
 Service("passkey", "Services/Auth.Passkey/Nexid.Auth.Passkey.Api/Nexid.Auth.Passkey.Api.csproj")
     ?.WithEnvironment("Nexid__WebAuthn__RelyingPartyId", "localhost")
     .WithEnvironment("Nexid__WebAuthn__Origins__0", publicOrigin)
@@ -117,6 +127,34 @@ Service("tenant", "Services/Tenant/Nexid.Tenant.Api/Nexid.Tenant.Api.csproj")
 Service("governance", "Services/Governance/Nexid.Governance.Api/Nexid.Governance.Api.csproj");
 Service("audit", "Services/Audit/Nexid.Audit.Api/Nexid.Audit.Api.csproj");
 Service("privacy", "Services/Privacy/Nexid.Privacy.Api/Nexid.Privacy.Api.csproj");
+
+// ── Biometrics (src/Services/Auth.Biometric and Bio.*): sign-in, subject registry, one service per modality ──
+// They run on the identity building blocks (same database, bus and context tokens), so they join the mesh below.
+// Each modality service carries a development template key in its appsettings.Development.json; the ONNX models
+// are not shipped (see each service's models/README.md) and a modality without its model reports itself unavailable.
+Service("biometric", "Services/Auth.Biometric/Nexid.Auth.Biometric.Api/Nexid.Auth.Biometric.Api.csproj");
+Service("bio-subjects", "Services/Bio.Subjects/Nexid.Bio.Subjects.Api/Nexid.Bio.Subjects.Api.csproj")
+    ?.WithEnvironment("Nexid__Biometrics__Api__Authority", publicOrigin);
+Service("bio-face", "Services/Bio.Face/Nexid.Bio.Face.Api/Nexid.Bio.Face.Api.csproj")
+    ?.WithEnvironment("Nexid__Biometrics__Api__Authority", publicOrigin);
+Service("bio-fingerprint", "Services/Bio.Fingerprint/Nexid.Bio.Fingerprint.Api/Nexid.Bio.Fingerprint.Api.csproj")
+    ?.WithEnvironment("Nexid__Biometrics__Api__Authority", publicOrigin);
+Service("bio-iris", "Services/Bio.Iris/Nexid.Bio.Iris.Api/Nexid.Bio.Iris.Api.csproj")
+    ?.WithEnvironment("Nexid__Biometrics__Api__Authority", publicOrigin);
+Service("bio-palm-print", "Services/Bio.PalmPrint/Nexid.Bio.PalmPrint.Api/Nexid.Bio.PalmPrint.Api.csproj")
+    ?.WithEnvironment("Nexid__Biometrics__Api__Authority", publicOrigin);
+Service("bio-retina", "Services/Bio.Retina/Nexid.Bio.Retina.Api/Nexid.Bio.Retina.Api.csproj")
+    ?.WithEnvironment("Nexid__Biometrics__Api__Authority", publicOrigin);
+Service("bio-finger-vein", "Services/Bio.FingerVein/Nexid.Bio.FingerVein.Api/Nexid.Bio.FingerVein.Api.csproj")
+    ?.WithEnvironment("Nexid__Biometrics__Api__Authority", publicOrigin);
+Service("bio-palm-vein", "Services/Bio.PalmVein/Nexid.Bio.PalmVein.Api/Nexid.Bio.PalmVein.Api.csproj")
+    ?.WithEnvironment("Nexid__Biometrics__Api__Authority", publicOrigin);
+Service("bio-hand-geometry", "Services/Bio.HandGeometry/Nexid.Bio.HandGeometry.Api/Nexid.Bio.HandGeometry.Api.csproj")
+    ?.WithEnvironment("Nexid__Biometrics__Api__Authority", publicOrigin);
+Service("bio-ear", "Services/Bio.Ear/Nexid.Bio.Ear.Api/Nexid.Bio.Ear.Api.csproj")
+    ?.WithEnvironment("Nexid__Biometrics__Api__Authority", publicOrigin);
+Service("bio-gait", "Services/Bio.Gait/Nexid.Bio.Gait.Api/Nexid.Bio.Gait.Api.csproj")
+    ?.WithEnvironment("Nexid__Biometrics__Api__Authority", publicOrigin);
 
 // Every service can call every other one (internal JSON client); WithReference injects services__<name>__http__0,
 // which ServiceClientRegistration.BaseAddress resolves.

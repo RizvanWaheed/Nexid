@@ -22,6 +22,8 @@ public sealed class AppRegistryDbContextPersistence(DbContextOptions<AppRegistry
             e.ToTable("Applications");
             e.Property(x => x.DisplayName).HasMaxLength(256);
             e.Property(x => x.ProtocolKey).HasMaxLength(512);
+            e.Property(x => x.PrivacyPolicyUrl).HasMaxLength(2048);
+            e.Property(x => x.TermsUrl).HasMaxLength(2048);
             e.HasUniqueIndexWhere(Dialect, IndexConditionProviders.NotNull(nameof(RegisteredApp.ProtocolKey)),
                 nameof(RegisteredApp.TenantId), nameof(RegisteredApp.Protocol), nameof(RegisteredApp.ProtocolKey));
             e.HasIndex(x => new { x.TenantId, x.IsReferenceApp });
