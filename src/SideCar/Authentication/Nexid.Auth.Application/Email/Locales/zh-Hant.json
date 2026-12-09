@@ -10,5 +10,13 @@
   "invite.subject": "您已獲邀加入 {tenant}",
   "invite.intro": "管理員已在 {tenant} 為您建立帳戶。",
   "invite.action": "設定密碼",
+  "code.subject": "您的 {tenant} 登入驗證碼",
+  "code.intro": "輸入此驗證碼以繼續登入 {tenant}：",
+  "code.note": "驗證碼將在幾分鐘後過期，且只能使用一次。如果您沒有嘗試登入，請忽略此郵件。",
+  "link.subject": "登入 {tenant}",
+  "link.intro": "使用此連結登入 {tenant}。",
+  "link.action": "登入",
+  "link.note": "連結將在幾分鐘後過期，且只能使用一次。如果您沒有要求，請忽略此郵件。",
+  "sms.code": "{code} 是您的 {tenant} 驗證碼。請勿透露給他人。",
   "footer": "由 {product} 寄送"
 }

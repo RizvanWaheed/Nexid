@@ -51,6 +51,7 @@ public sealed class WebhookDispatcherWorkers(IServiceScopeFactory scopes, IHttpC
         scope.ServiceProvider.GetRequiredService<ITenantContextTenancy>().EnterSystemScope();
         var db = scope.ServiceProvider.GetRequiredService<AuditDbContextPersistence>();
         var secrets = scope.ServiceProvider.GetRequiredService<ISecretProtectorSecurity>();
+        var tenants = scope.ServiceProvider.GetRequiredService<ITenantDirectoryTenancy>();
 
         var ids = await ClaimAsync(db, ct);
         if (ids.Count == 0) return 0;
@@ -58,7 +59,7 @@ public sealed class WebhookDispatcherWorkers(IServiceScopeFactory scopes, IHttpC
         var deliveries = await db.WebhookDeliveries.IgnoreQueryFilters().Include(d => d.Subscription).Include(d => d.AuditEvent)
             .Where(d => ids.Contains(d.Id)).ToListAsync(ct);
         var client = httpFactory.CreateClient(HttpClientName);
-        foreach (var delivery in deliveries) await DeliverAsync(client, delivery, secrets, ct);
+        foreach (var delivery in deliveries) await DeliverAsync(client, delivery, secrets, tenants, ct);
         await db.SaveChangesAsync(ct);
         return ids.Count;
     }
@@ -88,7 +89,7 @@ public sealed class WebhookDispatcherWorkers(IServiceScopeFactory scopes, IHttpC
         return claimed;
     }
 
-    private async Task DeliverAsync(HttpClient client, WebhookDelivery delivery, ISecretProtectorSecurity secrets, CancellationToken ct)
+    private async Task DeliverAsync(HttpClient client, WebhookDelivery delivery, ISecretProtectorSecurity secrets, ITenantDirectoryTenancy tenants, CancellationToken ct)
     {
         var subscription = delivery.Subscription!;
         var ev = delivery.AuditEvent!;
@@ -99,6 +100,15 @@ public sealed class WebhookDispatcherWorkers(IServiceScopeFactory scopes, IHttpC
         {
             delivery.Status = DeliveryStatusDomain.Failed;
             delivery.LastError = "Subscription disabled.";
+            return;
+        }
+
+        // Data residency is checked again at delivery: the organisation may have restricted transfers after subscribing.
+        if (await tenants.GetByIdAsync(subscription.TenantId, ct) is { } tenant && Uri.TryCreate(subscription.Url, UriKind.Absolute, out var target)
+            && !tenant.DataResidency.AllowsHost(target.IdnHost))
+        {
+            delivery.Status = DeliveryStatusDomain.Failed;
+            delivery.LastError = "Blocked by the organisation's data-residency rules (host not allowed).";
             return;
         }
 

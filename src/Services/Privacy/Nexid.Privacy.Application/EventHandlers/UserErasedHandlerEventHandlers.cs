@@ -21,6 +21,8 @@ public sealed class UserErasedHandlerEventHandlers(IPrivacyDbContextAbstractions
             if (r.Id == e.RequestId && r.Status is DsarStatusDomain.Received or DsarStatusDomain.InProgress)
                 dsar.Complete(r, null, "Personal data erased in every service; audit trail retained under LGPD art. 16.");
         }
+        // Consent records identify the person (who agreed to what, from where): erased with the account.
+        await db.Records.IgnoreQueryFilters().Where(r => r.UserId == e.UserId).ExecuteDeleteAsync(ct);
         await db.SaveChangesAsync(ct);
     }
 }

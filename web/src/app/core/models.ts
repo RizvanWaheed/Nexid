@@ -30,3 +30,4 @@ export * from './models/platform-modules-response';
 export * from './models/provider-kind';
 export * from './models/review-decision';
 export * from './models/user-status';
+export * from './models/consent-purpose';

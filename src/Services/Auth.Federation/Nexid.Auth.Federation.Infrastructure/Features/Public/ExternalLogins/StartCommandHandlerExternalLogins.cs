@@ -25,7 +25,7 @@ public sealed class StartCommandHandlerExternalLogins(ITenantContextTenancy tc, 
             return new ExternalLoginStartExternalLogins($"/login?tenant={tenant.Slug}&returnUrl=%2Faccount%2Fsecurity", null);
 
         var (url, state) = await external.BuildChallengeAsync(provider, ReturnUrlsSecurity.Safe(command.ReturnUrl), linking ? "link" : "login",
-            linking ? user.UserIdOrNull : null, ct);
+            linking ? user.UserIdOrNull : null, ct, linking ? null : command.LoginHint);
         return new ExternalLoginStartExternalLogins(url, state);
     }
 }

@@ -12,6 +12,16 @@ export const routes: Routes = [
     loadComponent: () => import('./features/auth/complete-page/complete-page').then(m => m.LoginCompletePage),
   },
   { path: 'login/mfa', loadComponent: () => import('./features/auth/mfa-page/mfa-page').then(m => m.MfaPage) },
+  { path: 'login/link', loadComponent: () => import('./features/auth/link-page/link-page').then(m => m.LinkPage) },
+  {
+    path: 'consent',
+    loadComponent: () => import('./features/auth/consent-page/consent-page').then(m => m.ConsentPage),
+  },
+  {
+    path: 'privacy-consent',
+    loadComponent: () =>
+      import('./features/auth/privacy-consent-page/privacy-consent-page').then(m => m.PrivacyConsentPage),
+  },
   {
     path: 'register',
     loadComponent: () => import('./features/auth/register-page/register-page').then(m => m.RegisterPage),

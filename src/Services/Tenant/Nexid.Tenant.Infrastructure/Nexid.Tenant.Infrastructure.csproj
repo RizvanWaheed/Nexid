@@ -4,6 +4,9 @@
     <ProjectReference Include="..\..\..\SideCar\Authentication\Nexid.Auth.Infrastructure\Nexid.Auth.Infrastructure.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="DnsClient" />
+  </ItemGroup>
+  <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
   <ItemGroup>

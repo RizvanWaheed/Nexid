@@ -88,8 +88,16 @@
       </section>
     }
 
+    @if (modules.has('otp')) {
+      <nx-otp-card />
+    }
+
     @if (modules.has('biometric')) {
       <nx-biometrics-card />
+    }
+
+    @if (modules.has('oidc')) {
+      <nx-connected-apps-card />
     }
 
     @if (!s.directoryManaged) {

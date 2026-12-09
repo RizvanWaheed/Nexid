@@ -51,6 +51,19 @@ export const API = {
     sessions: `${account}/sessions`,
     session: (id: string) => `${account}/sessions/${id}`,
     revokeOtherSessions: `${account}/sessions/revoke-others`,
+    /** E-mail, SMS and push second factors. */
+    otp: `${account}/otp`,
+    otpEmail: `${account}/otp/email`,
+    otpSms: `${account}/otp/sms`,
+    otpSmsConfirm: `${account}/otp/sms/confirm`,
+    otpPushActivations: `${account}/otp/push/activations`,
+    otpPushDevice: (id: string) => `${account}/otp/push/devices/${id}`,
+    /** OpenID Connect applications the user approved; DELETE revokes the grant and its tokens. */
+    connectedApps: `${account}/connected-apps`,
+    connectedApp: (clientId: string) => `${account}/connected-apps/${encodeURIComponent(clientId)}`,
+    /** Per-purpose consent: GET choices, PUT { choices, source }. */
+    consents: `${account}/privacy/consents`,
+    consentsPending: `${account}/privacy/consents/pending`,
   },
 
   admin: {
@@ -104,6 +117,11 @@ export const API = {
     ldapConnectionTest: (id: string) => `${admin}/ldap/${id}/test`,
 
     privacyRequests: `${admin}/privacy/requests`,
+    privacyPurposes: `${admin}/privacy/purposes`,
+    privacyPurpose: (id: string) => `${admin}/privacy/purposes/${id}`,
+    consentSummary: `${admin}/privacy/consents/summary`,
+    /** ?userId= */
+    consentHistory: `${admin}/privacy/consents`,
     privacyRequest: (id: string) => `${admin}/privacy/requests/${id}`,
     /** `complete`, `erase`, `reject` or `export`. */
     privacyRequestAction: (id: string, action: string) => `${admin}/privacy/requests/${id}/${action}`,
@@ -134,6 +152,9 @@ export const API = {
     tenant: `${admin}/tenant`,
     /** `authorization`, `children`, `license`, `branding`, `password-policy`, … */
     tenantSection: (section: string) => `${admin}/tenant/${section}`,
+    domainRoutes: `${admin}/tenant/domains`,
+    domainRoute: (id: string) => `${admin}/tenant/domains/${id}`,
+    domainRouteVerify: (id: string) => `${admin}/tenant/domains/${id}/verify`,
 
     users: `${admin}/users`,
     user: (id: string) => `${admin}/users/${id}`,
@@ -172,6 +193,19 @@ export const API = {
     /** Multipart: images only (identify-only sign-in). */
     biometricIdentify: (modality: string) => `${auth}/biometric/${modality}/identify`,
     totpRecovery: `${auth}/totp/recovery`,
+    /** Passwordless e-mail: start (link or code), verify a code, redeem a link. */
+    emailStart: `${auth}/otp/email/start`,
+    emailVerify: `${auth}/otp/email/verify`,
+    linkRedeem: `${auth}/otp/link/redeem`,
+    /** Second factor by e-mail or SMS code, or push approval. */
+    otpMfaSend: `${auth}/otp/mfa/send`,
+    otpMfaVerify: `${auth}/otp/mfa/verify`,
+    pushStart: `${auth}/otp/mfa/push/start`,
+    pushStatus: `${auth}/otp/mfa/push/status`,
+    /** Home-realm discovery: where should this e-mail address sign in. */
+    discover: `${auth}/discover`,
+    /** Consent screen of a third-party application. */
+    consent: `${auth}/consent`,
   },
 
   session: {
@@ -190,6 +224,7 @@ export const API = {
   onboarding: {
     signup: `${api}/onboarding/signup`,
     slugAvailable: `${api}/onboarding/slug-available`,
+    regions: `${api}/onboarding/regions`,
     referenceClient: `${api}/onboarding/reference-client`,
   },
 

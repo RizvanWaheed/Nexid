@@ -1,0 +1,117 @@
+@if (status(); as s) {
+  @if (s.email.available || s.sms.available || s.push.available) {
+    <section class="card stack">
+      <h2>{{ 'Codes and phone approval' | t }}</h2>
+      <nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
+
+      @if (s.email.available) {
+        <div class="row between">
+          <div>
+            <strong>{{ 'E-mail codes' | t }}</strong
+            ><br />
+            <small class="muted">{{ s.email.address }}</small>
+            @if (!s.email.addressConfirmed) {
+              <br /><small class="muted">{{ 'Confirm your e-mail address to use e-mail codes.' | t }}</small>
+            }
+          </div>
+          @if (s.email.enabled) {
+            <button class="btn" type="button" (click)="toggleEmail(false)" [disabled]="busy()">
+              {{ 'Turn off' | t }}
+            </button>
+          } @else {
+            <button
+              class="btn"
+              type="button"
+              (click)="toggleEmail(true)"
+              [disabled]="busy() || !s.email.addressConfirmed"
+            >
+              {{ 'Turn on' | t }}
+            </button>
+          }
+        </div>
+      }
+
+      @if (s.sms.available) {
+        <hr />
+        <div class="stack-sm">
+          <div class="row between">
+            <div>
+              <strong>{{ 'Text message (SMS) codes' | t }}</strong
+              ><br />
+              <small class="muted">{{ s.sms.enabled ? s.sms.phone : ('No phone number' | t) }}</small>
+            </div>
+            @if (s.sms.enabled) {
+              <button class="btn" type="button" (click)="removeSms()" [disabled]="busy()">{{ 'Remove' | t }}</button>
+            }
+          </div>
+          @if (smsChallenge(); as c) {
+            <form class="row" (ngSubmit)="confirmSms()">
+              <label class="field">
+                <span>{{ 'Code sent to {destination}' | t: { destination: c.phone } }}</span>
+                <input name="smsCode" [(ngModel)]="smsCode" inputmode="numeric" autocomplete="one-time-code" required />
+              </label>
+              <button class="btn primary" type="submit" [disabled]="busy() || !smsCode">{{ 'Confirm' | t }}</button>
+            </form>
+          } @else {
+            <form class="row" (ngSubmit)="startSms()">
+              <label class="field">
+                <span>{{ (s.sms.enabled ? 'Change phone number' : 'Phone number') | t }}</span>
+                <input
+                  type="tel"
+                  name="phone"
+                  [(ngModel)]="phone"
+                  placeholder="+92 300 1234567"
+                  autocomplete="tel"
+                  required
+                />
+              </label>
+              <button class="btn" type="submit" [disabled]="busy() || !phone">{{ 'Send code' | t }}</button>
+            </form>
+            @if (s.sms.allowedCountryCodes.length) {
+              <small class="muted">{{
+                'Allowed country codes: {codes}' | t: { codes: s.sms.allowedCountryCodes.join(', ') }
+              }}</small>
+            }
+          }
+        </div>
+      }
+
+      @if (s.push.available) {
+        <hr />
+        <div class="stack-sm">
+          <strong>{{ 'Approve sign-ins on your phone' | t }}</strong>
+          @for (d of s.push.devices; track d.id) {
+            <div class="row between">
+              <span>
+                {{ d.name }}
+                <small class="muted">· {{ d.platform }} · {{ 'added' | t }} {{ d.createdAt | nxDate }}</small>
+                @if (d.lastUsedAt) {
+                  <small class="muted">· {{ 'used' | t }} {{ d.lastUsedAt | ago }}</small>
+                }
+              </span>
+              <button class="btn" type="button" (click)="removeDevice(d.id)" [disabled]="busy()">
+                {{ 'Remove' | t }}
+              </button>
+            </div>
+          }
+          @if (activation(); as a) {
+            <div class="card stack-sm">
+              <p class="small">
+                {{ 'Scan this code with the phone app, or type the code below. It expires shortly.' | t }}
+              </p>
+              <img [src]="a.qr" alt="" width="280" height="280" />
+              <code>{{ a.code }}</code>
+              <details class="small">
+                <summary>{{ 'Activation link' | t }}</summary>
+                <code style="word-break: break-all">{{ a.uri }}</code>
+              </details>
+              <button class="btn" type="button" (click)="activation.set(null); refresh()">{{ 'Done' | t }}</button>
+            </div>
+          } @else {
+            <button class="btn" type="button" (click)="addDevice()" [disabled]="busy()">{{ 'Add a phone' | t }}</button>
+          }
+        </div>
+      }
+    </section>
+  }
+}

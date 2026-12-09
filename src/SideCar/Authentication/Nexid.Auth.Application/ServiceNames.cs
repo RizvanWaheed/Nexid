@@ -16,6 +16,8 @@ public static class ServiceNames
     public const string Ldap = "ldap";
     public const string Kerberos = "kerberos";
     public const string Biometric = "biometric";
+    /// <summary>E-mail and SMS codes, push approval and e-mail magic links.</summary>
+    public const string Otp = "otp";
 
     // Protocols served to applications (outbound)
     public const string AppRegistry = "appregistry";
@@ -66,7 +68,7 @@ public static class ServiceNames
 
     public static readonly IReadOnlyList<string> All =
     [
-        Gateway, Session, Password, Totp, Passkey, Federation, Ldap, Kerberos, AppRegistry, Oidc, OAuth, Saml, WsFederation, LdapServer,
+        Gateway, Session, Password, Totp, Otp, Passkey, Federation, Ldap, Kerberos, AppRegistry, Oidc, OAuth, Saml, WsFederation, LdapServer,
         Radius, Scim, Directory, Tenant, Governance, Audit, Privacy, Biometric,
         BioSubjects, BioFace, BioFingerprint, BioPalmPrint, BioIris, BioRetina, BioFingerVein, BioPalmVein, BioHandGeometry, BioEar, BioGait,
     ];
@@ -85,6 +87,6 @@ public static class ServiceNames
 
     /// <summary>Services that hold personal data and expose /internal/privacy/export/{userId}.</summary>
     public static readonly IReadOnlyList<string> PersonalDataHolders =
-        [Directory, Session, Password, Totp, Passkey, Federation, OAuth, Saml, Governance, Audit, Biometric, BioSubjects,
+        [Directory, Session, Password, Totp, Otp, Passkey, Federation, OAuth, Saml, Governance, Audit, Biometric, BioSubjects,
          BioFace, BioFingerprint, BioPalmPrint, BioIris, BioRetina, BioFingerVein, BioPalmVein, BioHandGeometry, BioEar, BioGait];
 }

@@ -22,6 +22,7 @@
     <ProjectReference Include="..\..\src\Services\Auth.Passkey\Nexid.Auth.Passkey.Infrastructure\Nexid.Auth.Passkey.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\Services\Auth.Password\Nexid.Auth.Password.Infrastructure\Nexid.Auth.Password.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\Services\Auth.Totp\Nexid.Auth.Totp.Infrastructure\Nexid.Auth.Totp.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Services\Auth.Otp\Nexid.Auth.Otp.Infrastructure\Nexid.Auth.Otp.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\Services\Directory\Nexid.Directory.Infrastructure\Nexid.Directory.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\Services\Governance\Nexid.Governance.Infrastructure\Nexid.Governance.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\Services\Privacy\Nexid.Privacy.Infrastructure\Nexid.Privacy.Infrastructure.csproj" />

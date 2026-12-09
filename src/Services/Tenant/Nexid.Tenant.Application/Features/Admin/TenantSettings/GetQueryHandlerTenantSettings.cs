@@ -17,6 +17,6 @@ public sealed class GetQueryHandlerTenantSettings(ITenantContextTenancy tc, [Fro
         var t = await db.Tenants.AsNoTracking().Include(x => x.Parent).FirstAsync(x => x.Id == tc.Require().Id, ct);
         return new TenantViewContracts(t.Id, t.Slug, t.Name, t.Plan, t.Status, t.CreatedAt,
             t.Parent is null ? null : new TenantParentViewContracts(t.Parent.Id, t.Parent.Slug, t.Parent.Name),
-            t.Branding, t.PasswordPolicy, t.SessionPolicy, t.Registration, await license.GetUsageAsync(t.Id, ct), t.Languages);
+            t.Branding, t.PasswordPolicy, t.SessionPolicy, t.Registration, await license.GetUsageAsync(t.Id, ct), t.Languages, t.SignInMethodsPolicy, t.Residency);
     }
 }

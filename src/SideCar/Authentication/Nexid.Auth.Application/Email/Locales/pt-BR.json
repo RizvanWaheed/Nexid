@@ -10,5 +10,13 @@
   "invite.subject": "Você foi convidado para {tenant}",
   "invite.intro": "Um administrador criou uma conta para você em {tenant}.",
   "invite.action": "Definir sua senha",
+  "code.subject": "Seu código de acesso do {tenant}",
+  "code.intro": "Digite este código para continuar entrando no {tenant}:",
+  "code.note": "O código expira em poucos minutos e funciona uma vez. Se você não tentou entrar, ignore este e-mail.",
+  "link.subject": "Entrar no {tenant}",
+  "link.intro": "Use este link para entrar no {tenant}.",
+  "link.action": "Entrar",
+  "link.note": "O link expira em poucos minutos e funciona uma vez. Se você não o solicitou, ignore este e-mail.",
+  "sms.code": "{code} é seu código de verificação do {tenant}. Não o compartilhe.",
   "footer": "Enviado por {product}"
 }

@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, inject, input, OnInit, signal } from '@angular/core';
+import { Component, inject, input, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Api } from '../../../core/api';
@@ -36,7 +36,7 @@ import { API } from '../../../core/api-endpoints';
   templateUrl: './mfa-page.html',
   styleUrl: './mfa-page.scss',
 })
-export class MfaPage implements OnInit {
+export class MfaPage implements OnInit, OnDestroy {
   protected readonly ctxService = inject(AuthContextService);
   private readonly api = inject(Api);
   private readonly router = inject(Router);
@@ -50,6 +50,9 @@ export class MfaPage implements OnInit {
     totp: tk('Use authenticator app'),
     webauthn: tk('Use security key / passkey'),
     recovery: tk('Use a recovery code'),
+    push: tk('Approve on my phone'),
+    sms: tk('Text me a code'),
+    email: tk('E-mail me a code'),
   };
   protected readonly passkeysSupported = webauthnSupported();
   protected readonly status = signal<PendingStatus | null>(null);
@@ -110,10 +113,112 @@ export class MfaPage implements OnInit {
     );
   }
 
+  /** E-mail or SMS code sent: where it went and the challenge to verify against. */
+  protected readonly sent = signal<{ channel: string; challengeId: string; destination: string } | null>(null);
+  /** Push approval waiting on the phone: the number to pick there (with number matching). */
+  protected readonly push = signal<{ challengeId: string; number: number | null; expiresAt: string } | null>(null);
+  private pollTimer: ReturnType<typeof setTimeout> | null = null;
+
+  ngOnDestroy(): void {
+    this.stopPolling();
+  }
+
   protected choose(m: string): void {
+    this.stopPolling();
     this.method.set(m);
     this.code = '';
+    this.sent.set(null);
+    this.push.set(null);
     this.error.set(null);
+  }
+
+  /** Sends an e-mail or SMS code for the pending sign-in. */
+  protected async sendCode(channel: 'email' | 'sms'): Promise<void> {
+    this.busy.set(true);
+    this.error.set(null);
+    try {
+      const r = await this.api.post<{ challengeId: string; destination: string }>(API.auth.otpMfaSend, {
+        pendingToken: this.pendingToken(),
+        channel,
+        locale: document.documentElement.lang || null,
+      });
+      this.code = '';
+      this.sent.set({ channel, challengeId: r.challengeId, destination: r.destination });
+    } catch (err) {
+      this.error.set(problemMessage(err));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected verifyCode(): Promise<void> {
+    const s = this.sent();
+    if (!s) return Promise.resolve();
+    return this.run(() =>
+      this.api.post<AssertionResult>(API.auth.otpMfaVerify, {
+        pendingToken: this.pendingToken(),
+        challengeId: s.challengeId,
+        code: this.code.trim(),
+      }),
+    );
+  }
+
+  /** Asks the registered phones for approval, then polls until it is approved, denied or expired. */
+  protected async startPush(): Promise<void> {
+    this.stopPolling();
+    this.busy.set(true);
+    this.error.set(null);
+    try {
+      const r = await this.api.post<{ challengeId: string; number: number | null; expiresAt: string }>(
+        API.auth.pushStart,
+        {
+          pendingToken: this.pendingToken(),
+        },
+      );
+      this.push.set(r);
+      this.schedulePoll();
+    } catch (err) {
+      this.error.set(problemMessage(err));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  private schedulePoll(): void {
+    this.pollTimer = setTimeout(() => void this.pollPush(), 2000);
+  }
+
+  private async pollPush(): Promise<void> {
+    const p = this.push();
+    if (!p) return;
+    try {
+      const r = await this.api.post<{ status: string; assertion: string | null }>(API.auth.pushStatus, {
+        pendingToken: this.pendingToken(),
+        challengeId: p.challengeId,
+      });
+      if (r.status === 'approved' && r.assertion) {
+        const assertion = r.assertion;
+        this.push.set(null);
+        await this.run(() => Promise.resolve({ assertion }));
+        return;
+      }
+      if (r.status === 'denied' || r.status === 'expired') {
+        this.push.set(null);
+        this.error.set(
+          r.status === 'denied' ? tk('The request was denied on your phone.') : tk('The request expired. Try again.'),
+        );
+        return;
+      }
+      this.schedulePoll();
+    } catch (err) {
+      this.push.set(null);
+      this.error.set(problemMessage(err));
+    }
+  }
+
+  private stopPolling(): void {
+    if (this.pollTimer) clearTimeout(this.pollTimer);
+    this.pollTimer = null;
   }
 
   protected totp(): Promise<void> {

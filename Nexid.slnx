@@ -62,6 +62,12 @@
     <Project Path="src/Services/Auth.Password/Nexid.Auth.Password.Domain/Nexid.Auth.Password.Domain.csproj" />
     <Project Path="src/Services/Auth.Password/Nexid.Auth.Password.Infrastructure/Nexid.Auth.Password.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/Authentication/Auth.Otp/">
+    <Project Path="src/Services/Auth.Otp/Nexid.Auth.Otp.Api/Nexid.Auth.Otp.Api.csproj" />
+    <Project Path="src/Services/Auth.Otp/Nexid.Auth.Otp.Application/Nexid.Auth.Otp.Application.csproj" />
+    <Project Path="src/Services/Auth.Otp/Nexid.Auth.Otp.Domain/Nexid.Auth.Otp.Domain.csproj" />
+    <Project Path="src/Services/Auth.Otp/Nexid.Auth.Otp.Infrastructure/Nexid.Auth.Otp.Infrastructure.csproj" />
+  </Folder>
   <Folder Name="/Authentication/Auth.Totp/">
     <Project Path="src/Services/Auth.Totp/Nexid.Auth.Totp.Api/Nexid.Auth.Totp.Api.csproj" />
     <Project Path="src/Services/Auth.Totp/Nexid.Auth.Totp.Application/Nexid.Auth.Totp.Application.csproj" />

@@ -71,7 +71,7 @@ BIO_MODALITY = lambda m: {  # noqa: E731
 # Per service: what deploy/docker-stack.yml sets beyond the common environment.
 SERVICES: dict[str, dict] = {
     "gateway": {"preStopSleep": 5},
-    "session": {}, "password": {}, "totp": {}, "federation": {}, "ldap": {}, "appregistry": {},
+    "session": {}, "password": {}, "totp": {}, "otp": {}, "federation": {}, "ldap": {}, "appregistry": {},
     "saml": {}, "wsfed": {}, "scim": {}, "directory": {}, "governance": {}, "audit": {}, "privacy": {},
     "passkey": {"config": {"Nexid__WebAuthn__RelyingPartyId": "${BASE_DOMAIN}", "Nexid__WebAuthn__Origins__0": "${PUBLIC_ORIGIN}"}},
     # OIDC and OAuth 2.0 sign tokens with the same certificate; OAuth also asks the authorization services for claims.
@@ -318,7 +318,7 @@ def kustomization(**fields) -> str:
     return HEADER + to_yaml({"apiVersion": "kustomize.config.k8s.io/v1beta1", "kind": "Kustomization", **fields})
 
 
-def overlay(modules: dict[str, dict], selection: str, comment: str, registry: str = "registry.example.com", tag: str = "1.6.0",
+def overlay(modules: dict[str, dict], selection: str, comment: str, registry: str = "registry.example.com", tag: str = "1.7.0",
             namespace: str = "nexid") -> str:
     """An overlay of base/ with the components of a selection and the Nexid__Modules every service needs."""
     deployed = resolve(selection, modules)

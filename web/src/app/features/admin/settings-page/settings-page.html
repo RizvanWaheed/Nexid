@@ -299,6 +299,111 @@
         </div>
       </form>
     }
+    @case ('Sign-in methods') {
+      <form class="card stack" (ngSubmit)="saveSignIn()">
+        <h3>{{ 'Second factors' | t }}</h3>
+        <label class="check">
+          <input type="checkbox" name="emailMfa" [(ngModel)]="signIn.emailMfa" />
+          <span>{{ 'E-mail codes (to a confirmed address)' | t }}</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" name="smsMfa" [(ngModel)]="signIn.smsMfa" />
+          <span>{{ 'Text message (SMS) codes' | t }}</span>
+        </label>
+        <label class="field">
+          <span>{{ 'Allowed SMS country codes (empty: all)' | t }}</span>
+          <input name="smsCountries" [(ngModel)]="smsCountries" placeholder="92, 44, 1" [disabled]="!signIn.smsMfa" />
+        </label>
+        <label class="check">
+          <input type="checkbox" name="pushMfa" [(ngModel)]="signIn.pushMfa" />
+          <span>{{ 'Push approval on a registered phone' | t }}</span>
+        </label>
+        <label class="check">
+          <input
+            type="checkbox"
+            name="pushNumber"
+            [(ngModel)]="signIn.pushNumberMatching"
+            [disabled]="!signIn.pushMfa"
+          />
+          <span>{{
+            'Number matching: the user picks the number shown on the sign-in page (stops approval fatigue)' | t
+          }}</span>
+        </label>
+        <h3>{{ 'Passwordless sign-in' | t }}</h3>
+        <label class="check">
+          <input type="checkbox" name="magicLinks" [(ngModel)]="signIn.magicLinks" />
+          <span>{{ 'E-mail sign-in links' | t }}</span>
+        </label>
+        <label class="check">
+          <input
+            type="checkbox"
+            name="sameBrowser"
+            [(ngModel)]="signIn.magicLinkSameBrowser"
+            [disabled]="!signIn.magicLinks"
+          />
+          <span>{{ 'Links only work in the browser that asked for them' | t }}</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" name="emailCodes" [(ngModel)]="signIn.emailCodes" />
+          <span>{{ 'One-time sign-in codes by e-mail' | t }}</span>
+        </label>
+        <p class="small muted">
+          {{
+            'Applications choose which of these they offer under Applications › Sign-in methods. Accounts with a second factor still need it after a passwordless sign-in.'
+              | t
+          }}
+        </p>
+        <div>
+          <button class="btn primary" type="submit" [disabled]="!canEdit()">{{ 'Save' | t }}</button>
+        </div>
+      </form>
+    }
+    @case ('Domain routing') {
+      <nx-domain-routes />
+    }
+    @case ('Privacy & residency') {
+      @if (residency(); as r) {
+        <form class="card stack" (ngSubmit)="saveResidency()">
+          <div class="row between">
+            <span>
+              <strong>{{ 'Data region' | t }}</strong
+              ><br />
+              <small class="muted">
+                {{ r.policy.region ?? r.installationRegion ?? ('Not set (single-region installation)' | t) }}
+              </small>
+            </span>
+          </div>
+          <p class="small muted">
+            {{ 'Your data is stored in this region. It is fixed when the organisation is created.' | t }}
+          </p>
+          <label class="check">
+            <input type="checkbox" name="restrict" [(ngModel)]="residencyDraft.restrictTransfers" />
+            <span>{{ 'Restrict transfers outside the region' | t }}</span>
+          </label>
+          <label class="field">
+            <span>{{ 'Allowed destinations for webhooks and SIEM exports (one host per line)' | t }}</span>
+            <textarea
+              name="hosts"
+              rows="4"
+              [(ngModel)]="residencyDraft.hosts"
+              [disabled]="!residencyDraft.restrictTransfers"
+            ></textarea>
+          </label>
+          @if (residencyDraft.restrictTransfers) {
+            <p class="small muted">
+              {{
+                'E-mail, SMS and push providers in the region: {list}'
+                  | t: { list: r.processorsInRegion.join(', ') || '—' }
+              }}
+            </p>
+          }
+          <div>
+            <button class="btn primary" type="submit" [disabled]="!canEdit()">{{ 'Save' | t }}</button>
+          </div>
+        </form>
+      }
+      <p class="small muted">{{ 'Processing purposes and consent records are under Privacy.' | t }}</p>
+    }
     @case ('Access control') {
       <nx-authorization-settings [canEdit]="canEdit()" />
     }

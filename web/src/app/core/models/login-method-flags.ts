@@ -6,4 +6,5 @@ export const LOGIN_METHOD_FLAGS = {
   Federation: 16,
   Kerberos: 32,
   Biometric: 64,
+  EmailLink: 128,
 } as const;

@@ -100,6 +100,7 @@ services:
   session:      { <<: *service, image: "${REGISTRY}/nexid-session:${TAG}" }
   password:     { <<: *service, image: "${REGISTRY}/nexid-password:${TAG}" }
   totp:         { <<: *service, image: "${REGISTRY}/nexid-totp:${TAG}" }
+  otp:          { <<: *service, image: "${REGISTRY}/nexid-otp:${TAG}" }
   federation:   { <<: *service, image: "${REGISTRY}/nexid-federation:${TAG}" }
   ldap:         { <<: *service, image: "${REGISTRY}/nexid-ldap:${TAG}" }
   appregistry:  { <<: *service, image: "${REGISTRY}/nexid-appregistry:${TAG}" }

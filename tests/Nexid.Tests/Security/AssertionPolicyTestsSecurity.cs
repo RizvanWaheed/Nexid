@@ -28,6 +28,17 @@ public sealed class AssertionPolicyTestsSecurity
     [InlineData(ServiceNames.BioIris, AssertionStageSecurity.First, new[] { "bio", "pwd" }, false)]
     [InlineData(ServiceNames.BioFace, AssertionStageSecurity.Second, new[] { "bio", "mfa" }, false)]
     [InlineData(ServiceNames.Biometric, AssertionStageSecurity.First, new[] { "bio", "face" }, false)]  // the policy service signs no one in
+    [InlineData(ServiceNames.Otp, AssertionStageSecurity.First, new[] { "otp", "email" }, true)]   // e-mail sign-in code
+    [InlineData(ServiceNames.Otp, AssertionStageSecurity.First, new[] { "email" }, true)]          // magic link
+    [InlineData(ServiceNames.Otp, AssertionStageSecurity.Second, new[] { "otp", "sms" }, true)]
+    [InlineData(ServiceNames.Otp, AssertionStageSecurity.Second, new[] { "swk", "push" }, true)]
+    [InlineData(ServiceNames.Otp, AssertionStageSecurity.Complete, new[] { "otp", "email" }, false)] // never a full sign-in alone
+    [InlineData(ServiceNames.Otp, AssertionStageSecurity.First, new[] { "pwd" }, false)]
+    [InlineData(ServiceNames.Otp, AssertionStageSecurity.First, new[] { "swk", "push" }, false)]  // push never signs anyone in
+    [InlineData(ServiceNames.Otp, AssertionStageSecurity.First, new[] { "otp", "sms" }, false)]
+    [InlineData(ServiceNames.Otp, AssertionStageSecurity.First, new[] { "otp" }, false)]
+    [InlineData(ServiceNames.Otp, AssertionStageSecurity.Second, new[] { "hwk" }, false)]
+    [InlineData(ServiceNames.Totp, AssertionStageSecurity.Second, new[] { "otp", "sms" }, false)]   // only the otp service vouches for SMS
     public void Enforces_issuer_amr_and_stage(string service, AssertionStageSecurity stage, string[] amr, bool allowed) =>
         Assert.Equal(allowed, AssertionPolicySecurity.IsAllowed(Assertion(service, stage, amr)));
 

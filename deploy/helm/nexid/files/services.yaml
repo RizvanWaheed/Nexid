@@ -69,6 +69,14 @@ services:
   secretEnv: []
   mounts: []
   ports: []
+- name: otp
+  platform: identity
+  core: false
+  image: nexid-otp
+  config: {}
+  secretEnv: []
+  mounts: []
+  ports: []
 - name: passkey
   platform: identity
   core: false

@@ -10,5 +10,13 @@
   "invite.subject": "Meghívást kapott: {tenant}",
   "invite.intro": "Egy rendszergazda fiókot hozott létre Önnek itt: {tenant}.",
   "invite.action": "Jelszó beállítása",
+  "code.subject": "A(z) {tenant} bejelentkezési kódja",
+  "code.intro": "Írja be ezt a kódot a(z) {tenant} bejelentkezés folytatásához:",
+  "code.note": "A kód néhány perc múlva lejár, és csak egyszer használható. Ha nem próbált bejelentkezni, hagyja figyelmen kívül ezt az e-mailt.",
+  "link.subject": "Bejelentkezés: {tenant}",
+  "link.intro": "Ezzel a hivatkozással jelentkezhet be: {tenant}.",
+  "link.action": "Bejelentkezés",
+  "link.note": "A hivatkozás néhány perc múlva lejár, és csak egyszer használható. Ha nem Ön kérte, hagyja figyelmen kívül ezt az e-mailt.",
+  "sms.code": "{code} a(z) {tenant} ellenőrző kódja. Ne ossza meg senkivel.",
   "footer": "Küldő: {product}"
 }

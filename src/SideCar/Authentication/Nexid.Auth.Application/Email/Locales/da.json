@@ -10,5 +10,13 @@
   "invite.subject": "Du er inviteret til {tenant}",
   "invite.intro": "En administrator har oprettet en konto til dig i {tenant}.",
   "invite.action": "Angiv din adgangskode",
+  "code.subject": "Din loginkode til {tenant}",
+  "code.intro": "Indtast denne kode for at fortsætte med at logge ind på {tenant}:",
+  "code.note": "Koden udløber om få minutter og virker kun én gang. Hvis du ikke har forsøgt at logge ind, kan du se bort fra denne e-mail.",
+  "link.subject": "Log ind på {tenant}",
+  "link.intro": "Brug dette link til at logge ind på {tenant}.",
+  "link.action": "Log ind",
+  "link.note": "Linket udløber om få minutter og virker kun én gang. Hvis du ikke har bedt om det, kan du se bort fra denne e-mail.",
+  "sms.code": "{code} er din bekræftelseskode til {tenant}. Del den ikke med nogen.",
   "footer": "Sendt af {product}"
 }

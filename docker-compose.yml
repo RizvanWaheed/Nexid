@@ -157,6 +157,11 @@ services:
     profiles: [ totp, all ]
     build: { <<: *build, args: { PROJECT: src/Services/Auth.Totp/Nexid.Auth.Totp.Api/Nexid.Auth.Totp.Api.csproj, APP_DLL: Nexid.Auth.Totp.Api.dll } }
 
+  otp:
+    <<: *service
+    profiles: [ otp, all ]
+    build: { <<: *build, args: { PROJECT: src/Services/Auth.Otp/Nexid.Auth.Otp.Api/Nexid.Auth.Otp.Api.csproj, APP_DLL: Nexid.Auth.Otp.Api.dll } }
+
   passkey:
     <<: *service
     profiles: [ passkey, all ]

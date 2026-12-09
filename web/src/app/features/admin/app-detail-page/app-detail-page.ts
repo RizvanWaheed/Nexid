@@ -89,6 +89,7 @@ export class AppDetailPage implements OnInit {
     { flag: LOGIN_METHOD_FLAGS.Federation, label: tk('Enterprise federation (OIDC/SAML)') },
     { flag: LOGIN_METHOD_FLAGS.Kerberos, label: 'Windows (Kerberos)' },
     { flag: LOGIN_METHOD_FLAGS.Biometric, label: tk('Biometric (face, fingerprint, …)') },
+    { flag: LOGIN_METHOD_FLAGS.EmailLink, label: tk('E-mail link or code (passwordless)') },
   ];
   protected readonly protocolLabels = PROTOCOL_LABELS;
   protected readonly attributes = ATTRIBUTES;
@@ -107,6 +108,9 @@ export class AppDetailPage implements OnInit {
     ownerUserId: null as string | null,
     enabled: true,
     logoUrl: '',
+    requireConsent: false,
+    privacyPolicyUrl: '',
+    termsUrl: '',
   };
   protected methodsMask = ALL_LOGIN_METHODS;
   protected details = { displayName: '', description: '' };
@@ -142,6 +146,9 @@ export class AppDetailPage implements OnInit {
       ownerUserId: a.ownerUserId,
       enabled: a.enabled,
       logoUrl: a.logoUrl ?? '',
+      requireConsent: a.requireConsent ?? false,
+      privacyPolicyUrl: a.privacyPolicyUrl ?? '',
+      termsUrl: a.termsUrl ?? '',
     };
     this.methodsMask = toFlags(a.allowedLoginMethods);
     this.details = { displayName: a.displayName, description: a.description ?? '' };
@@ -180,6 +187,8 @@ export class AppDetailPage implements OnInit {
         this.api.put(API.admin.appPolicy(this.id()), {
           ...this.policy,
           logoUrl: this.policy.logoUrl || null,
+          privacyPolicyUrl: this.policy.privacyPolicyUrl || null,
+          termsUrl: this.policy.termsUrl || null,
           allowedLoginMethods: this.methodsMask,
         }),
       tk('Sign-in policy saved.'),

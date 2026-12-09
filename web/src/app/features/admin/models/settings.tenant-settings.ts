@@ -4,6 +4,7 @@ import { SessionPolicy } from './settings.session-policy';
 import { RegistrationPolicy } from './settings.registration-policy';
 import { License } from './settings.license';
 import { LocalizationPolicy } from './settings.localization-policy';
+import { SignInMethods } from './settings.sign-in-methods';
 
 export interface TenantSettings {
   id: string;
@@ -18,4 +19,5 @@ export interface TenantSettings {
   registration: RegistrationPolicy;
   license: License;
   localization: LocalizationPolicy;
+  signInMethods?: SignInMethods;
 }

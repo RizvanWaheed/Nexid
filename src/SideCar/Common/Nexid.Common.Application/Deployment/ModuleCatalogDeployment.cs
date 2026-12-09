@@ -38,6 +38,7 @@ public static class ModuleCatalogDeployment
         new("audit", ModuleKindDeployment.Core, "Audit log and SIEM webhooks", None),
 
         new("totp", ModuleKindDeployment.SignIn, "Authenticator apps (TOTP) and recovery codes: MFA", None),
+        new("otp", ModuleKindDeployment.SignIn, "E-mail and SMS codes and push approval (MFA); e-mail magic links and codes (passwordless)", None),
         new("passkey", ModuleKindDeployment.SignIn, "Passkeys (WebAuthn)", None),
         new("federation", ModuleKindDeployment.SignIn, "Social and OpenID Connect identity providers", None),
         new("ldap", ModuleKindDeployment.SignIn, "LDAP / Active Directory sign-in and synchronisation", None),

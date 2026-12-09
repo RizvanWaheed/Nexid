@@ -31,6 +31,7 @@ public sealed class ProviderModelTestsPersistence
         typeof(Nexid.Auth.Federation.Infrastructure.Persistence.FederationDbContextPersistence),
         typeof(Nexid.Auth.Kerberos.Infrastructure.Persistence.KerberosDbContextPersistence),
         typeof(Nexid.Auth.Ldap.Infrastructure.Persistence.LdapDbContextPersistence),
+        typeof(Nexid.Auth.Otp.Infrastructure.Persistence.OtpDbContextPersistence),
         typeof(Nexid.Auth.Passkey.Infrastructure.Persistence.PasskeyDbContextPersistence),
         typeof(Nexid.Auth.Password.Infrastructure.Persistence.PasswordDbContextPersistence),
         typeof(Nexid.Auth.Totp.Infrastructure.Persistence.TotpDbContextPersistence),

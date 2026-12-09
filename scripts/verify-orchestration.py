@@ -270,7 +270,7 @@ def svc_of(f: Path) -> str | None:
         return "authz-" + folder[len("Authz."):].lower()
     if folder == "Protocol.Shared":
         return None
-    table = {"Session": "session", "Auth.Password": "password", "Auth.Totp": "totp", "Auth.Passkey": "passkey",
+    table = {"Session": "session", "Auth.Password": "password", "Auth.Totp": "totp", "Auth.Otp": "otp", "Auth.Passkey": "passkey",
              "Auth.Federation": "federation", "Auth.Ldap": "ldap", "Auth.Kerberos": "kerberos", "AppRegistry": "appregistry",
              "Protocol.Oidc": "oidc", "Protocol.OAuth": "oauth", "Protocol.Saml": "saml", "Protocol.WsFederation": "wsfed",
              "Protocol.LdapServer": "ldapserver", "Protocol.Radius": "radius", "Protocol.Scim": "scim", "Directory": "directory",

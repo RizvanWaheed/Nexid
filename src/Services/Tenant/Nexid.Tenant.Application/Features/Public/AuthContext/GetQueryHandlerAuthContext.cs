@@ -15,7 +15,7 @@ using static Nexid.Tenant.Application.Features.Public.AuthContextSupportPublic;
 namespace Nexid.Tenant.Application.Features.Public.AuthContext;
 
 /// <summary>Handles <see cref="GetQueryAuthContext"/> (GET <c>/api/auth/context</c>: Get context).</summary>
-public sealed class GetQueryHandlerAuthContext(ITenantContextTenancy tc, ICurrentUserSecurity me, IAppRegistryClientClientContracts apps, IFederationClientClientContracts federation, ILdapClientClientContracts ldap, IInternalJsonClientClientContracts fanout, DeployedModulesDeployment modules, ILoggerFactory loggers) : IQueryHandlerCqrs<GetQueryAuthContext, AuthContextResponseContracts>
+public sealed class GetQueryHandlerAuthContext(ITenantContextTenancy tc, ICurrentUserSecurity me, IAppRegistryClientClientContracts apps, IFederationClientClientContracts federation, ILdapClientClientContracts ldap, IInternalJsonClientClientContracts fanout, DeployedModulesDeployment modules, ILoggerFactory loggers, DomainRouteService domainRoutes) : IQueryHandlerCqrs<GetQueryAuthContext, AuthContextResponseContracts>
 {
     public async Task<AuthContextResponseContracts> HandleAsync(GetQueryAuthContext query, CancellationToken ct)
     {
@@ -66,12 +66,17 @@ public sealed class GetQueryHandlerAuthContext(ITenantContextTenancy tc, ICurren
         var ldapEnabled = await ldapTask && allowed.HasFlag(LoginMethodsDomain.Ldap);
         var biometric = allowed.HasFlag(LoginMethodsDomain.Biometric) ? BiometricLogin(await biometricTask) : null;
         var policy = tenant.PasswordPolicy;
+        var signIn = tenant.SignInMethods;
+        var email = allowed.HasFlag(LoginMethodsDomain.EmailLink) && modules.IsDeployed(ServiceNames.Otp) && signIn.AnyPasswordless
+            ? new EmailLoginViewContracts(signIn.MagicLinks, signIn.EmailCodes) : null;
+        var domainRouting = tenant.Limits.FederationConnectors && await Degrade(domainRoutes.AnyActiveAsync(ct), false, ServiceNames.Tenant, logger);
 
         return new AuthContextResponseContracts(
             new AuthTenantViewContracts(tenant.Id, tenant.Slug, tenant.Name),
             tenant.Branding,
             new LoginMethodsViewContracts(allowed.HasFlag(LoginMethodsDomain.Password) || ldapEnabled,
-                allowed.HasFlag(LoginMethodsDomain.Passkey) && modules.IsDeployed(ServiceNames.Passkey), ldapEnabled, kerberos, providers, biometric),
+                allowed.HasFlag(LoginMethodsDomain.Passkey) && modules.IsDeployed(ServiceNames.Passkey), ldapEnabled, kerberos, providers, biometric,
+                email, domainRouting),
             tenant.Registration.SelfRegistrationEnabled,
             new PasswordPolicyViewContracts(policy.MinLength, policy.RequireUppercase, policy.RequireLowercase, policy.RequireDigit, policy.RequireSymbol, policy.HibpEnabled),
             application is null ? null : new AuthApplicationViewContracts(application.DisplayName, application.LogoUrl, application.MfaPolicy == MfaPolicyModeDomain.Required),

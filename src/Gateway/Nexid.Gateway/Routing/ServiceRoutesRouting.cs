@@ -28,6 +28,9 @@ public static class ServiceRoutesRouting
         new($"/api/admin/users/{{userId}}/password/{Rest}", ServiceNames.Password, Order: -10),
         new($"/api/auth/totp/{Rest}", ServiceNames.Totp, RateLimit: RateLimitPoliciesSecurity.Auth),
         new($"/api/account/mfa/{Rest}", ServiceNames.Totp, RateLimit: RateLimitPoliciesSecurity.Auth),
+        // E-mail/SMS codes, push approval (incl. the phone app's signed device API) and e-mail magic links
+        new($"/api/auth/otp/{Rest}", ServiceNames.Otp, RateLimit: RateLimitPoliciesSecurity.Auth),
+        new($"/api/account/otp/{Rest}", ServiceNames.Otp, RateLimit: RateLimitPoliciesSecurity.Auth),
         new($"/api/auth/passkey/{Rest}", ServiceNames.Passkey, RateLimit: RateLimitPoliciesSecurity.Auth),
         new($"/api/account/passkeys/{Rest}", ServiceNames.Passkey),
         new($"/api/auth/external/{Rest}", ServiceNames.Federation, RateLimit: RateLimitPoliciesSecurity.Auth),
@@ -43,6 +46,9 @@ public static class ServiceRoutesRouting
         new("/connect/device", ServiceNames.OAuth, Order: -10, RateLimit: RateLimitPoliciesSecurity.Token),
         new("/connect/verify", ServiceNames.OAuth, Order: -10, RateLimit: RateLimitPoliciesSecurity.Auth),
         new($"/connect/{Rest}", ServiceNames.Oidc),
+        // Consent screen of third-party OpenID Connect applications, and the user's connected applications
+        new($"/api/auth/consent/{Rest}", ServiceNames.Oidc, RateLimit: RateLimitPoliciesSecurity.Auth),
+        new($"/api/account/connected-apps/{Rest}", ServiceNames.Oidc),
         new($"/.well-known/{Rest}", ServiceNames.Oidc),
         new($"/saml/{Rest}", ServiceNames.Saml, RateLimit: RateLimitPoliciesSecurity.Auth),
         new($"/api/auth/saml/{Rest}", ServiceNames.Saml, RateLimit: RateLimitPoliciesSecurity.Auth),
@@ -73,7 +79,10 @@ public static class ServiceRoutesRouting
 
         // Tenancy and onboarding
         new("/api/auth/context", ServiceNames.Tenant),
+        // Home-realm discovery: e-mail domain → the organisation's identity provider
+        new("/api/auth/discover", ServiceNames.Tenant, RateLimit: RateLimitPoliciesSecurity.Auth),
         new("/api/onboarding/slug-available", ServiceNames.Tenant, Order: -5),
+        new("/api/onboarding/regions", ServiceNames.Tenant, Order: -5),
         new($"/api/onboarding/{Rest}", ServiceNames.Tenant, RateLimit: RateLimitPoliciesSecurity.Signup),
         new($"/api/admin/tenant/{Rest}", ServiceNames.Tenant),
 

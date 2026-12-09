@@ -17,6 +17,15 @@ public sealed class LoginMethodPolicyTestsAppRegistry
     [InlineData(new[] { "fed", "social" }, LoginMethodsDomain.Password | LoginMethodsDomain.Social, true)]
     [InlineData(new[] { "fed", "enterprise" }, LoginMethodsDomain.Social, false)]
     [InlineData(new[] { "pwd", "ldap" }, LoginMethodsDomain.Ldap, true)]
+    [InlineData(new[] { "email" }, LoginMethodsDomain.EmailLink, true)]                       // magic link
+    [InlineData(new[] { "otp", "email" }, LoginMethodsDomain.EmailLink, true)]                // e-mail sign-in code
+    [InlineData(new[] { "otp", "email" }, LoginMethodsDomain.Password, false)]
+    [InlineData(new[] { "pwd", "otp", "email", "mfa" }, LoginMethodsDomain.Password, true)]   // e-mail code as a second factor
+    [InlineData(new[] { "pwd", "otp", "email", "mfa" }, LoginMethodsDomain.EmailLink, false)]
+    [InlineData(new[] { "pwd", "swk", "push", "mfa" }, LoginMethodsDomain.Password, true)]
+    [InlineData(new[] { "email", "bio", "face", "mfa" }, LoginMethodsDomain.EmailLink, true)] // link first, face second
+    [InlineData(new[] { "bio", "face", "otp", "email", "mfa" }, LoginMethodsDomain.Biometric, true)]
+    [InlineData(new[] { "bio", "face", "otp", "email", "mfa" }, LoginMethodsDomain.EmailLink, false)]
     public void Login_method_allow_list(string[] amr, LoginMethodsDomain allowed, bool expected) =>
         Assert.Equal(expected, LoginMethodPolicy.IsAllowed(amr, allowed));
 

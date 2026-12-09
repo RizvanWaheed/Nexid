@@ -26,7 +26,8 @@ public sealed class TenantProvisioningService(
     IAppRegistryClientClientContracts apps,
     IEventPublisherMessaging events,
     IAuditPublisherAuditing audit,
-    ILogger<TenantProvisioningService> logger)
+    ILogger<TenantProvisioningService> logger,
+    Microsoft.Extensions.Options.IOptions<Nexid.Auth.NexidOptions> nexidOptions)
 {
     public async Task<ProvisioningResultServices> ProvisionAsync(ProvisioningRequestServices request, string actorType, CancellationToken ct = default)
     {
@@ -48,6 +49,8 @@ public sealed class TenantProvisioningService(
         {
             Slug = slug, Name = request.Name.Trim(), Plan = plan, ParentTenantId = request.ParentTenantId,
             Branding = new TenantBrandingDomain { DisplayName = request.Name.Trim() },
+            // Data residency: an organisation belongs to the region of the installation that creates it.
+            DataResidency = new DataResidencyPolicyDomain { Region = nexidOptions.Value.Residency.Enabled ? nexidOptions.Value.Residency.Region : null },
         };
         if (request.AdminPassword is { Length: > 0 } pwd)
             await passwords.ValidateAsync(new ValidatePasswordRequestContracts(pwd, email, email, tenant.PasswordPolicy), ct);

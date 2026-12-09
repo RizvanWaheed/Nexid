@@ -14,6 +14,9 @@ export interface AppDetail {
   mfaGroupIds: string[];
   allowedLoginMethods: string | number;
   requireAssignment: boolean;
+  requireConsent?: boolean;
+  privacyPolicyUrl?: string | null;
+  termsUrl?: string | null;
   claimMappings: ClaimMapping[];
   isReferenceApp: boolean;
   enabled: boolean;

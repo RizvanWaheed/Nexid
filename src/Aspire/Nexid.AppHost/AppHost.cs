@@ -86,6 +86,10 @@ IResourceBuilder<DotnetProjectResource>? Service(string name, string relativePat
 Service("session", "Services/Session/Nexid.Session.Api/Nexid.Session.Api.csproj");
 Service("password", "Services/Auth.Password/Nexid.Auth.Password.Api/Nexid.Auth.Password.Api.csproj");
 Service("totp", "Services/Auth.Totp/Nexid.Auth.Totp.Api/Nexid.Auth.Totp.Api.csproj");
+// Development: SMS codes go to the log and the phone app polls (no gateway or push credentials needed to try them).
+Service("otp", "Services/Auth.Otp/Nexid.Auth.Otp.Api/Nexid.Auth.Otp.Api.csproj")
+    ?.WithEnvironment("Nexid__Otp__Sms__Provider", "Log")
+    .WithEnvironment("Nexid__Otp__Push__Provider", "Polling");
 Service("passkey", "Services/Auth.Passkey/Nexid.Auth.Passkey.Api/Nexid.Auth.Passkey.Api.csproj")
     ?.WithEnvironment("Nexid__WebAuthn__RelyingPartyId", "localhost")
     .WithEnvironment("Nexid__WebAuthn__Origins__0", publicOrigin)

@@ -8,6 +8,7 @@ order:
 - password
 - audit
 - totp
+- otp
 - passkey
 - federation
 - ldap
@@ -70,6 +71,10 @@ modules:
   totp:
     kind: SignIn
     title: 'Authenticator apps (TOTP) and recovery codes: MFA'
+    requires: []
+  otp:
+    kind: SignIn
+    title: E-mail and SMS codes and push approval (MFA); e-mail magic links and codes (passwordless)
     requires: []
   passkey:
     kind: SignIn

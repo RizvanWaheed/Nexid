@@ -12,6 +12,8 @@ public sealed class PrivacyDbContextPersistence(DbContextOptions<PrivacyDbContex
     public override string Schema => SchemaName;
 
     public DbSet<DataSubjectRequest> Requests => Set<DataSubjectRequest>();
+    public DbSet<ConsentPurpose> Purposes => Set<ConsentPurpose>();
+    public DbSet<ConsentRecord> Records => Set<ConsentRecord>();
 
     protected override void ConfigureModel(ModelBuilder b)
     {
@@ -21,6 +23,22 @@ public sealed class PrivacyDbContextPersistence(DbContextOptions<PrivacyDbContex
             e.Property(x => x.Channel).HasMaxLength(32);
             e.HasIndex(x => new { x.TenantId, x.Status, x.DueAt });
             e.HasIndex(x => new { x.TenantId, x.UserId });
+        });
+        b.Entity<ConsentPurpose>(e =>
+        {
+            e.Property(x => x.Key).HasMaxLength(63);
+            e.Property(x => x.Name).HasMaxLength(120);
+            e.Property(x => x.Description).HasMaxLength(2000);
+            e.HasIndex(x => new { x.TenantId, x.Key }).IsUnique();
+        });
+        b.Entity<ConsentRecord>(e =>
+        {
+            e.Property(x => x.PurposeKey).HasMaxLength(63);
+            e.Property(x => x.Source).HasMaxLength(16);
+            e.Property(x => x.IpAddress).HasMaxLength(64);
+            e.Property(x => x.UserAgent).HasMaxLength(256);
+            e.HasIndex(x => new { x.TenantId, x.UserId, x.PurposeId, x.RecordedAt });
+            e.HasIndex(x => new { x.TenantId, x.PurposeId });
         });
     }
 }
