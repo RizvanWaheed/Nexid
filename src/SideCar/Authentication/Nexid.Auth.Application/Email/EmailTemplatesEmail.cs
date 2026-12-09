@@ -61,6 +61,36 @@ public static class EmailTemplatesEmail
             """));
     }
 
+    /// <summary>
+    /// An application asks for the user's approval (CIBA): who asks, the binding message to compare with what the
+    /// application shows, and a link to My Account › Agent approvals.
+    /// </summary>
+    public static (string Subject, string Html) Approval(string product, string tenantName, string client, string? bindingMessage, string link, string? locale = null)
+    {
+        var x = EmailTextEmail.For(locale);
+        var binding = string.IsNullOrEmpty(bindingMessage) ? "" : $"""
+            <p>{Enc(x["approval.binding"])}</p>
+            <p style="font-size:20px;font-weight:600;padding:12px 16px;border:1px solid #e2e8f0;border-radius:8px">{Enc(bindingMessage)}</p>
+            """;
+        return (Fill(x["approval.subject"], client, tenantName), Layout(x, product, $"""
+            <p>{Strong(x["approval.intro"], client, tenantName)}</p>
+            {binding}
+            <p><a href="{Enc(link)}">{Enc(x["approval.action"])}</a></p>
+            <p>{Enc(x["approval.note"])}</p>
+            """));
+    }
+
+    /// <summary>Plain-text SMS: an application asks for the user's approval, with the link to answer.</summary>
+    public static string SmsApproval(string tenantName, string client, string link, string? locale = null) =>
+        Fill(EmailTextEmail.For(locale)["sms.approval"], client, tenantName).Replace("{link}", link, StringComparison.Ordinal);
+
+    private static string Fill(string template, string client, string tenant) =>
+        template.Replace("{client}", client, StringComparison.Ordinal).Replace("{tenant}", tenant, StringComparison.Ordinal);
+
+    private static string Strong(string template, string client, string tenant) =>
+        Enc(template).Replace(Enc("{client}"), "<strong>" + Enc(client) + "</strong>", StringComparison.Ordinal)
+            .Replace(Enc("{tenant}"), "<strong>" + Enc(tenant) + "</strong>", StringComparison.Ordinal);
+
     /// <summary>Plain-text SMS with a verification code.</summary>
     public static string SmsCode(string tenantName, string code, string? locale = null) =>
         EmailTextEmail.For(locale)["sms.code"].Replace("{tenant}", tenantName, StringComparison.Ordinal).Replace("{code}", code, StringComparison.Ordinal);

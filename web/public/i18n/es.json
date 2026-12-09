@@ -205,5 +205,6 @@
   "Your privacy choices": "Tus opciones de privacidad",
   "Your roles in the application": "Tus roles en la aplicación",
   "already allowed": "ya permitido",
-  "{app} wants to access your account": "{app} quiere acceder a tu cuenta"
+  "{app} wants to access your account": "{app} quiere acceder a tu cuenta",
+  "On your behalf, it will reach:": "En tu nombre, accederá a:"
 }

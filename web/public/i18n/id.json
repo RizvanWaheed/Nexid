@@ -205,5 +205,6 @@
   "Your privacy choices": "Pilihan privasi Anda",
   "Your roles in the application": "Peran Anda di aplikasi",
   "already allowed": "sudah diizinkan",
-  "{app} wants to access your account": "{app} ingin mengakses akun Anda"
+  "{app} wants to access your account": "{app} ingin mengakses akun Anda",
+  "On your behalf, it will reach:": "Atas nama Anda, aplikasi ini akan mengakses:"
 }

@@ -32,6 +32,9 @@ export class AdminShell {
       title: tk('Access'),
       items: [
         { path: '/admin/apps', label: tk('Applications') },
+        { path: '/admin/api-resources', label: tk('API resources'), module: 'oauth' },
+        { path: '/admin/client-registration', label: tk('Client registration'), module: 'oauth' },
+        { path: '/admin/agent-approvals', label: tk('Agent approvals (CIBA)'), module: 'oauth' },
         { path: '/admin/identity-providers', label: tk('Social & OIDC federation'), module: 'federation' },
         { path: '/admin/saml', label: tk('SAML federation'), module: 'saml' },
         { path: '/admin/ldap', label: tk('LDAP / Active Directory'), module: 'ldap' },
@@ -55,7 +58,7 @@ export class AdminShell {
       items: [
         { path: '/admin/audit', label: tk('Audit log') },
         { path: '/admin/siem', label: tk('SIEM webhooks') },
-        { path: '/admin/privacy', label: 'DSAR (LGPD)', module: 'privacy' },
+        { path: '/admin/privacy', label: tk('Privacy'), module: 'privacy' },
       ],
     },
     { title: tk('Organisation'), items: [{ path: '/admin/settings', label: tk('Settings & branding') }] },

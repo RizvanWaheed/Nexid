@@ -12,4 +12,25 @@
   <PropertyGroup Condition="$(MSBuildProjectName.StartsWith('Nexid.Authz.'))">
     <Product>Nexid Authorization</Product>
   </PropertyGroup>
+  <!--
+    SixLabors.ImageSharp (pulled in by SourceAFIS in the fingerprint service) has 2026 advisories with no fix on the
+    Apache-2.0 2.x line, all in decoders, encoders and processors (TIFF/CCITT, ICC profiles, histogram equalization).
+    They are unreachable: SourceAfisFingerprintEngine hands SourceAFIS raw grayscale pixels (SkiaSharp decodes images),
+    and nothing else uses ImageSharp. NuGet audits each project's own graph, so every project that pulls the package in
+    gets the suppression. See Directory.Packages.props.
+  -->
+  <!--
+    Every project that pulls in SourceAFIS references ImageSharp directly, so NuGet resolves the patched 2.1.13 from
+    Directory.Packages.props instead of SourceAFIS's 2.1.3 (a direct reference wins over a transitive one).
+  -->
+  <ItemGroup Condition="$(MSBuildProjectName.StartsWith('Nexid.Bio.Fingerprint.')) Or '$(MSBuildProjectName)' == 'Nexid.Bio.Tests'">
+    <PackageReference Include="SixLabors.ImageSharp" />
+  </ItemGroup>
+  <ItemGroup Condition="$(MSBuildProjectName.StartsWith('Nexid.Bio.Fingerprint.')) Or '$(MSBuildProjectName)' == 'Nexid.Bio.Tests'">
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-gwg2-r3hj-4w44" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-j3p4-wp97-rph4" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-wmxv-xphr-5c9g" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-jjfr-hcj7-qf5w" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-j9gm-c75j-xc9q" />
+  </ItemGroup>
 </Project>

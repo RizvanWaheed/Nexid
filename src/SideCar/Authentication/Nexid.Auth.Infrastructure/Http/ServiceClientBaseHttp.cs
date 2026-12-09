@@ -32,6 +32,16 @@ public abstract class ServiceClientBaseHttp(HttpClient http, string service)
         using var response = await SendAsync(HttpMethod.Post, path, body, tenant, ct);
     }
 
+    protected async Task PutAsync(string path, object? body, CancellationToken ct, Guid? tenant = null)
+    {
+        using var response = await SendAsync(HttpMethod.Put, path, body, tenant, ct);
+    }
+
+    protected async Task DeleteAsync(string path, CancellationToken ct, Guid? tenant = null)
+    {
+        using var response = await SendAsync(HttpMethod.Delete, path, null, tenant, ct);
+    }
+
     private async Task<HttpResponseMessage> SendAsync(HttpMethod method, string path, object? body, Guid? tenant, CancellationToken ct)
     {
         var request = new HttpRequestMessage(method, path) { Content = body is null ? null : JsonContent.Create(body, body.GetType(), options: Json) };

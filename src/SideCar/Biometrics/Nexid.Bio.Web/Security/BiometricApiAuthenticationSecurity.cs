@@ -28,8 +28,12 @@ public static class BiometricApiAuthenticationSecurity
             o.TokenValidationParameters.NameClaimType = "sub";
             if (authority is { Length: > 0 } && options.BackchannelAddress is { Length: > 0 } backchannel)
                 o.BackchannelHttpHandler = new AuthorityRewriteHandlerSecurity(new Uri(authority), new Uri(backchannel)) { InnerHandler = new HttpClientHandler() };
+            if (authority is { Length: > 0 })
+                o.TokenValidationParameters.ValidAudiences = [options.Audience, ResourceMetadataChallengeSecurity.Identifier(authority)];
             o.Events = new JwtBearerEvents
             {
+                // RFC 9728: a 401 tells the client where this API's metadata is.
+                OnChallenge = context => authority is { Length: > 0 } ? ResourceMetadataChallengeSecurity.Write(context, authority) : Task.CompletedTask,
                 // Nexid services read the tenant from "tid"; access tokens carry "tenant_id".
                 OnTokenValidated = ctx =>
                 {

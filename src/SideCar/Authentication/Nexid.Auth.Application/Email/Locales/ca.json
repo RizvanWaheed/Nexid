@@ -18,5 +18,11 @@
   "link.action": "Inicia la sessió",
   "link.note": "L'enllaç caduca en pocs minuts i només es pot fer servir una vegada. Si no l'has demanat, ignora aquest correu.",
   "sms.code": "{code} és el teu codi de verificació de {tenant}. No el comparteixis.",
-  "footer": "Enviat per {product}"
+  "footer": "Enviat per {product}",
+  "approval.subject": "{client} et demana l'aprovació a {tenant}",
+  "approval.intro": "{client} et demana l'aprovació per actuar en nom teu a {tenant}.",
+  "approval.binding": "Aprova-ho només si l'aplicació mostra aquest mateix missatge:",
+  "approval.action": "Revisa la sol·licitud",
+  "approval.note": "La sol·licitud caduca en pocs minuts. Si no l'esperaves, denega-la o ignora aquest correu.",
+  "sms.approval": "{client} et demana l'aprovació a {tenant}: {link}"
 }

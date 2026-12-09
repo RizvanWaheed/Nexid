@@ -12,6 +12,7 @@ using Nexid.Protocol.Oidc.Application.Contracts;
 using Nexid.Protocol.Oidc.Application.Services;
 using Nexid.Protocol.Oidc.Domain;
 using Nexid.Protocols.OpenIddict;
+using Nexid.Protocols.OpenIddict.Audiences;
 using OpenIddict.Abstractions;
 using OpenIddict.Server.AspNetCore;
 using static OpenIddict.Abstractions.OpenIddictConstants;
@@ -58,8 +59,12 @@ public sealed class AuthorizationController(
 
         var decision = result.Decision!;
         var scopes = request.GetScopes();
-        var principal = TokenPrincipalFactory.Create(decision, scopes, await TokenPrincipalFactory.ResourcesAsync(scopeManager, scopes, ct),
-            me.SessionId?.ToString(), me.Amr, me.AuthTime ?? time.GetUtcNow());
+        // RFC 8707: resources named here (validated by ValidateResourceHandlerAudiences) become the grant's audiences; each
+        // token request then binds its access token to one of them. Without them, audiences come from the scopes.
+        var named = request.GetResources().Select(ResourceGrantAudiences.Normalize).OfType<string>().Distinct(StringComparer.Ordinal).ToList();
+        var resources = named.Count > 0 ? named : await TokenPrincipalFactory.ResourcesAsync(scopeManager, scopes, ct);
+        var principal = TokenPrincipalFactory.Create(decision, scopes, resources, me.SessionId?.ToString(), me.Amr, me.AuthTime ?? time.GetUtcNow(),
+            grantedResources: named, grantedScopes: scopes);
 
         var client = await applicationManager.FindByClientIdAsync(request.ClientId!, ct) ?? throw new InvalidOperationException("Client vanished.");
         var clientStoreId = await applicationManager.GetIdAsync(client, ct);
@@ -83,7 +88,7 @@ public sealed class AuthorizationController(
 
         await audit.RecordAsync(new AuditEntryAuditing("oidc.authorize.succeeded")
         {
-            TargetType = "application", TargetId = result.Application!.Id.ToString(), Data = new { request.ClientId, scopes, amr = me.Amr },
+            TargetType = "application", TargetId = result.Application!.Id.ToString(), Data = new { request.ClientId, scopes, resources = named, amr = me.Amr },
         }, ct);
         return SignIn(principal, OpenIddictServerAspNetCoreDefaults.AuthenticationScheme);
     }

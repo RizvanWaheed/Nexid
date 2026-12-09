@@ -18,5 +18,11 @@
   "link.action": "Logga in",
   "link.note": "Länken går ut om några minuter och fungerar en gång. Om du inte bad om den kan du bortse från det här mejlet.",
   "sms.code": "{code} är din verifieringskod för {tenant}. Dela den inte.",
-  "footer": "Skickat av {product}"
+  "footer": "Skickat av {product}",
+  "approval.subject": "{client} ber om ditt godkännande hos {tenant}",
+  "approval.intro": "{client} ber om ditt godkännande för att agera för din räkning hos {tenant}.",
+  "approval.binding": "Godkänn bara om programmet visar exakt samma meddelande:",
+  "approval.action": "Granska begäran",
+  "approval.note": "Begäran går ut om några minuter. Om du inte väntade dig den kan du neka den eller bortse från det här mejlet.",
+  "sms.approval": "{client} ber om ditt godkännande hos {tenant}: {link}"
 }

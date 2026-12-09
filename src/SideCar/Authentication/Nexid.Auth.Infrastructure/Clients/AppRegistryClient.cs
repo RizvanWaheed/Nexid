@@ -29,4 +29,13 @@ public sealed class AppRegistryClient(HttpClient http) : ServiceClientBaseHttp(h
 
     public async Task<CountDtoContracts> GetMfaApplicationCountAsync(CancellationToken ct = default) =>
         await GetAsync<CountDtoContracts>("internal/reports/applications-mfa", ct) ?? new CountDtoContracts(0);
+
+    public async Task<DynamicAppDtoContracts> CreateDynamicAppAsync(CreateDynamicAppRequestContracts request, CancellationToken ct = default) =>
+        (await PostAsync<DynamicAppDtoContracts>("internal/applications/dynamic", request, ct, request.TenantId))!;
+
+    public Task UpdateDynamicAppAsync(Guid applicationId, Guid tenantId, UpdateDynamicAppRequestContracts request, CancellationToken ct = default) =>
+        PutAsync($"internal/applications/{applicationId}/dynamic", request, ct, tenantId);
+
+    public Task DeleteDynamicAppAsync(Guid applicationId, Guid tenantId, CancellationToken ct = default) =>
+        DeleteAsync($"internal/applications/{applicationId}/dynamic", ct, tenantId);
 }

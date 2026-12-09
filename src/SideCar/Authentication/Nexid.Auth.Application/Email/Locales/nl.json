@@ -18,5 +18,11 @@
   "link.action": "Aanmelden",
   "link.note": "De link verloopt over een paar minuten en werkt één keer. Als je er niet om hebt gevraagd, negeer dan deze e-mail.",
   "sms.code": "{code} is je verificatiecode voor {tenant}. Deel deze met niemand.",
-  "footer": "Verzonden door {product}"
+  "footer": "Verzonden door {product}",
+  "approval.subject": "{client} vraagt je goedkeuring bij {tenant}",
+  "approval.intro": "{client} vraagt je goedkeuring om namens jou te handelen bij {tenant}.",
+  "approval.binding": "Keur alleen goed als de toepassing precies dit bericht toont:",
+  "approval.action": "Verzoek bekijken",
+  "approval.note": "Het verzoek verloopt over een paar minuten. Als je het niet verwachtte, wijs het dan af of negeer deze e-mail.",
+  "sms.approval": "{client} vraagt je goedkeuring bij {tenant}: {link}"
 }

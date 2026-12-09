@@ -205,5 +205,6 @@
   "Your privacy choices": "Az adatvédelmi választásai",
   "Your roles in the application": "A szerepkörei az alkalmazásban",
   "already allowed": "már engedélyezve",
-  "{app} wants to access your account": "A(z) {app} hozzáférést kér a fiókjához"
+  "{app} wants to access your account": "A(z) {app} hozzáférést kér a fiókjához",
+  "On your behalf, it will reach:": "Az Ön nevében a következőket éri el:"
 }

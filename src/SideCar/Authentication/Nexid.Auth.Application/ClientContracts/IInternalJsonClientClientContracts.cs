@@ -14,4 +14,7 @@ namespace Nexid.Auth.Clients;
 public interface IInternalJsonClientClientContracts
 {
     Task<JsonElement?> GetAsync(string service, string path, CancellationToken ct = default);
+
+    /// <summary>Signed POST with a JSON body; the answer as JSON (null for 404 or an empty body).</summary>
+    Task<JsonElement?> PostAsync(string service, string path, object body, CancellationToken ct = default);
 }

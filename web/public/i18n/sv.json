@@ -205,5 +205,6 @@
   "Your privacy choices": "Dina integritetsval",
   "Your roles in the application": "Dina roller i applikationen",
   "already allowed": "redan tillåtet",
-  "{app} wants to access your account": "{app} vill komma åt ditt konto"
+  "{app} wants to access your account": "{app} vill komma åt ditt konto",
+  "On your behalf, it will reach:": "För din räkning kommer den att nå:"
 }

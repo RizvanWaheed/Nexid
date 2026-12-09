@@ -18,5 +18,11 @@
   "link.action": "Đăng nhập",
   "link.note": "Liên kết hết hạn sau vài phút và chỉ dùng được một lần. Nếu bạn không yêu cầu, hãy bỏ qua email này.",
   "sms.code": "{code} là mã xác minh {tenant} của bạn. Không chia sẻ mã này.",
-  "footer": "Được gửi bởi {product}"
+  "footer": "Được gửi bởi {product}",
+  "approval.subject": "{client} yêu cầu bạn phê duyệt tại {tenant}",
+  "approval.intro": "{client} yêu cầu bạn phê duyệt để thay mặt bạn thực hiện thao tác tại {tenant}.",
+  "approval.binding": "Chỉ phê duyệt nếu ứng dụng hiển thị đúng thông điệp này:",
+  "approval.action": "Xem yêu cầu",
+  "approval.note": "Yêu cầu sẽ hết hạn sau vài phút. Nếu bạn không mong đợi yêu cầu này, hãy từ chối hoặc bỏ qua email này.",
+  "sms.approval": "{client} yêu cầu bạn phê duyệt tại {tenant}: {link}"
 }

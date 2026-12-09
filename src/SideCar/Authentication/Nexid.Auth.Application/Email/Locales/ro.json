@@ -18,5 +18,11 @@
   "link.action": "Conectare",
   "link.note": "Linkul expiră în câteva minute și funcționează o singură dată. Dacă nu l-ai cerut, ignoră acest e-mail.",
   "sms.code": "{code} este codul tău de verificare pentru {tenant}. Nu îl partaja.",
-  "footer": "Trimis de {product}"
+  "footer": "Trimis de {product}",
+  "approval.subject": "{client} îți cere aprobarea la {tenant}",
+  "approval.intro": "{client} îți cere aprobarea pentru a acționa în numele tău la {tenant}.",
+  "approval.binding": "Aprobă doar dacă aplicația afișează exact acest mesaj:",
+  "approval.action": "Vezi solicitarea",
+  "approval.note": "Solicitarea expiră în câteva minute. Dacă nu te așteptai la ea, respinge-o sau ignoră acest e-mail.",
+  "sms.approval": "{client} îți cere aprobarea la {tenant}: {link}"
 }

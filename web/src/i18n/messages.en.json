@@ -199,17 +199,26 @@
   "A biometric sign-in is followed by a second factor of another kind when the user has one. Applications choose whether to accept biometric sign-in in their login methods.": [
     "features/admin/biometrics-page/biometrics-page.html"
   ],
+  "A code is set (changed {date}).": [
+    "features/account/agent-approvals-page/agent-approvals-page.html"
+  ],
   "a lowercase letter": [
     "features/auth/register-page/register-page.ts"
   ],
   "A machine-readable JSON copy of your profile, sign-in activity, devices, access and requests (portability).": [
     "features/account/privacy-page/privacy-page.html"
   ],
+  "A request waits (seconds)": [
+    "features/admin/agent-approvals-page/agent-approvals-page.html"
+  ],
   "Absolute lifetime (hours)": [
     "features/admin/settings-page/settings-page.html"
   ],
   "Accent": [
     "features/admin/settings-page/settings-page.ts"
+  ],
+  "Accept clients identified by a client metadata document (an https URL as client_id)": [
+    "features/admin/client-registration-page/client-registration-page.html"
   ],
   "Access": [
     "features/account/access-page/access-page.html",
@@ -315,6 +324,9 @@
   "Add an OpenID Connect or SAML identity provider first.": [
     "features/admin/domain-routes/domain-routes.html"
   ],
+  "Add API resource": [
+    "features/admin/api-resources-page/api-resources-page.html"
+  ],
   "Add claim": [
     "features/admin/app-detail-page/app-detail-page.html"
   ],
@@ -367,6 +379,14 @@
   "Administrator e-mail": [
     "features/admin/settings-page/settings-page.html"
   ],
+  "Agent approvals": [
+    "features/account/account-shell/account-shell.html",
+    "features/account/agent-approvals-page/agent-approvals-page.html"
+  ],
+  "Agent approvals (CIBA)": [
+    "features/admin/admin-shell/admin-shell.ts",
+    "features/admin/agent-approvals-page/agent-approvals-page.html"
+  ],
   "Agree": [
     "features/account/privacy-page/privacy-page.html"
   ],
@@ -395,6 +415,12 @@
   "Allow": [
     "features/auth/consent-page/consent-page.html",
     "features/device/device-page/device-page.html"
+  ],
+  "Allow {client} to act for you?": [
+    "features/account/agent-approvals-page/agent-approvals-page.ts"
+  ],
+  "Allow an application to request a resource under Applications › the application › OpenID Connect client or OAuth 2.0 client.": [
+    "features/admin/api-resources-page/api-resources-page.html"
   ],
   "Allow device flow": [
     "features/admin/protocols/oidc-settings/oidc-settings.html"
@@ -468,6 +494,22 @@
   "Any outcome": [
     "features/admin/audit-page/audit-page.html"
   ],
+  "Anyone (open registration, rate-limited per address)": [
+    "features/admin/client-registration-page/client-registration-page.html"
+  ],
+  "API": [
+    "features/admin/api-resources-page/api-resources-page.html"
+  ],
+  "API resources": [
+    "features/admin/admin-shell/admin-shell.ts",
+    "features/admin/api-resources-page/api-resources-page.html"
+  ],
+  "API resources this client may request (resource=…)": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "APIs and MCP servers that applications can request access tokens for (resource indicators, RFC 8707). A token asked for one of them has it as its only audience and carries only its scopes.": [
+    "features/admin/api-resources-page/api-resources-page.html"
+  ],
   "App role": [
     "features/account/access-page/access-page.html"
   ],
@@ -504,15 +546,26 @@
   ],
   "Applications": [
     "features/admin/admin-shell/admin-shell.ts",
+    "features/admin/api-resources-page/api-resources-page.html",
     "features/admin/apps-page/apps-page.html",
     "features/admin/dashboard-page/dashboard-page.html",
     "features/admin/reviews-page/reviews-page.html"
   ],
+  "Applications and AI agents can ask for your approval before acting for you. Approve only requests you expect, and only if the message matches the one the application shows.": [
+    "features/account/agent-approvals-page/agent-approvals-page.html"
+  ],
   "Applications choose which of these they offer under Applications › Sign-in methods. Accounts with a second factor still need it after a passwordless sign-in.": [
     "features/admin/settings-page/settings-page.html"
   ],
+  "Applications may ask users of this organisation for approval": [
+    "features/admin/agent-approvals-page/agent-approvals-page.html"
+  ],
+  "Applications such as AI agents can ask a user to approve an action out of band (OpenID Connect Client-Initiated Backchannel Authentication). The user answers on their phone or in My Account; the application then receives tokens to act for them.": [
+    "features/admin/agent-approvals-page/agent-approvals-page.html"
+  ],
   "Approve": [
     "features/account/access-page/access-page.html",
+    "features/account/agent-approvals-page/agent-approvals-page.html",
     "features/admin/access-requests-page/access-requests-page.html"
   ],
   "Approve on my phone": [
@@ -530,11 +583,17 @@
   "Approved and provisioned.": [
     "features/admin/access-requests-page/access-requests-page.ts"
   ],
+  "Approved. {client} can continue.": [
+    "features/account/agent-approvals-page/agent-approvals-page.ts"
+  ],
   "Are you sure?": [
     "features/admin/user-detail-page/user-detail-page.ts"
   ],
   "Ask users after they sign in": [
     "features/admin/consent-purposes/consent-purposes.html"
+  ],
+  "asked {date} · expires {expires}": [
+    "features/account/agent-approvals-page/agent-approvals-page.html"
   ],
   "Assertion consumer service (POST):": [
     "features/admin/protocols/idp-endpoints-card/idp-endpoints-card.html"
@@ -643,6 +702,9 @@
   "authz.read — read roles, groups, policies, relationships": [
     "features/admin/protocols/oidc-settings/oidc-settings.html"
   ],
+  "Available to self-registered clients (dynamic registration, client metadata documents)": [
+    "features/admin/api-resources-page/api-resources-page.html"
+  ],
   "Back to sign in": [
     "features/auth/complete-page/complete-page.html",
     "features/auth/forgot-password-page/forgot-password-page.html",
@@ -650,6 +712,9 @@
   ],
   "Back to sign-in": [
     "features/auth/link-page/link-page.html"
+  ],
+  "Backchannel authentication (OpenID Connect CIBA)": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
   ],
   "Background": [
     "features/admin/settings-page/settings-page.ts"
@@ -738,6 +803,9 @@
   "Browser default": [
     "features/account/profile-page/profile-page.html"
   ],
+  "Built into Nexid": [
+    "features/admin/api-resources-page/api-resources-page.html"
+  ],
   "Business justification": [
     "features/account/access-page/access-page.html"
   ],
@@ -766,6 +834,7 @@
   ],
   "Cancel": [
     "features/account/access-page/access-page.html",
+    "features/admin/api-resources-page/api-resources-page.html",
     "features/admin/consent-purposes/consent-purposes.html",
     "features/admin/kerberos-page/kerberos-page.html",
     "features/admin/ldap-page/ldap-page.html",
@@ -850,6 +919,7 @@
     "features/admin/group-detail-page/group-detail-page.html"
   ],
   "Client": [
+    "features/admin/client-registration-page/client-registration-page.html",
     "features/admin/protocols/radius-settings/radius-settings.html",
     "features/admin/scim-page/scim-page.html"
   ],
@@ -873,8 +943,16 @@
     "features/admin/providers-page/providers-page.html",
     "features/reference/reference-page/reference-page.html"
   ],
+  "client metadata document": [
+    "features/admin/app-detail-page/app-detail-page.html",
+    "features/admin/client-registration-page/client-registration-page.html"
+  ],
   "Client registered. Copy the secret now — it is not shown again.": [
     "features/admin/protocols/oidc-settings/oidc-settings.ts"
+  ],
+  "Client registration": [
+    "features/admin/admin-shell/admin-shell.ts",
+    "features/admin/client-registration-page/client-registration-page.html"
   ],
   "Client secret": [
     "features/admin/providers-page/providers-page.html"
@@ -897,6 +975,9 @@
   "client_secret: {secret}": [
     "features/admin/protocols/oidc-settings/oidc-settings.html"
   ],
+  "Clients register for this organisation at its own address (?tenant= or its host name) or with one of its initial access tokens.": [
+    "features/admin/client-registration-page/client-registration-page.html"
+  ],
   "Clock skew (seconds)": [
     "features/admin/saml-idps-page/saml-idps-page.html"
   ],
@@ -915,11 +996,20 @@
   "Close & apply": [
     "features/admin/reviews-page/reviews-page.html"
   ],
+  "Code": [
+    "features/account/agent-approvals-page/agent-approvals-page.html"
+  ],
   "Code appended to password": [
     "features/admin/protocols/radius-settings/radius-settings.html"
   ],
   "Code appended to the password": [
     "features/admin/protocols/radius-settings/radius-settings.html"
+  ],
+  "Code removed.": [
+    "features/account/agent-approvals-page/agent-approvals-page.ts"
+  ],
+  "Code saved. Applications that require it must now send it.": [
+    "features/account/agent-approvals-page/agent-approvals-page.ts"
   ],
   "Code sent to {address}": [
     "features/auth/login-page/login-page.html"
@@ -1014,6 +1104,9 @@
   "Contract": [
     "features/admin/consent-purposes/consent-purposes.ts"
   ],
+  "Copy": [
+    "features/admin/client-registration-page/client-registration-page.html"
+  ],
   "Copy the client secret now — it is stored hashed and cannot be shown again.": [
     "features/admin/apps-page/apps-page.html"
   ],
@@ -1052,6 +1145,7 @@
     "features/admin/domain-routes/domain-routes.html"
   ],
   "Create token": [
+    "features/admin/client-registration-page/client-registration-page.html",
     "features/admin/scim-page/scim-page.html"
   ],
   "Create user": [
@@ -1081,6 +1175,9 @@
   ],
   "Data region": [
     "features/admin/settings-page/settings-page.html"
+  ],
+  "Data use policy URL": [
+    "features/admin/api-resources-page/api-resources-page.html"
   ],
   "Data-subject requests": [
     "features/admin/privacy-page/privacy-page.html"
@@ -1114,9 +1211,14 @@
   "Default RelayState": [
     "features/admin/protocols/saml-settings/saml-settings.html"
   ],
+  "Delegation: the new token names this application in act": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
   "Delete": [
+    "features/admin/api-resources-page/api-resources-page.html",
     "features/admin/app-detail-page/app-detail-page.html",
     "features/admin/biometric-subjects-page/biometric-subjects-page.html",
+    "features/admin/client-registration-page/client-registration-page.html",
     "features/admin/kerberos-page/kerberos-page.html",
     "features/admin/ldap-page/ldap-page.html",
     "features/admin/protocols/ldap-app-settings/ldap-app-settings.html",
@@ -1129,6 +1231,15 @@
   "Delete {displayName}? {linkedUsers} linked login(s) will be removed.": [
     "features/admin/providers-page/providers-page.ts"
   ],
+  "Delete {name}?": [
+    "features/admin/api-resources-page/api-resources-page.ts"
+  ],
+  "Delete {name}? {count} applications lose access to it.": [
+    "features/admin/api-resources-page/api-resources-page.ts"
+  ],
+  "Delete {name}? Its tokens stop working and it must register again.": [
+    "features/admin/client-registration-page/client-registration-page.ts"
+  ],
   "Delete connector {name}?": [
     "features/admin/ldap-page/ldap-page.ts"
   ],
@@ -1137,6 +1248,9 @@
   ],
   "Delete my personal data": [
     "features/account/privacy-page/privacy-page.html"
+  ],
+  "Delete self-registered clients unused for (days)": [
+    "features/admin/client-registration-page/client-registration-page.html"
   ],
   "Delete this application? Its protocol registration, tokens and sessions stop working.": [
     "features/admin/app-detail-page/app-detail-page.ts"
@@ -1168,13 +1282,24 @@
   "Delete this template?": [
     "features/admin/biometric-subjects-page/biometric-subjects-page.ts"
   ],
+  "Deleted after": [
+    "features/admin/client-registration-page/client-registration-page.html"
+  ],
+  "Deleted.": [
+    "features/admin/api-resources-page/api-resources-page.ts",
+    "features/admin/client-registration-page/client-registration-page.ts"
+  ],
   "Delivered content": [
     "features/admin/authorization-settings/authorization-settings.html"
   ],
   "Deliveries": [
     "features/admin/webhooks-page/webhooks-page.html"
   ],
+  "Denied.": [
+    "features/account/agent-approvals-page/agent-approvals-page.ts"
+  ],
   "Deny": [
+    "features/account/agent-approvals-page/agent-approvals-page.html",
     "features/auth/consent-page/consent-page.html",
     "features/device/device-page/device-page.html"
   ],
@@ -1199,6 +1324,7 @@
     "features/admin/privacy-page/privacy-page.ts"
   ],
   "Description": [
+    "features/admin/api-resources-page/api-resources-page.html",
     "features/admin/app-detail-page/app-detail-page.html",
     "features/admin/group-detail-page/group-detail-page.html",
     "features/admin/groups-page/groups-page.html"
@@ -1239,9 +1365,11 @@
     "features/admin/protocols/ldap-app-settings/ldap-app-settings.html"
   ],
   "disabled": [
+    "features/admin/api-resources-page/api-resources-page.html",
     "features/admin/apps-page/apps-page.html",
     "features/admin/kerberos-page/kerberos-page.html",
     "features/admin/ldap-page/ldap-page.html",
+    "features/admin/protocols/oidc-settings/oidc-settings.html",
     "features/admin/protocols/radius-settings/radius-settings.html",
     "features/admin/providers-page/providers-page.html",
     "features/admin/saml-idps-page/saml-idps-page.html",
@@ -1261,6 +1389,9 @@
     "features/admin/user-detail-page/user-detail-page.html",
     "features/admin/users-page/users-page.html"
   ],
+  "Documentation URL": [
+    "features/admin/api-resources-page/api-resources-page.html"
+  ],
   "Domain added. Create the DNS record, then verify it.": [
     "features/admin/domain-routes/domain-routes.ts"
   ],
@@ -1271,7 +1402,8 @@
     "features/admin/kerberos-page/kerberos-page.html"
   ],
   "Done": [
-    "features/account/otp-card/otp-card.html"
+    "features/account/otp-card/otp-card.html",
+    "features/admin/client-registration-page/client-registration-page.html"
   ],
   "Download": [
     "shared/recovery-codes/recovery-codes.html"
@@ -1354,6 +1486,9 @@
   "E-mail verified": [
     "features/admin/user-detail-page/user-detail-page.html"
   ],
+  "E-mail with a link to My Account": [
+    "features/admin/agent-approvals-page/agent-approvals-page.html"
+  ],
   "E-mail, SMS and push providers in the region: {list}": [
     "features/admin/settings-page/settings-page.html"
   ],
@@ -1362,6 +1497,9 @@
   ],
   "e.g. RightIndex, LeftEye": [
     "features/admin/biometric-subjects-page/biometric-subjects-page.html"
+  ],
+  "Each application also needs it enabled in its OAuth settings.": [
+    "features/admin/agent-approvals-page/agent-approvals-page.html"
   ],
   "Each can be used once if you lose your authenticator. They will not be shown again.": [
     "shared/recovery-codes/recovery-codes.html"
@@ -1373,6 +1511,7 @@
     "core/models/biometric-modalities.ts"
   ],
   "Edit": [
+    "features/admin/api-resources-page/api-resources-page.html",
     "features/admin/consent-purposes/consent-purposes.html",
     "features/admin/kerberos-page/kerberos-page.html",
     "features/admin/ldap-page/ldap-page.html",
@@ -1404,8 +1543,14 @@
     "features/admin/saml-idps-page/saml-idps-page.html",
     "features/admin/webhooks-page/webhooks-page.html"
   ],
+  "Enabled (disabled resources cannot be requested)": [
+    "features/admin/api-resources-page/api-resources-page.html"
+  ],
   "Encrypt the assertion (AES-256 / RSA-OAEP)": [
     "features/admin/protocols/saml-settings/saml-settings.html"
+  ],
+  "Endpoint": [
+    "features/admin/agent-approvals-page/agent-approvals-page.html"
   ],
   "Enforce": [
     "features/admin/dashboard-page/dashboard-page.html"
@@ -1512,6 +1657,7 @@
   ],
   "Expires": [
     "features/account/access-page/access-page.html",
+    "features/admin/client-registration-page/client-registration-page.html",
     "features/admin/group-detail-page/group-detail-page.html",
     "features/admin/reports-page/reports-page.html",
     "features/admin/scim-page/scim-page.html",
@@ -1519,6 +1665,9 @@
   ],
   "Expires (optional)": [
     "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Expires after (days, empty: never)": [
+    "features/admin/client-registration-page/client-registration-page.html"
   ],
   "Expires in days (optional)": [
     "features/admin/scim-page/scim-page.html"
@@ -1597,6 +1746,9 @@
   "Free forever for up to 5 active identities. No credit card required.": [
     "features/onboarding/signup-page/signup-page.html"
   ],
+  "From configuration": [
+    "features/admin/api-resources-page/api-resources-page.html"
+  ],
   "Full name": [
     "features/auth/register-page/register-page.html"
   ],
@@ -1620,6 +1772,9 @@
   ],
   "GitHub → Settings → Developer settings → OAuth Apps. E-mail is read from the verified primary address.": [
     "features/admin/providers-page/providers-page.ts"
+  ],
+  "Give one to a developer or a client to let it register (Authorization: Bearer on the registration request).": [
+    "features/admin/client-registration-page/client-registration-page.html"
   ],
   "Given name": [
     "features/account/profile-page/profile-page.html",
@@ -1690,11 +1845,17 @@
   "Hold your palm over the vein reader, then choose the image it saved.": [
     "core/models/biometric-modalities.ts"
   ],
+  "Holders of an initial access token": [
+    "features/admin/client-registration-page/client-registration-page.html"
+  ],
   "Host": [
     "features/admin/ldap-page/ldap-page.html"
   ],
   "How biometrics can be used": [
     "features/admin/biometrics-page/biometrics-page.html"
+  ],
+  "How users are asked": [
+    "features/admin/agent-approvals-page/agent-approvals-page.html"
   ],
   "HTTP": [
     "features/admin/webhooks-page/webhooks-page.html"
@@ -1728,6 +1889,9 @@
   "Identifier": [
     "features/admin/apps-page/apps-page.html",
     "features/admin/settings-page/settings-page.html"
+  ],
+  "Identifier (the resource= value and token audience)": [
+    "features/admin/api-resources-page/api-resources-page.html"
   ],
   "Identify-only sign-in is refused when two people score within the margin. Use it on shared, supervised devices.": [
     "features/admin/biometrics-page/biometrics-page.html"
@@ -1766,9 +1930,15 @@
   "If the address can be registered, we sent a confirmation link to {email}. Follow it to activate your account.": [
     "features/auth/register-page/register-page.html"
   ],
+  "Impersonation: the new token does not show this application": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
   "Import metadata": [
     "features/admin/protocols/saml-settings/saml-settings.html",
     "features/admin/saml-idps-page/saml-idps-page.html"
+  ],
+  "In My Account › Agent approvals (signed in)": [
+    "features/admin/agent-approvals-page/agent-approvals-page.html"
   ],
   "In progress": [
     "features/admin/privacy-page/privacy-page.html"
@@ -1784,6 +1954,12 @@
   ],
   "Include subdomains (eu.contoso.com…)": [
     "features/admin/domain-routes/domain-routes.html"
+  ],
+  "Initial access tokens": [
+    "features/admin/client-registration-page/client-registration-page.html"
+  ],
+  "Installation limits: at most {max} seconds per request, polling every {interval} seconds, {pending} pending requests per user (more are accepted but not sent to the user).": [
+    "features/admin/agent-approvals-page/agent-approvals-page.html"
   ],
   "Integration endpoints": [
     "features/admin/dashboard-page/dashboard-page.html"
@@ -1810,8 +1986,14 @@
   "Issuer URL": [
     "features/admin/providers-page/providers-page.html"
   ],
+  "It asks for:": [
+    "features/account/agent-approvals-page/agent-approvals-page.html"
+  ],
   "It cannot be changed later.": [
     "features/onboarding/signup-page/signup-page.html"
+  ],
+  "It may exchange them for the API resources it may request (above), with no more scopes and no longer lifetime than the token it exchanges.": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
   ],
   "It will be able to:": [
     "features/auth/consent-page/consent-page.html"
@@ -1875,6 +2057,7 @@
   "Last used": [
     "features/account/biometrics-card/biometrics-card.html",
     "features/account/security-page/security-page.html",
+    "features/admin/client-registration-page/client-registration-page.html",
     "features/admin/scim-page/scim-page.html"
   ],
   "last used {date}": [
@@ -2032,6 +2215,9 @@
   "Maximum {maxDurationDays} days": [
     "features/account/access-page/access-page.html"
   ],
+  "MCP clients and AI agents can register themselves (Dynamic Client Registration, RFC 7591) or identify themselves with a client metadata document URL. They are public clients with PKCE, always see the consent screen and reach only the API resources opened to them.": [
+    "features/admin/client-registration-page/client-registration-page.html"
+  ],
   "mediumDate": [
     "features/account/access-page/access-page.html",
     "features/account/biometrics-card/biometrics-card.html",
@@ -2066,6 +2252,9 @@
   ],
   "Message-Authenticator": [
     "features/admin/protocols/radius-settings/radius-settings.html"
+  ],
+  "Metadata (RFC 9728)": [
+    "features/admin/api-resources-page/api-resources-page.html"
   ],
   "Metadata imported — review and save.": [
     "features/admin/protocols/saml-settings/saml-settings.ts",
@@ -2105,6 +2294,9 @@
   "Modality services": [
     "features/admin/biometrics-page/biometrics-page.html"
   ],
+  "Mode": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
   "model missing": [
     "features/admin/biometrics-page/biometrics-page.html"
   ],
@@ -2125,6 +2317,7 @@
     "features/admin/app-detail-page/app-detail-page.html",
     "features/admin/apps-page/apps-page.html",
     "features/admin/biometric-subjects-page/biometric-subjects-page.html",
+    "features/admin/client-registration-page/client-registration-page.html",
     "features/admin/consent-purposes/consent-purposes.html",
     "features/admin/group-detail-page/group-detail-page.html",
     "features/admin/groups-page/groups-page.html",
@@ -2133,6 +2326,9 @@
     "features/admin/reviews-page/reviews-page.html",
     "features/admin/settings-page/settings-page.html",
     "features/admin/webhooks-page/webhooks-page.html"
+  ],
+  "Name (shown on the consent screen)": [
+    "features/admin/api-resources-page/api-resources-page.html"
   ],
   "name = user name": [
     "features/admin/kerberos-page/kerberos-page.ts"
@@ -2162,6 +2358,7 @@
     "features/account/privacy-page/privacy-page.html"
   ],
   "never": [
+    "features/admin/client-registration-page/client-registration-page.html",
     "shared/ago.pipe.ts"
   ],
   "Never": [
@@ -2177,6 +2374,9 @@
   ],
   "New child tenant": [
     "features/admin/settings-page/settings-page.html"
+  ],
+  "New code": [
+    "features/account/agent-approvals-page/agent-approvals-page.html"
   ],
   "New group name": [
     "features/admin/groups-page/groups-page.html"
@@ -2206,6 +2406,12 @@
   "Nexid identity provider": [
     "features/admin/protocols/idp-endpoints-card/idp-endpoints-card.ts"
   ],
+  "Nexid:OAuth:Ciba:Enabled is false: no application can ask for approval.": [
+    "features/admin/agent-approvals-page/agent-approvals-page.html"
+  ],
+  "Nexid:OAuth:Registration:Enabled is false: no client can register, whatever is chosen here.": [
+    "features/admin/client-registration-page/client-registration-page.html"
+  ],
   "Next": [
     "features/admin/users-page/users-page.html"
   ],
@@ -2231,8 +2437,14 @@
     "features/admin/sessions-page/sessions-page.html",
     "features/admin/user-detail-page/user-detail-page.html"
   ],
+  "No API resource yet. Applications get tokens for Nexid's own APIs only.": [
+    "features/admin/api-resources-page/api-resources-page.html"
+  ],
   "No application has access to your account.": [
     "features/account/connected-apps-card/connected-apps-card.html"
+  ],
+  "No application is waiting for your approval.": [
+    "features/account/agent-approvals-page/agent-approvals-page.html"
   ],
   "No applications.": [
     "features/admin/apps-page/apps-page.html"
@@ -2245,6 +2457,9 @@
   ],
   "No child tenants. Use them for subsidiaries, business units or B2B customers with isolated data.": [
     "features/admin/settings-page/settings-page.html"
+  ],
+  "No client has registered itself yet.": [
+    "features/admin/client-registration-page/client-registration-page.html"
   ],
   "No credential was created.": [
     "core/create-credential.ts"
@@ -2277,6 +2492,12 @@
   "No groups yet.": [
     "features/admin/groups-page/groups-page.html"
   ],
+  "No initial access token yet.": [
+    "features/admin/client-registration-page/client-registration-page.html"
+  ],
+  "no longer usable": [
+    "features/admin/client-registration-page/client-registration-page.html"
+  ],
   "No members.": [
     "features/admin/group-detail-page/group-detail-page.html"
   ],
@@ -2285,6 +2506,9 @@
   ],
   "No NAS clients yet.": [
     "features/admin/protocols/radius-settings/radius-settings.html"
+  ],
+  "No one (off)": [
+    "features/admin/client-registration-page/client-registration-page.html"
   ],
   "No passkeys yet.": [
     "features/account/security-page/security-page.html"
@@ -2381,6 +2605,9 @@
   "Nothing in the token; applications call /access/v1/evaluation or /v1/decision/entitlements": [
     "features/admin/authorization-settings/authorization-settings.ts"
   ],
+  "Notification endpoint (https)": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
   "Number matching: the user picks the number shown on the sign-in page (stops approval fatigue)": [
     "features/admin/settings-page/settings-page.html"
   ],
@@ -2411,6 +2638,9 @@
   "Older": [
     "features/admin/audit-page/audit-page.html"
   ],
+  "On your behalf, it will reach:": [
+    "features/auth/consent-page/consent-page.html"
+  ],
   "One key signs SAML assertions, AuthnRequests and metadata for this organisation. It rotates automatically 30 days before expiry; the previous key stays in metadata until it expires.": [
     "features/admin/saml-idps-page/saml-idps-page.html"
   ],
@@ -2423,6 +2653,9 @@
   "Only continue if this code is shown on the device you are signing in to.": [
     "features/device/device-page/device-page.html"
   ],
+  "Only from these domains (separated by spaces, subdomains included; empty: any public host)": [
+    "features/admin/client-registration-page/client-registration-page.html"
+  ],
   "Only Kerberos is supported for Windows sign-in (not NTLM).": [
     "features/auth/login-page/login-page.ts"
   ],
@@ -2434,6 +2667,9 @@
   ],
   "Only with scope": [
     "features/admin/app-detail-page/app-detail-page.html"
+  ],
+  "Open an API resource to them under API resources › Available to self-registered clients.": [
+    "features/admin/client-registration-page/client-registration-page.html"
   ],
   "Open DSARs": [
     "features/admin/dashboard-page/dashboard-page.html"
@@ -2629,6 +2865,9 @@
   "Pick this number on your phone:": [
     "features/auth/mfa-page/mfa-page.html"
   ],
+  "Ping: Nexid notifies the application when the user answers": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
   "Place your finger in the vein reader, then choose the image it saved.": [
     "core/models/biometric-modalities.ts"
   ],
@@ -2640,6 +2879,9 @@
   ],
   "Policies over user, resource and context attributes": [
     "features/admin/authorization-settings/authorization-settings.ts"
+  ],
+  "Poll: the application asks the token endpoint until the user answers": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
   ],
   "Port (LDAPS)": [
     "features/admin/ldap-page/ldap-page.html"
@@ -2671,6 +2913,7 @@
     "features/admin/settings-page/settings-page.ts"
   ],
   "Privacy": [
+    "features/admin/admin-shell/admin-shell.ts",
     "features/auth/auth-layout/auth-layout.html"
   ],
   "Privacy & data": [
@@ -2749,11 +2992,17 @@
   "Public task": [
     "features/admin/consent-purposes/consent-purposes.ts"
   ],
+  "Published in the metadata (RFC 9728), optional": [
+    "features/admin/api-resources-page/api-resources-page.html"
+  ],
   "Purpose": [
     "features/admin/consent-purposes/consent-purposes.html"
   ],
   "Push approval on a registered phone": [
     "features/admin/settings-page/settings-page.html"
+  ],
+  "Push to the phones registered for push approval": [
+    "features/admin/agent-approvals-page/agent-approvals-page.html"
   ],
   "Q4 finance access review": [
     "features/admin/reviews-page/reviews-page.html"
@@ -2818,6 +3067,7 @@
     "features/reference/reference-page/reference-page.html"
   ],
   "Redirect URIs": [
+    "features/admin/client-registration-page/client-registration-page.html",
     "features/admin/protocols/oidc-settings/oidc-settings.html"
   ],
   "Redirect URIs (one per line)": [
@@ -2861,8 +3111,20 @@
   "Register this redirect URI with each provider:": [
     "features/admin/providers-page/providers-page.html"
   ],
+  "registered itself": [
+    "features/admin/client-registration-page/client-registration-page.html"
+  ],
+  "registered itself (RFC 7591)": [
+    "features/admin/app-detail-page/app-detail-page.html"
+  ],
   "Registration": [
     "features/admin/settings-page/settings-page.ts"
+  ],
+  "Registration endpoint": [
+    "features/admin/client-registration-page/client-registration-page.html"
+  ],
+  "Registrations allowed (empty: no limit)": [
+    "features/admin/client-registration-page/client-registration-page.html"
   ],
   "Reject": [
     "features/account/access-page/access-page.html",
@@ -2896,6 +3158,9 @@
     "features/admin/group-detail-page/group-detail-page.html",
     "features/admin/user-detail-page/user-detail-page.html"
   ],
+  "Remove code": [
+    "features/account/agent-approvals-page/agent-approvals-page.html"
+  ],
   "Remove this biometric? Its samples are deleted.": [
     "features/account/biometrics-card/biometrics-card.ts"
   ],
@@ -2904,6 +3169,9 @@
   ],
   "Remove your authenticator app?": [
     "features/account/security-page/security-page.ts"
+  ],
+  "Remove your code? Applications that require one can no longer ask for your approval.": [
+    "features/account/agent-approvals-page/agent-approvals-page.ts"
   ],
   "Removed.": [
     "features/admin/domain-routes/domain-routes.ts"
@@ -2972,6 +3240,12 @@
   "Requests are answered within 15 days, as required by LGPD art. 19.": [
     "features/account/privacy-page/privacy-page.html"
   ],
+  "Requests must carry the user's own approval code (user_code)": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "Require a binding message the user compares with what the application shows": [
+    "features/admin/agent-approvals-page/agent-approvals-page.html"
+  ],
   "Require a liveness (anti-spoofing) check where the modality supports it": [
     "features/admin/biometrics-page/biometrics-page.html"
   ],
@@ -3032,9 +3306,13 @@
   "Revoke": [
     "features/account/access-page/access-page.html",
     "features/account/sessions-page/sessions-page.html",
+    "features/admin/client-registration-page/client-registration-page.html",
     "features/admin/reviews-page/reviews-page.html",
     "features/admin/sessions-page/sessions-page.html",
     "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "Revoke {name}? Clients already registered with it keep working.": [
+    "features/admin/client-registration-page/client-registration-page.ts"
   ],
   "Revoke {size} session(s)?": [
     "features/admin/sessions-page/sessions-page.ts"
@@ -3053,6 +3331,12 @@
   ],
   "Revoke sessions": [
     "features/admin/user-detail-page/user-detail-page.html"
+  ],
+  "revoked": [
+    "features/admin/client-registration-page/client-registration-page.html"
+  ],
+  "Revoked.": [
+    "features/admin/client-registration-page/client-registration-page.ts"
   ],
   "role": [
     "features/admin/app-detail-page/app-detail-page.html"
@@ -3114,6 +3398,9 @@
   "Rotate the signing secret? Update your SIEM collector immediately.": [
     "features/admin/webhooks-page/webhooks-page.ts"
   ],
+  "Rules": [
+    "features/admin/client-registration-page/client-registration-page.html"
+  ],
   "Salesforce, ServiceNow, Workday, AWS, Atlassian and most enterprise SaaS.": [
     "features/admin/apps-page/apps-page.ts"
   ],
@@ -3138,8 +3425,11 @@
   ],
   "Save": [
     "features/account/biometrics-card/biometrics-card.html",
+    "features/admin/agent-approvals-page/agent-approvals-page.html",
+    "features/admin/api-resources-page/api-resources-page.html",
     "features/admin/authorization-settings/authorization-settings.html",
     "features/admin/biometrics-page/biometrics-page.html",
+    "features/admin/client-registration-page/client-registration-page.html",
     "features/admin/consent-purposes/consent-purposes.html",
     "features/admin/group-detail-page/group-detail-page.html",
     "features/admin/kerberos-page/kerberos-page.html",
@@ -3166,6 +3456,9 @@
   "Save claims": [
     "features/admin/app-detail-page/app-detail-page.html"
   ],
+  "Save code": [
+    "features/account/agent-approvals-page/agent-approvals-page.html"
+  ],
   "Save name": [
     "features/admin/app-detail-page/app-detail-page.html"
   ],
@@ -3180,7 +3473,10 @@
     "shared/recovery-codes/recovery-codes.html"
   ],
   "Saved.": [
+    "features/admin/agent-approvals-page/agent-approvals-page.ts",
+    "features/admin/api-resources-page/api-resources-page.ts",
     "features/admin/authorization-settings/authorization-settings.ts",
+    "features/admin/client-registration-page/client-registration-page.ts",
     "features/admin/consent-purposes/consent-purposes.ts",
     "features/admin/domain-routes/domain-routes.ts",
     "features/admin/settings-page/settings-page.ts"
@@ -3202,10 +3498,14 @@
     "features/admin/reviews-page/reviews-page.html"
   ],
   "Scopes": [
+    "features/admin/api-resources-page/api-resources-page.html",
     "features/reference/reference-page/reference-page.html"
   ],
   "Scopes (optional)": [
     "features/admin/providers-page/providers-page.html"
+  ],
+  "Scopes it accepts (separated by spaces)": [
+    "features/admin/api-resources-page/api-resources-page.html"
   ],
   "Scopes:": [
     "features/admin/protocols/oidc-settings/oidc-settings.html"
@@ -3259,6 +3559,12 @@
   "Select…": [
     "features/account/access-page/access-page.html",
     "features/admin/reviews-page/reviews-page.html"
+  ],
+  "self-registered clients": [
+    "features/admin/api-resources-page/api-resources-page.html"
+  ],
+  "Self-registered clients": [
+    "features/admin/client-registration-page/client-registration-page.html"
   ],
   "Self-registration is disabled for this organisation. Contact your administrator.": [
     "features/auth/register-page/register-page.html"
@@ -3504,6 +3810,9 @@
   "Single-page app": [
     "features/admin/apps-page/apps-page.ts"
   ],
+  "SMS with a link to My Account (to the phone confirmed for SMS codes)": [
+    "features/admin/agent-approvals-page/agent-approvals-page.html"
+  ],
   "Social & OIDC federation": [
     "features/admin/admin-shell/admin-shell.ts"
   ],
@@ -3515,6 +3824,9 @@
   ],
   "Social login & federation": [
     "features/admin/providers-page/providers-page.html"
+  ],
+  "Some applications must send a code you choose before they can ask for your approval, so no one else can make requests reach your phone or inbox. Tell it only to the applications you use.": [
+    "features/account/agent-approvals-page/agent-approvals-page.html"
   ],
   "Something went wrong.": [
     "core/problem-message.ts"
@@ -3695,6 +4007,7 @@
     "features/admin/user-detail-page/user-detail-page.html"
   ],
   "Terms of service URL": [
+    "features/admin/api-resources-page/api-resources-page.html",
     "features/admin/app-detail-page/app-detail-page.html"
   ],
   "Terms URL": [
@@ -3731,6 +4044,9 @@
   "The administrator receives an invitation. You can also manage the child from the tenant switcher in the sidebar.": [
     "features/admin/settings-page/settings-page.html"
   ],
+  "The application shows this message:": [
+    "features/account/agent-approvals-page/agent-approvals-page.html"
+  ],
   "The authenticator was enabled but the sign-in could not be completed. Please sign in again.": [
     "features/auth/mfa-page/mfa-page.ts"
   ],
@@ -3743,6 +4059,9 @@
   "The Groups service is not deployed: decisions use direct role, attribute and relationship assignments only (no group membership).": [
     "features/admin/authorization-settings/authorization-settings.html"
   ],
+  "The identifier cannot change: tokens and applications use it. Add a new resource instead.": [
+    "features/admin/api-resources-page/api-resources-page.html"
+  ],
   "The identity provider did not send an e-mail address.": [
     "features/auth/login-page/login-page.ts"
   ],
@@ -3751,6 +4070,9 @@
   ],
   "The Kerberos service needs a keytab for": [
     "features/admin/kerberos-page/kerberos-page.html"
+  ],
+  "The organisation must also allow it under Agent approvals (CIBA). Endpoint: /connect/ciba; grant type urn:openid:params:grant-type:ciba.": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
   ],
   "The passkey was added but the sign-in could not be completed. Please sign in again.": [
     "features/auth/mfa-page/mfa-page.ts"
@@ -3769,6 +4091,9 @@
   ],
   "The request was denied{reason}.": [
     "features/device/device-page/device-page.html"
+  ],
+  "The request you followed was already answered or has expired.": [
+    "features/account/agent-approvals-page/agent-approvals-page.html"
   ],
   "The security-key prompt was cancelled or timed out.": [
     "core/problem-message.ts"
@@ -3791,11 +4116,20 @@
   "This account is not active.": [
     "features/auth/login-page/login-page.ts"
   ],
+  "This application (for example an AI agent) may ask users to approve requests on their phone, by e-mail or SMS, or in My Account": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "This application is an API (or MCP server) that may exchange its callers' tokens for tokens to call other APIs on their behalf": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
   "This application requires multi-factor authentication. Set up a second factor to continue.": [
     "features/auth/mfa-page/mfa-page.html"
   ],
   "this device": [
     "features/account/sessions-page/sessions-page.html"
+  ],
+  "This is the default organisation: registrations that name none come here.": [
+    "features/admin/client-registration-page/client-registration-page.html"
   ],
   "This organisation has reached its identity limit.": [
     "features/auth/login-page/login-page.ts"
@@ -3834,7 +4168,16 @@
     "features/admin/dashboard-page/dashboard-page.html",
     "features/admin/scim-page/scim-page.html"
   ],
+  "Token created. Copy it now: it is not shown again.": [
+    "features/admin/client-registration-page/client-registration-page.ts"
+  ],
+  "Token delivery": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
   "Token endpoint:": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "Token exchange (RFC 8693)": [
     "features/admin/protocols/oidc-settings/oidc-settings.html"
   ],
   "Token lifetime (minutes)": [
@@ -3845,6 +4188,12 @@
   ],
   "Token type": [
     "features/admin/protocols/wsfed-settings/wsfed-settings.html"
+  ],
+  "Tokens asked for with resource= have that API as their only audience and only its scopes.": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
+  ],
+  "Tokens issued for these APIs are the ones it may exchange:": [
+    "features/admin/protocols/oidc-settings/oidc-settings.html"
   ],
   "Too many attempts. Please wait a minute and try again.": [
     "core/problem-message.ts"
@@ -3866,6 +4215,10 @@
   ],
   "Turn your head so one ear fills the frame.": [
     "core/models/biometric-modalities.ts"
+  ],
+  "Turned off for this installation": [
+    "features/admin/agent-approvals-page/agent-approvals-page.html",
+    "features/admin/client-registration-page/client-registration-page.html"
   ],
   "Type": [
     "features/account/access-page/access-page.html",
@@ -3946,6 +4299,9 @@
   ],
   "used": [
     "features/account/otp-card/otp-card.html"
+  ],
+  "Used": [
+    "features/admin/client-registration-page/client-registration-page.html"
   ],
   "user": [
     "features/admin/biometric-subjects-page/biometric-subjects-page.html"
@@ -4101,6 +4457,9 @@
   "Where your data is stored": [
     "features/onboarding/signup-page/signup-page.html"
   ],
+  "Who may register clients": [
+    "features/admin/client-registration-page/client-registration-page.html"
+  ],
   "Windows sign-in (Kerberos)": [
     "features/admin/admin-shell/admin-shell.ts",
     "features/admin/kerberos-page/kerberos-page.html"
@@ -4152,6 +4511,9 @@
   ],
   "Your administrator enrolls biometrics at a supervised station.": [
     "features/account/biometrics-card/biometrics-card.html"
+  ],
+  "Your approval code": [
+    "features/account/agent-approvals-page/agent-approvals-page.html"
   ],
   "Your choices": [
     "features/account/privacy-page/privacy-page.html"

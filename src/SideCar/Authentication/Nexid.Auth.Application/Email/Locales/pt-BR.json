@@ -18,5 +18,11 @@
   "link.action": "Entrar",
   "link.note": "O link expira em poucos minutos e funciona uma vez. Se você não o solicitou, ignore este e-mail.",
   "sms.code": "{code} é seu código de verificação do {tenant}. Não o compartilhe.",
-  "footer": "Enviado por {product}"
+  "footer": "Enviado por {product}",
+  "approval.subject": "{client} pede sua aprovação em {tenant}",
+  "approval.intro": "{client} pede sua aprovação para agir em seu nome em {tenant}.",
+  "approval.binding": "Aprove somente se o aplicativo mostrar exatamente esta mensagem:",
+  "approval.action": "Ver a solicitação",
+  "approval.note": "A solicitação expira em poucos minutos. Se você não a esperava, recuse-a ou ignore este e-mail.",
+  "sms.approval": "{client} pede sua aprovação em {tenant}: {link}"
 }

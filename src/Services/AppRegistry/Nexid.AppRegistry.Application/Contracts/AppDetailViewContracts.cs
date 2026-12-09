@@ -7,4 +7,4 @@ namespace Nexid.AppRegistry.Application.Contracts;
 public sealed record AppDetailViewContracts(Guid Id, string DisplayName, string? Description, string? LogoUrl, AppProtocolDomain Protocol, string? ProtocolKey,
     Guid? OwnerUserId, MfaPolicyModeDomain MfaPolicy, IReadOnlyList<Guid> MfaGroupIds, LoginMethodsDomain AllowedLoginMethods, bool RequireAssignment,
     IReadOnlyList<ClaimMapping> ClaimMappings, bool IsReferenceApp, bool Enabled, DateTimeOffset CreatedAt,
-    bool RequireConsent, string? PrivacyPolicyUrl, string? TermsUrl);
+    bool RequireConsent, string? PrivacyPolicyUrl, string? TermsUrl, string Source = "admin");

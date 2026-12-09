@@ -28,6 +28,15 @@ public static class NexidScopes
     public static readonly IReadOnlyList<string> Biometrics = [BiometricsRead, BiometricsEnroll, BiometricsVerify, BiometricsIdentify, BiometricsAdmin];
 
     /// <summary>API scopes (authorization and biometrics) an administrator can allow per client.</summary>
+    /// <summary>
+    /// Paths (under the public origin) that identify Nexid's own APIs as RFC 8707/9728 resources: the authorization API,
+    /// AuthZEN and the biometric API. Kept equal to <c>NexidApiResource.All</c> of the OAuth service (a test checks it).
+    /// </summary>
+    public static readonly IReadOnlyList<string> ProtectedResourcePaths = ["/v1", "/access/v1", "/v1/biometrics"];
+
+    /// <summary>OpenID Connect CIBA grant type: a client redeems an approved backchannel authentication request.</summary>
+    public const string CibaGrantType = "urn:openid:params:grant-type:ciba";
+
     public static readonly IReadOnlyList<string> ClientGrantable =
         [AuthzCheck, AuthzRead, AuthzAdmin, AuthzEntitlements, BiometricsRead, BiometricsEnroll, BiometricsVerify, BiometricsIdentify, BiometricsAdmin];
 }

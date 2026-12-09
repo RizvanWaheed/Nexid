@@ -18,5 +18,11 @@
   "link.action": "Log ind",
   "link.note": "Linket udløber om få minutter og virker kun én gang. Hvis du ikke har bedt om det, kan du se bort fra denne e-mail.",
   "sms.code": "{code} er din bekræftelseskode til {tenant}. Del den ikke med nogen.",
-  "footer": "Sendt af {product}"
+  "footer": "Sendt af {product}",
+  "approval.subject": "{client} beder om din godkendelse hos {tenant}",
+  "approval.intro": "{client} beder om din godkendelse til at handle på dine vegne hos {tenant}.",
+  "approval.binding": "Godkend kun, hvis applikationen viser præcis den samme besked:",
+  "approval.action": "Se anmodningen",
+  "approval.note": "Anmodningen udløber om få minutter. Hvis du ikke ventede den, så afvis den eller se bort fra denne e-mail.",
+  "sms.approval": "{client} beder om din godkendelse hos {tenant}: {link}"
 }

@@ -17,6 +17,8 @@ export interface AppDetail {
   requireConsent?: boolean;
   privacyPolicyUrl?: string | null;
   termsUrl?: string | null;
+  /** `admin`: added here; `dynamic`: registered itself (RFC 7591); `cimd`: client ID metadata document. */
+  source?: 'admin' | 'dynamic' | 'cimd';
   claimMappings: ClaimMapping[];
   isReferenceApp: boolean;
   enabled: boolean;

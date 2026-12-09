@@ -28,6 +28,7 @@
     <ProjectReference Include="..\..\src\Services\Privacy\Nexid.Privacy.Infrastructure\Nexid.Privacy.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\Services\Protocol.LdapServer\Nexid.Protocol.LdapServer.Infrastructure\Nexid.Protocol.LdapServer.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\Services\Protocol.OAuth\Nexid.Protocol.OAuth.Infrastructure\Nexid.Protocol.OAuth.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Sdk\Nexid.AspNetCore.ResourceServer\Nexid.AspNetCore.ResourceServer.csproj" />
     <ProjectReference Include="..\..\src\Services\Protocol.Oidc\Nexid.Protocol.Oidc.Infrastructure\Nexid.Protocol.Oidc.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\Services\Protocol.Radius\Nexid.Protocol.Radius.Infrastructure\Nexid.Protocol.Radius.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\Services\Protocol.Saml\Nexid.Protocol.Saml.Infrastructure\Nexid.Protocol.Saml.Infrastructure.csproj" />

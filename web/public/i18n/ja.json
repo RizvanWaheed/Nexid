@@ -205,5 +205,6 @@
   "Your privacy choices": "プライバシーの選択",
   "Your roles in the application": "アプリケーションでのロール",
   "already allowed": "許可済み",
-  "{app} wants to access your account": "{app} がアカウントへのアクセスを求めています"
+  "{app} wants to access your account": "{app} がアカウントへのアクセスを求めています",
+  "On your behalf, it will reach:": "あなたに代わって次にアクセスします:"
 }

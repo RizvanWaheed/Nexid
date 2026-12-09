@@ -54,6 +54,8 @@ public sealed class OtpDbContextPersistence(DbContextOptions<OtpDbContextPersist
         {
             e.Property(x => x.IpAddress).HasMaxLength(64);
             e.Property(x => x.UserAgent).HasMaxLength(256);
+            e.Property(x => x.Kind).HasMaxLength(16);
+            e.Property(x => x.Context).HasMaxLength(4000);
             e.HasIndex(x => new { x.UserId, x.Status });
             e.HasIndex(x => x.ExpiresAt);
         });

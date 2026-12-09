@@ -18,5 +18,11 @@
   "link.action": "Bejelentkezés",
   "link.note": "A hivatkozás néhány perc múlva lejár, és csak egyszer használható. Ha nem Ön kérte, hagyja figyelmen kívül ezt az e-mailt.",
   "sms.code": "{code} a(z) {tenant} ellenőrző kódja. Ne ossza meg senkivel.",
-  "footer": "Küldő: {product}"
+  "footer": "Küldő: {product}",
+  "approval.subject": "{client} jóváhagyását kéri itt: {tenant}",
+  "approval.intro": "{client} az Ön jóváhagyását kéri, hogy az Ön nevében járjon el itt: {tenant}.",
+  "approval.binding": "Csak akkor hagyja jóvá, ha az alkalmazás pontosan ezt az üzenetet mutatja:",
+  "approval.action": "A kérés megtekintése",
+  "approval.note": "A kérés néhány perc múlva lejár. Ha nem számított rá, utasítsa el, vagy hagyja figyelmen kívül ezt az e-mailt.",
+  "sms.approval": "{client} jóváhagyását kéri itt: {tenant}: {link}"
 }

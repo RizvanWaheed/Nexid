@@ -205,5 +205,6 @@
   "Your privacy choices": "Les teves opcions de privadesa",
   "Your roles in the application": "Els teus rols a l'aplicació",
   "already allowed": "ja permès",
-  "{app} wants to access your account": "{app} vol accedir al teu compte"
+  "{app} wants to access your account": "{app} vol accedir al teu compte",
+  "On your behalf, it will reach:": "En nom teu, accedirà a:"
 }

@@ -91,5 +91,12 @@
     <PackageVersion Include="SkiaSharp" Version="3.119.1" />
     <PackageVersion Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="3.119.1" />
     <PackageVersion Include="SourceAFIS" Version="3.14.0" />
+    <!--
+      SourceAFIS 3.14 depends on SixLabors.ImageSharp >= 2.1.3, which carries known advisories. Pinned to the last upstream
+      2.1.x (Apache-2.0; 3.x+ is under the Six Labors Split License), which fixes every advisory published up to 2025.
+      Nexid never decodes images with it (SkiaSharp decodes; SourceAFIS gets raw grayscale pixels), so the 2026 advisories
+      that have no 2.x fix are suppressed for the projects that pull it in (Directory.Build.props). Revisit when SourceAFIS moves off ImageSharp 2.x.
+    -->
+    <PackageVersion Include="SixLabors.ImageSharp" Version="2.1.13" />
   </ItemGroup>
 </Project>

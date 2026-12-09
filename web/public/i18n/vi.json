@@ -205,5 +205,6 @@
   "Your privacy choices": "Lựa chọn quyền riêng tư của bạn",
   "Your roles in the application": "Vai trò của bạn trong ứng dụng",
   "already allowed": "đã cho phép",
-  "{app} wants to access your account": "{app} muốn truy cập tài khoản của bạn"
+  "{app} wants to access your account": "{app} muốn truy cập tài khoản của bạn",
+  "On your behalf, it will reach:": "Thay mặt bạn, ứng dụng sẽ truy cập:"
 }

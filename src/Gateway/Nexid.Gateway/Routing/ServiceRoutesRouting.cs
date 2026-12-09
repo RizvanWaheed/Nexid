@@ -45,6 +45,11 @@ public static class ServiceRoutesRouting
         new("/connect/revoke", ServiceNames.OAuth, Order: -10, RateLimit: RateLimitPoliciesSecurity.Token),
         new("/connect/device", ServiceNames.OAuth, Order: -10, RateLimit: RateLimitPoliciesSecurity.Token),
         new("/connect/verify", ServiceNames.OAuth, Order: -10, RateLimit: RateLimitPoliciesSecurity.Auth),
+        // RFC 7591 registration and RFC 7592 client configuration (anonymous, so rate-limited like sign-in).
+        new("/connect/register", ServiceNames.OAuth, Order: -10, RateLimit: RateLimitPoliciesSecurity.Auth),
+        new($"/connect/register/{Rest}", ServiceNames.OAuth, Order: -10, RateLimit: RateLimitPoliciesSecurity.Auth),
+        // OpenID Connect CIBA: backchannel authentication requests from confidential clients (agents).
+        new("/connect/ciba", ServiceNames.OAuth, Order: -10, RateLimit: RateLimitPoliciesSecurity.Auth),
         new($"/connect/{Rest}", ServiceNames.Oidc),
         // Consent screen of third-party OpenID Connect applications, and the user's connected applications
         new($"/api/auth/consent/{Rest}", ServiceNames.Oidc, RateLimit: RateLimitPoliciesSecurity.Auth),
@@ -62,6 +67,13 @@ public static class ServiceRoutesRouting
         // Applications: the App Registry owns the application and its policy; each protocol service owns its settings.
         new("/api/onboarding/reference-client", ServiceNames.AppRegistry, Order: -10),
         new($"/api/admin/apps/{{appId}}/oauth/{Rest}", ServiceNames.OAuth, Order: -10),
+        new($"/api/admin/api-resources/{Rest}", ServiceNames.OAuth),
+        new($"/api/admin/oauth/{Rest}", ServiceNames.OAuth),
+        // CIBA approvals answered in My Account, and the user's own user_code.
+        new($"/api/account/agent-approvals/{Rest}", ServiceNames.OAuth, RateLimit: RateLimitPoliciesSecurity.Auth),
+        // RFC 9728: metadata of Nexid's own APIs at their well-known location, and hosted copies for organisations' APIs.
+        new($"/.well-known/oauth-protected-resource/{Rest}", ServiceNames.OAuth, Order: -10),
+        new($"/api/oauth/protected-resources/{Rest}", ServiceNames.OAuth),
         new($"/api/admin/apps/{{appId}}/saml/{Rest}", ServiceNames.Saml, Order: -10),
         new($"/api/admin/apps/{{appId}}/wsfed/{Rest}", ServiceNames.WsFederation, Order: -10),
         new($"/api/admin/apps/{{appId}}/ldap/{Rest}", ServiceNames.LdapServer, Order: -10),

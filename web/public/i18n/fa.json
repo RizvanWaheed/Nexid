@@ -205,5 +205,6 @@
   "Your privacy choices": "انتخاب‌های حریم خصوصی شما",
   "Your roles in the application": "نقش‌های شما در برنامه",
   "already allowed": "از قبل مجاز است",
-  "{app} wants to access your account": "{app} می‌خواهد به حساب شما دسترسی داشته باشد"
+  "{app} wants to access your account": "{app} می‌خواهد به حساب شما دسترسی داشته باشد",
+  "On your behalf, it will reach:": "از طرف شما به این‌ها دسترسی خواهد داشت:"
 }

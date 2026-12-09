@@ -9,6 +9,7 @@ using Nexid.Auth.Persistence;
 using Nexid.Protocol.OAuth.Api.Endpoints;
 using Nexid.Protocol.OAuth.Application.Abstractions;
 using Nexid.Protocol.OAuth.Application.EventHandlers;
+using Nexid.Protocol.OAuth.Application.Options;
 using Nexid.Protocol.OAuth.Application.Services;
 using Nexid.Protocol.OAuth.Infrastructure.Adapters;
 using Nexid.Protocol.OAuth.Infrastructure.Persistence;
@@ -28,6 +29,30 @@ services.AddScoped<IOAuthDbContextAbstractions>(sp => sp.GetRequiredService<OAut
 services.AddScoped<IClientRegistrationStoreAbstractions, OpenIddictClientStoreAdapters>();
 services.AddScoped<ITokenRevokerAbstractions, OpenIddictTokenRevokerAdapters>();
 services.AddScoped<OAuthClientService>();
+services.AddOptions<ResourceCatalogOptions>().Bind(builder.Configuration.GetSection(ResourceCatalogOptions.Section));
+services.AddScoped<ApiResourceService>();
+services.AddScoped<ProtectedResourceMetadataService>();
+services.AddOptions<TokenExchangeOptions>().Bind(builder.Configuration.GetSection(TokenExchangeOptions.Section));
+services.AddScoped<TokenExchangeService>();
+services.AddOptions<ClientRegistrationOptions>().Bind(builder.Configuration.GetSection(ClientRegistrationOptions.Section))
+    .Validate(o => o.MaxRegistrationsPerHour >= 1 && o.MetadataDocumentMaxBytes is >= 512 and <= 65536, "Nexid:OAuth:Registration limits are out of range.")
+    .Validate(o => !o.AllowPrivateNetworks || builder.Environment.IsDevelopment(), "Nexid:OAuth:Registration:AllowPrivateNetworks is for development only.")
+    .ValidateOnStart();
+services.AddMemoryCache();
+services.AddSingleton<IClientMetadataFetcherAbstractions, ClientMetadataFetcherAdapters>();
+services.AddScoped<ClientRegistrationService>();
+services.AddHostedService<SelfRegisteredClientExpiryWorker>();
+services.AddOptions<CibaOptions>().Bind(builder.Configuration.GetSection(CibaOptions.Section))
+    .Validate(o => o.Interval is >= 1 and <= 60 && o.MaxPendingPerUser >= 1 && o.MaxExpiry >= TimeSpan.FromSeconds(30), "Nexid:OAuth:Ciba limits are out of range.")
+    .Validate(o => !o.AllowHttpLoopbackNotifications || builder.Environment.IsDevelopment(), "Nexid:OAuth:Ciba:AllowHttpLoopbackNotifications is for development only.")
+    .ValidateOnStart();
+services.AddHttpClient(CibaNotifierAdapters.HttpClientName, c => c.Timeout = TimeSpan.FromSeconds(30))
+    .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AllowAutoRedirect = false, UseCookies = false });
+services.AddScoped<ICibaNotifierAbstractions, CibaNotifierAdapters>();
+services.AddSingleton<IIdTokenHintValidatorAbstractions, IdTokenHintValidatorAdapters>();
+services.AddScoped<CibaService>();
+services.AddHostedService<CibaExpiryWorker>();
+services.AddHostedService<ResourceGrantSyncWorker>();
 services.AddScoped<GrantEvaluatorServices>();
 services.AddHostedService<TokenPruningWorker>();
 services.AddControllers();

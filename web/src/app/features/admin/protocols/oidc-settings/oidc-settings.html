@@ -120,6 +120,116 @@
           </label>
         </div>
       </fieldset>
+      @if (apiResources().length) {
+        <fieldset class="stack-sm">
+          <legend class="small muted">{{ 'API resources this client may request (resource=…)' | t }}</legend>
+          @for (r of apiResources(); track r.identifier) {
+            <label class="check small">
+              <input
+                type="checkbox"
+                [checked]="resources.has(r.identifier)"
+                [disabled]="!store.isAdmin()"
+                (change)="toggleResource(r.identifier, $any($event.target).checked)"
+              />
+              <span>
+                {{ r.name }} <code>{{ r.identifier }}</code>
+                @if (r.scopes.length) {
+                  <span class="muted">· {{ r.scopes.join(' ') }}</span>
+                }
+                @if (!r.enabled) {
+                  <span class="muted">· {{ 'disabled' | t }}</span>
+                }
+              </span>
+            </label>
+          }
+          <small class="muted">{{
+            'Tokens asked for with resource= have that API as their only audience and only its scopes.' | t
+          }}</small>
+        </fieldset>
+      }
+      @if (settings()?.clientType === 'confidential') {
+        <fieldset class="stack-sm">
+          <legend class="small muted">{{ 'Token exchange (RFC 8693)' | t }}</legend>
+          <label class="check small">
+            <input type="checkbox" name="tx" [(ngModel)]="exchange.enabled" [disabled]="!store.isAdmin()" />
+            <span>{{
+              "This application is an API (or MCP server) that may exchange its callers' tokens for tokens to call other APIs on their behalf"
+                | t
+            }}</span>
+          </label>
+          @if (exchange.enabled) {
+            <label class="field">
+              <span>{{ 'Mode' | t }}</span>
+              <select name="txmode" [(ngModel)]="exchange.mode" [disabled]="!store.isAdmin()">
+                <option value="delegation">{{ 'Delegation: the new token names this application in act' | t }}</option>
+                <option value="impersonation">
+                  {{ 'Impersonation: the new token does not show this application' | t }}
+                </option>
+              </select>
+            </label>
+            @if (apiResources().length) {
+              <span class="small muted">{{ 'Tokens issued for these APIs are the ones it may exchange:' | t }}</span>
+              @for (r of apiResources(); track r.identifier) {
+                <label class="check small">
+                  <input
+                    type="checkbox"
+                    [checked]="exchange.served.has(r.identifier)"
+                    [disabled]="!store.isAdmin()"
+                    (change)="toggleServed(r.identifier, $any($event.target).checked)"
+                  />
+                  <span
+                    >{{ r.name }} <code>{{ r.identifier }}</code></span
+                  >
+                </label>
+              }
+              <small class="muted">{{
+                'It may exchange them for the API resources it may request (above), with no more scopes and no longer lifetime than the token it exchanges.'
+                  | t
+              }}</small>
+            }
+          }
+        </fieldset>
+        <fieldset class="stack-sm">
+          <legend class="small muted">{{ 'Backchannel authentication (OpenID Connect CIBA)' | t }}</legend>
+          <label class="check">
+            <input type="checkbox" name="ciba" [(ngModel)]="ciba.enabled" [disabled]="!store.isAdmin()" />
+            <span>{{
+              'This application (for example an AI agent) may ask users to approve requests on their phone, by e-mail or SMS, or in My Account'
+                | t
+            }}</span>
+          </label>
+          @if (ciba.enabled) {
+            <label class="field narrow">
+              <span>{{ 'Token delivery' | t }}</span>
+              <select name="cibamode" [(ngModel)]="ciba.mode" [disabled]="!store.isAdmin()">
+                <option value="poll">
+                  {{ 'Poll: the application asks the token endpoint until the user answers' | t }}
+                </option>
+                <option value="ping">{{ 'Ping: Nexid notifies the application when the user answers' | t }}</option>
+              </select>
+            </label>
+            @if (ciba.mode === 'ping') {
+              <label class="field">
+                <span>{{ 'Notification endpoint (https)' | t }}</span>
+                <input
+                  name="cibaendpoint"
+                  [(ngModel)]="ciba.endpoint"
+                  placeholder="https://agent.example.com/ciba/notify"
+                  [readonly]="!store.isAdmin()"
+                />
+              </label>
+            }
+            <label class="check">
+              <input type="checkbox" name="cibacode" [(ngModel)]="ciba.userCode" [disabled]="!store.isAdmin()" />
+              <span>{{ "Requests must carry the user's own approval code (user_code)" | t }}</span>
+            </label>
+            <small class="muted">{{
+              'The organisation must also allow it under Agent approvals (CIBA). Endpoint: /connect/ciba; grant type urn:openid:params:grant-type:ciba.'
+                | t
+            }}</small>
+          }
+        </fieldset>
+      }
       <div class="small stack-sm">
         <div>
           <span class="muted">{{ 'Discovery:' | t }}</span>

@@ -318,7 +318,7 @@ def kustomization(**fields) -> str:
     return HEADER + to_yaml({"apiVersion": "kustomize.config.k8s.io/v1beta1", "kind": "Kustomization", **fields})
 
 
-def overlay(modules: dict[str, dict], selection: str, comment: str, registry: str = "registry.example.com", tag: str = "1.7.0",
+def overlay(modules: dict[str, dict], selection: str, comment: str, registry: str = "registry.example.com", tag: str = "1.8.0",
             namespace: str = "nexid") -> str:
     """An overlay of base/ with the components of a selection and the Nexid__Modules every service needs."""
     deployed = resolve(selection, modules)

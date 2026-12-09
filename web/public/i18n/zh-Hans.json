@@ -205,5 +205,6 @@
   "Your privacy choices": "你的隐私选择",
   "Your roles in the application": "你在应用中的角色",
   "already allowed": "已允许",
-  "{app} wants to access your account": "{app} 请求访问你的账户"
+  "{app} wants to access your account": "{app} 请求访问你的账户",
+  "On your behalf, it will reach:": "它将代表你访问："
 }

@@ -17,7 +17,7 @@ public sealed class TemplateRewrapTestsWorkers
     {
         var options = new TemplateProtectionOptionsSecurity { ActiveKeyId = active };
         foreach (var id in keyIds) options.Keys[id] = Convert.ToBase64String(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(id)));
-        return new AesGcmTemplateProtectorSecurity(Options.Create(options));
+        return new AesGcmTemplateProtectorSecurity(Microsoft.Extensions.Options.Options.Create(options));
     }
 
     [Fact]

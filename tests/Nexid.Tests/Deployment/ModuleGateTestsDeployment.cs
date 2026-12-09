@@ -29,7 +29,7 @@ public sealed class ModuleGateTestsDeployment
     {
         var (client, inner) = Client("totp", "saml");
         var error = await Assert.ThrowsAsync<ModuleNotDeployedExceptionDeployment>(() =>
-            client.SendAsync(new HttpRequestMessage(HttpMethod.Get, "http://saml/internal/x"), CancellationToken.None));
+            client.SendAsync(new HttpRequestMessage(HttpMethod.Get, "http://saml/internal/x"), TestContext.Current.CancellationToken));
         Assert.Equal("saml", error.Module);
         Assert.Equal(HttpStatusCode.ServiceUnavailable, error.StatusCode);
         Assert.IsAssignableFrom<HttpRequestException>(error); // callers that handle HttpRequestException keep working
@@ -44,7 +44,7 @@ public sealed class ModuleGateTestsDeployment
     public async Task A_deployed_module_is_called(string modules, string target)
     {
         var (client, inner) = Client(modules, target);
-        using var response = await client.SendAsync(new HttpRequestMessage(HttpMethod.Get, $"http://{target}/x"), CancellationToken.None);
+        using var response = await client.SendAsync(new HttpRequestMessage(HttpMethod.Get, $"http://{target}/x"), TestContext.Current.CancellationToken);
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.Equal(1, inner.Sent);
     }

@@ -43,8 +43,8 @@ public sealed class OptionalModelsTestsDeployment
     public async Task Without_groups_no_group_is_asked_for_and_roles_still_resolve()
     {
         var (client, groups, roles) = Facts("authz-rbac");
-        Assert.Empty(await client.GroupsOfAsync(Alice, null, CancellationToken.None));
-        Assert.Equal(new[] { "from-service" }, await client.RolesOfAsync(Alice, [], null, CancellationToken.None));
+        Assert.Empty(await client.GroupsOfAsync(Alice, null, TestContext.Current.CancellationToken));
+        Assert.Equal(new[] { "from-service" }, await client.RolesOfAsync(Alice, [], null, TestContext.Current.CancellationToken));
         Assert.Equal(0, groups.Sent);
         Assert.Equal(1, roles.Sent);
     }
@@ -53,8 +53,8 @@ public sealed class OptionalModelsTestsDeployment
     public async Task Without_rbac_no_role_is_asked_for()
     {
         var (client, groups, roles) = Facts("authz-groups,authz-abac");
-        Assert.Equal(new[] { "from-service" }, await client.GroupsOfAsync(Alice, null, CancellationToken.None));
-        Assert.Empty(await client.RolesOfAsync(Alice, [], null, CancellationToken.None));
+        Assert.Equal(new[] { "from-service" }, await client.GroupsOfAsync(Alice, null, TestContext.Current.CancellationToken));
+        Assert.Empty(await client.RolesOfAsync(Alice, [], null, TestContext.Current.CancellationToken));
         Assert.Equal(1, groups.Sent);
         Assert.Equal(0, roles.Sent);
     }
@@ -63,8 +63,8 @@ public sealed class OptionalModelsTestsDeployment
     public async Task With_everything_both_services_are_asked()
     {
         var (client, groups, roles) = Facts("*");
-        await client.GroupsOfAsync(Alice, null, CancellationToken.None);
-        await client.RolesOfAsync(Alice, [], null, CancellationToken.None);
+        await client.GroupsOfAsync(Alice, null, TestContext.Current.CancellationToken);
+        await client.RolesOfAsync(Alice, [], null, TestContext.Current.CancellationToken);
         Assert.Equal(1, groups.Sent);
         Assert.Equal(1, roles.Sent);
     }

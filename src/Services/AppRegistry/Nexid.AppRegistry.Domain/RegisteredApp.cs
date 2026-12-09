@@ -35,6 +35,9 @@ public sealed class RegisteredApp : ITenantOwnedDomain
     public List<ClaimMapping> ClaimMappings { get; set; } = [];
 
     public bool IsReferenceApp { get; set; }
+
+    /// <summary>Who created it: <c>admin</c>; <c>dynamic</c> (the client registered itself, RFC 7591); <c>cimd</c> (client ID metadata document).</summary>
+    public string Source { get; set; } = AppSources.Admin;
     public bool Enabled { get; set; } = true;
     public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
 

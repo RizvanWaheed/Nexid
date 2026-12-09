@@ -1,0 +1,79 @@
+<div class="page-header">
+  <div>
+    <h1>{{ 'Agent approvals (CIBA)' | t }}</h1>
+    <p class="muted">
+      {{
+        'Applications such as AI agents can ask a user to approve an action out of band (OpenID Connect Client-Initiated Backchannel Authentication). The user answers on their phone or in My Account; the application then receives tokens to act for them.'
+          | t
+      }}
+    </p>
+  </div>
+</div>
+
+<div class="stack">
+  <nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
+
+  @if (policy(); as p) {
+    @if (!p.installationEnabled) {
+      <div class="card">
+        <span class="badge warn">{{ 'Turned off for this installation' | t }}</span>
+        <p class="small muted">{{ 'Nexid:OAuth:Ciba:Enabled is false: no application can ask for approval.' | t }}</p>
+      </div>
+    }
+    <form class="card stack" (ngSubmit)="save()">
+      <label class="check">
+        <input type="checkbox" name="enabled" [(ngModel)]="draft.enabled" [disabled]="!store.isAdmin()" />
+        <span>{{ 'Applications may ask users of this organisation for approval' | t }}</span>
+      </label>
+      <p class="small">
+        {{ 'Endpoint' | t }}: <code>{{ p.endpoint }}</code> ·
+        <span class="muted">{{ 'Each application also needs it enabled in its OAuth settings.' | t }}</span>
+      </p>
+      <fieldset class="stack-sm" [disabled]="!store.isAdmin()">
+        <legend class="small muted">{{ 'How users are asked' | t }}</legend>
+        <label class="check">
+          <input type="checkbox" name="push" [(ngModel)]="draft.push" />
+          <span>{{ 'Push to the phones registered for push approval' | t }}</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" name="account" [(ngModel)]="draft.account" />
+          <span>{{ 'In My Account › Agent approvals (signed in)' | t }}</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" name="email" [(ngModel)]="draft.email" [disabled]="!draft.account" />
+          <span>{{ 'E-mail with a link to My Account' | t }}</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" name="sms" [(ngModel)]="draft.sms" [disabled]="!draft.account" />
+          <span>{{ 'SMS with a link to My Account (to the phone confirmed for SMS codes)' | t }}</span>
+        </label>
+      </fieldset>
+      <label class="check">
+        <input type="checkbox" name="binding" [(ngModel)]="draft.requireBindingMessage" [disabled]="!store.isAdmin()" />
+        <span>{{ 'Require a binding message the user compares with what the application shows' | t }}</span>
+      </label>
+      <label class="field narrow">
+        <span>{{ 'A request waits (seconds)' | t }}</span>
+        <input
+          name="expiry"
+          type="number"
+          min="30"
+          [max]="p.maxExpirySeconds"
+          [(ngModel)]="draft.defaultExpirySeconds"
+          [readonly]="!store.isAdmin()"
+        />
+      </label>
+      <p class="small muted">
+        {{
+          'Installation limits: at most {max} seconds per request, polling every {interval} seconds, {pending} pending requests per user (more are accepted but not sent to the user).'
+            | t: { max: p.maxExpirySeconds, interval: p.interval, pending: p.maxPendingPerUser }
+        }}
+      </p>
+      @if (store.isAdmin()) {
+        <div class="row">
+          <button class="btn primary" type="submit">{{ 'Save' | t }}</button>
+        </div>
+      }
+    </form>
+  }
+</div>

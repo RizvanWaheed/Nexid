@@ -205,5 +205,6 @@
   "Your privacy choices": "Ваші налаштування конфіденційності",
   "Your roles in the application": "Ваші ролі в застосунку",
   "already allowed": "уже дозволено",
-  "{app} wants to access your account": "{app} запитує доступ до вашого облікового запису"
+  "{app} wants to access your account": "{app} запитує доступ до вашого облікового запису",
+  "On your behalf, it will reach:": "Від вашого імені застосунок отримає доступ до:"
 }

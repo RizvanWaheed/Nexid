@@ -205,5 +205,6 @@
   "Your privacy choices": "Je privacykeuzes",
   "Your roles in the application": "Je rollen in de applicatie",
   "already allowed": "al toegestaan",
-  "{app} wants to access your account": "{app} wil toegang tot je account"
+  "{app} wants to access your account": "{app} wil toegang tot je account",
+  "On your behalf, it will reach:": "Namens jou krijgt de app toegang tot:"
 }

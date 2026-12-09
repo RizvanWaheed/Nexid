@@ -21,6 +21,7 @@ public sealed class AppRegistryDbContextPersistence(DbContextOptions<AppRegistry
         {
             e.ToTable("Applications");
             e.Property(x => x.DisplayName).HasMaxLength(256);
+            e.Property(x => x.Source).HasMaxLength(16);
             e.Property(x => x.ProtocolKey).HasMaxLength(512);
             e.Property(x => x.PrivacyPolicyUrl).HasMaxLength(2048);
             e.Property(x => x.TermsUrl).HasMaxLength(2048);

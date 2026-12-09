@@ -205,5 +205,6 @@
   "Your privacy choices": "Dine privatlivsvalg",
   "Your roles in the application": "Dine roller i applikationen",
   "already allowed": "allerede tilladt",
-  "{app} wants to access your account": "{app} vil have adgang til din konto"
+  "{app} wants to access your account": "{app} vil have adgang til din konto",
+  "On your behalf, it will reach:": "På dine vegne vil den få adgang til:"
 }

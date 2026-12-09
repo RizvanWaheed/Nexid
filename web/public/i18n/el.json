@@ -205,5 +205,6 @@
   "Your privacy choices": "Οι επιλογές απορρήτου σας",
   "Your roles in the application": "Οι ρόλοι σας στην εφαρμογή",
   "already allowed": "επιτρέπεται ήδη",
-  "{app} wants to access your account": "Η εφαρμογή {app} ζητά πρόσβαση στον λογαριασμό σας"
+  "{app} wants to access your account": "Η εφαρμογή {app} ζητά πρόσβαση στον λογαριασμό σας",
+  "On your behalf, it will reach:": "Εκ μέρους σας, θα έχει πρόσβαση σε:"
 }

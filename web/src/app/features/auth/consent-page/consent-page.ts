@@ -15,6 +15,8 @@ interface ConsentRequest {
   privacyPolicyUrl: string | null;
   termsUrl: string | null;
   scopes: { name: string; displayName: string | null; description: string | null }[];
+  /** APIs (RFC 8707 resources) the application asks to reach. */
+  resources?: { identifier: string; name: string | null }[] | null;
   alreadyGranted: string[];
 }
 
@@ -58,9 +60,13 @@ export class ConsentPage implements OnInit {
       const query = new URLSearchParams((this.authorizeUrl().split('?')[1] ?? '').split('#')[0]);
       const clientId = query.get('client_id') ?? '';
       const scope = query.get('scope') ?? '';
+      const resources = query
+        .getAll('resource')
+        .map(r => `&resource=${encodeURIComponent(r)}`)
+        .join('');
       this.request.set(
         await this.api.get<ConsentRequest>(
-          `${API.auth.consent}?client_id=${encodeURIComponent(clientId)}&scope=${encodeURIComponent(scope)}`,
+          `${API.auth.consent}?client_id=${encodeURIComponent(clientId)}&scope=${encodeURIComponent(scope)}${resources}`,
         ),
       );
     } catch (err) {

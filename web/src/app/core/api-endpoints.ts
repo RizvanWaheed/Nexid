@@ -32,6 +32,10 @@ export const API = {
     accessRequestCancel: (id: string) => `${account}/access-requests/${id}/cancel`,
     approvals: `${account}/approvals`,
     approval: (id: string) => `${account}/approvals/${id}`,
+    /** CIBA: applications (agents) asking the user's approval, and the user's own user_code. */
+    agentApprovals: `${account}/agent-approvals`,
+    agentApproval: (id: string) => `${account}/agent-approvals/${id}`,
+    agentApprovalUserCode: `${account}/agent-approvals/user-code`,
     catalog: `${account}/catalog`,
     entitlements: `${account}/entitlements`,
     externalLogins: `${account}/external-logins`,
@@ -79,6 +83,16 @@ export const API = {
     appRole: (id: string, roleId: string) => `${admin}/apps/${id}/roles/${roleId}`,
     /** OIDC / OAuth registration of an application; `subPath` such as `/secret`. */
     appOAuth: (id: string, subPath = '') => `${admin}/apps/${id}/oauth${subPath}`,
+    apiResources: `${admin}/api-resources`,
+    apiResource: (id: string) => `${admin}/api-resources/${id}`,
+    /** Client registration (RFC 7591/7592, client ID metadata documents): rules, initial access tokens, clients. */
+    clientRegistration: `${admin}/oauth/registration`,
+    registrationTokens: `${admin}/oauth/registration/tokens`,
+    registrationToken: (id: string) => `${admin}/oauth/registration/tokens/${id}`,
+    registeredClients: `${admin}/oauth/registration/clients`,
+    registeredClient: (applicationId: string) => `${admin}/oauth/registration/clients/${applicationId}`,
+    /** Backchannel authentication (OpenID Connect CIBA) rules. */
+    ciba: `${admin}/oauth/ciba`,
     appSaml: (id: string, subPath = '') => `${admin}/apps/${id}/saml${subPath}`,
     appWsFed: (id: string) => `${admin}/apps/${id}/wsfed`,
     appLdap: (id: string, subPath = '') => `${admin}/apps/${id}/ldap${subPath}`,

@@ -1,0 +1,11 @@
+.highlight {
+  outline: 2px solid var(--accent, #2563eb);
+}
+
+.binding {
+  font-size: 1.25rem;
+  margin: 0.25rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 8px;
+}

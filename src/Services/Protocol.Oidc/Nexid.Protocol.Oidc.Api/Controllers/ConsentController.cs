@@ -7,6 +7,7 @@ using Nexid.Auth.Clients;
 using Nexid.Auth.Security;
 using Nexid.Auth.SharedKernel;
 using Nexid.Protocol.Oidc.Application.Contracts;
+using Nexid.Protocols.OpenIddict.Audiences;
 using OpenIddict.Abstractions;
 using static OpenIddict.Abstractions.OpenIddictConstants;
 
@@ -30,7 +31,7 @@ public sealed class ConsentController(
     TimeProvider time) : Controller
 {
     [HttpGet("~/api/auth/consent")]
-    public async Task<IActionResult> Get([FromQuery(Name = "client_id")] string clientId, [FromQuery] string? scope, CancellationToken ct)
+    public async Task<IActionResult> Get([FromQuery(Name = "client_id")] string clientId, [FromQuery] string? scope, [FromQuery] string[]? resource, CancellationToken ct)
     {
         var app = await AppAsync(clientId, ct);
         if (app is null) return NotFound(new { title = "Unknown application.", code = "unknown_client", status = 404 });
@@ -51,8 +52,13 @@ public sealed class ConsentController(
                 ? new ConsentScopeViewContracts(name, null, null)
                 : new ConsentScopeViewContracts(name, await scopeManager.GetDisplayNameAsync(entry, ct), await scopeManager.GetDescriptionAsync(entry, ct)));
         }
+        // RFC 8707: the APIs the application asks to reach on the user's behalf, by the names the organisation gave them.
+        var settings = await applicationManager.GetSettingsAsync(client, ct);
+        var names = ResourceGrantAudiences.ParseNames(settings.TryGetValue(ResourceGrantAudiences.NamesSettingKey, out var json) ? json : null);
+        var resources = (resource ?? []).Select(ResourceGrantAudiences.Normalize).OfType<string>().Distinct(StringComparer.Ordinal)
+            .Select(r => new ConsentResourceViewContracts(r, names.GetValueOrDefault(r))).ToList();
         return Ok(new ConsentRequestViewContracts(clientId, app.DisplayName, app.LogoUrl, app.PrivacyPolicyUrl, app.TermsUrl, scopes,
-            requested.Where(granted.Contains).ToList()));
+            requested.Where(granted.Contains).ToList(), resources));
     }
 
     [HttpPost("~/api/auth/consent")]
@@ -111,7 +117,7 @@ public sealed class ConsentController(
         if (app is null || client is null) return NotFound(new { title = "Unknown application.", code = "unknown_client", status = 404 });
         var storeId = await applicationManager.GetIdAsync(client, ct);
         var revoked = 0;
-        await foreach (var a in authorizationManager.FindAsync(me.UserId.ToString(), storeId, ct))
+        await foreach (var a in authorizationManager.FindAsync(me.UserId.ToString(), storeId, status: null, type: null, scopes: null, ct))
         {
             var id = await authorizationManager.GetIdAsync(a, ct);
             if (await authorizationManager.TryRevokeAsync(a, ct)) revoked++;

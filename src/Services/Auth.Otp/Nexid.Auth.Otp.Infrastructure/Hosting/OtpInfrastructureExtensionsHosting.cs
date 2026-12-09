@@ -46,6 +46,7 @@ public static class OtpInfrastructureExtensionsHosting
         services.AddScoped<OtpDeliveryService>();
         services.AddScoped<OtpFactorService>();
         services.AddScoped<PushService>();
+        services.AddScoped<ApprovalService>();
         services.AddHostedService<OtpHousekeepingWorker>();
         return services;
     }

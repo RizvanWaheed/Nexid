@@ -18,5 +18,11 @@
   "link.action": "Masuk",
   "link.note": "Tautan kedaluwarsa dalam beberapa menit dan hanya berlaku sekali. Jika Anda tidak memintanya, abaikan email ini.",
   "sms.code": "{code} adalah kode verifikasi {tenant} Anda. Jangan bagikan kepada siapa pun.",
-  "footer": "Dikirim oleh {product}"
+  "footer": "Dikirim oleh {product}",
+  "approval.subject": "{client} meminta persetujuan Anda di {tenant}",
+  "approval.intro": "{client} meminta persetujuan Anda untuk bertindak atas nama Anda di {tenant}.",
+  "approval.binding": "Setujui hanya jika aplikasi menampilkan pesan yang sama persis:",
+  "approval.action": "Tinjau permintaan",
+  "approval.note": "Permintaan ini kedaluwarsa dalam beberapa menit. Jika Anda tidak mengharapkannya, tolak atau abaikan email ini.",
+  "sms.approval": "{client} meminta persetujuan Anda di {tenant}: {link}"
 }

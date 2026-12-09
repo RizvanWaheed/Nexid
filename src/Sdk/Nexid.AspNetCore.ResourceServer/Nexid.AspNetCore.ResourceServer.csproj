@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Resource-server package for APIs and MCP servers protected by Nexid: RFC 8707 audience binding, RFC 9728 metadata,
+       WWW-Authenticate discovery and insufficient_scope step-up. No dependency on the server projects. -->
+  <PropertyGroup>
+    <PackageId>Nexid.AspNetCore.ResourceServer</PackageId>
+    <Description>Protect an ASP.NET Core API or MCP server with Nexid: audience-bound access tokens (RFC 8707), protected-resource metadata (RFC 9728), scope policies with insufficient_scope challenges.</Description>
+    <PackageTags>oauth;oauth2;rfc9728;rfc8707;mcp;jwt;nexid</PackageTags>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+  </ItemGroup>
+</Project>

@@ -11,6 +11,11 @@
           <span class="badge warn">{{ 'protocol not configured' | t }}</span>
         }
         {{ '· created {date}' | t: { date: (a.createdAt | nxDate: 'mediumDate') } }}
+        @if (a.source === 'dynamic') {
+          <span class="badge">{{ 'registered itself (RFC 7591)' | t }}</span>
+        } @else if (a.source === 'cimd') {
+          <span class="badge">{{ 'client metadata document' | t }}</span>
+        }
       </p>
     </div>
     @if (store.isAdmin() && !a.isReferenceApp) {

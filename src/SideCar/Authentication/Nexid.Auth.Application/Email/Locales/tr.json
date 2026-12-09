@@ -18,5 +18,11 @@
   "link.action": "Oturum aç",
   "link.note": "Bağlantının süresi birkaç dakika içinde dolar ve yalnızca bir kez çalışır. Siz istemediyseniz bu e-postayı yok sayın.",
   "sms.code": "{code}, {tenant} doğrulama kodunuzdur. Kimseyle paylaşmayın.",
-  "footer": "Gönderen: {product}"
+  "footer": "Gönderen: {product}",
+  "approval.subject": "{client}, {tenant} için onayınızı istiyor",
+  "approval.intro": "{client}, {tenant} üzerinde sizin adınıza işlem yapmak için onayınızı istiyor.",
+  "approval.binding": "Yalnızca uygulama tam olarak bu mesajı gösteriyorsa onaylayın:",
+  "approval.action": "İsteği incele",
+  "approval.note": "İsteğin süresi birkaç dakika içinde dolar. Beklemiyorduysanız reddedin veya bu e-postayı yok sayın.",
+  "sms.approval": "{client}, {tenant} için onayınızı istiyor: {link}"
 }

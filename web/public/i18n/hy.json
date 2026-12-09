@@ -205,5 +205,6 @@
   "Your privacy choices": "Ձեր գաղտնիության ընտրությունը",
   "Your roles in the application": "Ձեր դերերը հավելվածում",
   "already allowed": "արդեն թույլատրված է",
-  "{app} wants to access your account": "{app}-ը ցանկանում է մուտք գործել ձեր հաշիվ"
+  "{app} wants to access your account": "{app}-ը ցանկանում է մուտք գործել ձեր հաշիվ",
+  "On your behalf, it will reach:": "Ձեր անունից այն մուտք կունենա՝"
 }

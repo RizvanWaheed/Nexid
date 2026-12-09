@@ -5,7 +5,7 @@
     python3 scripts/select-modules.py saml,ldap -i deploy/docker-stack.yml -o my-stack.yml
     python3 scripts/select-modules.py core                                         # the core only
     python3 scripts/select-modules.py --list                                       # the modules and what they require
-    python3 scripts/select-modules.py oidc,totp --kustomize deploy/k8s/overlays/prod --registry r.example.com --tag 1.7.0
+    python3 scripts/select-modules.py oidc,totp --kustomize deploy/k8s/overlays/prod --registry r.example.com --tag 1.8.0
                                                                                    # Kubernetes: a Kustomize overlay of deploy/k8s
 (The Helm chart takes the list itself: --set modules="{oidc,totp}".)
 
@@ -34,7 +34,7 @@ def main() -> None:
     ap.add_argument("--list", action="store_true", help="list the modules and exit")
     ap.add_argument("--kustomize", metavar="DIR", help="write a Kustomize overlay of deploy/k8s to DIR instead of a Swarm stack")
     ap.add_argument("--registry", default="registry.example.com", help="--kustomize: image registry")
-    ap.add_argument("--tag", default="1.7.0", help="--kustomize: image tag")
+    ap.add_argument("--tag", default="1.8.0", help="--kustomize: image tag")
     ap.add_argument("--namespace", default="nexid", help="--kustomize: namespace")
     args = ap.parse_args()
     modules = catalog()

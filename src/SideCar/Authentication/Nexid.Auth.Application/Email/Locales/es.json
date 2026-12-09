@@ -18,5 +18,11 @@
   "link.action": "Iniciar sesión",
   "link.note": "El enlace caduca en unos minutos y solo se puede usar una vez. Si no lo has pedido, ignora este correo.",
   "sms.code": "{code} es tu código de verificación de {tenant}. No lo compartas.",
-  "footer": "Enviado por {product}"
+  "footer": "Enviado por {product}",
+  "approval.subject": "{client} solicita tu aprobación en {tenant}",
+  "approval.intro": "{client} solicita tu aprobación para actuar en tu nombre en {tenant}.",
+  "approval.binding": "Apruébalo solo si la aplicación muestra este mismo mensaje:",
+  "approval.action": "Revisar la solicitud",
+  "approval.note": "La solicitud caduca en unos minutos. Si no la esperabas, recházala o ignora este correo.",
+  "sms.approval": "{client} solicita tu aprobación en {tenant}: {link}"
 }

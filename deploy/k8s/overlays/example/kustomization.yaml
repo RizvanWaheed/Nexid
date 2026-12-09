@@ -38,118 +38,118 @@ configMapGenerator:
 images:
 - name: nexid-appregistry
   newName: registry.example.com/nexid-appregistry
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-audit
   newName: registry.example.com/nexid-audit
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-authz-abac
   newName: registry.example.com/nexid-authz-abac
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-authz-decision
   newName: registry.example.com/nexid-authz-decision
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-authz-groups
   newName: registry.example.com/nexid-authz-groups
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-authz-rbac
   newName: registry.example.com/nexid-authz-rbac
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-authz-rebac
   newName: registry.example.com/nexid-authz-rebac
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-bio-ear
   newName: registry.example.com/nexid-bio-ear
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-bio-face
   newName: registry.example.com/nexid-bio-face
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-bio-finger-vein
   newName: registry.example.com/nexid-bio-finger-vein
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-bio-fingerprint
   newName: registry.example.com/nexid-bio-fingerprint
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-bio-gait
   newName: registry.example.com/nexid-bio-gait
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-bio-hand-geometry
   newName: registry.example.com/nexid-bio-hand-geometry
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-bio-iris
   newName: registry.example.com/nexid-bio-iris
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-bio-palm-print
   newName: registry.example.com/nexid-bio-palm-print
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-bio-palm-vein
   newName: registry.example.com/nexid-bio-palm-vein
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-bio-retina
   newName: registry.example.com/nexid-bio-retina
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-bio-subjects
   newName: registry.example.com/nexid-bio-subjects
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-biometric
   newName: registry.example.com/nexid-biometric
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-directory
   newName: registry.example.com/nexid-directory
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-federation
   newName: registry.example.com/nexid-federation
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-gateway
   newName: registry.example.com/nexid-gateway
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-governance
   newName: registry.example.com/nexid-governance
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-kerberos
   newName: registry.example.com/nexid-kerberos
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-ldap
   newName: registry.example.com/nexid-ldap
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-ldapserver
   newName: registry.example.com/nexid-ldapserver
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-oauth
   newName: registry.example.com/nexid-oauth
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-oidc
   newName: registry.example.com/nexid-oidc
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-otp
   newName: registry.example.com/nexid-otp
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-passkey
   newName: registry.example.com/nexid-passkey
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-password
   newName: registry.example.com/nexid-password
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-privacy
   newName: registry.example.com/nexid-privacy
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-radius
   newName: registry.example.com/nexid-radius
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-saml
   newName: registry.example.com/nexid-saml
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-scim
   newName: registry.example.com/nexid-scim
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-session
   newName: registry.example.com/nexid-session
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-tenant
   newName: registry.example.com/nexid-tenant
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-totp
   newName: registry.example.com/nexid-totp
-  newTag: 1.7.0
+  newTag: 1.8.0
 - name: nexid-wsfed
   newName: registry.example.com/nexid-wsfed
-  newTag: 1.7.0
+  newTag: 1.8.0

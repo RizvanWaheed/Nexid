@@ -32,6 +32,20 @@ public sealed class OtpDeliveryService(INexidEmailSenderEmail email, ISmsSenderA
         await email.SendAsync(user.Email!, subject, html, ct);
     }
 
+    /// <summary>CIBA: an application asks for the user's approval; the link opens My Account › Agent approvals.</summary>
+    public async Task SendApprovalEmailAsync(UserDtoContracts user, TenantInfoTenancy tenant, string client, string? bindingMessage, string link, CancellationToken ct)
+    {
+        if (!EmailAvailable(tenant)) throw new TransferRestrictedExceptionDomain("E-mail is not available for this organisation.");
+        var (subject, html) = EmailTemplatesEmail.Approval(nexid.Value.ProductName, tenant.Name, client, bindingMessage, link, tenant.Languages.Resolve(user.Locale));
+        await email.SendAsync(user.Email!, subject, html, ct);
+    }
+
+    public async Task SendApprovalSmsAsync(string e164, TenantInfoTenancy tenant, string client, string link, string? locale, CancellationToken ct)
+    {
+        if (!SmsAvailable(tenant)) throw new TransferRestrictedExceptionDomain("SMS is not available for this organisation.");
+        await sms.SendAsync(e164, EmailTemplatesEmail.SmsApproval(tenant.Name, client, link, tenant.Languages.Resolve(locale)), tenant.Slug, ct);
+    }
+
     public async Task SendSmsCodeAsync(string e164, TenantInfoTenancy tenant, string code, string? locale, CancellationToken ct)
     {
         if (!SmsAvailable(tenant)) throw new TransferRestrictedExceptionDomain("SMS codes are not available for this organisation.");

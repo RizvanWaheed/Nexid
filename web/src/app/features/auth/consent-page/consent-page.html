@@ -8,6 +8,19 @@
         }
         <h1>{{ '{app} wants to access your account' | t: { app: r.application } }}</h1>
       </div>
+      @if (r.resources?.length) {
+        <p class="muted">{{ 'On your behalf, it will reach:' | t }}</p>
+        <ul class="stack-sm">
+          @for (res of r.resources; track res.identifier) {
+            <li>
+              <strong>{{ res.name || res.identifier }}</strong>
+              @if (res.name) {
+                <br /><small class="muted">{{ res.identifier }}</small>
+              }
+            </li>
+          }
+        </ul>
+      }
       <p class="muted">{{ 'It will be able to:' | t }}</p>
       <ul class="stack-sm">
         @for (s of r.scopes; track s.name) {

@@ -18,5 +18,11 @@
   "link.action": "Anmelden",
   "link.note": "Der Link läuft in wenigen Minuten ab und gilt nur einmal. Wenn Sie ihn nicht angefordert haben, ignorieren Sie diese E-Mail.",
   "sms.code": "{code} ist Ihr Bestätigungscode für {tenant}. Geben Sie ihn nicht weiter.",
-  "footer": "Gesendet von {product}"
+  "footer": "Gesendet von {product}",
+  "approval.subject": "{client} bittet bei {tenant} um Ihre Genehmigung",
+  "approval.intro": "{client} bittet um Ihre Genehmigung, bei {tenant} in Ihrem Namen zu handeln.",
+  "approval.binding": "Genehmigen Sie nur, wenn die Anwendung genau diese Nachricht anzeigt:",
+  "approval.action": "Anfrage prüfen",
+  "approval.note": "Die Anfrage läuft in wenigen Minuten ab. Wenn Sie sie nicht erwartet haben, lehnen Sie sie ab oder ignorieren Sie diese E-Mail.",
+  "sms.approval": "{client} bittet bei {tenant} um Ihre Genehmigung: {link}"
 }

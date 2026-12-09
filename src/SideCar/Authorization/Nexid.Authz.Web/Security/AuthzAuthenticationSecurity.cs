@@ -64,6 +64,14 @@ public static class AuthzAuthenticationSecurity
                 o.MapInboundClaims = false;
                 o.TokenValidationParameters.NameClaimType = "sub";
                 o.TokenValidationParameters.RoleClaimType = AuthzClaimsSecurity.Role;
+                if (options.Authority is { Length: > 0 } issuer)
+                {
+                    // RFC 8707: tokens bound to this API with resource=<origin>/v1 (or /access/v1) carry that URL as their
+                    // audience; tokens without resource indicators keep nexid-authz.
+                    o.TokenValidationParameters.ValidAudiences = [options.Audience, .. ResourceMetadataChallengeSecurity.ResourceIdentifiers(issuer)];
+                    // RFC 9728: a 401 tells the client where this API's metadata is.
+                    o.Events = new JwtBearerEvents { OnChallenge = context => ResourceMetadataChallengeSecurity.Write(context, issuer) };
+                }
             })
             .AddJwtBearer(InternalScheme, o => o.MapInboundClaims = false)
             .AddScheme<AuthenticationSchemeOptions, DevelopmentAuthenticationHandlerSecurity>(DevelopmentScheme, _ => { });

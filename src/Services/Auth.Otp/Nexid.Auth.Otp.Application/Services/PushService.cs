@@ -1,3 +1,5 @@
+using Nexid.Auth;
+using Nexid.Auth.Clients;
 using System.Security.Cryptography;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
@@ -20,7 +22,8 @@ namespace Nexid.Auth.Otp.Application.Services;
 /// polls and receives the second-factor assertion once the request is approved.
 /// </summary>
 public sealed class PushService(IOtpDbContextAbstractions db, IOptions<OtpSettingsOptions> options, IOptions<NexidOptions> nexid, ISecretProtectorSecurity secrets,
-    IPushNotifierAbstractions notifier, OtpFactorService factors, IClientContextAbstractions client, IAuditPublisherAuditing audit, TimeProvider time)
+    IPushNotifierAbstractions notifier, OtpFactorService factors, IClientContextAbstractions client, IInternalJsonClientClientContracts services,
+    IAuditPublisherAuditing audit, TimeProvider time)
 {
     public bool Available(TenantInfoTenancy tenant) =>
         notifier.Enabled && ResidencyGuardTenancy.MayUseProcessor(nexid.Value.Residency, tenant, "push");
@@ -87,7 +90,7 @@ public sealed class PushService(IOtpDbContextAbstractions db, IOptions<OtpSettin
         var devices = await db.Devices.Where(d => d.UserId == pending.UserId).ToListAsync(ct);
         if (devices.Count == 0) throw new DomainValidationExceptionDomain("No phone is registered for push approval.");
         var now = time.GetUtcNow();
-        await db.PushChallenges.Where(c => c.UserId == pending.UserId && c.Status == PushChallengeStatus.Pending)
+        await db.PushChallenges.Where(c => c.UserId == pending.UserId && c.Status == PushChallengeStatus.Pending && c.Kind == PushChallenge.KindSignIn)
             .ExecuteUpdateAsync(s => s.SetProperty(c => c.Status, PushChallengeStatus.Expired), ct);
 
         var challenge = new PushChallenge
@@ -107,7 +110,8 @@ public sealed class PushService(IOtpDbContextAbstractions db, IOptions<OtpSettin
     public async Task<PushChallengeStatus> StatusAsync(PendingSignInSecurity pending, Guid challengeId, CancellationToken ct)
     {
         var now = time.GetUtcNow();
-        var challenge = await db.PushChallenges.FirstOrDefaultAsync(c => c.Id == challengeId && c.UserId == pending.UserId && c.PendingId == pending.PendingId, ct)
+        var challenge = await db.PushChallenges.FirstOrDefaultAsync(c => c.Id == challengeId && c.UserId == pending.UserId && c.PendingId == pending.PendingId
+                                                                         && c.Kind == PushChallenge.KindSignIn, ct)
                         ?? throw new NotFoundExceptionDomain("Push request");
         if (challenge.Status == PushChallengeStatus.Pending && challenge.ExpiresAt <= now)
         {
@@ -121,6 +125,28 @@ public sealed class PushService(IOtpDbContextAbstractions db, IOptions<OtpSettin
         return PushChallengeStatus.Approved;
     }
 
+    // ------------------------------------------------------------ backchannel authentication (CIBA, from the OAuth service)
+    /// <summary>
+    /// Asks the user's phones to approve a client's request. No number matching: the user compares the binding message
+    /// with what the application shows. Returns the number of phones notified (0: none registered or push unavailable).
+    /// </summary>
+    public async Task<int> StartApprovalAsync(Guid userId, TenantInfoTenancy tenant, Guid requestId, ApprovalContextContracts context, DateTimeOffset expiresAt, CancellationToken ct)
+    {
+        if (!tenant.SignInMethods.PushMfa || !Available(tenant)) return 0;
+        var devices = await db.Devices.Where(d => d.UserId == userId).ToListAsync(ct);
+        if (devices.Count == 0) return 0;
+        var challenge = new PushChallenge
+        {
+            UserId = userId, TenantId = tenant.Id, PendingId = Guid.Empty, Kind = PushChallenge.KindCiba, ExternalId = requestId, Context = context.ToJson(),
+            Number = 0, NumberMatching = false, Status = PushChallengeStatus.Pending, CreatedAt = time.GetUtcNow(), ExpiresAt = expiresAt,
+        };
+        db.PushChallenges.Add(challenge);
+        await db.SaveChangesAsync(ct);
+        foreach (var device in devices)
+            await notifier.NotifyAsync(device, secrets.Unprotect(device.PushTokenProtected), challenge.Id, tenant.Slug, ct);
+        return devices.Count;
+    }
+
     // ------------------------------------------------------------ phone (device-signed)
     public async Task<IReadOnlyList<DeviceChallengeViewContracts>> PendingForDeviceAsync(Guid deviceId, long timestamp, string? signature, TenantInfoTenancy tenant, CancellationToken ct)
     {
@@ -130,7 +156,12 @@ public sealed class PushService(IOtpDbContextAbstractions db, IOptions<OtpSettin
             .Where(c => c.UserId == device.UserId && c.Status == PushChallengeStatus.Pending && c.ExpiresAt > now)
             .OrderByDescending(c => c.CreatedAt).Take(5).ToListAsync(ct);
         await db.SaveChangesAsync(ct);
-        return pending.Select(c => new DeviceChallengeViewContracts(c.Id, c.NumberMatching ? Choices(c) : null, c.IpAddress, c.UserAgent, tenant.Name, c.CreatedAt, c.ExpiresAt)).ToList();
+        return pending.Select(c =>
+        {
+            var context = c.Kind == PushChallenge.KindCiba ? ApprovalContextContracts.Parse(c.Context) : null;
+            return new DeviceChallengeViewContracts(c.Id, c.NumberMatching ? Choices(c) : null, c.IpAddress, c.UserAgent, tenant.Name, c.CreatedAt, c.ExpiresAt,
+                c.Kind, context?.Client, context?.BindingMessage, context?.Scopes);
+        }).ToList();
     }
 
     public async Task RespondAsync(Guid challengeId, DeviceRespondRequestContracts req, CancellationToken ct)
@@ -144,15 +175,28 @@ public sealed class PushService(IOtpDbContextAbstractions db, IOptions<OtpSettin
             throw new ConflictExceptionDomain("This request was already answered or has expired.");
 
         var matched = !challenge.NumberMatching || req.Number == challenge.Number;
+        if (challenge.Kind == PushChallenge.KindCiba && challenge.ExternalId is { } requestId)
+        {
+            // The OAuth service owns the request: it records the answer, or says it was answered elsewhere or expired.
+            var answer = await services.PostAsync(ServiceNames.OAuth, $"/internal/oauth/ciba/{requestId}/decision",
+                new { userId = device.UserId, approve = req.Approve, via = "push" }, ct);
+            if (answer is not { } json || !json.TryGetProperty("ok", out var ok) || !ok.GetBoolean())
+            {
+                challenge.Status = PushChallengeStatus.Expired;
+                await db.SaveChangesAsync(ct);
+                throw new ConflictExceptionDomain("This request was already answered or has expired.");
+            }
+        }
         challenge.Status = req.Approve && matched ? PushChallengeStatus.Approved : PushChallengeStatus.Denied;
         challenge.RespondedAt = now;
         challenge.DeviceId = device.Id;
         device.LastUsedAt = now;
-        audit.Enqueue(new AuditEntryAuditing(challenge.Status == PushChallengeStatus.Approved ? "user.mfa.push_approved" : "user.mfa.push_denied",
+        var prefix = challenge.Kind == PushChallenge.KindCiba ? "user.ciba.push_" : "user.mfa.push_";
+        audit.Enqueue(new AuditEntryAuditing(challenge.Status == PushChallengeStatus.Approved ? prefix + "approved" : prefix + "denied",
             challenge.Status == PushChallengeStatus.Approved ? AuditOutcomeDomain.Success : AuditOutcomeDomain.Failure)
         {
             TenantId = challenge.TenantId, ActorType = "user", ActorId = device.UserId.ToString(), TargetType = "user", TargetId = device.UserId.ToString(),
-            Data = new { deviceId = device.Id, reason = req.Approve && !matched ? "number_mismatch" : req.Approve ? null : "denied" },
+            Data = new { deviceId = device.Id, reason = req.Approve && !matched ? "number_mismatch" : req.Approve ? null : "denied", requestId = challenge.ExternalId },
         });
         await db.SaveChangesAsync(ct);
     }

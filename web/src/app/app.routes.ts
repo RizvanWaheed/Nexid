@@ -82,6 +82,11 @@ export const routes: Routes = [
         path: 'privacy',
         loadComponent: () => import('./features/account/privacy-page/privacy-page').then(m => m.PrivacyPage),
       },
+      {
+        path: 'agent-approvals',
+        loadComponent: () =>
+          import('./features/account/agent-approvals-page/agent-approvals-page').then(m => m.AgentApprovalsPage),
+      },
     ],
   },
 
@@ -162,6 +167,23 @@ export const routes: Routes = [
       {
         path: 'privacy',
         loadComponent: () => import('./features/admin/privacy-page/privacy-page').then(m => m.DsarPage),
+      },
+      {
+        path: 'api-resources',
+        loadComponent: () =>
+          import('./features/admin/api-resources-page/api-resources-page').then(m => m.ApiResourcesPage),
+      },
+      {
+        path: 'client-registration',
+        loadComponent: () =>
+          import('./features/admin/client-registration-page/client-registration-page').then(
+            m => m.ClientRegistrationPage,
+          ),
+      },
+      {
+        path: 'agent-approvals',
+        loadComponent: () =>
+          import('./features/admin/agent-approvals-page/agent-approvals-page').then(m => m.AgentApprovalsAdminPage),
       },
       {
         path: 'settings',

@@ -205,5 +205,6 @@
   "Your privacy choices": "Ваши настройки конфиденциальности",
   "Your roles in the application": "Ваши роли в приложении",
   "already allowed": "уже разрешено",
-  "{app} wants to access your account": "{app} запрашивает доступ к вашей учётной записи"
+  "{app} wants to access your account": "{app} запрашивает доступ к вашей учётной записи",
+  "On your behalf, it will reach:": "От вашего имени приложение получит доступ к:"
 }

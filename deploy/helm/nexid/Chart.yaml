@@ -4,8 +4,8 @@ description: >-
   Nexid identity and authorization platform. Deploy what you need: the core always runs, and `modules` selects the
   sign-in methods, protocols and access-control models (the same list as Nexid:Modules).
 type: application
-version: 1.7.0
-appVersion: "1.7.0"
+version: 1.8.0
+appVersion: "1.8.0"
 kubeVersion: ">=1.27.0-0"
 keywords: [identity, oidc, oauth2, saml, ldap, radius, scim, rbac, abac, rebac]
 home: https://github.com/nexid/nexid

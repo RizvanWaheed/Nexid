@@ -205,5 +205,6 @@
   "Your privacy choices": "თქვენი კონფიდენციალურობის არჩევანი",
   "Your roles in the application": "თქვენი როლები აპლიკაციაში",
   "already allowed": "უკვე დაშვებულია",
-  "{app} wants to access your account": "{app} ითხოვს წვდომას თქვენს ანგარიშზე"
+  "{app} wants to access your account": "{app} ითხოვს წვდომას თქვენს ანგარიშზე",
+  "On your behalf, it will reach:": "თქვენი სახელით ის მიიღებს წვდომას:"
 }

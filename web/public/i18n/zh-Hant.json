@@ -205,5 +205,6 @@
   "Your privacy choices": "你的隱私選擇",
   "Your roles in the application": "你在應用程式中的角色",
   "already allowed": "已允許",
-  "{app} wants to access your account": "{app} 要求存取你的帳戶"
+  "{app} wants to access your account": "{app} 要求存取你的帳戶",
+  "On your behalf, it will reach:": "它將代表你存取："
 }

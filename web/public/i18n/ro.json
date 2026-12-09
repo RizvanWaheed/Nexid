@@ -205,5 +205,6 @@
   "Your privacy choices": "Opțiunile tale de confidențialitate",
   "Your roles in the application": "Rolurile tale în aplicație",
   "already allowed": "deja permis",
-  "{app} wants to access your account": "{app} vrea acces la contul tău"
+  "{app} wants to access your account": "{app} vrea acces la contul tău",
+  "On your behalf, it will reach:": "În numele tău, va accesa:"
 }

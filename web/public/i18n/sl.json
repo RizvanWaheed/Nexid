@@ -205,5 +205,6 @@
   "Your privacy choices": "Vaše izbire glede zasebnosti",
   "Your roles in the application": "Vaše vloge v aplikaciji",
   "already allowed": "že dovoljeno",
-  "{app} wants to access your account": "{app} želi dostop do vašega računa"
+  "{app} wants to access your account": "{app} želi dostop do vašega računa",
+  "On your behalf, it will reach:": "V vašem imenu bo dostopala do:"
 }

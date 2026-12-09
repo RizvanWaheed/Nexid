@@ -1,0 +1,151 @@
+<div class="page-header">
+  <div>
+    <h1>{{ 'API resources' | t }}</h1>
+    <p class="muted">
+      {{
+        'APIs and MCP servers that applications can request access tokens for (resource indicators, RFC 8707). A token asked for one of them has it as its only audience and carries only its scopes.'
+          | t
+      }}
+    </p>
+  </div>
+  @if (store.isAdmin() && !editing()) {
+    <button class="btn primary" type="button" (click)="edit(null)">{{ 'Add API resource' | t }}</button>
+  }
+</div>
+
+<div class="stack">
+  <nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
+
+  @if (editing()) {
+    <form class="card stack" (ngSubmit)="save()">
+      <div class="grid-2">
+        <label class="field">
+          <span>{{ 'Identifier (the resource= value and token audience)' | t }}</span>
+          <input
+            name="identifier"
+            [(ngModel)]="draft.identifier"
+            placeholder="https://mcp.contoso.com/mcp"
+            [readonly]="editing() !== 'new'"
+            required
+          />
+        </label>
+        <label class="field">
+          <span>{{ 'Name (shown on the consent screen)' | t }}</span>
+          <input name="name" [(ngModel)]="draft.name" placeholder="Contoso MCP server" required />
+        </label>
+      </div>
+      <label class="field">
+        <span>{{ 'Description' | t }}</span>
+        <input name="description" [(ngModel)]="draft.description" />
+      </label>
+      <label class="field">
+        <span>{{ 'Scopes it accepts (separated by spaces)' | t }}</span>
+        <input name="scopes" [(ngModel)]="draft.scopes" placeholder="mcp:tools mcp:resources" />
+      </label>
+      <fieldset class="stack-sm">
+        <legend class="small muted">{{ 'Published in the metadata (RFC 9728), optional' | t }}</legend>
+        <div class="grid-2">
+          <label class="field">
+            <span>{{ 'Documentation URL' | t }}</span>
+            <input name="doc" type="url" [(ngModel)]="draft.documentationUrl" placeholder="https://" />
+          </label>
+          <label class="field">
+            <span>{{ 'Data use policy URL' | t }}</span>
+            <input name="policy" type="url" [(ngModel)]="draft.policyUrl" placeholder="https://" />
+          </label>
+          <label class="field">
+            <span>{{ 'Terms of service URL' | t }}</span>
+            <input name="terms" type="url" [(ngModel)]="draft.termsUrl" placeholder="https://" />
+          </label>
+        </div>
+      </fieldset>
+      <label class="check">
+        <input type="checkbox" name="enabled" [(ngModel)]="draft.enabled" />
+        <span>{{ 'Enabled (disabled resources cannot be requested)' | t }}</span>
+      </label>
+      <label class="check">
+        <input type="checkbox" name="dynamicClients" [(ngModel)]="draft.dynamicClients" />
+        <span>{{ 'Available to self-registered clients (dynamic registration, client metadata documents)' | t }}</span>
+      </label>
+      @if (editing() !== 'new') {
+        <p class="small muted">
+          {{ 'The identifier cannot change: tokens and applications use it. Add a new resource instead.' | t }}
+        </p>
+      }
+      <div class="row">
+        <button class="btn primary" type="submit" [disabled]="!draft.identifier || !draft.name">
+          {{ 'Save' | t }}
+        </button>
+        <button class="btn" type="button" (click)="editing.set(null)">{{ 'Cancel' | t }}</button>
+      </div>
+    </form>
+  }
+
+  <section class="card">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{{ 'API' | t }}</th>
+          <th>{{ 'Scopes' | t }}</th>
+          <th>{{ 'Applications' | t }}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of resources(); track r.identifier) {
+          <tr [class.muted]="!r.enabled">
+            <td>
+              <strong>{{ r.name }}</strong>
+              @if (!r.enabled) {
+                <small class="muted"> · {{ 'disabled' | t }}</small>
+              }
+              @if (r.dynamicClients) {
+                <small class="muted"> · {{ 'self-registered clients' | t }}</small>
+              }
+              <br /><code class="small">{{ r.identifier }}</code>
+              @if (r.description) {
+                <br /><small class="muted">{{ r.description }}</small>
+              }
+              @if (r.metadataUrl) {
+                <br /><a class="small" [href]="r.metadataUrl" target="_blank" rel="noopener">{{
+                  'Metadata (RFC 9728)' | t
+                }}</a>
+              }
+            </td>
+            <td>
+              @for (s of r.scopes; track s) {
+                <code class="small">{{ s }}</code
+                >&nbsp;
+              } @empty {
+                <span class="muted">—</span>
+              }
+            </td>
+            <td>{{ r.applications }}</td>
+            <td>
+              @if (r.source === 'nexid') {
+                <small class="muted">{{ 'Built into Nexid' | t }}</small>
+              } @else if (r.source === 'configuration') {
+                <small class="muted">{{ 'From configuration' | t }}</small>
+              } @else if (store.isAdmin()) {
+                <button class="btn small" type="button" (click)="edit(r)">{{ 'Edit' | t }}</button>
+                <button class="btn small" type="button" (click)="remove(r)">{{ 'Delete' | t }}</button>
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="4" class="muted">
+              {{ "No API resource yet. Applications get tokens for Nexid's own APIs only." | t }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    <p class="small muted">
+      {{
+        'Allow an application to request a resource under Applications › the application › OpenID Connect client or OAuth 2.0 client.'
+          | t
+      }}
+    </p>
+  </section>
+</div>

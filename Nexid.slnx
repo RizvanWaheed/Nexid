@@ -239,6 +239,9 @@
   <Folder Name="/Authorization/Sdk/">
     <Project Path="src/Sdk/Nexid.Authz.Client/Nexid.Authz.Client.csproj" />
   </Folder>
+  <Folder Name="/Sdk/">
+    <Project Path="src/Sdk/Nexid.AspNetCore.ResourceServer/Nexid.AspNetCore.ResourceServer.csproj" />
+  </Folder>
   <Folder Name="/Tests/">
     <Project Path="tests/Nexid.Authz.Tests/Nexid.Authz.Tests.csproj" />
     <Project Path="tests/Nexid.Bio.Tests/Nexid.Bio.Tests.csproj" />

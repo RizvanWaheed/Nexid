@@ -205,5 +205,6 @@
   "Your privacy choices": "Gizlilik tercihleriniz",
   "Your roles in the application": "Uygulamadaki rolleriniz",
   "already allowed": "zaten izin verildi",
-  "{app} wants to access your account": "{app} hesabınıza erişmek istiyor"
+  "{app} wants to access your account": "{app} hesabınıza erişmek istiyor",
+  "On your behalf, it will reach:": "Sizin adınıza şunlara erişecek:"
 }
