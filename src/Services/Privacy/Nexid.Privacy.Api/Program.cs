@@ -21,6 +21,9 @@ services.AddServiceDatabase<PrivacyDbContextPersistence>(builder.Configuration, 
 services.AddScoped<IPrivacyDbContextAbstractions>(sp => sp.GetRequiredService<PrivacyDbContextPersistence>());
 services.AddScoped<PersonalDataExporterServices>();
 services.AddScoped<DsarService>();
+services.AddScoped<ConsentService>();
+services.AddHttpContextAccessor();
+services.AddScoped<Nexid.Privacy.Application.Abstractions.IClientContextAbstractions, Nexid.Privacy.Api.Adapters.HttpClientContextAdapters>();
 
 services.AddEventHandler<TenantCacheInvalidationHandlerClients, TenantChangedEvents>();
 services.AddEventHandler<UserErasedHandlerEventHandlers, UserErasedEvents>();

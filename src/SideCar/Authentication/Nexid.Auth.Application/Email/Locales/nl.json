@@ -10,5 +10,19 @@
   "invite.subject": "Je bent uitgenodigd voor {tenant}",
   "invite.intro": "Een beheerder heeft een account voor je aangemaakt bij {tenant}.",
   "invite.action": "Stel je wachtwoord in",
-  "footer": "Verzonden door {product}"
+  "code.subject": "Je aanmeldcode voor {tenant}",
+  "code.intro": "Voer deze code in om verder aan te melden bij {tenant}:",
+  "code.note": "De code verloopt over een paar minuten en werkt één keer. Als je niet probeerde aan te melden, negeer dan deze e-mail.",
+  "link.subject": "Aanmelden bij {tenant}",
+  "link.intro": "Gebruik deze link om je aan te melden bij {tenant}.",
+  "link.action": "Aanmelden",
+  "link.note": "De link verloopt over een paar minuten en werkt één keer. Als je er niet om hebt gevraagd, negeer dan deze e-mail.",
+  "sms.code": "{code} is je verificatiecode voor {tenant}. Deel deze met niemand.",
+  "footer": "Verzonden door {product}",
+  "approval.subject": "{client} vraagt je goedkeuring bij {tenant}",
+  "approval.intro": "{client} vraagt je goedkeuring om namens jou te handelen bij {tenant}.",
+  "approval.binding": "Keur alleen goed als de toepassing precies dit bericht toont:",
+  "approval.action": "Verzoek bekijken",
+  "approval.note": "Het verzoek verloopt over een paar minuten. Als je het niet verwachtte, wijs het dan af of negeer deze e-mail.",
+  "sms.approval": "{client} vraagt je goedkeuring bij {tenant}: {link}"
 }

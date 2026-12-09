@@ -8,6 +8,7 @@ case "$name" in
   session)     project=src/Services/Session/Nexid.Session.Api/Nexid.Session.Api.csproj ;;
   password)    project=src/Services/Auth.Password/Nexid.Auth.Password.Api/Nexid.Auth.Password.Api.csproj ;;
   totp)        project=src/Services/Auth.Totp/Nexid.Auth.Totp.Api/Nexid.Auth.Totp.Api.csproj ;;
+  otp)         project=src/Services/Auth.Otp/Nexid.Auth.Otp.Api/Nexid.Auth.Otp.Api.csproj ;;
   passkey)     project=src/Services/Auth.Passkey/Nexid.Auth.Passkey.Api/Nexid.Auth.Passkey.Api.csproj ;;
   federation)  project=src/Services/Auth.Federation/Nexid.Auth.Federation.Api/Nexid.Auth.Federation.Api.csproj ;;
   ldap)        project=src/Services/Auth.Ldap/Nexid.Auth.Ldap.Api/Nexid.Auth.Ldap.Api.csproj ;;

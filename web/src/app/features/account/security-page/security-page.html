@@ -88,6 +88,18 @@
       </section>
     }
 
+    @if (modules.has('otp')) {
+      <nx-otp-card />
+    }
+
+    @if (modules.has('biometric')) {
+      <nx-biometrics-card />
+    }
+
+    @if (modules.has('oidc')) {
+      <nx-connected-apps-card />
+    }
+
     @if (!s.directoryManaged) {
       <form class="card stack" (ngSubmit)="changePassword()">
         <h2>{{ s.hasPassword ? ('Change password' | t) : ('Set a password' | t) }}</h2>

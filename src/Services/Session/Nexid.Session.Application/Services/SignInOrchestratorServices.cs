@@ -54,7 +54,8 @@ public sealed class SignInOrchestratorServices(
         {
             case AssertionStageSecurity.First:
             {
-                var methods = await GetMethodsAsync(user.Id, ct);
+                // A biometric first factor is never followed by another biometric: the second factor must be of another kind.
+                var methods = await GetMethodsAsync(user.Id, assertion.Amr, ct);
                 if (methods.Count == 0) return await CreateSessionAsync(user, assertion.Amr, rememberMe, ct);
                 var pending = await CreatePendingAsync(user.Id, assertion.Amr, rememberMe, null, ct);
                 await audit.RecordAsync(new AuditEntryAuditing("user.login.first_factor")
@@ -100,14 +101,15 @@ public sealed class SignInOrchestratorServices(
         var userId = currentUser.UserId;
         var sessionId = currentUser.SessionId ?? throw new UnauthorizedExceptionDomain("No active session.");
         var pending = await CreatePendingAsync(userId, currentUser.Amr, false, sessionId, ct);
-        return new StepUpResponseContracts(pendingTokens.Issue(pending.Id, userId, currentUser.TenantId!.Value), await GetMethodsAsync(userId, ct), currentUser.HasMfa);
+        return new StepUpResponseContracts(pendingTokens.Issue(pending.Id, userId, currentUser.TenantId!.Value), await GetMethodsAsync(userId, currentUser.Amr, ct), currentUser.HasMfa);
     }
 
     public async Task<PendingStatusResponseContracts> GetPendingAsync(string pendingToken, CancellationToken ct)
     {
         var pending = await pendingTokens.RequireAsync(pendingToken, tenantContext.TenantId);
         var user = await directory.GetUserAsync(pending.UserId, ct) ?? throw new NotFoundExceptionDomain("User");
-        return new PendingStatusResponseContracts(await GetMethodsAsync(user.Id, ct), user.DisplayName, user.Email);
+        var first = await db.PendingLogins.Where(p => p.Id == pending.PendingId).Select(p => p.AuthMethods).FirstOrDefaultAsync(ct) ?? [];
+        return new PendingStatusResponseContracts(await GetMethodsAsync(user.Id, first, ct), user.DisplayName, user.Email);
     }
 
     public async Task SignOutAsync(CancellationToken ct)
@@ -151,13 +153,10 @@ public sealed class SignInOrchestratorServices(
         return pending;
     }
 
-    private async Task<IReadOnlyList<string>> GetMethodsAsync(Guid userId, CancellationToken ct)
+    private async Task<IReadOnlyList<string>> GetMethodsAsync(Guid userId, IReadOnlyCollection<string> firstFactorAmr, CancellationToken ct)
     {
         var factors = await db.UserFactors.Where(f => f.UserId == userId).Select(f => f.Method).ToListAsync(ct);
-        var methods = new List<string>();
-        if (factors.Contains("webauthn")) methods.Add("webauthn");
-        if (factors.Contains("totp")) methods.AddRange(["totp", "recovery"]);
-        return methods;
+        return SecondFactorMethodsServices.From(factors, firstFactorAmr, tenantContext.Require().SignInMethods);
     }
 
     private async Task ConsumeAsync(FactorAssertionSecurity assertion, CancellationToken ct)

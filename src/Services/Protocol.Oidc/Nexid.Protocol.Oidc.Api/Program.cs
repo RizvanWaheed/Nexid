@@ -5,6 +5,7 @@ using Nexid.Auth.Hosting;
 using Nexid.Auth.Messaging;
 using Nexid.Auth.Messaging.Events;
 using Nexid.Auth.Persistence;
+using Nexid.Protocol.Oidc.Api.Handlers;
 using Nexid.Protocol.Oidc.Application.Services;
 using Nexid.Protocol.Oidc.Infrastructure.Persistence;
 using Nexid.Protocols.OpenIddict;
@@ -19,6 +20,8 @@ services.AddScoped<AuthorizeInteractorServices>();
 services.AddScoped<UserInfoInteractorServices>();
 services.AddControllers();
 builder.AddNexidAuthorizationServer<OidcStoreDbContextPersistence>();
+// Client ID metadata documents: clients named by an https URL are registered from it on first use (OAuth service).
+services.AddOpenIddict().AddServer(o => o.AddEventHandler(MetadataDocumentClientHandlers.Descriptor));
 services.AddEventHandler<TenantCacheInvalidationHandlerClients, TenantChangedEvents>();
 
 var app = builder.Build();

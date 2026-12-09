@@ -23,13 +23,15 @@ public sealed class ProviderModelTestsPersistence
     };
 
     /// <summary>Every service context (listed explicitly so the assemblies are referenced).</summary>
-    private static readonly Type[] Contexts =
+    internal static readonly Type[] Contexts =
     [
         typeof(Nexid.AppRegistry.Infrastructure.Persistence.AppRegistryDbContextPersistence),
         typeof(Nexid.Audit.Infrastructure.Persistence.AuditDbContextPersistence),
+        typeof(Nexid.Auth.Biometric.Infrastructure.Persistence.BiometricAuthDbContextPersistence),
         typeof(Nexid.Auth.Federation.Infrastructure.Persistence.FederationDbContextPersistence),
         typeof(Nexid.Auth.Kerberos.Infrastructure.Persistence.KerberosDbContextPersistence),
         typeof(Nexid.Auth.Ldap.Infrastructure.Persistence.LdapDbContextPersistence),
+        typeof(Nexid.Auth.Otp.Infrastructure.Persistence.OtpDbContextPersistence),
         typeof(Nexid.Auth.Passkey.Infrastructure.Persistence.PasskeyDbContextPersistence),
         typeof(Nexid.Auth.Password.Infrastructure.Persistence.PasswordDbContextPersistence),
         typeof(Nexid.Auth.Totp.Infrastructure.Persistence.TotpDbContextPersistence),
@@ -58,7 +60,7 @@ public sealed class ProviderModelTestsPersistence
         return data;
     }
 
-    private static DbContext Create(DatabaseProvider provider, Type contextType)
+    internal static DbContext Create(DatabaseProvider provider, Type contextType)
     {
         var options = (DbContextOptionsBuilder)Activator.CreateInstance(typeof(DbContextOptionsBuilder<>).MakeGenericType(contextType))!;
         options.UseNexidDatabase(new DatabaseOptionsProviders { Provider = provider }, ConnectionStrings[provider], "test", "Test");

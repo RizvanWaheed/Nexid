@@ -35,9 +35,11 @@
     <PackageVersion Include="Microsoft.Extensions.Caching.Abstractions" Version="$(NexidRuntimePackageVersion)" />
     <PackageVersion Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="$(NexidRuntimePackageVersion)" />
     <PackageVersion Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" Version="$(NexidRuntimePackageVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="$(NexidRuntimePackageVersion)" />
     <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="$(NexidRuntimePackageVersion)" />
     <PackageVersion Include="Microsoft.Extensions.Http" Version="$(NexidRuntimePackageVersion)" />
     <PackageVersion Include="Microsoft.Extensions.Identity.Core" Version="$(NexidRuntimePackageVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Options" Version="$(NexidRuntimePackageVersion)" />
     <PackageVersion Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="$(NexidRuntimePackageVersion)" />
     <!-- dotnet/extensions ships monthly on its own numbering; 11.x requires Microsoft.Extensions 11. -->
     <PackageVersion Include="Microsoft.Extensions.Http.Resilience" Version="10.11.1" />
@@ -54,6 +56,7 @@
     <!-- Protocols and identity -->
     <PackageVersion Include="OpenIddict.AspNetCore" Version="7.9.0" />
     <PackageVersion Include="OpenIddict.EntityFrameworkCore" Version="7.9.0" />
+    <PackageVersion Include="DnsClient" Version="1.8.0" />
     <PackageVersion Include="Fido2.AspNet" Version="4.3.3" />
     <PackageVersion Include="Novell.Directory.Ldap.NETStandard" Version="4.0.0" />
     <PackageVersion Include="Yarp.ReverseProxy" Version="2.3.0" />
@@ -83,5 +86,17 @@
     <PackageVersion Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="$(NexidRuntimePackageVersion)" />
     <PackageVersion Include="Microsoft.AspNetCore.Authentication.WsFederation" Version="$(NexidRuntimePackageVersion)" />
     <PackageVersion Include="Sustainsys.Saml2.AspNetCore2" Version="2.11.2" />
+    <!-- Biometrics: ONNX inference, image decoding, minutiae matching -->
+    <PackageVersion Include="Microsoft.ML.OnnxRuntime" Version="1.23.2" />
+    <PackageVersion Include="SkiaSharp" Version="3.119.1" />
+    <PackageVersion Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="3.119.1" />
+    <PackageVersion Include="SourceAFIS" Version="3.14.0" />
+    <!--
+      SourceAFIS 3.14 depends on SixLabors.ImageSharp >= 2.1.3, which carries known advisories. Pinned to the last upstream
+      2.1.x (Apache-2.0; 3.x+ is under the Six Labors Split License), which fixes every advisory published up to 2025.
+      Nexid never decodes images with it (SkiaSharp decodes; SourceAFIS gets raw grayscale pixels), so the 2026 advisories
+      that have no 2.x fix are suppressed for the projects that pull it in (Directory.Build.props). Revisit when SourceAFIS moves off ImageSharp 2.x.
+    -->
+    <PackageVersion Include="SixLabors.ImageSharp" Version="2.1.13" />
   </ItemGroup>
 </Project>

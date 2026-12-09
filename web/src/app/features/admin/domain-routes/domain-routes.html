@@ -1,0 +1,96 @@
+<div class="stack">
+  <nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
+  <section class="card stack">
+    <p class="small muted">
+      {{
+        'Users who enter an address in one of these domains are sent straight to the identity provider. Prove each domain with a DNS TXT record before it is used.'
+          | t
+      }}
+    </p>
+    @for (r of routes(); track r.id) {
+      <div class="card stack-sm">
+        <div class="row between">
+          <span>
+            <strong>{{ r.domain }}</strong>
+            @if (r.includeSubdomains) {
+              <small class="muted"> · {{ 'and subdomains' | t }}</small>
+            }
+            → {{ r.providerName }}
+            <br />
+            <small [class.muted]="r.active">
+              {{
+                r.active
+                  ? r.verifiedAt
+                    ? ('Verified' | t) + ' ' + (r.verifiedAt | nxDate)
+                    : ('Active' | t)
+                  : ('Not verified: not used yet' | t)
+              }}
+            </small>
+          </span>
+          @if (store.isAdmin()) {
+            <span class="row">
+              @if (!r.verifiedAt) {
+                <button class="btn" type="button" (click)="verify(r)">{{ 'Verify' | t }}</button>
+              }
+              <button class="btn" type="button" (click)="remove(r)">{{ 'Remove' | t }}</button>
+            </span>
+          }
+        </div>
+        @if (!r.verifiedAt) {
+          <p class="small">
+            {{ 'Create this TXT record at your DNS provider:' | t }}<br />
+            <code>{{ r.recordName }}</code> TXT <code>"{{ r.recordValue }}"</code>
+          </p>
+        }
+        <label class="check">
+          <input
+            type="checkbox"
+            [checked]="r.forceSso"
+            [disabled]="!store.isAdmin()"
+            (change)="update(r, { forceSso: !r.forceSso })"
+          />
+          <span>{{
+            'SSO only: users of this domain cannot sign in with a password or e-mail link (administrators can)' | t
+          }}</span>
+        </label>
+      </div>
+    } @empty {
+      <p class="muted">{{ 'No domain is routed.' | t }}</p>
+    }
+  </section>
+  @if (store.isAdmin()) {
+    <form class="card stack" (ngSubmit)="add()">
+      <div class="grid-2">
+        <label class="field">
+          <span>{{ 'E-mail domain' | t }}</span>
+          <input name="domain" [(ngModel)]="draft.domain" placeholder="contoso.com" required />
+        </label>
+        <label class="field">
+          <span>{{ 'Identity provider' | t }}</span>
+          <select name="provider" [(ngModel)]="draft.provider" required>
+            <option value="">{{ 'Choose…' | t }}</option>
+            @for (p of providers(); track p.kind + p.id) {
+              <option [value]="p.kind + ':' + p.id">{{ p.name }}</option>
+            }
+          </select>
+        </label>
+      </div>
+      <label class="check">
+        <input type="checkbox" name="sub" [(ngModel)]="draft.includeSubdomains" />
+        <span>{{ 'Include subdomains (eu.contoso.com…)' | t }}</span>
+      </label>
+      <label class="check">
+        <input type="checkbox" name="sso" [(ngModel)]="draft.forceSso" />
+        <span>{{ 'SSO only' | t }}</span>
+      </label>
+      @if (!providers().length) {
+        <p class="small muted">{{ 'Add an OpenID Connect or SAML identity provider first.' | t }}</p>
+      }
+      <div>
+        <button class="btn primary" type="submit" [disabled]="!draft.domain || !draft.provider">
+          {{ 'Add domain' | t }}
+        </button>
+      </div>
+    </form>
+  }
+</div>

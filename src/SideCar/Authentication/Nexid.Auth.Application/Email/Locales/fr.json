@@ -10,5 +10,19 @@
   "invite.subject": "Vous avez été invité à rejoindre {tenant}",
   "invite.intro": "Un administrateur vous a créé un compte dans {tenant}.",
   "invite.action": "Définir votre mot de passe",
-  "footer": "Envoyé par {product}"
+  "code.subject": "Votre code de connexion {tenant}",
+  "code.intro": "Saisissez ce code pour poursuivre la connexion à {tenant} :",
+  "code.note": "Le code expire dans quelques minutes et ne fonctionne qu'une fois. Si vous n'avez pas tenté de vous connecter, ignorez cet e-mail.",
+  "link.subject": "Connexion à {tenant}",
+  "link.intro": "Utilisez ce lien pour vous connecter à {tenant}.",
+  "link.action": "Se connecter",
+  "link.note": "Le lien expire dans quelques minutes et ne fonctionne qu'une fois. Si vous ne l'avez pas demandé, ignorez cet e-mail.",
+  "sms.code": "{code} est votre code de vérification {tenant}. Ne le communiquez à personne.",
+  "footer": "Envoyé par {product}",
+  "approval.subject": "{client} demande votre approbation sur {tenant}",
+  "approval.intro": "{client} demande votre approbation pour agir en votre nom sur {tenant}.",
+  "approval.binding": "N'approuvez que si l'application affiche exactement ce message :",
+  "approval.action": "Examiner la demande",
+  "approval.note": "La demande expire dans quelques minutes. Si vous ne l'attendiez pas, refusez-la ou ignorez cet e-mail.",
+  "sms.approval": "{client} demande votre approbation sur {tenant} : {link}"
 }

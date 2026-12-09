@@ -17,7 +17,7 @@ public sealed class LayerRulesTestsArchitecture
     {
         var data = new TheoryData<string>();
         foreach (var p in System.IO.Directory.EnumerateFiles(Path.Combine(Root, "src", "Services"), "*.csproj", SearchOption.AllDirectories).Order())
-            if (!p.Contains($"{Path.DirectorySeparatorChar}Protocol.Shared{Path.DirectorySeparatorChar}") && !ServiceFoldersArchitecture.IsAuthorization(p))
+            if (!p.Contains($"{Path.DirectorySeparatorChar}Protocol.Shared{Path.DirectorySeparatorChar}") && !ServiceFoldersArchitecture.HasOwnRules(p))
                 data.Add(Path.GetRelativePath(Root, p));
         return data;
     }

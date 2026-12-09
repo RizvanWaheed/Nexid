@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Api } from '../../../core/api';
@@ -7,6 +7,7 @@ import { TenantService } from '../../../core/tenant.service';
 import { AlertBox } from '../../../shared/ui';
 import { AuthLayout } from '../../auth/auth-layout/auth-layout';
 import { SignupResult } from '../models/signup.signup-result';
+import { Region } from '../models/signup.region';
 import { TranslatePipe } from '../../../core/i18n';
 import { API } from '../../../core/api-endpoints';
 
@@ -17,13 +18,16 @@ import { API } from '../../../core/api-endpoints';
   templateUrl: './signup-page.html',
   styleUrl: './signup-page.scss',
 })
-export class SignupPage {
+export class SignupPage implements OnInit {
   private readonly api = inject(Api);
   private readonly tenants = inject(TenantService);
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly slugError = signal<string | null>(null);
   protected readonly result = signal<SignupResult | null>(null);
+  /** Data regions of the installation (empty: single region, no choice shown). */
+  protected readonly regions = signal<Region[]>([]);
+  protected region = '';
   protected org = '';
   protected slug = '';
   protected name = '';
@@ -32,6 +36,24 @@ export class SignupPage {
   protected accept = false;
   private slugEdited = false;
   private timer?: ReturnType<typeof setTimeout>;
+
+  async ngOnInit(): Promise<void> {
+    try {
+      const list = await this.api.get<Region[]>(API.onboarding.regions);
+      this.regions.set(list.length > 1 ? list : []);
+      this.region = list.find(r => r.current)?.code ?? '';
+    } catch {
+      this.regions.set([]);
+    }
+  }
+
+  /** Another region is a separate installation: sign up there so the data never leaves it. */
+  protected changeRegion(code: string): void {
+    const target = this.regions().find(r => r.code === code);
+    if (target && !target.current && target.publicOrigin) {
+      location.assign(new URL('/signup', target.publicOrigin).toString());
+    }
+  }
 
   protected suggestSlug(org: string): void {
     if (this.slugEdited && this.slug) return;

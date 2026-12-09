@@ -1,6 +1,9 @@
+using System.Reflection;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
+using Microsoft.EntityFrameworkCore.Migrations;
+using Microsoft.EntityFrameworkCore.Migrations.Operations;
 using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -87,8 +90,10 @@ public static class DatabaseInitializerPersistence
                 }
                 else if (present < tables.Count)
                 {
-                    logger.LogError("{Present} of {Total} {Schema} tables exist: the schema is incomplete. Restore it or add a migration.",
-                        present, tables.Count, db.Schema);
+                    // An upgrade that adds tables to an existing schema (e.g. 1.7 DomainRoutes, consent records): create only the
+                    // missing ones, with their indexes and keys, then add missing columns to the others.
+                    await CreateMissingTablesAsync(db, dialect, logger, ct);
+                    await AddMissingColumnsAsync(db, dialect, logger, ct);
                 }
                 else
                 {
@@ -107,14 +112,46 @@ public static class DatabaseInitializerPersistence
     }
 
     /// <summary>
+    /// Additive upgrade: creates the model's tables that the schema lacks, from EF Core's own create-table operations (so
+    /// every provider gets its native DDL), with their indexes, foreign keys and functional indexes. Existing tables are
+    /// never touched.
+    /// </summary>
+    internal static async Task CreateMissingTablesAsync(TenantScopedDbContextPersistence db, ISqlDialectProviders dialect, ILogger logger, CancellationToken ct)
+    {
+        var missing = new HashSet<(string?, string)>();
+        foreach (var (schema, table) in OwnTables(db.Model))
+            if (!await db.TableExistsAsync(schema, table, ct)) missing.Add((schema, table));
+        if (missing.Count == 0) return;
+
+        var model = db.GetService<IDesignTimeModel>().Model;
+        var operations = db.GetService<IMigrationsModelDiffer>().GetDifferences(null, model.GetRelationalModel())
+            .Where(op => op switch
+            {
+                CreateTableOperation t => missing.Contains((t.Schema, t.Name)),
+                CreateIndexOperation i => missing.Contains((i.Schema, i.Table)),
+                AddForeignKeyOperation f => missing.Contains((f.Schema, f.Table)),
+                _ => false,
+            })
+            .ToList();
+        foreach (var (schema, table) in missing) logger.LogWarning("Creating missing table {Schema}.{Table}", schema, table);
+        foreach (var command in db.GetService<IMigrationsSqlGenerator>().Generate(operations, model))
+            await db.Database.ExecuteSqlRawAsync(command.CommandText, ct);
+        foreach (var statement in FunctionalIndexes(db.Model, dialect, missing))
+            await db.Database.ExecuteSqlRawAsync(statement, ct);
+    }
+
+    /// <summary>
     /// Additive upgrade for schemas created from the model (no migrations): columns that the model has and the table lacks
-    /// are added as nullable columns. Nexid only ever adds optional columns between releases (e.g. the tenant
-    /// <c>Localization</c> document in 1.2), and the code reads a missing value as the default. Nothing is dropped or altered.
+    /// are added as nullable columns. Existing rows of a column the model declares required (a <c>bool</c> flag, a
+    /// <c>Source</c> string, a list) are then set to the value a new entity starts with, so they read as they would have
+    /// been written; optional columns (e.g. the tenant <c>Localization</c> document in 1.2) stay null. Nothing is dropped or
+    /// altered.
     /// </summary>
     internal static async Task AddMissingColumnsAsync(TenantScopedDbContextPersistence db, ISqlDialectProviders dialect, ILogger logger, CancellationToken ct)
     {
         // The design-time model keeps column store types that the read-optimised runtime model may drop.
-        foreach (var (schema, table, columns) in ModelColumns(db.GetService<IDesignTimeModel>().Model, dialect))
+        var model = db.GetService<IDesignTimeModel>().Model;
+        foreach (var (schema, table, columns) in ModelColumns(model, dialect))
         {
             var existing = await db.ColumnNamesAsync(schema, table, ct);
             foreach (var (column, storeType) in columns)
@@ -122,8 +159,50 @@ public static class DatabaseInitializerPersistence
                 if (existing.Contains(column)) continue;
                 logger.LogWarning("Adding missing column {Table}.{Column} ({StoreType})", table, column, storeType);
                 await db.Database.ExecuteSqlRawAsync(dialect.AddNullableColumn(schema, table, column, storeType), ct);
+                if (Backfill(model, schema, table, column) is { } literal)
+                {
+                    logger.LogWarning("Setting {Table}.{Column} to {Value} on existing rows", table, column, literal);
+                    // Identifiers are quoted by the dialect and the literal comes from the provider's type mapping, never from input.
+                    var sql = $"UPDATE {dialect.QualifiedTable(schema, table)} SET {dialect.Quote(column)} = {literal} WHERE {dialect.Quote(column)} IS NULL";
+                    await db.Database.ExecuteSqlRawAsync(sql, ct);
+                }
             }
         }
+    }
+
+    /// <summary>
+    /// The SQL literal existing rows get for a newly added required column: the value of the property on a freshly
+    /// constructed entity (its initializer, e.g. <c>Source = "admin"</c>, <c>Resources = []</c>, a timestamp of now), else
+    /// the type's default (<c>false</c>, <c>0</c>, empty string). Null for optional columns and JSON document containers.
+    /// </summary>
+    internal static string? Backfill(IModel model, string? schema, string table, string column)
+    {
+        var root = model.GetEntityTypes().FirstOrDefault(e => e.FindOwnership() is null && e.BaseType is null && e.GetTableName() == table && e.GetSchema() == schema);
+        if (root is null) return null;
+        var store = StoreObjectIdentifier.Table(table, schema);
+        foreach (var type in root.GetDerivedTypesInclusive())
+        foreach (var property in type.GetDeclaredProperties())
+        {
+            if (property.GetColumnName(store) != column) continue;
+            if (property.IsColumnNullable(store) || property.IsShadowProperty() || property.PropertyInfo is not { } info) return null;
+            object? value = null;
+            if (!type.ClrType.IsAbstract && type.ClrType.GetConstructor(Type.EmptyTypes) is not null)
+            {
+                try
+                {
+                    value = info.GetValue(Activator.CreateInstance(type.ClrType));
+                }
+                catch (Exception ex) when (ex is TargetInvocationException or MemberAccessException)
+                {
+                    value = null;
+                }
+            }
+            value ??= info.PropertyType == typeof(string) ? string.Empty
+                : info.PropertyType.IsValueType ? Activator.CreateInstance(info.PropertyType) : null;
+            if (value is null) return null;
+            return property.GetRelationalTypeMapping().GenerateSqlLiteral(value);
+        }
+        return null;
     }
 
     /// <summary>Physical columns per own table: scalar properties (any type in a hierarchy) and JSON document containers.</summary>
@@ -159,10 +238,11 @@ public static class DatabaseInitializerPersistence
             .ToList();
 
     /// <summary>Unique indexes with a row filter that the engine can only express as functional indexes (Oracle, MySQL).</summary>
-    internal static IEnumerable<string> FunctionalIndexes(IModel model, ISqlDialectProviders dialect)
+    internal static IEnumerable<string> FunctionalIndexes(IModel model, ISqlDialectProviders dialect, IReadOnlySet<(string?, string)>? onlyTables = null)
     {
         foreach (var entity in model.GetEntityTypes())
         {
+            if (onlyTables is not null && !onlyTables.Contains((entity.GetSchema(), entity.GetTableName()!))) continue;
             if (entity.FindAnnotation(PortableModelBuilderExtensionsPersistence.FunctionalIndexAnnotation)?.Value is not string specs) continue;
             var table = entity.GetTableName()!;
             var schema = entity.GetSchema();

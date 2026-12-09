@@ -10,5 +10,19 @@
   "invite.subject": "Sie wurden zu {tenant} eingeladen",
   "invite.intro": "Ein Administrator hat für Sie ein Konto bei {tenant} erstellt.",
   "invite.action": "Passwort festlegen",
-  "footer": "Gesendet von {product}"
+  "code.subject": "Ihr Anmeldecode für {tenant}",
+  "code.intro": "Geben Sie diesen Code ein, um die Anmeldung bei {tenant} fortzusetzen:",
+  "code.note": "Der Code läuft in wenigen Minuten ab und gilt nur einmal. Wenn Sie sich nicht anmelden wollten, ignorieren Sie diese E-Mail.",
+  "link.subject": "Bei {tenant} anmelden",
+  "link.intro": "Mit diesem Link melden Sie sich bei {tenant} an.",
+  "link.action": "Anmelden",
+  "link.note": "Der Link läuft in wenigen Minuten ab und gilt nur einmal. Wenn Sie ihn nicht angefordert haben, ignorieren Sie diese E-Mail.",
+  "sms.code": "{code} ist Ihr Bestätigungscode für {tenant}. Geben Sie ihn nicht weiter.",
+  "footer": "Gesendet von {product}",
+  "approval.subject": "{client} bittet bei {tenant} um Ihre Genehmigung",
+  "approval.intro": "{client} bittet um Ihre Genehmigung, bei {tenant} in Ihrem Namen zu handeln.",
+  "approval.binding": "Genehmigen Sie nur, wenn die Anwendung genau diese Nachricht anzeigt:",
+  "approval.action": "Anfrage prüfen",
+  "approval.note": "Die Anfrage läuft in wenigen Minuten ab. Wenn Sie sie nicht erwartet haben, lehnen Sie sie ab oder ignorieren Sie diese E-Mail.",
+  "sms.approval": "{client} bittet bei {tenant} um Ihre Genehmigung: {link}"
 }

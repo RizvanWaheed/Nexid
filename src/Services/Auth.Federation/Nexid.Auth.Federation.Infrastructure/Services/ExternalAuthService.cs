@@ -35,7 +35,7 @@ public sealed class ExternalAuthService(
     public string CallbackUri => new Uri(options.Value.PublicOriginUri, "api/auth/external/callback").ToString();
 
     public async Task<(string RedirectUrl, ExternalChallengeStateServices State)> BuildChallengeAsync(
-        ExternalIdentityProvider provider, string returnUrl, string mode, Guid? linkUserId, CancellationToken ct)
+        ExternalIdentityProvider provider, string returnUrl, string mode, Guid? linkUserId, CancellationToken ct, string? loginHint = null)
     {
         var endpoints = await ResolveEndpointsAsync(provider, ct);
         var verifier = Base64Url.EncodeToString(RandomNumberGenerator.GetBytes(32));
@@ -59,7 +59,9 @@ public sealed class ExternalAuthService(
         };
         if (provider.Kind != ExternalProviderKindDomain.GitHub) query["nonce"] = state.Nonce;
         if (endpoints.FormPost) query["response_mode"] = "form_post";
-        if (provider.Kind == ExternalProviderKindDomain.Google) query["prompt"] = "select_account";
+        // Home-realm discovery passes the address the user typed: the identity provider can pre-fill it (OIDC login_hint).
+        if (!string.IsNullOrWhiteSpace(loginHint) && loginHint.Length <= 256 && provider.Kind != ExternalProviderKindDomain.GitHub) query["login_hint"] = loginHint.Trim();
+        else if (provider.Kind == ExternalProviderKindDomain.Google) query["prompt"] = "select_account";
 
         return (QueryHelpers.AddQueryString(endpoints.Authorization, query), state);
     }

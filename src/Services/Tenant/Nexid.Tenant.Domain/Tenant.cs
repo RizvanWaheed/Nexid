@@ -23,5 +23,13 @@ public sealed class Tenant
 
     public LocalizationPolicyDomain Languages => Localization ?? new LocalizationPolicyDomain();
 
+    /// <summary>One-time codes, links and push (1.7; null on older rows, read through <see cref="SignInMethodsPolicy"/>).</summary>
+    public SignInMethodsPolicyDomain? SignInMethods { get; set; } = new();
+    /// <summary>Region and transfer rules (1.7; null on older rows, read through <see cref="Residency"/>).</summary>
+    public DataResidencyPolicyDomain? DataResidency { get; set; } = new();
+
+    public SignInMethodsPolicyDomain SignInMethodsPolicy => SignInMethods ?? new SignInMethodsPolicyDomain();
+    public DataResidencyPolicyDomain Residency => DataResidency ?? new DataResidencyPolicyDomain();
+
     public PlanLimitsDomain Limits => PlanLimitsDomain.For(Plan);
 }

@@ -9,7 +9,7 @@ Write an overlay for your modules, edit its settings, apply:
 
 ```bash
 python3 scripts/select-modules.py oidc,totp,saml,authz-rbac --kustomize deploy/k8s/overlays/production \
-  --registry registry.example.com --tag 1.5.0
+  --registry registry.example.com --tag 1.8.0
 kubectl apply -k deploy/k8s/overlays/production
 ```
 

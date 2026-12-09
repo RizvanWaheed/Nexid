@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Mvc;
 using Nexid.Auth.Federation.Infrastructure.Features.Public.ExternalLogins;
 using Nexid.Auth.Federation.Infrastructure.Services;
 using Nexid.Common.Cqrs;
@@ -16,10 +17,10 @@ public sealed class StartExternalLogins : IEndpointHosting
     }
 
     /// <summary>HTTP edge: the handler builds the challenge; this stores it in the protected state cookie and redirects.</summary>
-    private static async Task<IResult> Handle(Guid providerId, string? returnUrl, string? mode, HttpContext http, IDispatcherCqrs dispatcher,
+    private static async Task<IResult> Handle(Guid providerId, string? returnUrl, string? mode, [FromQuery(Name = "login_hint")] string? loginHint, HttpContext http, IDispatcherCqrs dispatcher,
         ChallengeStateProtectorServices protector, IHostEnvironment env, CancellationToken ct)
     {
-        var start = await dispatcher.SendAsync(new StartCommandExternalLogins(providerId, returnUrl, mode), ct);
+        var start = await dispatcher.SendAsync(new StartCommandExternalLogins(providerId, returnUrl, mode, loginHint), ct);
         if (start.State is { } state)
         {
             var secure = http.Request.IsHttps || !env.IsDevelopment();

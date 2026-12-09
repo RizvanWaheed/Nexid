@@ -7,7 +7,7 @@
     "start": "ng serve --proxy-config proxy.conf.json",
     "build": "ng build",
     "build:api": "ng build --output-path ../src/Gateway/Nexid.Gateway/wwwroot --delete-output-path",
-    "test": "ng test",
+    "test": "ng test --watch=false",
     "format": "prettier --write \"src/**/*.{ts,html,scss}\"",
     "format:check": "prettier --check \"src/**/*.{ts,html,scss}\""
   },
@@ -27,8 +27,10 @@
     "@angular/cli": "^22.1.0",
     "@angular/compiler-cli": "^22.1.0",
     "@types/qrcode": "^1.5.5",
+    "jsdom": "^27.0.0",
     "prettier": "^3.8.1",
-    "typescript": "~6.0.2"
+    "typescript": "~6.0.2",
+    "vitest": "^4.0.0"
   },
   "engines": {
     "node": "^22.22.3 || ^24.15.0 || ^26.0.0"

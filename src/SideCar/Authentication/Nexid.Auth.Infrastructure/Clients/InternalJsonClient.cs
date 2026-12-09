@@ -22,4 +22,15 @@ public sealed class InternalJsonClient(IHttpClientFactory factory) : IInternalJs
         response.EnsureSuccessStatusCode();
         return await response.Content.ReadFromJsonAsync<JsonElement>(EventTypeRegistryMessaging.Json, ct);
     }
+
+    public async Task<JsonElement?> PostAsync(string service, string path, object body, CancellationToken ct = default)
+    {
+        var http = factory.CreateClient(ClientName(service));
+        // Serialised as its runtime type (anonymous objects and records alike), with the bus's JSON conventions.
+        using var content = JsonContent.Create(body, body.GetType(), options: EventTypeRegistryMessaging.Json);
+        using var response = await http.PostAsync(path, content, ct);
+        if (response.StatusCode is HttpStatusCode.NotFound or HttpStatusCode.NoContent) return null;
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadFromJsonAsync<JsonElement>(EventTypeRegistryMessaging.Json, ct);
+    }
 }

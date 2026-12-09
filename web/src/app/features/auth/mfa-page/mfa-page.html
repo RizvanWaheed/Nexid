@@ -71,6 +71,60 @@
           <button class="btn primary block" (click)="securityKey()" [disabled]="busy()">
             {{ 'Use your security key or passkey' | t }}
           </button>
+        } @else if (method() === 'email' || method() === 'sms') {
+          @let channel = method() === 'sms' ? 'sms' : 'email';
+          @if (sent(); as s) {
+            <form class="stack" (ngSubmit)="verifyCode()">
+              <label class="field">
+                <span>{{ 'Code sent to {destination}' | t: { destination: s.destination } }}</span>
+                <input
+                  type="text"
+                  name="otp"
+                  [(ngModel)]="code"
+                  inputmode="numeric"
+                  autocomplete="one-time-code"
+                  maxlength="12"
+                  autofocus
+                  required
+                />
+              </label>
+              <button class="btn primary block" type="submit" [disabled]="busy() || code.length < 6">
+                {{ 'Verify' | t }}
+              </button>
+              <a href="" class="small" (click)="$event.preventDefault(); sendCode(channel)">{{
+                'Send a new code' | t
+              }}</a>
+            </form>
+          } @else {
+            <button class="btn primary block" (click)="sendCode(channel)" [disabled]="busy()">
+              {{ (channel === 'sms' ? 'Text me a code' : 'E-mail me a code') | t }}
+            </button>
+          }
+        } @else if (method() === 'push') {
+          @if (push(); as p) {
+            <div class="card stack-sm">
+              <strong>{{ 'Check your phone' | t }}</strong>
+              @if (p.number !== null) {
+                <p>{{ 'Pick this number on your phone:' | t }}</p>
+                <p style="font-size: 2.5rem; font-weight: 700; text-align: center">{{ p.number }}</p>
+              } @else {
+                <p class="muted">{{ 'Approve the sign-in request on your phone.' | t }}</p>
+              }
+            </div>
+          } @else {
+            <button class="btn primary block" (click)="startPush()" [disabled]="busy()">
+              {{ 'Send a request to my phone' | t }}
+            </button>
+          }
+        } @else if (method().startsWith('biometric:')) {
+          @let m = method();
+          <nx-biometric-capture
+            [modality]="modalityOf(m)"
+            [action]="'Verify' | t"
+            [disabled]="busy()"
+            (captured)="biometric(m, $event)"
+            (cancelled)="error.set(null)"
+          />
         }
 
         @if (choices().length > 1) {
@@ -78,7 +132,11 @@
             <span class="muted">{{ 'Other options' | t }}</span>
             @for (m of choices(); track m) {
               @if (m !== method()) {
-                <a href="" (click)="$event.preventDefault(); choose(m)">{{ labels[m] | t }}</a>
+                <a href="" (click)="$event.preventDefault(); choose(m)">{{
+                  m.startsWith('biometric:')
+                    ? ('Use {modality}' | t: { modality: (modalityName(m) | t) })
+                    : (labels[m] | t)
+                }}</a>
               }
             }
           </div>

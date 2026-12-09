@@ -1,0 +1,216 @@
+<div class="page-header">
+  <div>
+    <h1>{{ 'Client registration' | t }}</h1>
+    <p class="muted">
+      {{
+        'MCP clients and AI agents can register themselves (Dynamic Client Registration, RFC 7591) or identify themselves with a client metadata document URL. They are public clients with PKCE, always see the consent screen and reach only the API resources opened to them.'
+          | t
+      }}
+    </p>
+  </div>
+</div>
+
+<div class="stack">
+  <nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
+
+  @if (policy(); as p) {
+    @if (!p.installationEnabled) {
+      <div class="card">
+        <span class="badge warn">{{ 'Turned off for this installation' | t }}</span>
+        <p class="small muted">
+          {{ 'Nexid:OAuth:Registration:Enabled is false: no client can register, whatever is chosen here.' | t }}
+        </p>
+      </div>
+    }
+
+    <form class="card stack" (ngSubmit)="savePolicy()">
+      <h2>{{ 'Rules' | t }}</h2>
+      <p class="small">
+        {{ 'Registration endpoint' | t }}: <code>{{ p.registrationEndpoint }}</code>
+        @if (!p.isDefaultTenant) {
+          <br /><span class="muted">{{
+            'Clients register for this organisation at its own address (?tenant= or its host name) or with one of its initial access tokens.'
+              | t
+          }}</span>
+        } @else {
+          <br /><span class="muted">{{
+            'This is the default organisation: registrations that name none come here.' | t
+          }}</span>
+        }
+      </p>
+      <fieldset class="stack-sm" [disabled]="!store.isAdmin()">
+        <legend class="small muted">{{ 'Who may register clients' | t }}</legend>
+        <label class="check">
+          <input type="radio" name="mode" value="off" [(ngModel)]="draft.mode" />
+          <span>{{ 'No one (off)' | t }}</span>
+        </label>
+        <label class="check">
+          <input type="radio" name="mode" value="token" [(ngModel)]="draft.mode" />
+          <span>{{ 'Holders of an initial access token' | t }}</span>
+        </label>
+        <label class="check">
+          <input type="radio" name="mode" value="open" [(ngModel)]="draft.mode" />
+          <span>{{ 'Anyone (open registration, rate-limited per address)' | t }}</span>
+        </label>
+      </fieldset>
+      <label class="check">
+        <input
+          type="checkbox"
+          name="cimd"
+          [(ngModel)]="draft.clientMetadataDocuments"
+          [disabled]="!store.isAdmin() || !p.installationMetadataDocuments || draft.mode === 'off'"
+        />
+        <span>{{ 'Accept clients identified by a client metadata document (an https URL as client_id)' | t }}</span>
+      </label>
+      @if (draft.clientMetadataDocuments) {
+        <label class="field">
+          <span>{{
+            'Only from these domains (separated by spaces, subdomains included; empty: any public host)' | t
+          }}</span>
+          <input
+            name="domains"
+            [(ngModel)]="draft.trustedClientDomains"
+            placeholder="claude.ai vscode.dev"
+            [readonly]="!store.isAdmin()"
+          />
+        </label>
+      }
+      <label class="field narrow">
+        <span>{{ 'Delete self-registered clients unused for (days)' | t }}</span>
+        <input
+          name="days"
+          type="number"
+          min="1"
+          max="3650"
+          [(ngModel)]="draft.unusedClientDays"
+          [readonly]="!store.isAdmin()"
+        />
+      </label>
+      @if (store.isAdmin()) {
+        <div class="row">
+          <button class="btn primary" type="submit">{{ 'Save' | t }}</button>
+        </div>
+      }
+    </form>
+  }
+
+  <section class="card stack">
+    <h2>{{ 'Initial access tokens' | t }}</h2>
+    <p class="small muted">
+      {{
+        'Give one to a developer or a client to let it register (Authorization: Bearer on the registration request).'
+          | t
+      }}
+    </p>
+    @if (created(); as value) {
+      <div class="row">
+        <code class="small">{{ value }}</code>
+        <button class="btn small" type="button" (click)="copy(value)">{{ 'Copy' | t }}</button>
+        <button class="btn small" type="button" (click)="created.set(null)">{{ 'Done' | t }}</button>
+      </div>
+    }
+    @if (store.isAdmin()) {
+      <form class="row" (ngSubmit)="createToken()">
+        <label class="field">
+          <span>{{ 'Name' | t }}</span>
+          <input name="tname" [(ngModel)]="tokenDraft.name" placeholder="Partner MCP client" required />
+        </label>
+        <label class="field narrow">
+          <span>{{ 'Expires after (days, empty: never)' | t }}</span>
+          <input name="texp" type="number" min="1" max="3650" [(ngModel)]="tokenDraft.expiresInDays" />
+        </label>
+        <label class="field narrow">
+          <span>{{ 'Registrations allowed (empty: no limit)' | t }}</span>
+          <input name="tmax" type="number" min="1" [(ngModel)]="tokenDraft.maxUses" />
+        </label>
+        <button class="btn" type="submit" [disabled]="!tokenDraft.name.trim()">{{ 'Create token' | t }}</button>
+      </form>
+    }
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{{ 'Name' | t }}</th>
+          <th>{{ 'Expires' | t }}</th>
+          <th>{{ 'Used' | t }}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (tok of tokens(); track tok.id) {
+          <tr [class.muted]="!tok.usable">
+            <td>
+              {{ tok.name }}
+              @if (tok.revokedAt) {
+                <small class="muted"> · {{ 'revoked' | t }}</small>
+              } @else if (!tok.usable) {
+                <small class="muted"> · {{ 'no longer usable' | t }}</small>
+              }
+            </td>
+            <td>{{ tok.expiresAt ? (tok.expiresAt | nxDate: 'mediumDate') : ('never' | t) }}</td>
+            <td>{{ tok.uses }}{{ tok.maxUses ? ' / ' + tok.maxUses : '' }}</td>
+            <td>
+              @if (store.isAdmin() && !tok.revokedAt) {
+                <button class="btn small" type="button" (click)="revokeToken(tok)">{{ 'Revoke' | t }}</button>
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="4" class="muted">{{ 'No initial access token yet.' | t }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>{{ 'Self-registered clients' | t }}</h2>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{{ 'Client' | t }}</th>
+          <th>{{ 'Redirect URIs' | t }}</th>
+          <th>{{ 'Last used' | t }}</th>
+          <th>{{ 'Deleted after' | t }}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (c of clients(); track c.applicationId) {
+          <tr>
+            <td>
+              <strong>{{ c.name ?? c.clientId }}</strong>
+              <small class="muted">
+                · {{ c.source === 'cimd' ? ('client metadata document' | t) : ('registered itself' | t) }}</small
+              >
+              <br /><code class="small">{{ c.clientId }}</code>
+              @if (c.softwareId) {
+                <br /><small class="muted">{{ c.softwareId }}</small>
+              }
+            </td>
+            <td>
+              @for (u of c.redirectUris; track u) {
+                <code class="small">{{ u }}</code
+                ><br />
+              }
+            </td>
+            <td>{{ c.lastUsedAt ? (c.lastUsedAt | nxDate: 'medium') : ('never' | t) }}</td>
+            <td>{{ c.expiresAt | nxDate: 'mediumDate' }}</td>
+            <td>
+              @if (store.isAdmin()) {
+                <button class="btn small" type="button" (click)="deleteClient(c)">{{ 'Delete' | t }}</button>
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="muted">{{ 'No client has registered itself yet.' | t }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    <p class="small muted">
+      {{ 'Open an API resource to them under API resources › Available to self-registered clients.' | t }}
+    </p>
+  </section>
+</div>

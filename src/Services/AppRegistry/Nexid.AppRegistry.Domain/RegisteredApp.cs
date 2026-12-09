@@ -24,9 +24,20 @@ public sealed class RegisteredApp : ITenantOwnedDomain
     public LoginMethodsDomain AllowedLoginMethods { get; set; } = LoginMethodsDomain.All;
     /// <summary>When true, only users holding at least one role of this app may sign in.</summary>
     public bool RequireAssignment { get; set; }
+    /// <summary>
+    /// A third-party application: users are asked to approve the scopes it requests (OpenID Connect consent screen) and can
+    /// revoke the grant later. First-party applications (false, the default) are treated as already approved.
+    /// </summary>
+    public bool RequireConsent { get; set; }
+    /// <summary>Privacy policy and terms of the application, linked on the consent screen.</summary>
+    public string? PrivacyPolicyUrl { get; set; }
+    public string? TermsUrl { get; set; }
     public List<ClaimMapping> ClaimMappings { get; set; } = [];
 
     public bool IsReferenceApp { get; set; }
+
+    /// <summary>Who created it: <c>admin</c>; <c>dynamic</c> (the client registered itself, RFC 7591); <c>cimd</c> (client ID metadata document).</summary>
+    public string Source { get; set; } = AppSources.Admin;
     public bool Enabled { get; set; } = true;
     public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
 

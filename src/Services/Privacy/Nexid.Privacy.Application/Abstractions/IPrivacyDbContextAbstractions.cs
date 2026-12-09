@@ -9,6 +9,8 @@ namespace Nexid.Privacy.Application.Abstractions;
 public interface IPrivacyDbContextAbstractions
 {
     DbSet<DataSubjectRequest> Requests { get; }
+    DbSet<ConsentPurpose> Purposes { get; }
+    DbSet<ConsentRecord> Records { get; }
     DatabaseFacade Database { get; }
     ChangeTracker ChangeTracker { get; }
     EntityEntry<TEntity> Entry<TEntity>(TEntity entity) where TEntity : class;

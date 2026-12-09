@@ -28,6 +28,9 @@ public static class ServiceRoutesRouting
         new($"/api/admin/users/{{userId}}/password/{Rest}", ServiceNames.Password, Order: -10),
         new($"/api/auth/totp/{Rest}", ServiceNames.Totp, RateLimit: RateLimitPoliciesSecurity.Auth),
         new($"/api/account/mfa/{Rest}", ServiceNames.Totp, RateLimit: RateLimitPoliciesSecurity.Auth),
+        // E-mail/SMS codes, push approval (incl. the phone app's signed device API) and e-mail magic links
+        new($"/api/auth/otp/{Rest}", ServiceNames.Otp, RateLimit: RateLimitPoliciesSecurity.Auth),
+        new($"/api/account/otp/{Rest}", ServiceNames.Otp, RateLimit: RateLimitPoliciesSecurity.Auth),
         new($"/api/auth/passkey/{Rest}", ServiceNames.Passkey, RateLimit: RateLimitPoliciesSecurity.Auth),
         new($"/api/account/passkeys/{Rest}", ServiceNames.Passkey),
         new($"/api/auth/external/{Rest}", ServiceNames.Federation, RateLimit: RateLimitPoliciesSecurity.Auth),
@@ -42,7 +45,15 @@ public static class ServiceRoutesRouting
         new("/connect/revoke", ServiceNames.OAuth, Order: -10, RateLimit: RateLimitPoliciesSecurity.Token),
         new("/connect/device", ServiceNames.OAuth, Order: -10, RateLimit: RateLimitPoliciesSecurity.Token),
         new("/connect/verify", ServiceNames.OAuth, Order: -10, RateLimit: RateLimitPoliciesSecurity.Auth),
+        // RFC 7591 registration and RFC 7592 client configuration (anonymous, so rate-limited like sign-in).
+        new("/connect/register", ServiceNames.OAuth, Order: -10, RateLimit: RateLimitPoliciesSecurity.Auth),
+        new($"/connect/register/{Rest}", ServiceNames.OAuth, Order: -10, RateLimit: RateLimitPoliciesSecurity.Auth),
+        // OpenID Connect CIBA: backchannel authentication requests from confidential clients (agents).
+        new("/connect/ciba", ServiceNames.OAuth, Order: -10, RateLimit: RateLimitPoliciesSecurity.Auth),
         new($"/connect/{Rest}", ServiceNames.Oidc),
+        // Consent screen of third-party OpenID Connect applications, and the user's connected applications
+        new($"/api/auth/consent/{Rest}", ServiceNames.Oidc, RateLimit: RateLimitPoliciesSecurity.Auth),
+        new($"/api/account/connected-apps/{Rest}", ServiceNames.Oidc),
         new($"/.well-known/{Rest}", ServiceNames.Oidc),
         new($"/saml/{Rest}", ServiceNames.Saml, RateLimit: RateLimitPoliciesSecurity.Auth),
         new($"/api/auth/saml/{Rest}", ServiceNames.Saml, RateLimit: RateLimitPoliciesSecurity.Auth),
@@ -56,6 +67,13 @@ public static class ServiceRoutesRouting
         // Applications: the App Registry owns the application and its policy; each protocol service owns its settings.
         new("/api/onboarding/reference-client", ServiceNames.AppRegistry, Order: -10),
         new($"/api/admin/apps/{{appId}}/oauth/{Rest}", ServiceNames.OAuth, Order: -10),
+        new($"/api/admin/api-resources/{Rest}", ServiceNames.OAuth),
+        new($"/api/admin/oauth/{Rest}", ServiceNames.OAuth),
+        // CIBA approvals answered in My Account, and the user's own user_code.
+        new($"/api/account/agent-approvals/{Rest}", ServiceNames.OAuth, RateLimit: RateLimitPoliciesSecurity.Auth),
+        // RFC 9728: metadata of Nexid's own APIs at their well-known location, and hosted copies for organisations' APIs.
+        new($"/.well-known/oauth-protected-resource/{Rest}", ServiceNames.OAuth, Order: -10),
+        new($"/api/oauth/protected-resources/{Rest}", ServiceNames.OAuth),
         new($"/api/admin/apps/{{appId}}/saml/{Rest}", ServiceNames.Saml, Order: -10),
         new($"/api/admin/apps/{{appId}}/wsfed/{Rest}", ServiceNames.WsFederation, Order: -10),
         new($"/api/admin/apps/{{appId}}/ldap/{Rest}", ServiceNames.LdapServer, Order: -10),
@@ -73,7 +91,10 @@ public static class ServiceRoutesRouting
 
         // Tenancy and onboarding
         new("/api/auth/context", ServiceNames.Tenant),
+        // Home-realm discovery: e-mail domain → the organisation's identity provider
+        new("/api/auth/discover", ServiceNames.Tenant, RateLimit: RateLimitPoliciesSecurity.Auth),
         new("/api/onboarding/slug-available", ServiceNames.Tenant, Order: -5),
+        new("/api/onboarding/regions", ServiceNames.Tenant, Order: -5),
         new($"/api/onboarding/{Rest}", ServiceNames.Tenant, RateLimit: RateLimitPoliciesSecurity.Signup),
         new($"/api/admin/tenant/{Rest}", ServiceNames.Tenant),
 
@@ -103,6 +124,21 @@ public static class ServiceRoutesRouting
         new($"/v1/abac/{Rest}", ServiceNames.AuthzAbac),
         new("/v1/rebac/check", ServiceNames.AuthzRebac, Order: -10, RateLimit: RateLimitPoliciesSecurity.Check),
         new($"/v1/rebac/{Rest}", ServiceNames.AuthzRebac),
+
+        // Biometrics. Each modality service signs users in itself (/api/auth/biometric/<modality>/sign-in|mfa|identify);
+        // the biometric service owns the policy (/api/auth/biometric/options) and self-service enrollment, which it relays.
+        // The admin console talks to the registry and the modalities directly. /v1/biometrics/** is the machine API
+        // (bearer tokens with audience nexid-biometrics), like the authorization API above.
+        .. ServiceNames.BioModalities.Select(service => new RouteSpecRouting(
+            $"/api/auth/biometric/{service["bio-".Length..]}/{Rest}", service, Order: -10, RateLimit: RateLimitPoliciesSecurity.Auth)),
+        new($"/api/auth/biometric/{Rest}", ServiceNames.Biometric, RateLimit: RateLimitPoliciesSecurity.Auth),
+        new($"/api/account/biometrics/{Rest}", ServiceNames.Biometric, RateLimit: RateLimitPoliciesSecurity.Auth),
+        new($"/api/admin/biometrics/policy/{Rest}", ServiceNames.Biometric, Order: -10),
+        new($"/api/admin/biometrics/subjects/{Rest}", ServiceNames.BioSubjects, Order: -10),
+        new($"/v1/biometrics/subjects/{Rest}", ServiceNames.BioSubjects, Order: -10),
+        new($"/v1/biometrics/modalities/{Rest}", ServiceNames.BioSubjects, Order: -10),
+        .. ServiceNames.BioModalities.Select(service => new RouteSpecRouting($"/api/admin/biometrics/{service["bio-".Length..]}/{Rest}", service)),
+        .. ServiceNames.BioModalities.Select(service => new RouteSpecRouting($"/v1/biometrics/{service["bio-".Length..]}/{Rest}", service)),
     ];
 
     /// <summary>Routes of the deployed modules only; the others answer 404 "not deployed" (<see cref="NotDeployed"/>).</summary>

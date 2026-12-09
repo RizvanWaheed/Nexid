@@ -16,13 +16,16 @@ import { LocalizationPolicy } from '../models/settings.localization-policy';
 import { Child } from '../models/settings.child';
 import { Tab } from '../models/settings.tab';
 import { AuthorizationSettings } from '../authorization-settings/authorization-settings';
+import { DomainRoutes } from '../domain-routes/domain-routes';
+import { SignInMethods } from '../models/settings.sign-in-methods';
+import { Residency } from '../models/settings.residency';
 import { PlatformModules } from '../../../core/platform-modules.service';
 import { LOCALES, NxDatePipe, TranslatePipe, tk } from '../../../core/i18n';
 import { API } from '../../../core/api-endpoints';
 
 @Component({
   selector: 'nx-settings',
-  imports: [FormsModule, DecimalPipe, AlertBox, TranslatePipe, NxDatePipe, AuthorizationSettings],
+  imports: [FormsModule, DecimalPipe, AlertBox, TranslatePipe, NxDatePipe, AuthorizationSettings, DomainRoutes],
   templateUrl: './settings-page.html',
   styleUrl: './settings-page.scss',
 })
@@ -37,12 +40,20 @@ export class SettingsPage implements OnInit {
     tk('Sessions'),
     tk('Registration'),
     tk('Languages'),
+    tk('Sign-in methods'),
+    tk('Domain routing'),
+    tk('Privacy & residency'),
     tk('Access control'),
     tk('Child tenants'),
   ];
   /** Access control needs the authorization decision service (authz-decision in Nexid:Modules). */
   protected readonly tabs = computed(() =>
-    this.allTabs.filter(t => t !== 'Access control' || this.modules.has('authz-decision')),
+    this.allTabs.filter(t => {
+      if (t === 'Access control') return this.modules.has('authz-decision');
+      if (t === 'Sign-in methods') return this.modules.has('otp');
+      if (t === 'Domain routing') return this.modules.has('federation') || this.modules.has('saml');
+      return true;
+    }),
   );
   protected readonly tab = signal<Tab>('Organisation');
   protected readonly colors: {
@@ -71,6 +82,19 @@ export class SettingsPage implements OnInit {
   protected readonly offerAll = signal(true);
   protected domains = '';
   protected child = { name: '', slug: '', adminEmail: '' };
+  protected signIn: SignInMethods = {
+    emailMfa: false,
+    smsMfa: false,
+    pushMfa: false,
+    magicLinks: false,
+    emailCodes: false,
+    magicLinkSameBrowser: true,
+    pushNumberMatching: true,
+    smsCountryCodes: [],
+  };
+  protected smsCountries = '';
+  protected readonly residency = signal<Residency | null>(null);
+  protected residencyDraft = { restrictTransfers: false, hosts: '' };
 
   protected canEdit(): boolean {
     return this.store.isAdmin();
@@ -93,6 +117,9 @@ export class SettingsPage implements OnInit {
       defaultLocale: s.localization?.defaultLocale ?? 'en',
       supportedLocales: [...(s.localization?.supportedLocales ?? [])],
     };
+    if (s.signInMethods) this.signIn = { ...s.signInMethods };
+    this.smsCountries = this.signIn.smsCountryCodes.join(', ');
+    void this.loadResidency();
     this.offerAll.set(
       this.localization.supportedLocales.length === 0 || this.localization.supportedLocales.length === LOCALES.length,
     );
@@ -108,6 +135,39 @@ export class SettingsPage implements OnInit {
       this.ok.set(false);
       this.message.set(problemMessage(err));
     }
+  }
+
+  private async loadResidency(): Promise<void> {
+    try {
+      const r = await this.api.get<Residency>(API.admin.tenantSection('residency'));
+      this.residency.set(r);
+      this.residencyDraft = {
+        restrictTransfers: r.policy.restrictTransfers,
+        hosts: r.policy.allowedTransferHosts.join('\n'),
+      };
+    } catch {
+      this.residency.set(null);
+    }
+  }
+
+  protected saveSignIn(): Promise<void> {
+    return this.put('sign-in-methods', {
+      ...this.signIn,
+      smsCountryCodes: this.smsCountries
+        .split(',')
+        .map(c => c.trim().replace(/^\+/, ''))
+        .filter(Boolean),
+    });
+  }
+
+  protected saveResidency(): Promise<void> {
+    return this.put('residency', {
+      restrictTransfers: this.residencyDraft.restrictTransfers,
+      allowedTransferHosts: this.residencyDraft.hosts
+        .split(/[\s,]+/)
+        .map(h => h.trim())
+        .filter(Boolean),
+    });
   }
 
   protected async saveBranding(): Promise<void> {

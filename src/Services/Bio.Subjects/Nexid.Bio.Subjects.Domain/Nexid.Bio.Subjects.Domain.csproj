@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\SideCar\Biometrics\Nexid.Bio.SharedKernel\Nexid.Bio.SharedKernel.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Nexid.Bio.Tests" />
+  </ItemGroup>
+</Project>

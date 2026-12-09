@@ -26,9 +26,16 @@ export const API = {
   account: {
     me: `${account}/me`,
     accessRequests: `${account}/access-requests`,
+    biometrics: `${account}/biometrics`,
+    /** Enroll (POST multipart) or remove (DELETE) one modality. */
+    biometric: (modality: string) => `${account}/biometrics/${modality}`,
     accessRequestCancel: (id: string) => `${account}/access-requests/${id}/cancel`,
     approvals: `${account}/approvals`,
     approval: (id: string) => `${account}/approvals/${id}`,
+    /** CIBA: applications (agents) asking the user's approval, and the user's own user_code. */
+    agentApprovals: `${account}/agent-approvals`,
+    agentApproval: (id: string) => `${account}/agent-approvals/${id}`,
+    agentApprovalUserCode: `${account}/agent-approvals/user-code`,
     catalog: `${account}/catalog`,
     entitlements: `${account}/entitlements`,
     externalLogins: `${account}/external-logins`,
@@ -48,6 +55,19 @@ export const API = {
     sessions: `${account}/sessions`,
     session: (id: string) => `${account}/sessions/${id}`,
     revokeOtherSessions: `${account}/sessions/revoke-others`,
+    /** E-mail, SMS and push second factors. */
+    otp: `${account}/otp`,
+    otpEmail: `${account}/otp/email`,
+    otpSms: `${account}/otp/sms`,
+    otpSmsConfirm: `${account}/otp/sms/confirm`,
+    otpPushActivations: `${account}/otp/push/activations`,
+    otpPushDevice: (id: string) => `${account}/otp/push/devices/${id}`,
+    /** OpenID Connect applications the user approved; DELETE revokes the grant and its tokens. */
+    connectedApps: `${account}/connected-apps`,
+    connectedApp: (clientId: string) => `${account}/connected-apps/${encodeURIComponent(clientId)}`,
+    /** Per-purpose consent: GET choices, PUT { choices, source }. */
+    consents: `${account}/privacy/consents`,
+    consentsPending: `${account}/privacy/consents/pending`,
   },
 
   admin: {
@@ -63,6 +83,16 @@ export const API = {
     appRole: (id: string, roleId: string) => `${admin}/apps/${id}/roles/${roleId}`,
     /** OIDC / OAuth registration of an application; `subPath` such as `/secret`. */
     appOAuth: (id: string, subPath = '') => `${admin}/apps/${id}/oauth${subPath}`,
+    apiResources: `${admin}/api-resources`,
+    apiResource: (id: string) => `${admin}/api-resources/${id}`,
+    /** Client registration (RFC 7591/7592, client ID metadata documents): rules, initial access tokens, clients. */
+    clientRegistration: `${admin}/oauth/registration`,
+    registrationTokens: `${admin}/oauth/registration/tokens`,
+    registrationToken: (id: string) => `${admin}/oauth/registration/tokens/${id}`,
+    registeredClients: `${admin}/oauth/registration/clients`,
+    registeredClient: (applicationId: string) => `${admin}/oauth/registration/clients/${applicationId}`,
+    /** Backchannel authentication (OpenID Connect CIBA) rules. */
+    ciba: `${admin}/oauth/ciba`,
     appSaml: (id: string, subPath = '') => `${admin}/apps/${id}/saml${subPath}`,
     appWsFed: (id: string) => `${admin}/apps/${id}/wsfed`,
     appLdap: (id: string, subPath = '') => `${admin}/apps/${id}/ldap${subPath}`,
@@ -72,6 +102,14 @@ export const API = {
     auditEventTypes: `${admin}/audit/event-types`,
     auditVerify: `${admin}/audit/verify`,
     auditExport: `${admin}/audit/export`,
+
+    biometricPolicy: `${admin}/biometrics/policy`,
+    biometricSubjects: `${admin}/biometrics/subjects`,
+    biometricSubject: (id: string) => `${admin}/biometrics/subjects/${id}`,
+    biometricSubjectTemplates: (id: string) => `${admin}/biometrics/subjects/${id}/templates`,
+    /** A modality service: `subPath` such as `/capabilities`, `/stats`, `/keys/rewrap`, `/identifications`,
+     *  `/subjects/{id}/enrollments`, `/subjects/{id}/verifications`, `/subjects/{id}/templates[/{templateId}]`. */
+    biometricModality: (modality: string, subPath = '') => `${admin}/biometrics/${modality}${subPath}`,
 
     groups: `${admin}/groups`,
     group: (id: string) => `${admin}/groups/${id}`,
@@ -93,6 +131,11 @@ export const API = {
     ldapConnectionTest: (id: string) => `${admin}/ldap/${id}/test`,
 
     privacyRequests: `${admin}/privacy/requests`,
+    privacyPurposes: `${admin}/privacy/purposes`,
+    privacyPurpose: (id: string) => `${admin}/privacy/purposes/${id}`,
+    consentSummary: `${admin}/privacy/consents/summary`,
+    /** ?userId= */
+    consentHistory: `${admin}/privacy/consents`,
     privacyRequest: (id: string) => `${admin}/privacy/requests/${id}`,
     /** `complete`, `erase`, `reject` or `export`. */
     privacyRequestAction: (id: string, action: string) => `${admin}/privacy/requests/${id}/${action}`,
@@ -123,6 +166,9 @@ export const API = {
     tenant: `${admin}/tenant`,
     /** `authorization`, `children`, `license`, `branding`, `password-policy`, … */
     tenantSection: (section: string) => `${admin}/tenant/${section}`,
+    domainRoutes: `${admin}/tenant/domains`,
+    domainRoute: (id: string) => `${admin}/tenant/domains/${id}`,
+    domainRouteVerify: (id: string) => `${admin}/tenant/domains/${id}/verify`,
 
     users: `${admin}/users`,
     user: (id: string) => `${admin}/users/${id}`,
@@ -153,7 +199,27 @@ export const API = {
     passkeyMfaOptions: `${auth}/passkey/mfa/options`,
     passkeyMfaVerify: `${auth}/passkey/mfa/verify`,
     totpVerify: `${auth}/totp/verify`,
+    biometricOptions: `${auth}/biometric/options`,
+    /** Multipart: login + images. */
+    biometricSignIn: (modality: string) => `${auth}/biometric/${modality}/sign-in`,
+    /** Multipart: pendingToken + images. */
+    biometricMfa: (modality: string) => `${auth}/biometric/${modality}/mfa`,
+    /** Multipart: images only (identify-only sign-in). */
+    biometricIdentify: (modality: string) => `${auth}/biometric/${modality}/identify`,
     totpRecovery: `${auth}/totp/recovery`,
+    /** Passwordless e-mail: start (link or code), verify a code, redeem a link. */
+    emailStart: `${auth}/otp/email/start`,
+    emailVerify: `${auth}/otp/email/verify`,
+    linkRedeem: `${auth}/otp/link/redeem`,
+    /** Second factor by e-mail or SMS code, or push approval. */
+    otpMfaSend: `${auth}/otp/mfa/send`,
+    otpMfaVerify: `${auth}/otp/mfa/verify`,
+    pushStart: `${auth}/otp/mfa/push/start`,
+    pushStatus: `${auth}/otp/mfa/push/status`,
+    /** Home-realm discovery: where should this e-mail address sign in. */
+    discover: `${auth}/discover`,
+    /** Consent screen of a third-party application. */
+    consent: `${auth}/consent`,
   },
 
   session: {
@@ -172,6 +238,7 @@ export const API = {
   onboarding: {
     signup: `${api}/onboarding/signup`,
     slugAvailable: `${api}/onboarding/slug-available`,
+    regions: `${api}/onboarding/regions`,
     referenceClient: `${api}/onboarding/reference-client`,
   },
 

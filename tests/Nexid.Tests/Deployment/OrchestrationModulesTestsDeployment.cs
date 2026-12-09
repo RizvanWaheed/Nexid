@@ -46,6 +46,7 @@ public sealed partial class OrchestrationModulesTestsDeployment
             foreach (var dependant in ModuleCatalogDeployment.All.Where(m => m.Requires.Contains(module.Name)))
                 Assert.Contains(dependant.Name, profiles); // starting oidc starts oauth
             if (module.Kind == ModuleKindDeployment.Authorization) Assert.Contains(ModuleCatalogDeployment.AuthorizationGroup, profiles);
+            if (module.Kind == ModuleKindDeployment.Biometrics) Assert.Contains(ModuleCatalogDeployment.BiometricsGroup, profiles);
         }
     }
 
@@ -63,7 +64,7 @@ public sealed partial class OrchestrationModulesTestsDeployment
     {
         var env = File.ReadAllText(Path.Combine(Root, ".env"));
         Assert.Matches(@"(?m)^COMPOSE_PROFILES=\w+,all\s*$", env);
-        foreach (var engine in Directory.GetFiles(Path.Combine(Root, "deploy", "db"), "*.env"))
+        foreach (var engine in System.IO.Directory.GetFiles(Path.Combine(Root, "deploy", "db"), "*.env"))
             Assert.Matches(@"(?m)^COMPOSE_PROFILES=\w+,all\s*$", File.ReadAllText(engine));
     }
 
@@ -87,7 +88,7 @@ public sealed partial class OrchestrationModulesTestsDeployment
             if (module.IsCore)
             {
                 Assert.Contains($"- {module.Name}.yaml", baseKustomization);
-                Assert.False(Directory.Exists(Path.Combine(k8s, "components", module.Name)), module.Name);
+                Assert.False(System.IO.Directory.Exists(Path.Combine(k8s, "components", module.Name)), module.Name);
             }
             else
             {
@@ -117,6 +118,7 @@ public sealed partial class OrchestrationModulesTestsDeployment
         foreach (var ignored in ModuleCatalogDeployment.IgnoredNames.Append(ModuleCatalogDeployment.CoreOnly))
             Assert.Contains($"\"{ignored}\"", helpers);
         Assert.Contains($"eq $name \"{ModuleCatalogDeployment.AuthorizationGroup}\"", helpers);
+        Assert.Contains($"eq $name \"{ModuleCatalogDeployment.BiometricsGroup}\"", helpers);
     }
 
     private static string FindRoot()

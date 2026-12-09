@@ -1,0 +1,14 @@
+.indent {
+  margin-left: 1.5rem;
+}
+.wrap {
+  flex-wrap: wrap;
+}
+.field.inline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  input {
+    width: 6rem;
+  }
+}

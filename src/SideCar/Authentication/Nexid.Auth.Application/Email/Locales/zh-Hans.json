@@ -10,5 +10,19 @@
   "invite.subject": "您已被邀请加入 {tenant}",
   "invite.intro": "管理员已在 {tenant} 中为您创建了账户。",
   "invite.action": "设置密码",
-  "footer": "由 {product} 发送"
+  "code.subject": "您的 {tenant} 登录验证码",
+  "code.intro": "输入此验证码以继续登录 {tenant}：",
+  "code.note": "验证码将在几分钟后过期，且只能使用一次。如果您没有尝试登录，请忽略此邮件。",
+  "link.subject": "登录 {tenant}",
+  "link.intro": "使用此链接登录 {tenant}。",
+  "link.action": "登录",
+  "link.note": "链接将在几分钟后过期，且只能使用一次。如果您没有请求，请忽略此邮件。",
+  "sms.code": "{code} 是您的 {tenant} 验证码。请勿泄露给他人。",
+  "footer": "由 {product} 发送",
+  "approval.subject": "{client} 请求您在 {tenant} 批准",
+  "approval.intro": "{client} 请求您批准其在 {tenant} 代表您执行操作。",
+  "approval.binding": "仅当应用显示完全相同的消息时才批准：",
+  "approval.action": "查看请求",
+  "approval.note": "该请求将在几分钟后过期。如果您没有预料到此请求，请拒绝或忽略此邮件。",
+  "sms.approval": "{client} 请求您在 {tenant} 批准：{link}"
 }

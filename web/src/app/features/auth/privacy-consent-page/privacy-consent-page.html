@@ -1,0 +1,21 @@
+<nx-auth-layout [ctx]="ctxService.context()" [loading]="busy()">
+  <form class="stack" (ngSubmit)="save()">
+    <h1>{{ 'Your privacy choices' | t }}</h1>
+    <p class="muted">{{ 'Choose what you agree to. You can change your mind at any time in your account.' | t }}</p>
+    <nx-alert [message]="error()" />
+    @for (p of purposes(); track p.key) {
+      <label class="check card">
+        <input type="checkbox" [name]="p.key" [(ngModel)]="choices[p.key]" />
+        <span>
+          <strong>{{ p.name }}</strong
+          ><br />
+          <small class="muted">{{ p.description }}</small>
+        </span>
+      </label>
+    }
+    <div class="row between">
+      <button class="btn" type="button" (click)="later()" [disabled]="busy()">{{ 'Decide later' | t }}</button>
+      <button class="btn primary" type="submit" [disabled]="busy()">{{ 'Save choices' | t }}</button>
+    </div>
+  </form>
+</nx-auth-layout>

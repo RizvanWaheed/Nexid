@@ -1,0 +1,9 @@
+<nx-auth-layout [ctx]="ctxService.context()" [loading]="busy()">
+  <div class="stack">
+    <h1>{{ 'Signing you in…' | t }}</h1>
+    <nx-alert [message]="message()" />
+    @if (!busy()) {
+      <a class="btn block" routerLink="/login" [queryParams]="{ tenant: tenant() }">{{ 'Back to sign-in' | t }}</a>
+    }
+  </div>
+</nx-auth-layout>

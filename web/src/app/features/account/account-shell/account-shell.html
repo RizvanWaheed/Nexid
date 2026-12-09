@@ -26,6 +26,9 @@
     <a routerLink="/account/security" routerLinkActive="active">{{ 'Security' | t }}</a>
     <a routerLink="/account/sessions" routerLinkActive="active">{{ 'Devices & sessions' | t }}</a>
     <a routerLink="/account/access" routerLinkActive="active">{{ 'Access' | t }}</a>
+    @if (modules.has('oauth')) {
+      <a routerLink="/account/agent-approvals" routerLinkActive="active">{{ 'Agent approvals' | t }}</a>
+    }
     @if (modules.has('privacy')) {
       <a routerLink="/account/privacy" routerLinkActive="active">{{ 'Privacy & data' | t }}</a>
     }

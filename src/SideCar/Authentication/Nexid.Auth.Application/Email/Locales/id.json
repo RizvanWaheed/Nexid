@@ -10,5 +10,19 @@
   "invite.subject": "Anda diundang ke {tenant}",
   "invite.intro": "Administrator telah membuat akun untuk Anda di {tenant}.",
   "invite.action": "Atur kata sandi Anda",
-  "footer": "Dikirim oleh {product}"
+  "code.subject": "Kode masuk {tenant} Anda",
+  "code.intro": "Masukkan kode ini untuk melanjutkan masuk ke {tenant}:",
+  "code.note": "Kode kedaluwarsa dalam beberapa menit dan hanya berlaku sekali. Jika Anda tidak mencoba masuk, abaikan email ini.",
+  "link.subject": "Masuk ke {tenant}",
+  "link.intro": "Gunakan tautan ini untuk masuk ke {tenant}.",
+  "link.action": "Masuk",
+  "link.note": "Tautan kedaluwarsa dalam beberapa menit dan hanya berlaku sekali. Jika Anda tidak memintanya, abaikan email ini.",
+  "sms.code": "{code} adalah kode verifikasi {tenant} Anda. Jangan bagikan kepada siapa pun.",
+  "footer": "Dikirim oleh {product}",
+  "approval.subject": "{client} meminta persetujuan Anda di {tenant}",
+  "approval.intro": "{client} meminta persetujuan Anda untuk bertindak atas nama Anda di {tenant}.",
+  "approval.binding": "Setujui hanya jika aplikasi menampilkan pesan yang sama persis:",
+  "approval.action": "Tinjau permintaan",
+  "approval.note": "Permintaan ini kedaluwarsa dalam beberapa menit. Jika Anda tidak mengharapkannya, tolak atau abaikan email ini.",
+  "sms.approval": "{client} meminta persetujuan Anda di {tenant}: {link}"
 }

@@ -1,0 +1,97 @@
+<section class="stack">
+  <div>
+    <h1>{{ 'Agent approvals' | t }}</h1>
+    <p class="muted">
+      {{
+        'Applications and AI agents can ask for your approval before acting for you. Approve only requests you expect, and only if the message matches the one the application shows.'
+          | t
+      }}
+    </p>
+  </div>
+
+  <nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
+
+  @for (r of requests(); track r.id) {
+    <article class="card stack" [class.highlight]="r.id === highlighted()">
+      <div class="row">
+        @if (r.logoUrl) {
+          <img [src]="r.logoUrl" alt="" width="40" height="40" />
+        }
+        <div>
+          <strong>{{ r.clientName }}</strong>
+          <br /><small class="muted">{{
+            'asked {date} · expires {expires}'
+              | t: { date: (r.createdAt | nxDate: 'shortTime'), expires: (r.expiresAt | nxDate: 'shortTime') }
+          }}</small>
+        </div>
+      </div>
+      @if (r.bindingMessage) {
+        <div>
+          <span class="small muted">{{ 'The application shows this message:' | t }}</span>
+          <p class="binding">
+            <strong>{{ r.bindingMessage }}</strong>
+          </p>
+        </div>
+      }
+      @if (r.resourceName || visibleScopes(r).length) {
+        <div class="small">
+          {{ 'It asks for:' | t }}
+          @if (r.resourceName) {
+            <strong>{{ r.resourceName }}</strong>
+          }
+          @for (s of visibleScopes(r); track s) {
+            <code>{{ s }}</code
+            >&nbsp;
+          }
+        </div>
+      }
+      <div class="row">
+        <button class="btn primary" type="button" [disabled]="busy() === r.id" (click)="decide(r, true)">
+          {{ 'Approve' | t }}
+        </button>
+        <button class="btn" type="button" [disabled]="busy() === r.id" (click)="decide(r, false)">
+          {{ 'Deny' | t }}
+        </button>
+      </div>
+    </article>
+  } @empty {
+    <div class="card muted">
+      {{ 'No application is waiting for your approval.' | t }}
+      @if (highlighted()) {
+        <br /><small>{{ 'The request you followed was already answered or has expired.' | t }}</small>
+      }
+    </div>
+  }
+
+  <section class="card stack">
+    <h2>{{ 'Your approval code' | t }}</h2>
+    <p class="small muted">
+      {{
+        'Some applications must send a code you choose before they can ask for your approval, so no one else can make requests reach your phone or inbox. Tell it only to the applications you use.'
+          | t
+      }}
+    </p>
+    @if (userCode()?.isSet) {
+      <p class="small">
+        {{ 'A code is set (changed {date}).' | t: { date: (userCode()!.updatedAt | nxDate: 'mediumDate') } }}
+      </p>
+    }
+    <form class="row" (ngSubmit)="saveCode()">
+      <label class="field">
+        <span>{{ userCode()?.isSet ? ('New code' | t) : ('Code' | t) }}</span>
+        <input
+          name="code"
+          type="password"
+          autocomplete="new-password"
+          minlength="4"
+          maxlength="32"
+          [(ngModel)]="code"
+        />
+      </label>
+      <button class="btn" type="submit" [disabled]="code.length < 4">{{ 'Save code' | t }}</button>
+      @if (userCode()?.isSet) {
+        <button class="btn" type="button" (click)="removeCode()">{{ 'Remove code' | t }}</button>
+      }
+    </form>
+  </section>
+</section>

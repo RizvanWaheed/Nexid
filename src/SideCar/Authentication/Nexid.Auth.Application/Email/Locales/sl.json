@@ -10,5 +10,19 @@
   "invite.subject": "Povabljeni ste v {tenant}",
   "invite.intro": "Skrbnik vam je ustvaril račun v {tenant}.",
   "invite.action": "Nastavite geslo",
-  "footer": "Poslal {product}"
+  "code.subject": "Vaša koda za prijavo v {tenant}",
+  "code.intro": "Vnesite to kodo za nadaljevanje prijave v {tenant}:",
+  "code.note": "Koda poteče čez nekaj minut in deluje samo enkrat. Če se niste poskušali prijaviti, prezrite to e-pošto.",
+  "link.subject": "Prijava v {tenant}",
+  "link.intro": "S to povezavo se prijavite v {tenant}.",
+  "link.action": "Prijava",
+  "link.note": "Povezava poteče čez nekaj minut in deluje samo enkrat. Če je niste zahtevali, prezrite to e-pošto.",
+  "sms.code": "{code} je vaša potrditvena koda za {tenant}. Ne delite je z nikomer.",
+  "footer": "Poslal {product}",
+  "approval.subject": "{client} prosi za vašo odobritev v {tenant}",
+  "approval.intro": "{client} prosi za vašo odobritev, da bi v {tenant} deloval v vašem imenu.",
+  "approval.binding": "Odobrite le, če aplikacija prikazuje natanko to sporočilo:",
+  "approval.action": "Preglejte zahtevo",
+  "approval.note": "Zahteva poteče čez nekaj minut. Če je niste pričakovali, jo zavrnite ali prezrite to e-pošto.",
+  "sms.approval": "{client} prosi za vašo odobritev v {tenant}: {link}"
 }

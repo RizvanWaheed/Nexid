@@ -1,0 +1,27 @@
+@if (apps(); as list) {
+  <section class="card stack">
+    <h2>{{ 'Connected apps' | t }}</h2>
+    <nx-alert [message]="message()" [kind]="ok() ? 'success' : 'error'" />
+    @if (!list.length) {
+      <p class="muted">{{ 'No application has access to your account.' | t }}</p>
+    }
+    @for (a of list; track a.clientId) {
+      <div class="row between">
+        <span>
+          <strong>{{ a.application }}</strong>
+          @if (a.thirdParty) {
+            <small class="muted"> · {{ 'third-party' | t }}</small>
+          }
+          <br />
+          <small class="muted"
+            >{{ a.scopes.join(', ') }}
+            @if (a.grantedAt) {
+              · {{ 'since' | t }} {{ a.grantedAt | nxDate }}
+            }
+          </small>
+        </span>
+        <button class="btn" type="button" (click)="revoke(a)">{{ 'Revoke access' | t }}</button>
+      </div>
+    }
+  </section>
+}

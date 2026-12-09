@@ -2,13 +2,14 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Nexid.Audit.Application.Abstractions;
 using Nexid.Audit.Application.Contracts;
+using Nexid.Audit.Application.Services;
 using Nexid.Audit.Domain;
-using Nexid.Auth;
 using Nexid.Auth.Auditing;
-using Nexid.Common.Cqrs;
 using Nexid.Auth.Security;
-using Nexid.Auth.Tenancy;
 using Nexid.Auth.SharedKernel;
+using Nexid.Auth.Tenancy;
+using Nexid.Auth;
+using Nexid.Common.Cqrs;
 using static Nexid.Audit.Application.Features.Admin.AdminWebhookSupportAdmin;
 
 namespace Nexid.Audit.Application.Features.Admin.Webhooks;
@@ -21,6 +22,7 @@ public sealed class CreateCommandHandlerWebhooks(ITenantContextTenancy tc, IAudi
         var input = command.Input;
         tc.Require().EnsureFeature(PlanFeatureDomain.SiemWebhooks);
         Validate(input, options.Value);
+        WebhookUrlPolicyServices.ValidateTransfer(input.Url, tc.Require().DataResidency);
         var secret = SecretGeneratorSecurity.Generate(32);
         var hook = new WebhookSubscription
         {

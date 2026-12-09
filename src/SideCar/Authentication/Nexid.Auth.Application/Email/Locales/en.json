@@ -10,5 +10,19 @@
   "invite.subject": "You have been invited to {tenant}",
   "invite.intro": "An administrator created an account for you in {tenant}.",
   "invite.action": "Set your password",
-  "footer": "Sent by {product}"
+  "code.subject": "Your {tenant} sign-in code",
+  "code.intro": "Enter this code to continue signing in to {tenant}:",
+  "code.note": "The code expires in a few minutes and works once. If you did not try to sign in, ignore this e-mail.",
+  "link.subject": "Sign in to {tenant}",
+  "link.intro": "Use this link to sign in to {tenant}.",
+  "link.action": "Sign in",
+  "link.note": "The link expires in a few minutes and works once. If you did not ask for it, ignore this e-mail.",
+  "sms.code": "{code} is your {tenant} verification code. Do not share it.",
+  "footer": "Sent by {product}",
+  "approval.subject": "{client} asks for your approval at {tenant}",
+  "approval.intro": "{client} is asking for your approval to act on your behalf at {tenant}.",
+  "approval.binding": "Approve only if the application shows this same message:",
+  "approval.action": "Review the request",
+  "approval.note": "The request expires in a few minutes. If you did not expect it, deny it or ignore this e-mail.",
+  "sms.approval": "{client} asks for your approval at {tenant}: {link}"
 }

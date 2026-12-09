@@ -13,14 +13,14 @@ public sealed partial class CqrsLayoutTestsArchitecture
 
     private static IEnumerable<string> FeatureFiles() =>
         System.IO.Directory.EnumerateDirectories(Path.Combine(Root, "src", "Services"), "Features", SearchOption.AllDirectories)
-            .Where(d => !ServiceFoldersArchitecture.IsAuthorization(d))
+            .Where(d => !ServiceFoldersArchitecture.HasOwnRules(d))
             .SelectMany(d => System.IO.Directory.EnumerateFiles(d, "*.cs", SearchOption.AllDirectories));
 
     [Fact]
     public void Every_endpoint_dispatches_through_the_mediator()
     {
         var offenders = System.IO.Directory.EnumerateDirectories(Path.Combine(Root, "src", "Services"), "Endpoints", SearchOption.AllDirectories)
-            .Where(d => !ServiceFoldersArchitecture.IsAuthorization(d))
+            .Where(d => !ServiceFoldersArchitecture.HasOwnRules(d))
             .SelectMany(d => System.IO.Directory.EnumerateFiles(d, "*.cs", SearchOption.AllDirectories))
             .Where(f => File.ReadAllText(f).Contains(": IEndpointHosting", StringComparison.Ordinal))
             .Where(f => !File.ReadAllText(f).Contains("IDispatcherCqrs dispatcher", StringComparison.Ordinal))

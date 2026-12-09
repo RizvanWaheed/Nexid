@@ -10,5 +10,19 @@
   "invite.subject": "{tenant} に招待されました",
   "invite.intro": "管理者が {tenant} にあなたのアカウントを作成しました。",
   "invite.action": "パスワードを設定",
-  "footer": "送信元: {product}"
+  "code.subject": "{tenant} のサインイン コード",
+  "code.intro": "{tenant} へのサインインを続けるには、次のコードを入力してください:",
+  "code.note": "このコードは数分で期限切れになり、1 回だけ使用できます。サインインしようとしていない場合は、このメールを無視してください。",
+  "link.subject": "{tenant} にサインイン",
+  "link.intro": "このリンクから {tenant} にサインインしてください。",
+  "link.action": "サインイン",
+  "link.note": "このリンクは数分で期限切れになり、1 回だけ使用できます。リクエストしていない場合は、このメールを無視してください。",
+  "sms.code": "{tenant} の確認コードは {code} です。他人と共有しないでください。",
+  "footer": "送信元: {product}",
+  "approval.subject": "{client} が {tenant} で承認を求めています",
+  "approval.intro": "{client} が {tenant} であなたの代わりに操作するための承認を求めています。",
+  "approval.binding": "アプリケーションにまったく同じメッセージが表示されている場合にのみ承認してください:",
+  "approval.action": "リクエストを確認",
+  "approval.note": "このリクエストは数分で期限切れになります。心当たりがない場合は、拒否するかこのメールを無視してください。",
+  "sms.approval": "{client} が {tenant} で承認を求めています: {link}"
 }

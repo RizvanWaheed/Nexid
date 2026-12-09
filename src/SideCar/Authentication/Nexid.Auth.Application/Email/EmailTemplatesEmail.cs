@@ -39,6 +39,62 @@ public static class EmailTemplatesEmail
             """));
     }
 
+    /// <summary>A one-time sign-in or verification code.</summary>
+    public static (string Subject, string Html) Code(string product, string tenantName, string code, string? locale = null)
+    {
+        var x = EmailTextEmail.For(locale);
+        return (Plain(x["code.subject"], tenantName), Layout(x, product, $"""
+            <p>{Rich(x["code.intro"], tenantName)}</p>
+            <p style="font-size:28px;font-weight:700;letter-spacing:6px;font-family:ui-monospace,Consolas,monospace">{Enc(code)}</p>
+            <p>{Enc(x["code.note"])}</p>
+            """));
+    }
+
+    /// <summary>A single-use sign-in link (passwordless).</summary>
+    public static (string Subject, string Html) MagicLink(string product, string tenantName, string link, string? locale = null)
+    {
+        var x = EmailTextEmail.For(locale);
+        return (Plain(x["link.subject"], tenantName), Layout(x, product, $"""
+            <p>{Rich(x["link.intro"], tenantName)}</p>
+            <p><a href="{Enc(link)}">{Enc(x["link.action"])}</a></p>
+            <p>{Enc(x["link.note"])}</p>
+            """));
+    }
+
+    /// <summary>
+    /// An application asks for the user's approval (CIBA): who asks, the binding message to compare with what the
+    /// application shows, and a link to My Account › Agent approvals.
+    /// </summary>
+    public static (string Subject, string Html) Approval(string product, string tenantName, string client, string? bindingMessage, string link, string? locale = null)
+    {
+        var x = EmailTextEmail.For(locale);
+        var binding = string.IsNullOrEmpty(bindingMessage) ? "" : $"""
+            <p>{Enc(x["approval.binding"])}</p>
+            <p style="font-size:20px;font-weight:600;padding:12px 16px;border:1px solid #e2e8f0;border-radius:8px">{Enc(bindingMessage)}</p>
+            """;
+        return (Fill(x["approval.subject"], client, tenantName), Layout(x, product, $"""
+            <p>{Strong(x["approval.intro"], client, tenantName)}</p>
+            {binding}
+            <p><a href="{Enc(link)}">{Enc(x["approval.action"])}</a></p>
+            <p>{Enc(x["approval.note"])}</p>
+            """));
+    }
+
+    /// <summary>Plain-text SMS: an application asks for the user's approval, with the link to answer.</summary>
+    public static string SmsApproval(string tenantName, string client, string link, string? locale = null) =>
+        Fill(EmailTextEmail.For(locale)["sms.approval"], client, tenantName).Replace("{link}", link, StringComparison.Ordinal);
+
+    private static string Fill(string template, string client, string tenant) =>
+        template.Replace("{client}", client, StringComparison.Ordinal).Replace("{tenant}", tenant, StringComparison.Ordinal);
+
+    private static string Strong(string template, string client, string tenant) =>
+        Enc(template).Replace(Enc("{client}"), "<strong>" + Enc(client) + "</strong>", StringComparison.Ordinal)
+            .Replace(Enc("{tenant}"), "<strong>" + Enc(tenant) + "</strong>", StringComparison.Ordinal);
+
+    /// <summary>Plain-text SMS with a verification code.</summary>
+    public static string SmsCode(string tenantName, string code, string? locale = null) =>
+        EmailTextEmail.For(locale)["sms.code"].Replace("{tenant}", tenantName, StringComparison.Ordinal).Replace("{code}", code, StringComparison.Ordinal);
+
     private static string Enc(string s) => HtmlEncoder.Default.Encode(s);
     private static string Plain(string template, string tenant) => template.Replace("{tenant}", tenant, StringComparison.Ordinal);
     private static string Rich(string template, string tenant) =>

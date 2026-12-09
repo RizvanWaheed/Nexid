@@ -12,6 +12,7 @@ using Nexid.Protocol.Oidc.Application.Contracts;
 using Nexid.Protocol.Oidc.Application.Services;
 using Nexid.Protocol.Oidc.Domain;
 using Nexid.Protocols.OpenIddict;
+using Nexid.Protocols.OpenIddict.Audiences;
 using OpenIddict.Abstractions;
 using OpenIddict.Server.AspNetCore;
 using static OpenIddict.Abstractions.OpenIddictConstants;
@@ -58,8 +59,12 @@ public sealed class AuthorizationController(
 
         var decision = result.Decision!;
         var scopes = request.GetScopes();
-        var principal = TokenPrincipalFactory.Create(decision, scopes, await TokenPrincipalFactory.ResourcesAsync(scopeManager, scopes, ct),
-            me.SessionId?.ToString(), me.Amr, me.AuthTime ?? time.GetUtcNow());
+        // RFC 8707: resources named here (validated by ValidateResourceHandlerAudiences) become the grant's audiences; each
+        // token request then binds its access token to one of them. Without them, audiences come from the scopes.
+        var named = request.GetResources().Select(ResourceGrantAudiences.Normalize).OfType<string>().Distinct(StringComparer.Ordinal).ToList();
+        var resources = named.Count > 0 ? named : await TokenPrincipalFactory.ResourcesAsync(scopeManager, scopes, ct);
+        var principal = TokenPrincipalFactory.Create(decision, scopes, resources, me.SessionId?.ToString(), me.Amr, me.AuthTime ?? time.GetUtcNow(),
+            grantedResources: named, grantedScopes: scopes);
 
         var client = await applicationManager.FindByClientIdAsync(request.ClientId!, ct) ?? throw new InvalidOperationException("Client vanished.");
         var clientStoreId = await applicationManager.GetIdAsync(client, ct);
@@ -67,12 +72,23 @@ public sealed class AuthorizationController(
         object? authorization = null;
         await foreach (var existing in authorizationManager.FindAsync(subject, clientStoreId, Statuses.Valid, AuthorizationTypes.Permanent, principal.GetScopes(), ct))
             authorization = existing;
+
+        // Third-party applications need the user's approval of the scopes they ask for. A stored grant covering every scope
+        // counts (until the user revokes it under Account → Connected apps); prompt=consent asks again.
+        if (result.Application!.RequireConsent && (authorization is null || request.HasPromptValue(PromptValues.Consent)))
+        {
+            if (string.Equals(Request.Query["nexid_consent"], "denied", StringComparison.Ordinal) || (Request.HasFormContentType && Request.Form["nexid_consent"] == "denied"))
+                return Deny(Errors.AccessDenied, "The user did not allow the application to access the account.");
+            if (request.HasPromptValue(PromptValues.None)) return Deny(Errors.ConsentRequired, "The user has not approved this application yet.");
+            if (authorization is null || !string.Equals(Request.Query["nexid_consent"], "granted", StringComparison.Ordinal))
+                return RedirectToUi("/consent", result.Tenant!.Slug, false);
+        }
         authorization ??= await authorizationManager.CreateAsync(principal, subject, clientStoreId!, AuthorizationTypes.Permanent, principal.GetScopes(), ct);
         principal.SetAuthorizationId(await authorizationManager.GetIdAsync(authorization, ct));
 
         await audit.RecordAsync(new AuditEntryAuditing("oidc.authorize.succeeded")
         {
-            TargetType = "application", TargetId = result.Application!.Id.ToString(), Data = new { request.ClientId, scopes, amr = me.Amr },
+            TargetType = "application", TargetId = result.Application!.Id.ToString(), Data = new { request.ClientId, scopes, resources = named, amr = me.Amr },
         }, ct);
         return SignIn(principal, OpenIddictServerAspNetCoreDefaults.AuthenticationScheme);
     }
@@ -112,7 +128,7 @@ public sealed class AuthorizationController(
     private IActionResult RedirectToUi(string page, string tenantSlug, bool force)
     {
         var parameters = (Request.HasFormContentType ? Request.Form.ToList() : Request.Query.ToList())
-            .Where(p => p.Key is not (Parameters.Prompt or Parameters.MaxAge)).ToList();
+            .Where(p => p.Key is not (Parameters.Prompt or Parameters.MaxAge or "nexid_consent")).ToList();
         var returnUrl = Request.PathBase + Request.Path + QueryString.Create(parameters);
         var url = $"{page}?tenant={Uri.EscapeDataString(tenantSlug)}&returnUrl={Uri.EscapeDataString(returnUrl)}";
         return Redirect(force ? url + "&force=1" : url);
